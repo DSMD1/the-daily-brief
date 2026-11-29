@@ -1,104 +1,65 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "stories": [
     {
-      "category": "台灣",
-      "title": "台灣地方選舉結果揭曉 蔣萬安連任台北市長",
-      "summary": "台灣九合一地方選舉結果揭曉，國民黨籍台北市長蔣萬安成功連任，民進黨則贏得10個縣市首長席次，藍綠陣營各擁版圖。",
-      "context": "本次選舉涉及全台22個縣市長席次，選舉結果受國際關注，亦反映台灣內部政治氣候與韌性。",
-      "importance": "影響台灣未來地方治理與政黨生態發展的關鍵指標。",
+      "category": "香港",
+      "title": "神舟二十三號載人飛船成功返回，香港首位載荷專家黎家盈凱旋",
+      "summary": "神舟二十三號載人飛船返回艙在東風著陸場成功著陸，包括香港載荷專家黎家盈在內的三名航天員出艙，身體狀況良好，圓滿完成在軌科研任務。",
+      "context": "這是香港特區首名參與國家載人飛行任務的載荷專家，黎家盈在軌期間進行了多項科學實驗及科普教育活動。",
+      "importance": "標誌香港航天科研人員首次參與並圓滿完成國家載人航天任務，展現香港創科實力，具歷史意義。",
       "sources": [
         {
-          "name": "RFI",
-          "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxQV2F4azlVcTZ0MWJ5dDc0RGlIc1FNQmIwakxrMzV6MVFpZFVCQmVieXJ0bXlpOVdkUDBqQ0htcjF4TmVZelVQS2hWTGJ4akVOOEt3TDFNZ3pmUGdDTHZRVXctaWtZRTgzTWx0YnBJeVI0RngyRmhITkdxUlNNY0tmTmhyS3B0NjdvNjhoMk9tU0pWVHFOek95a2hBM3BMQ1FOY2JyMWpQN0E5QjU3clhRLTltZGZvYnIyMzdRNTJlZ1ljbXB0VVNxVk1FZE55ZXd3OFk3eHVIYVVVa19fNlpEb0xBbXNkY3pkZGYzOTl5eFVoZDN1eWRqS2x1ZlpVX2QzZ3c0elpSYzBoYmxDQkp0dXpQbktuS1hVejNoVzdGNzFXLVRLa0txUnphNkxsaTIxcHp0ZG5ObWZCWHBZRlhsX29BR0lwUmZBek9OZGxsclNXSzg3?oc=5",
-          "published_at": "2026-11-28T21:25:14+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879700-20261130.htm",
+          "published_at": "2026-11-30T06:12:55+08:00"
         },
         {
-          "name": "MSN",
-          "url": "https://news.google.com/rss/articles/CBMigANBVV95cUxQbnAyS3FvUkZrcXNCYTJ5MnFwRDUzRU5uZF9DVXplU3hpYWw1eTBDMzBqbEJqTElUa3FpWlhxNDhjUlZTVEJ4U2xtbGEyOVFKeTRUcXdlR2NGYjFBNGpBV3FWZTRWS2p3ckZYRzZhUHRwaTF1Zkczc0VMdE9makRHX3N2ak5Oc2R1bmxxWlVCa3JpOGF0Q3NhZnQ4QjlETWF6WnNpa21EMmNvand1V001WHRUNkJ0MVU4TGY3SmlQeG1zZHlEdnFJeTRSdTBQNmNfQjFnMmstOGR6cnk2TFRIRnJ1NVdtLUlVYlZUa0R6MG1oSEVDRjByQS1oM1FqYkxuXzVadkpQYjcydGMtcnVCS05FME9LdlVkODRQLURJaWJzQVB3RF9GWXhhRGJCZkJRMDEzUW5HSFliQnNkVUhfNFFIM0lGOXpFMTJOaEhHZllsdmtwNGd4LXpwU0hSU1dLMkd0MmFBMV8wV2FLTXVrc1ZfTVppY1lYQk1CM3Q3aEg?oc=5",
-          "published_at": "2026-11-28T20:17:37+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879699-20261130.htm",
+          "published_at": "2026-11-30T06:06:14+08:00"
         },
         {
-          "name": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5aZDdVZ2c4RUEwRkstdFJiY1hhNU1hYzdhbGpXcHdvZnROQlRSTlljbmdtUTlsbzBHYjRiOElFMzVmV2NEeWtpcVI0X1d0UXk2aUtvTUZFekdpdEZJbms0UFJfZHZaaDTSAWxBVV95cUxNcFVRV3l4a1FUYms2aW1pbzc2VFdqd2NTTVZYOFlOcGRjR24zdGl2TFFhTy1IVmR0VExPVm5ja0dxcFVOajY2NUFDWm1BZlVHUWtQZzhPNXJMT0E5WnhTUVQ5dUY2NWVrTVNoVGg?oc=5",
-          "published_at": "2026-11-28T15:45:57+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879697-20261130.htm",
+          "published_at": "2026-11-30T05:50:46+08:00"
         },
         {
-          "name": "香港01",
-          "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPWldDc1RtdkItMkduZDhqbUJlMU5sMUR0MDc3ZjBhUzV3Z2ZfUjJSYm9MbnVtaWJ1d1JwcFY3MW9CRlNOeXpPcWxWaExrRzFfV1BIMTlmZzZPRDBwWHRNQ0lld2V0SmRuYklaNXRkMWNnbXZEb3RSci1pcU1Dbk5QbU1MTjhMYm4yaDlMY1JrTm5KOFR4RnlYOXJMWjV4WVlVMXQweXZ4bjc4TjF4eGFzNDRMelRzb0VlYlR5MlJrUXNWWDdvNGV2cXI3ODRTOC1lZ2pXZGx3dWF5OGhZVWI4ZGxfX09jWWdXaFk1Y1pRTlVFVWJ4Rzg0dHNtc3ZFS1ZMMUNxeExaYjhEajc0M2ZOQzRXUkxrVUt1T0VvZ1EyN0hKdnNpUnAwdVVxcHpYWW9EOXEzQnVaRHM5LTluaGJ3R2xnb19ocEY1X3VqeTgwWEQwWFVJcTlMdUxJaHdnVmJmQnNfNmlVbS1FRWREOTJZSVBhTkpZSjJUQVhTN2g4RVdHMEgySW13dHVEQkU2blhjYnVnNGpza3RydnJ2SlNpN3M4Mmx6Slk?oc=5",
-          "published_at": "2026-11-28T15:43:48+00:00"
-        },
-        {
-          "name": "Yahoo新聞",
-          "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxQSEhRQlhiNEJINE9OdVZRb3F0MkpPNWJROHY3V3VWSXZ6Q0lZYmV6UzVnNnVwNWlnS1NQdUIzOW5Scnk1RTJJQ1h6Z3dLWDZsYjUtX1M1X3ZlZmdnUlVFVlQ4TzlBUHRoTDBpdGVTQmtyQ2k1VUU4SGQwdHhlQ19uVEtpVDlfeVlCYTB5Nks4bHUyaV9wUHN0VWtBTDV2VHBzLWdWa3lqNlhqbk1lRGhhTDNYbmtubmozLUx1THNmcHlzT0h0cjNfZGJNU09RZzFsQWNKU0pOQ0VMTU5waGpqSmdHNUpNa3FzeTVTZFNpNVNxeGM0R0U1bWRwYVQyT05HM0RBby16akQ4c2VSRzBMM1ByNmh6emJRUmhGYlVUSGlGS1lJOW5OYTROWDA3V21OY2RPWjhQNU1mSGxpdUhsa0RMSmlyNzJ5U0MyRUtxM2ZFWk9kVk9FTFNFel9SdlpacW8yZmdNRjJ4TlAzUC1ZSHA2S1lRWC1hWUp6YkZhXzVxbzBmeTdrYmNZSjFaLW1aS1E?oc=5",
-          "published_at": "2026-11-28T15:27:00+00:00"
-        },
-        {
-          "name": "Yahoo新聞",
-          "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQbUtTQTBTa1hqb25KaUF4OGJmNXkxRl93RFI3SkNsakFnemVMU0U4VWhaWGNncnlvRU9OTU4zQnNpSGVYQ2RWUENIb1Q3V2hDZUZTUkNqUXlQOGdrbmlJSThZcjZLRmdCWUo3d0sxMmlVVjlwam12Z3J2T1ZabmlwcVJ1bUZUZ0Y2STlSc1BOeVJJSjJreEhDWm1GajNaUGZzR041OXhYM1k5cEE4bjVTNUU2ZWZoYzVYTW1oMndBYWY0SFIzN25kRGt6ZUhBWnl3bFBkVl95Ukh6ekVDeWRfR2Z0MlpvbHNVZXRZT1RIRDBlWEJCaFVtbmhKUDU3RHZhTl9LUEJRelQxUl93VmpuamZ4N19VLXluZjFmQTJsSnl6S3FpYU1ZUG9hSUNCSG45YlNXRTQxSjg1ek5IbWQ2ZkNCTDhHWFdLYWd1NGhwNWpxZWc?oc=5",
-          "published_at": "2026-11-28T12:57:00+00:00"
-        },
-        {
-          "name": "中央社 CNA",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1GdkZ5YTVLT2tHLXR3amp1ckdUN2R6V21KTVlmUjJjaWduWlZxT2t3VmpneHZQT2JWVUZ5V0ltTU4xS0pNVENQc0EwdjZVaTZ6a3NqRkhkQkRrNl9fUmNF?oc=5",
-          "published_at": "2026-11-28T08:58:00+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879696-20261130.htm",
+          "published_at": "2026-11-30T05:24:08+08:00"
         }
       ]
     },
     {
       "category": "國際",
-      "title": "無國界醫生稱加沙診所遭以軍襲擊釀兩死",
-      "summary": "非政府組織無國界醫生指控以軍襲擊其位於加沙的診所，導致兩名保安人員死亡。以色列軍方則回應指是針對該診所內參與活動的哈馬斯人員。",
-      "context": "近期加沙地帶衝突持續，醫護設施受損引發國際人道組織強烈抗議與追責呼籲。",
-      "importance": "突顯加沙戰區人道危機與國際法保護醫護設施面臨的巨大挑戰。",
+      "title": "西班牙國會大選保守派獲勝，現任首相桑切斯承認落敗",
+      "summary": "西班牙國會大選結果出爐，保守派人民黨宣布勝選並獲得眾議院最多議席。現任首相桑切斯已致電祝賀，承認執政黨落敗，未來恐需進行組閣談判。",
+      "context": "選前民調已顯示保守派陣營領先，此次選舉將決定西班牙未來政府走向及在歐洲政壇的影響力。",
+      "importance": "歐洲政壇變動，西班牙作為歐盟重要國家，政權更迭將影響歐洲外交及經濟政策走向。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879619-20261128.htm",
-          "published_at": "2026-11-28T21:28:23+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879702-20261130.htm",
+          "published_at": "2026-11-30T06:31:54+08:00"
         },
         {
-          "name": "upi",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9aamE2dVU0WjBfSzhlbHRFZFdNcHE5dnlqUTVCMmtaY0FLVlBNRzZsMm1UWFFnYnZacXp1eElIWmdZNHdaZjU3ZFNGVjAzbl9laGNUMGxxUF8zSFo5VGFTUDhLdjBhTEVpbllWY2hBT2UwaVV6RGFDTdIBfkFVX3lxTFBzU0oybWlYWUdsdUJtLW9veTNkRDlaYUlRbXBiRUxFanNvVVZfWUdWNmY5NmdvWVBvN2pvWi1rWlVwNkI0NklNcVZ3Yng4bzRPcEJ5aEFVQzhBbVh0ZTJCa1o2WGZMbDhrbmhTaXMxb2prRTRUU1V2X2M3MzQxUQ?oc=5",
-          "published_at": "2026-11-28T19:04:00+00:00"
+          "name": "Al Arabiya English",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNbzFZY3B1Y05QX1dwTm5aOXM1WWpzZ0dHOWc2cnQ4WTJhMHRRdEE0VE1lQm5pRklUa0tPNUVkdFdTUE9CX3ZvcGstTThwRVotbVBfOEFDWFJrNWdnX1J2ak41QUpubnc4QmRvTXc1bFlwbzl4eGNpVEU2RjBQUzg3OVE2elJSRldsWTBYaWZMdlFhOEczazdRcjNhS29qOHJOVnc2emdzVlYtWUY2aXhMUkw0aDdzNjdVYlp5RdIBwgFBVV95cUxNcUxDYU1oNEI2M0Z2ZlZRb0FESnFJbzdPdDYxX1lTQ1dOTnc4bnVJMlMtMl9qaG5mVHVRbWl0MmdER2lTVktaZEhJWHhvN1NJTGEydjRjQ0lndnl6Z05wUmhzcjdrU2xXZEpabkxNNkdWVW1Zbm9tcll3WFFyZ3VEZUpqeGpiOVFhbjVxUUJJZW5VcmVxdThCcUtDbjU4M3ZaRXZBUDA5M015dmJua3VNTmREZW1ybG42TnRHWHhtandidw?oc=5",
+          "published_at": "2026-11-29T21:50:00+00:00"
         },
         {
-          "name": "Audacy",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYjNlTFlDeV9fc080WDhuejRpcmk5SnhhS1RpS0F5X2k0eGFKNDlITzlQYlRBanRJdXRRWWxkV0pqZnRSejNycEpqTThGT2xzSWg2VFVySUlPYURxamYtTl9LT01PaGpsdElYQ0NKY1hpUkFDNnY3SGF0UmZWa3EtaV9oT2QxV2l2UWVhamwzbE0xYUVNRVRnMVZUZGlWaXRKXzY3MXg4azlQc0V2dnJIRFVYVXpqcEhTZXk2Q1BpSXVsSnhzd1JmbXNzYzRhb0w5aXhN?oc=5",
-          "published_at": "2026-11-28T15:31:00+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cm5y10yydln3o?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-11-28T10:34:58+00:00"
-        }
-      ]
-    },
-    {
-      "category": "科技 AI",
-      "title": "美股感恩節後強勁反彈 科技與半導體股領漲",
-      "summary": "美股於感恩節假期後復市，道指、納指及標普500指數均顯著上揚，晶片股與AI相關概念股表現強勁，單週漲幅顯著。",
-      "context": "市場對經濟前景信心回穩，科技板塊特別是AI相關需求帶動大盤整體表現。",
-      "importance": "反映全球投資人對於科技產業及AI應用前景的信心與資金配置熱度。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879557-20261128.htm",
-          "published_at": "2026-11-28T05:33:59+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879539-20261127.htm",
-          "published_at": "2026-11-27T22:52:45+08:00"
+          "name": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOOXlwV0JHLW5iVEUxb1Q0Z2hrSXFBQnNUc2NmNTRna2hvSHBmMl8yWFQxS0RJYmZzYUs4R3Zoa1NRZ0Y1MTF1Vm1ablVac2tzazJKY0drVk1JUUhMZE5WVTBSWWtDOXNQZHE0bzhxNm9LLWJVYURKaElTOUYydEVIQVM3S1BsT2hwb0N5dzhLaUM3ZlpkenNaTUhkcEdGaTVWZXEyZFBlbG9VY3hpTkRTVm1zWDEzRFdFcjMxWFo3eHE1RnBqc19CYmMzZUkwY2ZF?oc=5",
+          "published_at": "2026-11-29T21:21:00+00:00"
         }
       ]
     },
     {
       "category": "國際",
-      "title": "國際海洋法法庭駁回阿根廷暫停福克蘭群島開採石油申請",
-      "summary": "國際海洋法法庭以18票對3票駁回阿根廷針對福克蘭群島海上石油開採項目的臨時措施申請，指出法庭非裁決主權之適當機構。",
-      "context": "阿根廷長期與英國就福克蘭群島主權存在爭議，此次裁決被英方視為重大勝利。",
-      "importance": "確立了國際海洋法法庭在領土主權爭議處理上的管轄權範疇。",
+      "title": "國際海洋法法庭駁回阿根廷針對福克蘭群島開採石油的訴訟",
+      "summary": "國際海洋法法庭以18票對3票駁回阿根廷申請，不禁止英國於福克蘭群島附近海域進行海上石油開採，法庭認定其對該主權爭議案件無管轄權。",
+      "context": "阿根廷主張該島嶼為其領土，此前曾試圖通過法庭手段阻撓英方開發油氣資源以保護經濟利益。",
+      "importance": "標誌英國在該領土主權及資源開採上的法律勝利，亦反映國際法庭對此類複雜主權爭議的管轄權界限。",
       "sources": [
         {
           "name": "香港電台",
@@ -113,131 +74,150 @@
       ]
     },
     {
-      "category": "中國",
-      "title": "神舟二十三號與二十四號完成太空站在軌交接",
-      "summary": "神舟二十三號與二十四號乘組在中國太空站完成鑰匙移交儀式，首位外籍航天員阿里將隨神舟二十三號返回地球。",
-      "context": "這是中國空間站載人飛行任務的重要節點，巴基斯坦航天員阿里參與執行，體現國際太空科研合作。",
-      "importance": "標誌中國在載人航天領域對外合作及太空實驗閉環系統的技術成熟。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879627-20261129.htm",
-          "published_at": "2026-11-29T01:22:15+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879626-20261129.htm",
-          "published_at": "2026-11-29T00:47:25+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879609-20261128.htm",
-          "published_at": "2026-11-28T19:43:50+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879602-20261128.htm",
-          "published_at": "2026-11-28T16:52:11+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879593-20261128.htm",
-          "published_at": "2026-11-28T15:00:55+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "阿富汗一民房發生爆炸 釀10死逾百人受傷",
-      "summary": "阿富汗庫納爾省一間民房內存放的採礦用炸藥發生爆炸，造成至少10人死亡，過百人受傷。",
-      "context": "爆炸點位於學校附近，造成師生傷亡，當局正進行調查。",
-      "importance": "嚴重的安全意外事故，引起國際社會對戰亂地區未爆彈藥及危險品管理之關注。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879617-20261128.htm",
-          "published_at": "2026-11-28T20:52:30+08:00"
-        },
-        {
-          "name": "The Journal Gazette",
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQanNoc3oyYUpQVExqYVdtYnNVSXNneUJWT2draXZwaG5GS0d1dWlkcUJIUWRSYUw3Uk5ac3JMMVNPcC1iOVV4WmxMZldod2hLemRSYklHYXVVNHJhdDNoZFo3QUpEUUYtTzBtalQ5NjIyMjlRSWs0LThlNjlvQXhDb01qU0FkeDcteEJpdzZjYnpmdmQxclJuMGRDY2h3MTExYUNzQUJ4X3VJVTlCVXdVNFZJa1pwR19maldSS25NNU9IMkpod0hfWG1ySVNuSU1fN25GbGoxbFVMcjBRNjFoTk82N09ESFhRTnc?oc=5",
-          "published_at": "2026-11-28T19:09:00+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-11-28T14:10:01+00:00"
-        }
-      ]
-    },
-    {
       "category": "商業經濟",
-      "title": "亞洲基礎設施投資銀行（亞投行）擬落戶香港",
-      "summary": "財庫局局長許正宇確認亞投行將在香港設立辦公室，雙方正商討修例賦予其多邊組織特別權利。",
-      "context": "此舉有助於提升香港在長期戰略基建項目中的引領作用，並輻射一帶一路地區。",
-      "importance": "增強香港國際金融中心地位，並促進亞洲區域內金融市場的互聯互通。",
+      "title": "美股市場本周聚焦非農就業報告與AI產業重磅活動",
+      "summary": "美股本周將迎接12月議息前關鍵的非農就業數據。同時，Nvidia行政總裁黃仁勳將出席國會聽證會，相關AI產業論壇亦成為市場關注焦點。",
+      "context": "市場正根據經濟數據預判聯儲局利率走向，並關注AI領袖在法規監管議題上的表態。",
+      "importance": "直接影響美國金融市場走勢及科技產業的監管環境預期。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879578-20261128.htm",
-          "published_at": "2026-11-28T10:37:15+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879698-20261130.htm",
+          "published_at": "2026-11-30T05:57:52+08:00"
         }
       ]
     },
     {
       "category": "香港",
-      "title": "建造業議會程式伺服器疑遭入侵 外洩50萬人個資",
-      "summary": "建造業議會證實其應用程式伺服器遭未經授權存取，可能影響約50萬名註冊工人的姓名、身份證等個人資料。",
-      "context": "近年香港多個公營機構及系統遭遇網絡攻擊，引發社會對數據安全與個人私隱保護的擔憂。",
-      "importance": "資安事故頻發，凸顯數位政府服務的安全漏洞與監管強化之迫切性。",
+      "title": "國際刑警組織第94屆全體大會在香港揭幕",
+      "summary": "國際刑警組織第94屆全體大會將於香港舉行，預計有約160個成員國及740名警隊代表與會，將針對全球犯罪威脅制定應對策略。",
+      "context": "這是國際刑警重要年度會議，旨在促進全球執法部門合作及打擊跨國犯罪。",
+      "importance": "凸顯香港在國際執法合作中的地位，並提供平台討論全球最新的刑事安全挑戰。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879608-20261128.htm",
-          "published_at": "2026-11-28T19:31:59+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879670-20261129.htm",
+          "published_at": "2026-11-29T19:19:53+08:00"
         },
         {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879606-20261128.htm",
-          "published_at": "2026-11-28T19:04:43+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879600-20261128.htm",
-          "published_at": "2026-11-28T16:48:15+08:00"
+          "name": "www.news.gov.hk",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPN1Q1c2dnb0NaUVFBRTdKQmJqaE1RbFNSOW5yWURWM1ZrZE5kU3FRTkFQS2JyamdSN0Y1VzYtcWNjbnJNN3ZpR2ZMN3VRdmZySVVHVm80TzRSV2FDVkhyM2Z5MmFKclJjSFRDRFdYWW0zTWVtNFZRUk5FcGdJTFBTcW9FbWhMRm9M?oc=5",
+          "published_at": "2026-11-29T13:12:45+00:00"
         }
       ]
     },
     {
-      "category": "商業經濟",
-      "title": "中國人行發布金融穩定報告 穩股市提升至政策核心",
-      "summary": "中國人民銀行指出將靈活運用政策工具穩定資本市場，並強化對重點領域的金融支持。",
-      "context": "中國國務院常務會議明確資本市場關係經濟全局，政策重心傾向增量政策及防範風險。",
-      "importance": "顯示中國政府對股市穩定性的高度重視，意在透過資本市場生態營造長期投資信心。",
+      "category": "香港",
+      "title": "富衛香港網上平台遭未經授權存取，涉及部分客戶個人資料",
+      "summary": "富衛香港偵測到部分網上平台功能出現未經授權活動，公司已關閉受影響功能並展開數碼鑑證調查，初步資訊顯示涉及客戶個人資料。",
+      "context": "企業近期面臨網絡安全風險增加，此類數據外洩事件引發公眾對金融服務平台安全性的關注。",
+      "importance": "提醒金融機構與公眾加強網絡防護，確保個人資料安全，事件已納入執法跟進。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879533-20261127.htm",
-          "published_at": "2026-11-27T23:05:47+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879681-20261129.htm",
+          "published_at": "2026-11-29T21:36:55+08:00"
         },
         {
-          "name": "TVB",
-          "url": "https://news.google.com/rss/articles/CBMilwNBVV95cUxQY2lHUFpiNEs4MURYRDNjNWFUamt4dElmSnRqLWltSWN2MmNiQWlXZVJjWkxxS0ZGUFFzdFJfMjlXS292cWVzRkRiWUZ5NV9jd3E4YS1BNnlERF90NUZmR0pCVWR6eXE2N1BIMndPX3VaVE10LURmOEZUY3owcHNwQVNYRHdBTTQ5M01lZTVGenpMUjNUTW1iX0VZb2prV3lxR3RYODZ0QzJrNU1JRDltV05adDJ6ZkhwOTJOMTBoSDlTTlpLR2RuM1FqRjNwZm5iSnk4LTFiOFZfckVJZFB5NzBGX0VkVHQ3Z2NsUFJJWEFSaklNZE8xNE5rLUxhY19RVHpNUVFSVFNBYWt0SHV3aGJrSktaVTdEWXhmUWNhUXgwUWZmd3FtWkRTVFVic3prblpTdTdQMWxxWUMwVXJJY3Zhb09ReE0ySDBHTlV3UTdDYUpIZ0E0TjlBQ29wRFJOb2s3a1JaUmVod3FIS0tnRXJVaDc5T2pjeHdLaTVDa2ZQMUVhZlZJNy1IUmZwdUpHdVlfQnF5UQ?oc=5",
-          "published_at": "2026-11-27T11:38:00+00:00"
+          "name": "香港01",
+          "url": "https://news.google.com/rss/articles/CBMixwNBVV95cUxQd1RHcHJrU3BSU0tBd0JZSVBvZzctZHBCRUoyWGFZTjN6OUdKQS1GdktfQms1aDUxTE1hR21Rd0JqVWFENW1Jay1ZaEdBUWlxY1VXMC1ScFU4RDBMQUE3X21ETlRnZ1dXMktlTk1YYS1OR3FVc05ORnhla3puRjFsbE8wd0V0VFhXdXdkdThjYktYaUEwZ2ZUeXRDLUN3Skhzei11enhCR05keEZfbnI4NVY1cHljQzlqdkdFMWNaSldlNVh3NkxkdjNMU1BQUjZNZVpXelMxZDJkSkRBVFp2Z2NRektPd2x3VkNaZ0R4dm5BeVh1dWtMekdIWDJzeUxBRnhSWnJQUFhoOVFQX3JhODg3Rkh1YkE2dDVOTkc5ZTY0TEp0UWNlUzZ6SUFmazU2eHlDaGk4RkNhNFlqeUhGcjlZTEJaRHNhazJPUzdNYm9HSDZ5TGdYMlF4Q3ZEM3BLUkpMRmVFTk9wU3RBdFg0Z1NYU0k3RkVkU2xwci1GQW8xTGJFOXZ4b2k5ZnpNaEMxcTM0QVRkR0hXOFFocGt4OVVKX1NIUmNVUEltU01IcmpTMHJsY3Bna2RqMVlpTlRiTk42ZHRzQQ?oc=5",
+          "published_at": "2026-11-29T14:01:02+00:00"
+        },
+        {
+          "name": "香港01",
+          "url": "https://news.google.com/rss/articles/CBMiwANBVV95cUxPY2VsNk05UUNpNEp0US1XUGNkeVdxYnZNOWxjRElxVHFFLXcxQ0UwX2d5S25ZQ21XWjkybjczbF9sTEVwRGtIVDVrS0paZXhUSlF3UGJocXJTM3BzdHh3WlhYZ3ZDUWwzamFXWHI2Y1B6MV84NUVmaFR4MzNIRHA3eVdoemEtTVBWcnZ1THo2WF9vdU5GYk5NQUVVaTRmV1BKYXBpMEhEMU4ySVNTNHZrem5QY3ZIamVmNkMxcWFpdGNtMGFXaWdKRU5aSTIwUTJiQjFiTENucG5ieGRPcUEwSXNsUFNPY2g5bjBneEFvWk5kV2VpWjZCdFhGM0JtVFpSMjNOLWdfdW5OUzlla1RscC10cnE3NE45MENBVlZNejVfbFZTakM4aU0zMkp6WTBSYWV0UXhqZ055UldUSy1ibzZrWXJrZEpQbTFZSlhmZEh2U3dGUXR6ZWVFRW84X1ZHOVBTNVIydVdwTDJtRlhkY3RzSVN1UW5CRmNxX2tYOEEybk4zQ280ajY4Z1BnU1hpOXVqM2FDUEJWenNaUXV6SlRGQWgyNmU0OTVVTzNBemZEQzVDT1hGc2V1ajlQaHFG?oc=5",
+          "published_at": "2026-11-29T12:41:01+00:00"
         }
       ]
     },
     {
-      "category": "國際",
-      "title": "美軍於阿曼灣擊中一艘突破封鎖貨船",
-      "summary": "美軍戰機在阿曼灣發射制導炸彈，致一艘試圖突破封鎖的貨船失去動力，船員安全。",
-      "context": "近期該海域商船頻繁遇襲，局勢持續緊張。",
-      "importance": "涉及海上貿易航線安全，地區地緣政治風險進一步升高。",
+      "category": "中國",
+      "title": "中國大熊貓「冉冉」抵達比利時，延續中比保育合作",
+      "summary": "中國雌性大熊貓「冉冉」已順利抵達比利時，將入駐天堂動物園，延續兩國自2017年以來的大熊貓保護研究合作。",
+      "context": "「冉冉」作為中比建交55週年的交流象徵，將接替已回國的大熊貓，成為兩國外交友誼橋樑。",
+      "importance": "展現中外動物保護合作機制與軟實力外交。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879560-20261128.htm",
-          "published_at": "2026-11-28T05:48:52+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879637-20261129.htm",
+          "published_at": "2026-11-29T09:49:49+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879621-20261128.htm",
+          "published_at": "2026-11-28T22:30:41+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "科技產業對AI監管政策出現分歧與挑戰",
+      "summary": "多份報告與法案指出，AI技術發展引發就業風險、錯誤審核及監管必要性的討論。科技貿易團體呼籲建立全球統一規則，防止產業標準碎片化。",
+      "context": "隨著AI應用普及，從以色列就業衝擊預警到美國國會對監管框架的辯論，顯示政策調控迫在眉睫。",
+      "importance": "AI監管政策將重塑未來科技競爭格局與企業運作模式。",
+      "sources": [
+        {
+          "name": "The Hill",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQQzJTd3pSQldRNHNYa3FtNjE3WU0zTmRGaXgxMzJBM3JtVF9yLWdHSzA2SEUzQUlhYmVwS01MSGRVSngxNjBveWlXczVibEtuYUZxdFl1Q1hCbWJSRHRXcU1TX0p1MU9kVTFVcW5vNjlvZTNTLXRjdkJJT1lYUVlubDFYdVRqQ1FFZFHSAY8BQVVfeXFMTXhBTEtEQTduSVA3dTg2S1d6ZWRseUlXTF9WMlR4dThyMG9LcGZGYzJjaXp1ejVjUmthNUlUU0YteEd4dV9rdEVsZDhXckc4MDBLdFlvcm9mY3JwQ3pYT1Nvdkl3Q3czeFhuYktJZlBNZjBpMXV6cldDNXNmc3hMcUFEc1ZfeVdIVnhKYkpONGc?oc=5",
+          "published_at": "2026-11-29T22:27:00+00:00"
+        },
+        {
+          "name": "조선일보",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNLWNoa3pNSGRYdk05MWt3bmowUGx3R1JpajJHTE5HNlJ0WTA4cWNRNEhjMDFUMDVzeTZSZlNfRktia1pjb09jdWdfajFkQ3ZiWDBPNEpaYVdobWNoZlhpR2hBaDBoU2FHYVJhVi05ZFk2STlqRHUyWG5tN3I4Wmhha25kbmhBVFhS?oc=5",
+          "published_at": "2026-11-29T22:22:20+00:00"
+        },
+        {
+          "name": "The Times of Israel",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZHBqbVFwa0ljc0dPMndfWkMzdEt0Qm56SloyVHNKUHRsaGViQmxNdzBJd3cySzlETXdrVFZSRDRrWEpuYTFTMGd5Q1pLZW5jZXFNTDQ4YmdsQ0FndmxQaXhhQUlYcmZNUzdTb0F2RFdjOGtlWTZhbFNuQlh6TEx1U1BoVkM0aENzUlNPZTBUVWh2NWViMzJKX3FTODBFSEVQdHUyM2pkSGdPQnh4d25N0gG0AUFVX3lxTFBjSDFkYWxtV3dJUWE3QzR4cEt3WTIyakNLSVd4Ni0zZXpCLVlkZDdhN2lwMjYxVFpOejUzR3RfRTNSb2plR3d3VkpiTm9ERnlaU19ZYzA0N2w4TVZna1FjLTRZeUdsMmJFQ0xFOHg5SmFKUHJsRjd4ZW8zN0hFcGdudDhKRWlvdFVIcXVqQ1IzOU84eWl5akNyaWRYSUhiM293U2VpNWV5anc2M25UN0tRLU8xMg?oc=5",
+          "published_at": "2026-11-29T22:04:44+00:00"
+        },
+        {
+          "name": "Broadband Breakfast",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdEVDWWhjZUtTY19oSlQ1Tjkxd1o3OHhtcnBGU19YSXItREVnNlJtWDd4U196enJJWE9UckFvQld4Q2Nwclc0a3JJM3h4NnJsNmRXbmgwOVotZGpBMm1RZk9ZOS1nNmN3MWlkNmhZMXlLTzBTSHZGc3I0RWRlV1hmMktFR01lVUxyckFENkJZTlFpVXJVNTZDUG4teWxzT0JDQmEtcjNWbFh4TkY3RVZjLS1tZDRNZw?oc=5",
+          "published_at": "2026-11-29T20:34:21+00:00"
+        }
+      ]
+    },
+    {
+      "category": "台灣",
+      "title": "台灣九合一選舉後政局與兩岸關係分析",
+      "summary": "台灣九合一選舉落幕，藍綠地方版圖出現變動。國台辦重申堅持一個中國原則及兩岸關係發展方向，島內政治人物則強調將致力於地區治理與台灣整體利益。",
+      "context": "選舉結果對2028年大選佈局具有指標性影響，外媒亦高度關注其牽動的兩岸局勢。",
+      "importance": "選舉結果不僅影響地方施政，更牽動兩岸關係發展與未來政策走向。",
+      "sources": [
+        {
+          "name": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE82R0owQS1sXzNvbklQSl9SQ0FSbFZRZ1lPLWRpZ2pQSUJFc3NfbjVUQTV1NXhaa09KSThNS3g1R1lodzFqNXoxR3RMRHFwR20xV0RUb2N5aThZTEpfVHBuQVlkOGxwMUXSAWxBVV95cUxNMEYxcjZKRkFoRGdjc2Z4MC01Rm1hY1h3cG9HanU4VGozM2dWampRUDh1bzZ5MUxKcTJmNFBjTE1wUWlaMmJuOGJsUVp2dUN2OXZsUWtEWHRIenZJLTF6WlNDbWRPZ3FNUklwSGs?oc=5",
+          "published_at": "2026-11-29T09:55:22+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879638-20261129.htm",
+          "published_at": "2026-11-29T09:54:38+08:00"
+        },
+        {
+          "name": "中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA1dU9ORVc2TFBxelpPc2paRFVFZExrSjhONC1rZkd5ZHp0U1ZwUGx1Y1JpVExwalFiSVprVGZ0TmRKclFvR0hkZ0cwVE5SemwwT3JIcllzODRQNjBvTUhv?oc=5",
+          "published_at": "2026-11-29T03:54:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "青衣鐵皮貨倉發生三級火，消防成功撲滅未造成傷亡",
+      "summary": "青衣一鐵皮貨倉發生三級火警，火勢曾波及附近油庫，經消防部門全力灌救後大致救熄，事件中無人受傷。",
+      "context": "火警發生時現場冒出濃煙，消防調派大規模資源降溫以防止油庫受波及。",
+      "importance": "顯示香港消防部門在處理工業安全與重大火災的應變能力。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879683-20261129.htm",
+          "published_at": "2026-11-29T21:52:50+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879671-20261129.htm",
+          "published_at": "2026-11-29T19:37:26+08:00"
         }
       ]
     }
