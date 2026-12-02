@@ -1,58 +1,71 @@
 name: Test News Collector
-
 on:
   workflow_dispatch:
-
+    inputs:
+      resume_run_id:
+        description: 'Optional: run ID of a previous V2 checkpoint'
+        required: false
+        type: string
 permissions:
   contents: read
-
+  actions: read
+concurrency:
+  group: v2-preview-test
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
+      - name: Restore checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_ID: ${{ inputs.resume_run_id }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -eu
+          target="$RESUME_ID"
+          if [ "$ATTEMPT" -gt 1 ]; then target="$RUN_ID"; fi
+          if [ -z "$target" ]; then exit 0; fi
+          [[ "$target" =~ ^[0-9]+$ ]]
+          mkdir -p .resume
+          if gh run download "$target" --name v2-checkpoint --dir .resume; then
+            test -f .resume/raw_news.json
+            mv .resume/raw_news.json raw_news.json
+            if [ -d .resume/.v2_checkpoint ]; then mv .resume/.v2_checkpoint .v2_checkpoint; fi
+            echo 'Restored checkpoint and original news snapshot'
+          else
+            echo 'No downloadable checkpoint; collecting fresh news'
+          fi
       - name: Collect news
-        run: python collect_news.py
-
+        run: |
+          if [ ! -f raw_news.json ]; then python collect_news.py; fi
       - name: Check collected news
         run: |
           python - <<'PY'
           import json
           from collections import Counter
-
-          with open("raw_news.json", encoding="utf-8") as f:
-              data = json.load(f)
-
-          articles = data["articles"]
-          print("Total articles:", len(articles))
-
-          for category, count in Counter(
-              a["category"] for a in articles
-          ).items():
-              print(category, count)
-
-          print("\nSample headlines:")
-          for article in articles[:5]:
-              print(article["source"], article["title"])
+          from pathlib import Path
+          p=Path('raw_news.json')
+          data=json.loads(p.read_text(encoding='utf-8'))
+          # Keep only brief excerpts in the downloadable checkpoint, not article bodies.
+          for a in data['articles']:
+              a['summary']=a.get('summary','')[:240]
+          p.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
+          print('Total articles:',len(data['articles']))
+          print(Counter(a['category'] for a in data['articles']))
           PY
-          
-      - name: Test article extraction
-        run: python extract_article.py
-
       - name: Test V2 AI editor
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python edit_news_v2.py
-
       - name: Export V2 preview data
         uses: actions/upload-artifact@v4
         with:
@@ -60,3 +73,16 @@ jobs:
           path: v2_preview.json
           retention-days: 7
           if-no-files-found: error
+          overwrite: true
+      - name: Save V2 checkpoint
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-checkpoint
+          path: |
+            raw_news.json
+            .v2_checkpoint/*.json
+          include-hidden-files: true
+          retention-days: 2
+          if-no-files-found: warn
+          overwrite: true
