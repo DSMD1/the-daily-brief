@@ -11,7 +11,7 @@ from extract_article import extract
 MODEL='gemini-3.1-flash-lite'
 TAGS=['熱門趨勢','商業經濟','科技 AI','國際','香港','美國','中國','東南亞']
 MAX_EVENTS=60  # overall safety ceiling, not a category quota
-BATCH=5
+BATCH=3  # Longer articles; smaller batches reduce output truncation risk
 LAST_REQUEST=0.0
 
 MODELS=[MODEL,'gemini-3.5-flash-lite','gemini-3.8-flash']
@@ -36,7 +36,7 @@ def ask(prompt,data,tokens):
     payload=json.dumps(body,sort_keys=True).encode()
     fingerprint=hashlib.sha256(b'v29:'+payload).hexdigest()
     if isinstance(data,list) and data and isinstance(data[0],dict) and 'evidence' in data[0]:
-        fingerprint=hashlib.sha256(b'v29-journal:'+prompt.encode()+Path('raw_news.json').read_bytes()+json.dumps([{k:e[k] for k in ('id','title','tags','source_ids')} for e in data],sort_keys=True).encode()).hexdigest()
+        fingerprint=hashlib.sha256(b'v34-journal:'+payload).hexdigest()
     saved=CACHE/(fingerprint+'.json')
     if saved.exists():
         print('Checkpoint hit:',fingerprint[:12],flush=True)
@@ -144,22 +144,27 @@ def build():
     if len(events)<10: raise RuntimeError('Fewer than 10 valid events; no edition published')
     print('Selected events:',len(events),flush=True)
     print('Total specialist proposals:',len(proposals),flush=True)
-    # Fetch at most one direct publisher article per event, concurrently.
+    # Fetch every selected, supported direct source; keep bodies in memory only.
     def evidence(e):
         source_rows=[]; extracted=False; image=False
         for i in e['source_ids']:
             a=lookup[i]; r={'status':'rss_only','text':a.get('summary',''),'image_candidate':''}
-            if not extracted and 'news.google.com' not in a['url']:
-                r=extract(a); extracted=r['status']=='article'; image=image or bool(r['image_candidate'])
-            source_rows.append({'id':i,'name':a['source'],'title':a['title'],'published_at':a['published_at'],'text':r['text'][:5000],'status':r['status']})
+            if 'news.google.com' not in a['url']:
+                r=extract(a); extracted=extracted or r['status']=='article'; image=image or bool(r['image_candidate'])
+            source_rows.append({'id':i,'name':a['source'],'title':a['title'],'published_at':a['published_at'],'text':r['text'][:12000],'status':r['status']})
         return {**e,'evidence':source_rows,'article_available':extracted,'image_found':image}
     with ThreadPoolExecutor(max_workers=4) as pool: enriched=list(pool.map(evidence,events))
     print('Article evidence:',sum(e['article_available'] for e in enriched),'/',len(enriched),flush=True)
+    print('Extracted source articles:',sum(r['status']=='article' for e in enriched for r in e['evidence']),flush=True)
     print('Image candidates (not published):',sum(e['image_found'] for e in enriched),'/',len(enriched),flush=True)
     stories=[]
     for start in range(0,len(enriched),BATCH):
         batch=enriched[start:start+BATCH]
-        result=ask_stories('''用繁體中文為每件事件寫原創新聞摘要。只依證據，區別已確認事實、推論和不確定性；若重大死亡、選舉結果或戰爭消息缺乏兩個獨立可靠來源支持，不得寫成已確認事實；不要將新聞標題的推測當作事實，不引用長段原文。summary 80–150字，直接交代核心事實而非預告；full_story 資料充足時約300–800字，包含背景及不同觀點，否則縮短並說明限制；importance 資料充足時約200–400字，解釋真正影響及文化/商業/社會價值，不重複摘要，明示推論；watch 0–3項具體後續。relevance_days 是事件值得補看的估計天數，1至30日整數，重大歷史性事件較長，日常波動較短。只有標題時必須標明資訊有限，不自行補充事件細節。不得捏造來源或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。''',batch,10000)
+        result=ask_stories('''你是面向香港讀者的繁體中文新聞編輯。首頁是快速閱讀入口；詳細頁則服務願意深入理解事件的讀者。以原創文字整合提供的證據，不逐段翻譯、改寫或重製單一來源全文，不引用長段原文，不增加未有證據支持的事實。把來源中值得理解的重要事實、關鍵數字、日期、人物、事件經過、原因、各方有據可查的說法及必要背景保留下來；同一事實只寫一次。先確定各來源確實報導同一事件，若不相關，不可把它的內容併入故事。將事實、各方指控、未經證實消息及推論明確區分。涉及死亡、選舉結果、戰爭或嚴重個人指控，只有兩個真正獨立可靠來源的內容均明確支持時才可寫為已核實；同一通訊社的轉載並非獨立證據。標題或RSS簡介不足以支持額外細節，不自行補充。
+summary：80–150字左右，交代核心事實，避免吸引點擊的預告。
+full_story：完整的原創綜合解說，不是加長版摘要。資料充足時可寫約500–1200字或更長，這只是參考，不是最低或最高字數。不要為了精簡而刪除重要的有據細節，也不要為了字數加入空泛句子或重複內容。按事件需要自然分成數個段落，以兩個換行符分隔；較複雜事件可使用獨立小段介紹事件經過、原因、背景、數據、各方立場及已知與未知的部分。各來源說法不一時明確歸因。來源有限時提供實際可支持的內容，明確說明缺失，不假裝有全文。
+importance：解釋具體的影響機制、影響對象、短期和長遠意義，以及不確定性；只在有價值時延伸文化、商業或社會角度，勿重複摘要或泛泛而談。
+watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。''',batch,16000)
         by_id={s['id']:s for s in result['stories'] if isinstance(s,dict) and isinstance(s.get('id'),str)}
         for e in batch:
             s=by_id.get(e['id'],{})
@@ -170,6 +175,8 @@ def build():
         print('Edited:',len(stories),'/',len(events),flush=True)
     date=datetime.fromisoformat(json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['collected_at']).astimezone(timezone(timedelta(hours=8))).date().isoformat()
     edition={'schema_version':2,'date':date,'essential_ids':[s['id'] for s in stories[:10]],'stories':stories}
+    lengths=sorted(len(s['full_story']) for s in stories)
+    print('Full story character count: min/median/max',lengths[0],(lengths[(len(lengths)-1)//2]+lengths[len(lengths)//2])/2,lengths[-1],flush=True)
     counts=Counter(t for s in stories for t in s['tags'])
     print('Category counts:',{tag:counts[tag] for tag in TAGS})
     print('Essential 10:',*[s['title'] for s in stories[:10]],sep='\n')
