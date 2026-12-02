@@ -4,6 +4,7 @@ files with explicitly recognized free-license metadata. Reference photos only.
 This is a dry-run tool, not a rights clearance or fact-checking service.
 """
 import argparse
+from extract_article import extract as extract_publisher, allowed as publisher_allowed
 import html
 import json
 import re
@@ -204,33 +205,53 @@ def match_subject(story):
         if re.search(pattern,title,re.I): return (wiki,subject),'matched'
     return None,'no_subject_match'
 
-def enrich(edition, resolver=lookup):
+def publisher_image(story, extractor=extract_publisher):
+    for source in story.get('sources', []):
+        url=source.get('url','')
+        try:
+            if not publisher_allowed(url): continue
+            result=extractor(source)
+            image=result.get('image_candidate','')
+            u=urlsplit(image)
+            if u.scheme!='https' or not u.hostname or u.username or u.password or u.port not in (None,443): continue
+            if re.search(r'(?:default[-_]?image|placeholder|favicon|logo|avatar|social[-_]?default)',u.path,re.I): continue
+            return {'image_url':image,'image_approved':False,'image_kind':'publisher_preview','image_subject':story.get('title',''),'image_credit':source.get('name') or urlsplit(url).hostname,'image_source_url':url,'image_license':'Unverified — local preview only'}
+        except Exception as exc:
+            reject('publisher_'+type(exc).__name__)
+    return None
+
+# Generic headquarters and geographic photos are deliberately not used as fallback.
+PRODUCT_FALLBACK={'Octopus card','Apple Watch','Motional','Johor Bahru–Singapore Rapid Transit System','John Wayne Airport'}
+def enrich(edition, resolver=lookup, publisher=publisher_image):
     if edition.get('schema_version')!=2 or not isinstance(edition.get('stories'),list): raise ValueError('Expected V2 edition')
     counts=Counter(); used=set(); errors=0; REJECTIONS.clear(); lookup.cache_clear()
     for s in edition['stories']:
         for k in IMAGE_FIELDS: s.pop(k,None)
         s['image_url']=None
-        # Never pass unchecked supporting images through this preview stage.
         s.pop('supporting_images',None)
+        # Do not illustrate unverified serious personal allegations or deaths.
         match,reason=match_subject(s)
-        if not match: counts[reason]+=1; continue
+        if reason=='sensitive_or_uncertain': counts[reason]+=1; continue
+        image=publisher(s)
+        if image and image['image_url'] not in used:
+            used.add(image['image_url']); s.update(image); counts['publisher_preview']+=1
+            print(f"Image {s['id']}: publisher preview | {image['image_credit']}",flush=True); continue
+        if image: reject('duplicate_publisher_image')
+        if not match or match[0] not in PRODUCT_FALLBACK:
+            counts['no_relevant_fallback']+=1; continue
         if errors>=5: counts['network_circuit_breaker']+=1; continue
         try:
             image=resolver(*match)
-            if not image:
-                counts['no_eligible_file']+=1
-                print(f"Image {s['id']}: no eligible file for {match[0]}",flush=True)
-                continue
-            if image['image_source_url'] in used: counts['duplicate_image']+=1; continue
-            used.add(image['image_source_url']); s.update(image); counts['reference_image']+=1
-            print(f"Image {s['id']}: {image['image_subject']} | {image['image_license']}",flush=True)
+            if not image: counts['no_eligible_file']+=1; continue
+            if image['image_url'] in used: counts['duplicate_image']+=1; continue
+            used.add(image['image_url']); s.update(image); counts['reference_image']+=1
         except Exception as exc:
             errors+=1; counts['lookup_error']+=1
             print(f"Image {s.get('id')}: lookup failed ({type(exc).__name__})",flush=True)
     print('Image rejection details:',dict(REJECTIONS),flush=True)
     print('Image preview:',dict(counts),flush=True)
-    print('Reference image coverage:',counts['reference_image'],'/',len(edition['stories']),flush=True)
-    edition['image_preview']={'policy':'commons_reference_v3','counts':dict(counts),'rejections':dict(REJECTIONS),'rights_screening':'automated metadata screening; not human clearance'}
+    print('Image coverage:',counts['publisher_preview']+counts['reference_image'],'/',len(edition['stories']),flush=True)
+    edition['image_preview']={'policy':'publisher_first_local_preview_v4','counts':dict(counts),'rejections':dict(REJECTIONS),'rights_screening':'publisher URLs unverified; local preview only; Commons automated screening'}
     return edition
 
 def main():
