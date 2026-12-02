@@ -25,6 +25,9 @@ def atomic_json(path, value):
     tmp.write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
     tmp.replace(path)
 
+class ResponseFormatError(RuntimeError):
+    pass
+
 def ask(prompt,data,tokens):
     global LAST_REQUEST, ACTIVE
     key=os.environ.get('GEMINI_API_KEY')
@@ -41,6 +44,7 @@ def ask(prompt,data,tokens):
         if isinstance(data,list) and data and 'evidence' in data[0]:
             for e in data: e['article_available']=value.get('_evidence_levels',{}).get(e['id'],False)
         return value
+    format_failed=False
     for offset in range(len(MODELS)):
         idx=(ACTIVE+offset)%len(MODELS)
         model=MODELS[idx]
@@ -53,11 +57,14 @@ def ask(prompt,data,tokens):
                 ATTEMPTS[model]+=1
                 with urlopen(req,timeout=90) as r: result=json.load(r)
                 candidate=result['candidates'][0]
-                if candidate.get('finishReason')!='STOP': raise ValueError('Incomplete AI response')
+                if candidate.get('finishReason')!='STOP': raise ValueError('finishReason='+str(candidate.get('finishReason')))
                 value=json.loads(''.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')))
                 required='stories' if '每個輸入id恰好' in prompt else 'events'
                 if not isinstance(value,dict) or not isinstance(value.get(required),list): raise ValueError('Invalid response structure')
-                if required=='stories': value['_evidence_levels']={e['id']:e['article_available'] for e in data}
+                if required=='stories':
+                    rows=value['stories']
+                    if sorted(str(s.get('id')) for s in rows if isinstance(s,dict)) != sorted(e['id'] for e in data) or not all(isinstance(s,dict) and all(isinstance(s.get(k),str) and s[k].strip() for k in ('title','summary','full_story','importance')) for s in rows): raise ValueError('Invalid story fields or IDs')
+                    value['_evidence_levels']={e['id']:e['article_available'] for e in data}
                 atomic_json(saved,value)
                 ACTIVE=idx
                 print('Gemini model:',model,'usage:',result.get('usageMetadata',{}),flush=True)
@@ -67,11 +74,33 @@ def ask(prompt,data,tokens):
                 if e.code in (401,403): raise RuntimeError('Gemini authentication or access error') from None
                 if e.code in (400,404,429): break
                 if e.code not in (500,502,503,504): raise RuntimeError(f'Gemini HTTP {e.code}') from None
-            except (URLError,TimeoutError,ValueError,KeyError,IndexError,TypeError) as e:
+            except (ValueError,KeyError,IndexError,TypeError) as e:
+                format_failed=True
+                detail = str(e) if isinstance(e, ValueError) and str(e).startswith('finishReason=') else type(e).__name__
+                print(f'{model}: response format error ({detail})',flush=True)
+                if isinstance(data,list) and data and 'evidence' in data[0] and len(data)>1:
+                    raise ResponseFormatError('Split article batch') from None
+            except (URLError,TimeoutError) as e:
                 print(f'{model}: {type(e).__name__}',flush=True)
             if attempt==0: time.sleep(15+random.uniform(0,2))
         print('Fallback from',model,flush=True)
+    if format_failed: raise ResponseFormatError('AI response invalid; checkpoint retained')
     raise RuntimeError('All allowed Gemini models unavailable; checkpoint retained; no edition published')
+
+def ask_stories(prompt,batch,tokens):
+    try:
+        result=ask(prompt,batch,tokens)
+        rows=result['stories']
+        if sorted(str(s.get('id')) for s in rows if isinstance(s,dict)) != sorted(e['id'] for e in batch) or not all(isinstance(s,dict) and all(isinstance(s.get(k),str) and s[k].strip() for k in ('title','summary','full_story','importance')) for s in rows):
+            raise ResponseFormatError('Incomplete story fields or IDs')
+        return result
+    except ResponseFormatError:
+        if len(batch)<=1: raise
+        mid=len(batch)//2
+        print('Splitting article batch:',len(batch),'->',mid,'+',len(batch)-mid,flush=True)
+        a=ask_stories(prompt,batch[:mid],tokens)
+        b=ask_stories(prompt,batch[mid:],tokens)
+        return {'stories':a['stories']+b['stories']}
 
 def build():
     articles=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['articles']
@@ -130,7 +159,7 @@ def build():
     stories=[]
     for start in range(0,len(enriched),BATCH):
         batch=enriched[start:start+BATCH]
-        result=ask('''用繁體中文為每件事件寫原創新聞摘要。只依證據，區別已確認事實、推論和不確定性；若重大死亡、選舉結果或戰爭消息缺乏兩個獨立可靠來源支持，不得寫成已確認事實；不要將新聞標題的推測當作事實，不引用長段原文。summary 80–150字，直接交代核心事實而非預告；full_story 資料充足時約300–800字，包含背景及不同觀點，否則縮短並說明限制；importance 資料充足時約200–400字，解釋真正影響及文化/商業/社會價值，不重複摘要，明示推論；watch 0–3項具體後續。relevance_days 是事件值得補看的估計天數，1至30日整數，重大歷史性事件較長，日常波動較短。只有標題時必須標明資訊有限，不自行補充事件細節。不得捏造來源或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。''',batch,10000)
+        result=ask_stories('''用繁體中文為每件事件寫原創新聞摘要。只依證據，區別已確認事實、推論和不確定性；若重大死亡、選舉結果或戰爭消息缺乏兩個獨立可靠來源支持，不得寫成已確認事實；不要將新聞標題的推測當作事實，不引用長段原文。summary 80–150字，直接交代核心事實而非預告；full_story 資料充足時約300–800字，包含背景及不同觀點，否則縮短並說明限制；importance 資料充足時約200–400字，解釋真正影響及文化/商業/社會價值，不重複摘要，明示推論；watch 0–3項具體後續。relevance_days 是事件值得補看的估計天數，1至30日整數，重大歷史性事件較長，日常波動較短。只有標題時必須標明資訊有限，不自行補充事件細節。不得捏造來源或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。''',batch,10000)
         by_id={s['id']:s for s in result['stories'] if isinstance(s,dict) and isinstance(s.get('id'),str)}
         for e in batch:
             s=by_id.get(e['id'],{})
