@@ -1,0 +1,44 @@
+name: Test V2 Images
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Successful Test News Collector run ID (v2-news-preview artifact)'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-image-preview-test
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download existing V2 preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -eu
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]
+          gh run download "$SOURCE_RUN_ID" --name v2-news-preview --dir .image-input
+          test -f .image-input/v2_preview.json
+      - name: Find eligible reference images
+        run: python image_enrichment.py .image-input/v2_preview.json v2_preview_images.json
+      - name: Export image preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-image-preview
+          path: v2_preview_images.json
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
