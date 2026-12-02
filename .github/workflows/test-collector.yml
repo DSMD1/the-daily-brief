@@ -44,3 +44,6 @@ jobs:
           for article in articles[:5]:
               print(article["source"], article["title"])
           PY
+          
+      - name: Test article extraction
+        run: python extract_article.py
