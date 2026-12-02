@@ -19,7 +19,9 @@ google('國際','world news')
 google('國際','Japan OR Korea OR Taiwan OR India news')
 google('美國','United States politics OR society OR economy')
 google('商業經濟','global business OR markets OR economy')
-google('科技 AI','AI OR technology OR consumer electronics')
+google('科技 AI','artificial intelligence')
+google('科技 AI','technology news')
+FEEDS.extend([('科技 AI','The Verge','https://www.theverge.com/rss/index.xml'),('科技 AI','TechCrunch','https://techcrunch.com/feed/')])
 google('熱門趨勢','entertainment OR film OR music OR celebrity')
 google('熱門趨勢','sports OR football OR tennis OR basketball')
 google('熱門趨勢','viral OR pop culture OR lifestyle trends')
@@ -32,13 +34,26 @@ def clean(s):
     return ' '.join(html.unescape(re.sub(r'<[^>]+>',' ',s or '')).split())
 
 def collect():
-    now=datetime.now(timezone.utc); stories=[]; seen={}; failures=0
+    now=datetime.now(timezone.utc); stories=[]; seen={}; failures=0; failed=[]
     for category,source,url in FEEDS:
         count=0
         try:
             with urlopen(Request(url,headers={'User-Agent':'DailyBrief RSS reader/1.0'}),timeout=20) as response:
                 root=ET.fromstring(response.read(3_000_000))
-            for item in root.findall('.//item'):
+            items=root.findall('.//item')
+            if not items:
+                ns='{http://www.w3.org/2005/Atom}'
+                for entry in root.findall('.//'+ns+'entry'):
+                    item=ET.Element('item')
+                    for field,tag in [('title','title'),('description','summary')]:
+                        ET.SubElement(item,field).text=entry.findtext(ns+tag) or ''
+                    link=next((x.get('href','') for x in entry.findall(ns+'link') if x.get('rel','alternate')=='alternate'),'')
+                    ET.SubElement(item,'link').text=link
+                    date=entry.findtext(ns+'published') or entry.findtext(ns+'updated')
+                    try: ET.SubElement(item,'pubDate').text=datetime.fromisoformat(date.replace('Z','+00:00')).strftime('%a, %d %b %Y %H:%M:%S %z')
+                    except (ValueError,TypeError,AttributeError): continue
+                    items.append(item)
+            for item in items:
                 title=clean(item.findtext('title')); link=(item.findtext('link') or '').strip()
                 try:
                     published=parsedate_to_datetime(item.findtext('pubDate'))
@@ -60,10 +75,13 @@ def collect():
                 if count>=30: break
             print(f'{category} / {source}: {count} articles')
         except Exception as exc:
-            failures+=1; print(f'WARNING {category} / {source}: {exc}',file=sys.stderr)
+            failures+=1; failed.append((category,source,url,str(exc)))
+            print(f'WARNING {category} / {source}: {exc}',file=sys.stderr,flush=True)
     if not stories: raise SystemExit('No recent articles collected')
     stories.sort(key=lambda s:s['published_at'],reverse=True)
     Path('raw_news.json').write_text(json.dumps({'collected_at':now.isoformat(),'articles':stories},ensure_ascii=False,indent=2),encoding='utf-8')
     print(f'Total: {len(stories)} articles; {failures} failed feeds')
+    for category,source,url,error in failed:
+        print(f'FAILED FEED: {category} / {source} / {url} / {error}')
 
 if __name__=='__main__': collect()
