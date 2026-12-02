@@ -4,7 +4,8 @@ files with explicitly recognized free-license metadata. Reference photos only.
 This is a dry-run tool, not a rights clearance or fact-checking service.
 """
 import argparse
-from extract_article import extract as extract_publisher, allowed as publisher_allowed
+from extract_article import extract as extract_publisher, allowed as publisher_allowed, read, robots, AGENT, ArticleParser
+from urllib.parse import urljoin
 import html
 import json
 import re
@@ -23,6 +24,12 @@ COMMONS = 'https://commons.wikimedia.org/w/api.php'
 # Explicit subject dictionary: conservative first-stage matching, not event photos.
 # More-specific matches precede broader matches; no automatic portrait selection.
 SUBJECTS = [
+    (r"巴菲特|Warren Buffett", "Warren Buffett", "巴菲特"),
+    (r"米高堅|Michael Caine", "Michael Caine", "米高堅"),
+    (r"黃仁勳|Jensen Huang", "Jensen Huang", "黃仁勳"),
+    (r"Maria Ressa|麗莎.*杜特蒂", "Maria Ressa", "Maria Ressa"),
+    (r"Jose Chameleone", "Jose Chameleone", "Jose Chameleone"),
+    (r"Paul McGuinness", "Paul McGuinness", "Paul McGuinness"),
     (r'香港科技大學|\bHKUST\b', 'Hong Kong University of Science and Technology', '香港科技大學'),
     (r'八達通|\bOctopus card\b', 'Octopus card', '八達通'),
     (r'\bPantone\b', 'Pantone', 'Pantone 色彩系統'),
@@ -65,9 +72,6 @@ SUBJECTS = [
     (r'馬來西亞', 'Malaysia', '馬來西亞'),
     (r'寮國|老撾', 'Laos', '寮國'),
 ]
-# Avoid potentially misleading images for deaths, serious allegations, tragedies,
-# and sensitive events. Missing visuals are preferable to an ambiguous association.
-SENSITIVE = re.compile(r'逝世|離世|死訊|死亡|不治|遇難|致命|命案|殺害|強姦|性罪|性侵|婚外情|間諜|涉華女子|涉性|兒童.*剝削|恐襲|槍擊|攻擊事件|釀\s*\d+\s*死|\b(?:death|dies|died|killed|dead|sexual assault|espionage)\b',re.I)
 IMAGE_FIELDS = ('image_url','image_approved','image_kind','image_subject','image_credit','image_license','image_license_url','image_source_url','image_file_title')
 LAST_CALL=0.0
 REJECTIONS=Counter()
@@ -200,58 +204,75 @@ def lookup(wiki_title,subject):
 
 def match_subject(story):
     title=story.get('title','')
-    if not isinstance(title,str) or SENSITIVE.search(title+' '+str(story.get('summary',''))): return None,'sensitive_or_uncertain'
+    if not isinstance(title,str): return None,'no_subject_match'
     for pattern,wiki,subject in SUBJECTS:
         if re.search(pattern,title,re.I): return (wiki,subject),'matched'
     return None,'no_subject_match'
 
-def publisher_image(story, extractor=extract_publisher):
+class ArticleImages(ArticleParser):
+    def __init__(self):
+        super().__init__(); self.candidates=[]
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs); a=dict(attrs)
+        if tag=='meta' and a.get('name') in ('twitter:image','twitter:image:src'):
+            self.candidates.append(a.get('content',''))
+        if tag=='img' and 'article' in self.stack and not any(x in self.stack for x in ('aside','nav','footer','header')):
+            self.candidates.append(a.get('data-src') or a.get('src') or '')
+
+def extra_images(url):
+    p=urlsplit(url); origin=f'{p.scheme}://{p.netloc}'
+    if not robots(origin).can_fetch(AGENT,url): return []
+    parser=ArticleImages(); parser.feed(read(url))
+    if parser.blocked: return []
+    return [urljoin(url,x) for x in parser.candidates if x]
+
+def publisher_image(story, extractor=extract_publisher, used=None):
     for source in story.get('sources', []):
         url=source.get('url','')
         try:
             if not publisher_allowed(url): continue
             result=extractor(source)
-            image=result.get('image_candidate','')
-            u=urlsplit(image)
-            if u.scheme!='https' or not u.hostname or u.username or u.password or u.port not in (None,443): continue
-            if re.search(r'(?:default[-_]?image|placeholder|favicon|logo|avatar|social[-_]?default)',u.path,re.I): continue
-            return {'image_url':image,'image_approved':False,'image_kind':'publisher_preview','image_subject':story.get('title',''),'image_credit':source.get('name') or urlsplit(url).hostname,'image_source_url':url,'image_license':'Unverified — local preview only'}
+            candidates=[result.get('image_candidate','')]
+            def eligible(image):
+                u=urlsplit(image)
+                return (u.scheme=='https' and u.hostname and not u.username and not u.password and u.port in (None,443)
+                    and image not in (used or set()) and not re.search(r'(?:default[-_]?image|placeholder|favicon|logo|avatar|social[-_]?default|tracking|pixel)',u.path,re.I))
+            if not any(eligible(i) for i in candidates):
+                candidates.extend(extra_images(url))
+            for image in candidates:
+                if not eligible(image): continue
+                return {'image_url':image,'image_approved':False,'image_kind':'publisher_preview','image_subject':story.get('title',''),'image_credit':source.get('name') or urlsplit(url).hostname,'image_source_url':url,'image_license':'Unverified — local preview only'}
         except Exception as exc:
             reject('publisher_'+type(exc).__name__)
     return None
 
-# Generic headquarters and geographic photos are deliberately not used as fallback.
-PRODUCT_FALLBACK={'Octopus card','Apple Watch','Motional','Johor Bahru–Singapore Rapid Transit System','John Wayne Airport'}
+# Prefer concrete subjects; generic headquarters/country photos are not useful.
+PRODUCT_FALLBACK={'Octopus card','Apple Watch','Motional','Johor Bahru–Singapore Rapid Transit System','John Wayne Airport','Warren Buffett','Michael Caine','Jensen Huang','Maria Ressa','Jose Chameleone','Paul McGuinness','Hong Kong University of Science and Technology','Pantone','International Criminal Court'}
 def enrich(edition, resolver=lookup, publisher=publisher_image):
     if edition.get('schema_version')!=2 or not isinstance(edition.get('stories'),list): raise ValueError('Expected V2 edition')
     counts=Counter(); used=set(); errors=0; REJECTIONS.clear(); lookup.cache_clear()
     for s in edition['stories']:
         for k in IMAGE_FIELDS: s.pop(k,None)
-        s['image_url']=None
         s.pop('supporting_images',None)
-        # Do not illustrate unverified serious personal allegations or deaths.
-        match,reason=match_subject(s)
-        if reason=='sensitive_or_uncertain': counts[reason]+=1; continue
-        image=publisher(s)
+        match,_=match_subject(s)
+        image=None
+        try: image=publisher(s,used=used)
+        except Exception as exc: reject('publisher_'+type(exc).__name__)
+        if not image and match and match[0] in PRODUCT_FALLBACK and errors<5:
+            try: image=resolver(*match)
+            except Exception as exc:
+                errors+=1; reject('lookup_'+type(exc).__name__)
         if image and image['image_url'] not in used:
-            used.add(image['image_url']); s.update(image); counts['publisher_preview']+=1
-            print(f"Image {s['id']}: publisher preview | {image['image_credit']}",flush=True); continue
-        if image: reject('duplicate_publisher_image')
-        if not match or match[0] not in PRODUCT_FALLBACK:
-            counts['no_relevant_fallback']+=1; continue
-        if errors>=5: counts['network_circuit_breaker']+=1; continue
-        try:
-            image=resolver(*match)
-            if not image: counts['no_eligible_file']+=1; continue
-            if image['image_url'] in used: counts['duplicate_image']+=1; continue
-            used.add(image['image_url']); s.update(image); counts['reference_image']+=1
-        except Exception as exc:
-            errors+=1; counts['lookup_error']+=1
-            print(f"Image {s.get('id')}: lookup failed ({type(exc).__name__})",flush=True)
+            used.add(image['image_url']); s.update(image); counts[image['image_kind']]+=1
+        else:
+            s.update(image_url=None,image_kind='illustration',image_approved=True,image_subject=s.get('title',''),image_credit='The Daily Brief',image_license='Original editorial illustration')
+            counts['illustration']+=1
+        print(f"Image {s['id']}: {s['image_kind']}",flush=True)
     print('Image rejection details:',dict(REJECTIONS),flush=True)
     print('Image preview:',dict(counts),flush=True)
-    print('Image coverage:',counts['publisher_preview']+counts['reference_image'],'/',len(edition['stories']),flush=True)
-    edition['image_preview']={'policy':'publisher_first_local_preview_v4','counts':dict(counts),'rejections':dict(REJECTIONS),'rights_screening':'publisher URLs unverified; local preview only; Commons automated screening'}
+    print('Photo coverage:',counts['publisher_preview']+counts['reference'],'/',len(edition['stories']),flush=True)
+    print('Visual coverage (including illustrations):',sum(counts.values()),'/',len(edition['stories']),flush=True)
+    edition['image_preview']={'policy':'publisher_first_v5','counts':dict(counts),'rejections':dict(REJECTIONS),'rights_screening':'publisher URLs unverified; local preview only; Commons automated screening; original illustrations'}
     return edition
 
 def main():
