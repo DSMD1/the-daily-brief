@@ -9,7 +9,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -52,3 +52,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python edit_news_v2.py
+
+      - name: Export V2 preview data
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-news-preview
+          path: v2_preview.json
+          retention-days: 7
+          if-no-files-found: error
