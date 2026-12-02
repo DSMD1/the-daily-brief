@@ -7,6 +7,7 @@ from urllib.robotparser import RobotFileParser
 from functools import lru_cache
 
 AGENT = 'DailyBriefReader/2.2'
+MAX_ARTICLE_CHARS = 12000
 # Only known direct publisher domains; Google News redirect links are not decoded.
 DOMAINS = ('bbc.co.uk','bbc.com','rthk.hk','theverge.com','techcrunch.com',
            'channelnewsasia.com','thestar.com.my','inquirer.net','bangkokpost.com',
@@ -45,7 +46,7 @@ class ArticleParser(HTMLParser):
     def handle_endtag(self,tag):
         if tag=='p' and self.current is not None:
             text=' '.join(''.join(self.current).split()); self.current=None
-            if len(text)>=60: self.paragraphs.append(text)
+            if len(text)>=20: self.paragraphs.append(text)
         if tag in self.stack:
             i=len(self.stack)-1-self.stack[::-1].index(tag); del self.stack[i:]
 
@@ -59,7 +60,10 @@ def extract(article):
         if not robots(origin).can_fetch(AGENT,url): return {**fallback,'status':'robots_disallowed'}
         parser=ArticleParser(); parser.feed(read(url))
         if parser.blocked: return {**fallback,'status':'nosnippet'}
-        text='\n'.join(dict.fromkeys(parser.paragraphs))[:6000]
+        text='\n'.join(dict.fromkeys(parser.paragraphs))
+        if len(text)>MAX_ARTICLE_CHARS:
+            boundary=text.rfind('\n', 0, MAX_ARTICLE_CHARS)
+            text=text[:boundary if boundary>MAX_ARTICLE_CHARS//2 else MAX_ARTICLE_CHARS]
         image=urljoin(url,parser.image) if parser.image else ''
         if urlsplit(image).scheme!='https': image=''
         return {'text':text or fallback['text'],'image_candidate':image,'status':'article' if text else 'rss_only'}
