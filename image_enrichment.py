@@ -1,0 +1,204 @@
+"""Conservative, zero-Gemini-cost image preview enrichment.
+Only preselected non-person subjects, exact Wikipedia page images, and Commons
+files with explicitly recognized free-license metadata. Reference photos only.
+This is a dry-run tool, not a rights clearance or fact-checking service.
+"""
+import argparse
+import html
+import json
+import re
+import time
+from collections import Counter
+from functools import lru_cache
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+
+UA = 'TheDailyBriefImagePreview/1.0 (https://github.com/DSMD1/the-daily-brief)'
+ENWIKI = 'https://en.wikipedia.org/w/api.php'
+COMMONS = 'https://commons.wikimedia.org/w/api.php'
+# Explicit subject dictionary: conservative first-stage matching, not event photos.
+# More-specific matches precede broader matches; no automatic portrait selection.
+SUBJECTS = [
+    (r'香港科技大學|\bHKUST\b', 'Hong Kong University of Science and Technology', '香港科技大學'),
+    (r'八達通|\bOctopus card\b', 'Octopus card', '八達通'),
+    (r'\bPantone\b', 'Pantone', 'Pantone 色彩系統'),
+    (r'\bApple Watch\b', 'Apple Watch', 'Apple Watch'),
+    (r'\bMotional\b', 'Motional', 'Motional 自動駕駛技術'),
+    (r'\bSpaceX\b', 'SpaceX', 'SpaceX'),
+    (r'柔佛巴魯|柔佛巴路|兀蘭北站|\bRTS Link\b', 'Johor Bahru–Singapore Rapid Transit System', '柔佛－新加坡捷運'),
+    (r'泰晤士水務|\bThames Water\b', 'Thames Water', '泰晤士水務'),
+    (r'福特汽車|\bFord\b.*科隆', 'Ford-Werke', '福特德國業務'),
+    (r'\bSpotify\b', 'Spotify', 'Spotify'),
+    (r'\bOpenAI\b|\bChatGPT\b', 'OpenAI', 'OpenAI'),
+    (r'\bAWS\b|亞馬遜雲端', 'Amazon Web Services', 'Amazon Web Services'),
+    (r'\bAnthropic\b|\bClaude\b', 'Anthropic', 'Anthropic'),
+    (r'\bInstagram\b|\bFacebook\b|\bMeta\b', 'Meta Platforms', 'Meta'),
+    (r'\bJio\b', 'Jio', 'Jio'),
+    (r'\bCharacter\.AI\b', 'Character.AI', 'Character.AI'),
+    (r'輝達|英偉達|\bNvidia\b', 'Nvidia', '輝達'),
+    (r'永明金融|\bSun Life\b', 'Sun Life Financial', '永明金融'),
+    (r'國際刑警|\bInterpol\b', 'Interpol', '國際刑警組織'),
+    (r'國際刑事法院|\bICC\b', 'International Criminal Court', '國際刑事法院'),
+    (r'北約|\bNATO\b', 'NATO', '北約'),
+    (r'美國最高法院|\bUS Supreme Court\b', 'Supreme Court of the United States', '美國最高法院'),
+    (r'美國眾議院|美國參議院|美國國會', 'United States Capitol', '美國國會大廈'),
+    (r'食環署', 'Food and Environmental Hygiene Department', '香港食環署'),
+    (r'虛擬資產.*條例|立法會', 'Legislative Council Complex', '香港立法會綜合大樓'),
+    (r'邦瀚斯|\bBonhams\b', 'Bonhams', '邦瀚斯'),
+    (r'橙縣.*機場|約翰韋恩.*機場', 'John Wayne Airport', '橙縣機場'),
+    (r'國資委|中國國務院', 'State Council of the People’s Republic of China', '中國國務院'),
+    (r'巴西', 'Brazil', '巴西'),
+    (r'新加坡', 'Singapore', '新加坡'),
+    (r'印尼.*鎳礦|鎳礦', 'Nickel mining in Indonesia', '印尼鎳礦產業'),
+    (r'南沙', 'Nansha District', '廣州南沙'),
+    (r'香港仔', 'Aberdeen, Hong Kong', '香港仔'),
+    (r'香港', 'Hong Kong', '香港'),
+    (r'泰國', 'Thailand', '泰國'),
+    (r'柬埔寨', 'Cambodia', '柬埔寨'),
+    (r'菲律賓', 'Philippines', '菲律賓'),
+    (r'印尼|印度尼西亞', 'Indonesia', '印尼'),
+    (r'越南', 'Vietnam', '越南'),
+    (r'馬來西亞', 'Malaysia', '馬來西亞'),
+    (r'寮國|老撾', 'Laos', '寮國'),
+]
+# Avoid potentially misleading images for deaths, serious allegations, tragedies,
+# and sensitive events. Missing visuals are preferable to an ambiguous association.
+SENSITIVE = re.compile(r'逝世|離世|死訊|死亡|不治|遇難|致命|命案|殺害|強姦|性罪|性侵|婚外情|間諜|涉華女子|涉性|兒童.*剝削|恐襲|槍擊|攻擊事件|釀\s*\d+\s*死|\b(?:death|dies|died|killed|dead|sexual assault|espionage)\b',re.I)
+IMAGE_FIELDS = ('image_url','image_approved','image_kind','image_subject','image_credit','image_license','image_license_url','image_source_url','image_file_title')
+LAST_CALL=0.0
+
+class Plain(HTMLParser):
+    def __init__(self): super().__init__(convert_charrefs=True); self.parts=[]
+    def handle_data(self,data): self.parts.append(data)
+
+def plain(value):
+    if not isinstance(value,str): return ''
+    parser=Plain(); parser.feed(value); return ' '.join(html.unescape(''.join(parser.parts)).split())
+
+def trusted(url,host,prefix='/'):
+    try:
+        p=urlsplit(url)
+        return p.scheme=='https' and p.hostname==host and p.port in (None,443) and not p.username and not p.password and p.path.startswith(prefix)
+    except (ValueError,TypeError): return False
+
+def api(endpoint,params):
+    global LAST_CALL
+    query=urlencode({'format':'json','formatversion':2,**params})
+    for attempt in range(2):
+        time.sleep(max(0,0.65-(time.monotonic()-LAST_CALL)))
+        LAST_CALL=time.monotonic()
+        req=Request(endpoint+'?'+query,headers={'User-Agent':UA,'Accept':'application/json'})
+        try:
+            with urlopen(req,timeout=8) as r:
+                # Reject unexpected redirects and oversized responses.
+                if not trusted(r.geturl(),urlsplit(endpoint).hostname,'/w/api.php'): raise ValueError('unexpected API URL')
+                raw=r.read(1_500_001)
+                if len(raw)>1_500_000: raise ValueError('oversized response')
+                data=json.loads(raw)
+            if 'error' in data: raise ValueError('API returned error')
+            return data
+        except HTTPError as exc:
+            if exc.code not in (429,503) or attempt: raise
+            try: delay=int(exc.headers.get('Retry-After','3'))
+            except (TypeError,ValueError): delay=3
+            if delay>15: raise
+            time.sleep(max(2,delay))
+    return {}
+
+def value(meta,k):
+    row=meta.get(k,{})
+    return row.get('value','') if isinstance(row,dict) else ''
+
+def approved_license(meta):
+    short=plain(value(meta,'LicenseShortName'))
+    url=plain(value(meta,'LicenseUrl'))
+    # Match the actual CC deed path, not merely a free-text label.
+    try: p=urlsplit(url)
+    except ValueError: return None
+    if p.scheme not in ('http','https') or p.hostname!='creativecommons.org' or p.username or p.password or p.port not in (None,80,443): return None
+    path=p.path.rstrip('/')
+    m=re.fullmatch(r'/licenses/(by|by-sa)/(2\.0|2\.5|3\.0|4\.0)',path)
+    if m:
+        expected='CC '+m.group(1).upper()+' '+m.group(2)
+        if short.casefold()!=expected.casefold(): return None
+        return expected,'https://creativecommons.org'+path+'/'
+    if path=='/publicdomain/zero/1.0' and short.casefold() in ('cc0','cc0 1.0'):
+        return 'CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'
+    if path=='/publicdomain/mark/1.0' and short.casefold() in ('public domain','public domain mark') and plain(value(meta,'Copyrighted')).casefold()=='false':
+        return 'Public domain','https://creativecommons.org/publicdomain/mark/1.0/'
+    return None
+
+def validate_file(page,subject):
+    if page.get('missing') or not page.get('imageinfo'): return None
+    title=page.get('title','')
+    if re.search(r'\b(?:logo|icon|flag|seal|coat of arms|wordmark|symbol|map|diagram|screenshot|banner|collage)\b',title,re.I): return None
+    info=page['imageinfo'][0]
+    if info.get('mime') not in ('image/jpeg','image/png','image/webp') or info.get('width',0)<500 or info.get('height',0)<280: return None
+    thumb=info.get('thumburl',''); source=info.get('descriptionurl','')
+    if not trusted(thumb,'upload.wikimedia.org','/wikipedia/commons/') or not trusted(source,'commons.wikimedia.org','/wiki/File:'): return None
+    meta=info.get('extmetadata',{})
+    if plain(value(meta,'Restrictions')): return None
+    license=approved_license(meta)
+    if not license: return None
+    artist=plain(value(meta,'Artist')); attribution=plain(value(meta,'Attribution')); credit=plain(value(meta,'Credit'))
+    # Require usable attribution even for CC0/PD: missing metadata is not approved.
+    if not artist and not attribution: return None
+    credit_text=attribution or ' · '.join(dict.fromkeys(x for x in (artist,credit) if x))
+    if not credit_text or len(credit_text)>500 or credit_text.casefold() in ('unknown','unknown author','不詳'): return None
+    return {'image_url':thumb,'image_approved':True,'image_kind':'reference','image_subject':subject,'image_credit':credit_text,'image_license':license[0],'image_license_url':license[1],'image_source_url':source,'image_file_title':title}
+
+@lru_cache(maxsize=100)
+def lookup(wiki_title,subject):
+    data=api(ENWIKI,{'action':'query','titles':wiki_title,'redirects':1,'prop':'pageimages|pageprops','piprop':'name','pilicense':'free'})
+    pages=data.get('query',{}).get('pages',[])
+    if len(pages)!=1 or pages[0].get('missing') or 'disambiguation' in pages[0].get('pageprops',{}): return None
+    filename=pages[0].get('pageimage')
+    if not isinstance(filename,str) or not filename or len(filename)>400: return None
+    data=api(COMMONS,{'action':'query','titles':'File:'+filename,'prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':500,'iiextmetadatafilter':'LicenseShortName|LicenseUrl|Artist|Credit|Attribution|Restrictions|Copyrighted'})
+    pages=data.get('query',{}).get('pages',[])
+    if len(pages)!=1: return None
+    return validate_file(pages[0],subject)
+
+def match_subject(story):
+    title=story.get('title','')
+    if not isinstance(title,str) or SENSITIVE.search(title+' '+str(story.get('summary',''))): return None,'sensitive_or_uncertain'
+    for pattern,wiki,subject in SUBJECTS:
+        if re.search(pattern,title,re.I): return (wiki,subject),'matched'
+    return None,'no_subject_match'
+
+def enrich(edition, resolver=lookup):
+    if edition.get('schema_version')!=2 or not isinstance(edition.get('stories'),list): raise ValueError('Expected V2 edition')
+    counts=Counter(); used=set(); errors=0
+    for s in edition['stories']:
+        for k in IMAGE_FIELDS: s.pop(k,None)
+        s['image_url']=None
+        # Never pass unchecked supporting images through this preview stage.
+        s.pop('supporting_images',None)
+        match,reason=match_subject(s)
+        if not match: counts[reason]+=1; continue
+        if errors>=5: counts['network_circuit_breaker']+=1; continue
+        try:
+            image=resolver(*match)
+            if not image: counts['no_eligible_file']+=1; continue
+            if image['image_source_url'] in used: counts['duplicate_image']+=1; continue
+            used.add(image['image_source_url']); s.update(image); counts['reference_image']+=1
+            print(f"Image {s['id']}: {image['image_subject']} | {image['image_license']}",flush=True)
+        except Exception as exc:
+            errors+=1; counts['lookup_error']+=1
+            print(f"Image {s.get('id')}: lookup failed ({type(exc).__name__})",flush=True)
+    print('Image preview:',dict(counts),flush=True)
+    print('Reference image coverage:',counts['reference_image'],'/',len(edition['stories']),flush=True)
+    edition['image_preview']={'policy':'commons_reference_v1','counts':dict(counts),'rights_screening':'automated metadata screening; not human clearance'}
+    return edition
+
+def main():
+    p=argparse.ArgumentParser(); p.add_argument('input',nargs='?',default='v2_preview.json'); p.add_argument('output',nargs='?',default='v2_preview_images.json'); a=p.parse_args()
+    edition=json.loads(Path(a.input).read_text(encoding='utf-8'))
+    result=enrich(edition)
+    Path(a.output).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    print('Dry-run image preview written:',a.output,flush=True)
+
+if __name__=='__main__': main()
