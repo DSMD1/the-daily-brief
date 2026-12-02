@@ -12,7 +12,7 @@ from collections import Counter
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit, unquote
+from urllib.parse import urlencode, urlsplit, unquote, quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -142,8 +142,25 @@ def validate_file(page,subject):
     if re.search(r'\b(?:logo|icon|flag|seal|coat of arms|wordmark|symbol|map|diagram|screenshot|banner|collage)\b',title,re.I): return reject('non_photo_title')
     info=page['imageinfo'][0]
     if info.get('mime') not in ('image/jpeg','image/png','image/webp') or info.get('width',0)<500 or info.get('height',0)<280: return reject('mime_or_size')
-    thumb=info.get('thumburl') or info.get('url',''); source=info.get('descriptionurl','')
-    if not trusted(thumb,'upload.wikimedia.org','/wikipedia/commons/') or not trusted(source,'commons.wikimedia.org','/wiki/File:'): return reject('image_or_source_url')
+    # Commons API may return protocol-relative URLs or alternate description paths.
+    # Use the authoritative namespace-6 page title to construct the canonical file link.
+    if not title.startswith('File:') or page.get('ns',6)!=6: return reject('invalid_file_title')
+    source='https://commons.wikimedia.org/wiki/'+quote(title.replace(' ','_'),safe=':')
+    def normalize_url(u):
+        if not isinstance(u,str): return ''
+        if u.startswith('//'): return 'https:'+u
+        if u.startswith('http://upload.wikimedia.org/'): return 'https://'+u[7:]
+        return u
+    thumb=''
+    for candidate in (info.get('thumburl'),info.get('url')):
+        candidate=normalize_url(candidate)
+        if trusted(candidate,'upload.wikimedia.org','/wikipedia/commons/'):
+            thumb=candidate; break
+    if not thumb:
+        reject('image_or_source_url')
+        if REJECTIONS['image_or_source_url']<=5:
+            print('Rejected URL sample:',repr(str(info.get('thumburl',''))[:250]),repr(str(info.get('url',''))[:250]),flush=True)
+        return None
     meta=info.get('extmetadata',{})
     if plain(value(meta,'Restrictions')): return reject('restrictions')
     license=approved_license(meta)
@@ -213,7 +230,7 @@ def enrich(edition, resolver=lookup):
     print('Image rejection details:',dict(REJECTIONS),flush=True)
     print('Image preview:',dict(counts),flush=True)
     print('Reference image coverage:',counts['reference_image'],'/',len(edition['stories']),flush=True)
-    edition['image_preview']={'policy':'commons_reference_v2','counts':dict(counts),'rejections':dict(REJECTIONS),'rights_screening':'automated metadata screening; not human clearance'}
+    edition['image_preview']={'policy':'commons_reference_v3','counts':dict(counts),'rejections':dict(REJECTIONS),'rights_screening':'automated metadata screening; not human clearance'}
     return edition
 
 def main():
