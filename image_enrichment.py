@@ -12,7 +12,7 @@ from collections import Counter
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit, unquote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -69,6 +69,11 @@ SUBJECTS = [
 SENSITIVE = re.compile(r'逝世|離世|死訊|死亡|不治|遇難|致命|命案|殺害|強姦|性罪|性侵|婚外情|間諜|涉華女子|涉性|兒童.*剝削|恐襲|槍擊|攻擊事件|釀\s*\d+\s*死|\b(?:death|dies|died|killed|dead|sexual assault|espionage)\b',re.I)
 IMAGE_FIELDS = ('image_url','image_approved','image_kind','image_subject','image_credit','image_license','image_license_url','image_source_url','image_file_title')
 LAST_CALL=0.0
+REJECTIONS=Counter()
+
+def reject(reason):
+    REJECTIONS[reason]+=1
+    return None
 
 class Plain(HTMLParser):
     def __init__(self): super().__init__(convert_charrefs=True); self.parts=[]
@@ -81,7 +86,7 @@ def plain(value):
 def trusted(url,host,prefix='/'):
     try:
         p=urlsplit(url)
-        return p.scheme=='https' and p.hostname==host and p.port in (None,443) and not p.username and not p.password and p.path.startswith(prefix)
+        return p.scheme=='https' and p.hostname==host and p.port in (None,443) and not p.username and not p.password and unquote(p.path).startswith(prefix)
     except (ValueError,TypeError): return False
 
 def api(endpoint,params):
@@ -132,35 +137,48 @@ def approved_license(meta):
     return None
 
 def validate_file(page,subject):
-    if page.get('missing') or not page.get('imageinfo'): return None
+    if page.get('missing') or not page.get('imageinfo'): return reject('missing_imageinfo')
     title=page.get('title','')
-    if re.search(r'\b(?:logo|icon|flag|seal|coat of arms|wordmark|symbol|map|diagram|screenshot|banner|collage)\b',title,re.I): return None
+    if re.search(r'\b(?:logo|icon|flag|seal|coat of arms|wordmark|symbol|map|diagram|screenshot|banner|collage)\b',title,re.I): return reject('non_photo_title')
     info=page['imageinfo'][0]
-    if info.get('mime') not in ('image/jpeg','image/png','image/webp') or info.get('width',0)<500 or info.get('height',0)<280: return None
-    thumb=info.get('thumburl',''); source=info.get('descriptionurl','')
-    if not trusted(thumb,'upload.wikimedia.org','/wikipedia/commons/') or not trusted(source,'commons.wikimedia.org','/wiki/File:'): return None
+    if info.get('mime') not in ('image/jpeg','image/png','image/webp') or info.get('width',0)<500 or info.get('height',0)<280: return reject('mime_or_size')
+    thumb=info.get('thumburl') or info.get('url',''); source=info.get('descriptionurl','')
+    if not trusted(thumb,'upload.wikimedia.org','/wikipedia/commons/') or not trusted(source,'commons.wikimedia.org','/wiki/File:'): return reject('image_or_source_url')
     meta=info.get('extmetadata',{})
-    if plain(value(meta,'Restrictions')): return None
+    if plain(value(meta,'Restrictions')): return reject('restrictions')
     license=approved_license(meta)
-    if not license: return None
+    if not license: return reject('license_metadata')
     artist=plain(value(meta,'Artist')); attribution=plain(value(meta,'Attribution')); credit=plain(value(meta,'Credit'))
     # Require usable attribution even for CC0/PD: missing metadata is not approved.
-    if not artist and not attribution: return None
+    if not artist and not attribution: return reject('missing_artist')
     credit_text=attribution or ' · '.join(dict.fromkeys(x for x in (artist,credit) if x))
-    if not credit_text or len(credit_text)>500 or credit_text.casefold() in ('unknown','unknown author','不詳'): return None
+    if not credit_text or len(credit_text)>500 or credit_text.casefold() in ('unknown','unknown author','不詳'): return reject('invalid_credit')
     return {'image_url':thumb,'image_approved':True,'image_kind':'reference','image_subject':subject,'image_credit':credit_text,'image_license':license[0],'image_license_url':license[1],'image_source_url':source,'image_file_title':title}
 
 @lru_cache(maxsize=100)
 def lookup(wiki_title,subject):
     data=api(ENWIKI,{'action':'query','titles':wiki_title,'redirects':1,'prop':'pageimages|pageprops','piprop':'name','pilicense':'free'})
     pages=data.get('query',{}).get('pages',[])
-    if len(pages)!=1 or pages[0].get('missing') or 'disambiguation' in pages[0].get('pageprops',{}): return None
-    filename=pages[0].get('pageimage')
-    if not isinstance(filename,str) or not filename or len(filename)>400: return None
-    data=api(COMMONS,{'action':'query','titles':'File:'+filename,'prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':500,'iiextmetadatafilter':'LicenseShortName|LicenseUrl|Artist|Credit|Attribution|Restrictions|Copyrighted'})
+    lead=pages[0].get('pageimage') if len(pages)==1 and not pages[0].get('missing') and 'disambiguation' not in pages[0].get('pageprops',{}) else None
+    props={'prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':500,'iiextmetadatafilter':'LicenseShortName|LicenseUrl|Artist|Credit|Attribution|Restrictions|Copyrighted'}
+    if lead:
+        data=api(COMMONS,{'action':'query','titles':'File:'+lead,**props})
+        for page in data.get('query',{}).get('pages',[]):
+            image=validate_file(page,subject)
+            if image: return image
+    else: reject('no_wikipedia_lead')
+    # Search filenames for the exact subject phrase, not unrelated generic photos.
+    data=api(COMMONS,{'action':'query','generator':'search','gsrnamespace':6,'gsrlimit':12,'gsrsearch':'intitle:"'+wiki_title.replace('"','')+'"',**props})
     pages=data.get('query',{}).get('pages',[])
-    if len(pages)!=1: return None
-    return validate_file(pages[0],subject)
+    if not pages: reject('no_commons_search_results')
+    def normalize(text): return ' '.join(re.findall(r'\w+',text.casefold()))
+    phrase=normalize(wiki_title)
+    for page in sorted(pages,key=lambda p:p.get('index',999)):
+        if phrase not in normalize(page.get('title','')):
+            reject('subject_filename_mismatch'); continue
+        image=validate_file(page,subject)
+        if image: return image
+    return None
 
 def match_subject(story):
     title=story.get('title','')
@@ -171,7 +189,7 @@ def match_subject(story):
 
 def enrich(edition, resolver=lookup):
     if edition.get('schema_version')!=2 or not isinstance(edition.get('stories'),list): raise ValueError('Expected V2 edition')
-    counts=Counter(); used=set(); errors=0
+    counts=Counter(); used=set(); errors=0; REJECTIONS.clear(); lookup.cache_clear()
     for s in edition['stories']:
         for k in IMAGE_FIELDS: s.pop(k,None)
         s['image_url']=None
@@ -182,16 +200,20 @@ def enrich(edition, resolver=lookup):
         if errors>=5: counts['network_circuit_breaker']+=1; continue
         try:
             image=resolver(*match)
-            if not image: counts['no_eligible_file']+=1; continue
+            if not image:
+                counts['no_eligible_file']+=1
+                print(f"Image {s['id']}: no eligible file for {match[0]}",flush=True)
+                continue
             if image['image_source_url'] in used: counts['duplicate_image']+=1; continue
             used.add(image['image_source_url']); s.update(image); counts['reference_image']+=1
             print(f"Image {s['id']}: {image['image_subject']} | {image['image_license']}",flush=True)
         except Exception as exc:
             errors+=1; counts['lookup_error']+=1
             print(f"Image {s.get('id')}: lookup failed ({type(exc).__name__})",flush=True)
+    print('Image rejection details:',dict(REJECTIONS),flush=True)
     print('Image preview:',dict(counts),flush=True)
     print('Reference image coverage:',counts['reference_image'],'/',len(edition['stories']),flush=True)
-    edition['image_preview']={'policy':'commons_reference_v1','counts':dict(counts),'rights_screening':'automated metadata screening; not human clearance'}
+    edition['image_preview']={'policy':'commons_reference_v2','counts':dict(counts),'rejections':dict(REJECTIONS),'rights_screening':'automated metadata screening; not human clearance'}
     return edition
 
 def main():
