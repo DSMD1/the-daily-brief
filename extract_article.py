@@ -1,5 +1,5 @@
 """Public publisher article extraction, with bounded requests and diagnostics."""
-import json, re, html
+import json, re, html, base64
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urljoin
 from urllib.request import Request, HTTPRedirectHandler, build_opener
@@ -10,7 +10,7 @@ from collections import Counter
 
 AGENT='DailyBriefReader/2.3'
 MAX_ARTICLE_CHARS=12000
-DOMAINS=('bbc.co.uk','bbc.com','rthk.hk','theverge.com','techcrunch.com','channelnewsasia.com','thestar.com.my','inquirer.net','bangkokpost.com','vnexpress.net','thejakartapost.com','espn.com','apnews.com','pbs.org','reuters.com','npr.org','theguardian.com','abc.net.au','straitstimes.com','rappler.com','cnbc.com','scmp.com','hk01.com','news.gov.hk','info.gov.hk')
+DOMAINS=('bbc.co.uk','bbc.com','rthk.hk','theverge.com','techcrunch.com','channelnewsasia.com','thestar.com.my','inquirer.net','bangkokpost.com','vnexpress.net','thejakartapost.com','espn.com','apnews.com','pbs.org','reuters.com','npr.org','theguardian.com','abc.net.au','straitstimes.com','rappler.com','cnbc.com','scmp.com','hk01.com','news.gov.hk','info.gov.hk','antaranews.com')
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
 EXCLUDE=re.compile(r'(^|[\s_-])(nav|footer|aside|sidebar|related|recommendations?|comments?|advert(?:isement)?|newsletter|breadcrumb|social|share|paywall|subscription|cookie|caption|byline|promo)([\s_-]|$)',re.I)
 BODY=re.compile(r'article[-_ ]?(body|content|text)|story[-_ ]?(body|content|text)|news[-_ ]?(body|content|text)|itemprop:articlebody|\b(articlebody|storycontent|newscontent|itemFullText|article-content|article__body|entry-content|post-content|ckeditor)\b',re.I)
@@ -61,7 +61,8 @@ def usable(s): return len(s)>=18 and not NOISE.search(s)
 def size(rows): return sum(len(x) for x in rows)
 
 class ArticleParser(HTMLParser):
-    def __init__(self):
+    def __init__(self, publisher_body=None):
+        self.publisher_body=publisher_body
         super().__init__(convert_charrefs=True); self.stack=[]; self.rows=[]; self.current=None; self.image=''; self.title=''; self.headline=''; self.capture=None; self.jsonld=[]; self.script=None; self.blocked=False; self.body_parts=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs); marker=' '.join([a.get('class','') or '',a.get('id','') or '', 'itemprop:'+str(a.get('itemprop','')),str(a.get('data-component','')),str(a.get('data-testid',''))])
@@ -72,7 +73,7 @@ class ArticleParser(HTMLParser):
             if key in ('robots','googlebot') and 'nosnippet' in val.lower(): self.blocked=True
         if tag=='script' and a.get('type')=='application/ld+json': self.script=[]
         if tag not in VOID:
-            self.stack.append((tag,tag in ('nav','aside','footer','header','script','style','noscript','form','figure') or bool(EXCLUDE.search(marker)) or 'hidden' in a or a.get('aria-hidden')=='true',bool(BODY.search(marker))))
+            self.stack.append((tag,tag in ('nav','aside','footer','header','script','style','noscript','form','figure') or bool(EXCLUDE.search(marker)) or 'hidden' in a or a.get('aria-hidden')=='true',bool(BODY.search(marker) or (self.publisher_body and self.publisher_body.search(marker)))))
         if tag in ('h1','title') and self.capture is None: self.capture=(tag,[])
         if tag=='p' and not any(x[1] for x in self.stack):
             tier=3 if any(x[2] for x in self.stack) else 2 if any(x[0]=='article' for x in self.stack) else 1 if any(x[0]=='main' for x in self.stack) else 0
@@ -120,7 +121,9 @@ def matches(expected,actual):
     return bool(a and b and len(a&b)>=min(3,len(a)) and len(a&b)/len(a)>=.45)
 
 def parse_page(page,article,url):
-    p=ArticleParser(); p.feed(page); p.close()
+    host=urlsplit(url).hostname or ''
+    marker=re.compile(r'\b(?:fck_detail|content_detail)\b',re.I) if host=='vnexpress.net' or host.endswith('.vnexpress.net') else None
+    p=ArticleParser(marker); p.feed(page); p.close()
     if p.blocked: return '', '', 'nosnippet', ''
     nodes=list(article_nodes(p.jsonld)); expected=article.get('title','')
     titles=[p.title,p.headline]+[str(n.get('headline','')) for n in nodes]
@@ -157,9 +160,42 @@ def google_url(url):
         return p.scheme=='https' and p.hostname=='news.google.com' and not p.username and not p.password and p.port in (None,443) and bool(re.fullmatch(r'/(?:rss/)?(?:articles|read)/[A-Za-z0-9_-]+',p.path))
     except ValueError: return False
 
+def legacy_google_url(url):
+    if not google_url(url): return ''
+    try:
+        token=urlsplit(url).path.rsplit('/',1)[1]
+        if len(token)>8192: return ''
+        data=base64.urlsafe_b64decode(token+'='*(-len(token)%4)); pos=0; found=[]
+        def varint():
+            nonlocal pos
+            value=0
+            for shift in range(0,70,7):
+                b=data[pos]; pos+=1; value|=(b&127)<<shift
+                if not b&128: return value
+            raise ValueError('varint')
+        while pos<len(data):
+            tag=varint(); field,wire=tag>>3,tag&7
+            if not field: return ''
+            if wire==0: varint()
+            elif wire==2:
+                n=varint()
+                if n>len(data)-pos: return ''
+                value=data[pos:pos+n]; pos+=n
+                if field==4:
+                    target=value.decode('utf-8')
+                    if allowed(target): found.append(target)
+            elif wire in (1,5):
+                pos+=8 if wire==1 else 4
+                if pos>len(data): return ''
+            else: return ''
+        return found[0] if len(set(found))==1 else ''
+    except (ValueError,IndexError,UnicodeError): return ''
+
 @lru_cache(maxsize=256)
 def resolve_google(url):
-    # Public redirects and explicit canonical/refresh only; no internal RPC or access bypass.
+    # Legacy embedded public URL, then public redirects/canonical; no internal RPC.
+    legacy=legacy_google_url(url)
+    if legacy: return legacy
     for _ in range(3):
         if not google_url(url): return ''
         if not robots('https://news.google.com').can_fetch(AGENT,url): return ''

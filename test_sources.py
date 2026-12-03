@@ -6,6 +6,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
 import extract_article as ex
 
@@ -49,6 +50,7 @@ def run():
             for a in items[:5]:
                 r=ex.extract(a); row['results'].append(dict(url=a['url'],status=r['status'],method=r.get('method',''),chars=len(r['text']) if r['status']=='article' else 0))
             row['status']='ok'
+        except HTTPError as e: row['status']=f'http_{e.code}'
         except Exception as e: row['status']=str(e) if isinstance(e,ValueError) else type(e).__name__
         row['seconds']=round(time.monotonic()-t,1); report['feeds'].append(row)
         print('DIRECT',region,name,row['status'],'recent',row.get('recent_items',0),'sample',len(row['results']),dict(Counter(r['status'] for r in row['results'])),'seconds',row['seconds'],flush=True)
