@@ -102,6 +102,67 @@ def ask_stories(prompt,batch,tokens):
         b=ask_stories(prompt,batch[mid:],tokens)
         return {'stories':a['stories']+b['stories']}
 
+# Separate evidence-grounded review, not independent external fact verification.
+AUDIT_PROMPT = """你是獨立新聞核查編輯，不是原作者。每件新聞只能使用其自身 evidence，不得借用同批其他事件或常識補全。edition_date 是刊期，不代表事件發生日期。逐項核對標題、摘要、全文、分析及後續：日期及年份、金額及幣別、百分比、人物職銜、引述、事件與來源匹配、因果及預測。保留所有有據的細節及自然分段，不刻意縮短。修正可核實的錯誤，刪去無據細節；分析及預測須明確標明。若只有RSS，說明資料有限。重大死訊、嚴重個人指控、戰爭及選舉結果須有兩個獨立可靠來源明確支持核心事實，不能將同一通訊社轉載當獨立證據；若有相關可信來源但核心事實仍未充分確認，verdict=unconfirmed；若核心事件有據但細節仍在發展，verdict=developing。兩者都保留，標題及摘要必須明確歸因及說明不確定性，重大個人指控不得當作事實。只有無相關可信來源、明顯捏造或完全錯配才 verdict=hold。敏感性本身不是拒絕理由。若核心事實可支持，verdict=pass 或 corrected。僅列實際支持修訂文章的 source_ids（輸入 evidence 中的整數 id）。issues 為簡短問題類型列表，不輸出原文。high_impact 為是否涉及上述需雙重證據的重大主張，independent_support 為真正獨立支持核心主張的來源數。hold 仍須提供非空文字欄位（可用原稿，將被程式丟棄）。unconfirmed/developing 必須提供支持「有此報道」的 source_ids，不得增加無據細節。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","verdict":"corrected","source_ids":[1,2],"high_impact":false,"independent_support":2,"issues":["日期"],"title":"標題","summary":"摘要","full_story":"全文","importance":"分析","watch":["後續"],"relevance_days":7}]}。"""
+
+def audit_stories(stories,enriched,date):
+    evidence_by_id={e['id']:e for e in enriched}
+    accepted=[]; counts=Counter()
+    for start in range(0,len(stories),2):
+        original=stories[start:start+2]
+        batch=[{'id':s['id'],'edition_date':date,'draft':{k:s[k] for k in ('title','summary','full_story','importance','watch','relevance_days')},'evidence':evidence_by_id[s['id']]['evidence'],'article_available':evidence_by_id[s['id']]['article_available']} for s in original]
+        result=ask_stories(AUDIT_PROMPT,batch,16000)
+        by_id={str(r['id']):r for r in result['stories']}
+        for s in original:
+            r=by_id[s['id']]; e=evidence_by_id[s['id']]
+            verdict=r.get('verdict'); ids=r.get('source_ids'); hi=r.get('high_impact'); independent=r.get('independent_support')
+            if verdict not in ('pass','corrected','hold','developing','unconfirmed') or not isinstance(ids,list) or type(hi) is not bool or type(independent) is not int or independent<0 or not all(type(i) is int and i in e['source_ids'] for i in ids):
+                raise RuntimeError('Invalid audit metadata for story '+s['id'])
+            ids=list(dict.fromkeys(ids))
+            rows=[x for x in e['evidence'] if x['id'] in ids]
+            names={x['name'].strip().casefold() for x in rows}
+            # Extra conservative check on obvious major claims; never trusts model flag alone.
+            import re
+            major=hi or bool(re.search(r'逝世|離世|去世|死訊|間諜|婚外情|性侵|選舉結果|宣戰|遇刺|被暗殺|破解黎曼猜想',r['title']+' '+r['summary']))
+            if verdict=='hold' or not ids:
+                counts['held']+=1; print('Audit held:',s['id'],flush=True); continue
+            weak_major=major and (independent<2 or len(names)<2 or sum(x['status']=='article' for x in rows)<2)
+            # Do not silently publish a categorical headline when the evidence gate fails.
+            if weak_major and verdict in ('pass','corrected','developing'):
+                verdict='unconfirmed'
+            updated={**s,**{k:r[k] for k in ('title','summary','full_story','importance')}}
+            updated['context']=updated['full_story']
+            updated['watch']=[x for x in r.get('watch',[]) if isinstance(x,str)][:3] if isinstance(r.get('watch'),list) else []
+            updated['sources']=[source for i,source in zip(e['source_ids'],s['sources']) if i in ids]
+            updated['evidence_level']='article' if any(x['status']=='article' for x in rows) else 'limited'
+            updated['review_status']='evidence_reviewed' if updated['evidence_level']=='article' else 'limited_evidence'
+            if verdict in ('developing','unconfirmed'):
+                label='事件發展中' if verdict=='developing' else '尚待核實'
+                notice='以下為來源媒體的報道或說法，並非本站獨立確認；部分或核心細節仍待核實。'
+                updated['title']=f'【{label}】'+updated['title']
+                updated['summary']=notice+' '+updated['summary']
+                updated['full_story']=notice+'\n\n'+updated['full_story']
+                updated['context']=updated['full_story']
+                updated['review_notice']=notice
+                # A model that incorrectly declared a weak major claim verified must not
+                # have its categorical draft republished merely with a warning prefix.
+                if weak_major and r['verdict']!='unconfirmed':
+                    names_text='、'.join(dict.fromkeys(x['name'] for x in rows))
+                    updated['title']='【尚待核實】'+names_text+'：重大消息待進一步確認'
+                    updated['summary']=notice+' 已收錄相關原始報道，請參閱來源。'
+                    updated['full_story']=updated['summary']+'\n\n目前證據不足以確認核心主張；不將原稿中未核實的細節當作事實。'
+                    updated['context']=updated['full_story']
+                    updated['importance']='此消息可能具有重要性，但其影響須待核心事實確認後才能評估。'
+                    updated['watch']=['留意官方聲明及獨立媒體後續報道']
+                updated['review_status']=verdict
+            updated['review_verdict']=verdict
+            counts[verdict]+=1; accepted.append(updated)
+        print('Audit progress:',start+len(original),'/',len(stories),flush=True)
+    print('Editorial audit:',dict(counts),flush=True)
+    if len(accepted)<10: raise RuntimeError('Fewer than 10 source-supported or clearly qualified stories after review; no edition published')
+    return accepted
+
+
 def build():
     articles=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['articles']
     lookup={i+1:a for i,a in enumerate(articles)}
@@ -132,7 +193,7 @@ def build():
             count+=1
         print('Section editor:',tag,count,'proposals from',len(group),'candidates',flush=True)
     selected_ids={i for e in proposals for i in e['source_ids']}
-    prompt=f"""你是總編輯。整合各專題推薦，跨語言合併同一事件，保留具獨立閱讀價值的文化、娛樂、體育及區域新聞，不要只留下政治經濟頭條。首頁前10件按每日catch-up價值排序，兼顧重要性、話題性及多元性；其餘按閱讀價值排序。沒有分類固定配額。全站安全上限{MAX_EVENTS}件，不必硬湊。只使用候選中的實際來源ID，每事件1至3個，不能重複使用來源ID。標籤可多個，只可用{TAGS}。重大死亡、選舉結果、戰爭等必須有充分可靠證據，否則不選或明確標記未證實。不要將推論當事實。JSON格式 {{"events":[{{"source_ids":[1,2],"tags":["國際"],"title":"繁體中文標題"}}]}}。"""
+    prompt=f"""你是總編輯。整合各專題推薦，跨語言合併同一事件，保留具獨立閱讀價值的文化、娛樂、體育及區域新聞，不要只留下政治經濟頭條。首頁前10件按每日catch-up價值排序，兼顧重要性、話題性及多元性；其餘按閱讀價值排序。沒有分類固定配額。全站安全上限{MAX_EVENTS}件，不必硬湊。只使用候選中的實際來源ID，每事件1至3個，不能重複使用來源ID。標籤可多個，只可用{TAGS}。重大死亡、選舉結果、戰爭等必須有充分可靠證據，否則如有可信媒體相關報道，仍按重要性入選並明確標記未證實，不因來源數不足自動排除。不要將推論當事實。JSON格式 {{"events":[{{"source_ids":[1,2],"tags":["國際"],"title":"繁體中文標題"}}]}}。"""
     result=ask(prompt,{'proposals':proposals,'sources':[c for c in candidates if c['id'] in selected_ids]},16000)
     events=[]; used=set()
     for e in result['events']:
@@ -174,6 +235,7 @@ watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1�
             stories.append({'id':e['id'],'category':e['tags'][0],'tags':e['tags'],'title':s['title'],'summary':s['summary'],'context':s['full_story'],'full_story':s['full_story'],'importance':s['importance'],'watch':[x for x in watch if isinstance(x,str)][:3] if isinstance(watch,list) else [],'sources':sources,'evidence_level':'article' if e['article_available'] else 'limited','image_url':None,'relevance_days':max(1,min(30,s.get('relevance_days',7))) if type(s.get('relevance_days')) is int else 7})
         print('Edited:',len(stories),'/',len(events),flush=True)
     date=datetime.fromisoformat(json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['collected_at']).astimezone(timezone(timedelta(hours=8))).date().isoformat()
+    stories=audit_stories(stories,enriched,date)
     edition={'schema_version':2,'date':date,'essential_ids':[s['id'] for s in stories[:10]],'stories':stories}
     lengths=sorted(len(s['full_story']) for s in stories)
     print('Full story character count: min/median/max',lengths[0],(lengths[(len(lengths)-1)//2]+lengths[len(lengths)//2])/2,lengths[-1],flush=True)
