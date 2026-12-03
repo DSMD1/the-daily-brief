@@ -1,0 +1,103 @@
+name: Test Gemini Controlled Experiment
+on:
+  schedule:
+    - cron: '10 23 3 12 *'
+    - cron: '10 7 4 12 *'
+    - cron: '10 15 4 12 *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Only use to replace a missed scheduled slot (runs immediately)'
+        type: choice
+        required: true
+        options:
+          - '07:10'
+          - '15:10'
+          - '23:10'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v54-controlled-experiment
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      RESUME_ID: '47153046398'
+    steps:
+      - name: Check one-day window and slot
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          MANUAL_SLOT: ${{ inputs.slot }}
+          ATTEMPT: ${{ github.run_attempt }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo 'allowed=false' >> "$GITHUB_OUTPUT"
+          # No future-year API calls; no reruns of the same job.
+          if [ "$(TZ=Asia/Hong_Kong date +%F)" != '2026-12-04' ] || [ "$ATTEMPT" != '1' ]; then
+            echo 'Outside the one-day experiment window, or a rerun; no API calls.'
+            exit 0
+          fi
+          if [ "$EVENT" = 'schedule' ]; then
+            case "$CRON" in
+              '10 23 3 12 *') slot='07:10' ;;
+              '10 7 4 12 *') slot='15:10' ;;
+              '10 15 4 12 *') slot='23:10' ;;
+              *) exit 1 ;;
+            esac
+          else
+            slot="$MANUAL_SLOT"
+          fi
+          case "$slot" in '07:10'|'15:10'|'23:10') ;; *) exit 1 ;; esac
+          # Do not run a slot twice. A started diagnostic report is also a reservation.
+          artifact="gemini-controlled-${slot/:/-}"
+          count=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$artifact&per_page=100" --jq '.artifacts[] | select(.expired == false) | .id' | wc -l)
+          if [ "$count" -gt 0 ]; then echo "Slot already has an artifact: $artifact"; exit 0; fi
+          echo "slot=$slot" >> "$GITHUB_OUTPUT"
+          echo "artifact=$artifact" >> "$GITHUB_OUTPUT"
+          echo 'allowed=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.allowed == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.allowed == 'true'
+        with:
+          python-version: '3.12'
+      - name: Restore original V52 checkpoint
+        if: steps.gate.outputs.allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "$RESUME_ID" --name v2-checkpoint --dir .resume
+          test -s .resume/raw_news.json
+          test -d .resume/.v2_checkpoint
+          cp .resume/raw_news.json raw_news.json
+          cp -r .resume/.v2_checkpoint .v2_checkpoint
+      - name: Reserve slot before API calls
+        if: steps.gate.outputs.allowed == 'true'
+        run: |
+          printf '%s\n' '{"outcome":"reserved_before_api"}' > v54_reservation.json
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.allowed == 'true'
+        with:
+          name: ${{ steps.gate.outputs.artifact }}
+          path: v54_reservation.json
+          retention-days: 7
+      - name: Run controlled diagnostics
+        if: steps.gate.outputs.allowed == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EXPERIMENT_SLOT: ${{ steps.gate.outputs.slot }}
+        run: python test_gemini_controlled.py
+      - name: Export results
+        if: ${{ always() && steps.gate.outputs.allowed == 'true' && hashFiles('gemini_controlled.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.gate.outputs.artifact }}-results
+          path: gemini_controlled.json
+          retention-days: 7
