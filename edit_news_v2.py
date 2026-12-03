@@ -15,7 +15,11 @@ BATCH=3  # Longer articles; smaller batches reduce output truncation risk
 LAST_REQUEST=0.0
 
 MODELS=[MODEL,'gemini-3.5-flash-lite','gemini-3.8-flash']
-ACTIVE=0
+ACTIVE=1
+HEALTH={}
+COOLDOWN=180
+PROBED=False
+BUDGET={m:(15 if i==2 else 100) for i,m in enumerate(MODELS)}
 ATTEMPTS={m:0 for m in MODELS}
 CACHE=Path('.v2_checkpoint')
 
@@ -28,7 +32,58 @@ def atomic_json(path, value):
 class ResponseFormatError(RuntimeError):
     pass
 
+class ModelsUnavailable(RuntimeError):
+    pass
+
+def log_error(model,e,stage,size,started,key):
+    try:
+        err=json.loads(e.read(16384)).get('error',{})
+        message=str(err.get('message',''))[:500].replace(key,'[redacted]')
+        status=str(err.get('status',''))[:80]
+    except Exception:
+        message=''; status=''
+    print(json.dumps({'model':model,'stage':stage,'http':e.code,'status':status,'message':message,'bytes':size,'seconds':round(time.monotonic()-started,2),'utc':datetime.now(timezone.utc).isoformat(),'retry_after':str(e.headers.get('Retry-After','')) if e.headers else ''},ensure_ascii=False),flush=True)
+
+def request_model(model,payload,key,stage):
+    global LAST_REQUEST
+    if ATTEMPTS[model]>=BUDGET[model]: raise ModelsUnavailable('Run request budget exhausted')
+    time.sleep(max(0,15-(time.monotonic()-LAST_REQUEST)))
+    LAST_REQUEST=time.monotonic(); ATTEMPTS[model]+=1
+    req=Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',data=payload,headers={'Content-Type':'application/json','x-goog-api-key':key},method='POST')
+    try:
+        with urlopen(req,timeout=90 if stage!='health' else 25) as r: return json.load(r)
+    except HTTPError as e:
+        log_error(model,e,stage,len(payload),LAST_REQUEST,key)
+        raise
+
+def probe_models(key, expired_only=False):
+    global PROBED
+    PROBED=True
+    payload=json.dumps({'contents':[{'parts':[{'text':'Reply with OK only.'}]}],'generationConfig':{'maxOutputTokens':128}}).encode()
+    for model in [MODELS[1],MODELS[0],MODELS[2]]:
+        if ATTEMPTS[model]>=BUDGET[model] or HEALTH.get(model,0)>time.monotonic(): continue
+        if expired_only and not HEALTH.get(model,0): continue
+        try:
+            r=request_model(model,payload,key,'health')
+            c=r['candidates'][0]
+            if c.get('finishReason')!='STOP' or not any(p.get('text','').strip() for p in c['content']['parts'] if not p.get('thought')): raise ValueError('empty probe')
+            HEALTH[model]=0
+            print('Health check available:',model,flush=True)
+        except HTTPError as e:
+            if e.code in (401,403): raise RuntimeError('Gemini authentication or access error') from None
+            HEALTH[model]=float('inf') if e.code in (400,404,429) else time.monotonic()+COOLDOWN
+            print('Health check unavailable:',model,flush=True)
+        except (URLError,TimeoutError,ValueError,KeyError,IndexError,TypeError):
+            HEALTH[model]=time.monotonic()+COOLDOWN
+            print('Health check unavailable:',model,flush=True)
+
 def ask(prompt,data,tokens):
+    try: return ask_once(prompt,data,tokens)
+    except ModelsUnavailable:
+        # Do not cycle through models during a shared outage. Resume via checkpoint.
+        raise ModelsUnavailable('No available Gemini model; checkpoint retained; no edition published') from None
+
+def ask_once(prompt,data,tokens, allow_reprobe=True):
     global LAST_REQUEST, ACTIVE
     key=os.environ.get('GEMINI_API_KEY')
     if not key: raise RuntimeError('Missing GEMINI_API_KEY')
@@ -44,18 +99,19 @@ def ask(prompt,data,tokens):
         if isinstance(data,list) and data and 'evidence' in data[0] and '_evidence_levels' in value:
             for e in data: e['article_available']=value.get('_evidence_levels',{}).get(e['id'],False)
         return value
+    if not PROBED: probe_models(key)
+    # Expired circuits may receive a new small probe, never a full task blindly.
+    if not any(HEALTH.get(m,0)==0 and ATTEMPTS[m]<BUDGET[m] for m in MODELS):
+        probe_models(key, expired_only=True)
     format_failed=False
     for offset in range(len(MODELS)):
         idx=(ACTIVE+offset)%len(MODELS)
         model=MODELS[idx]
-        for attempt in range(2):
-            if ATTEMPTS[model]>= (15 if idx==2 else 100): break
-            req=Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',data=payload,headers={'Content-Type':'application/json','x-goog-api-key':key},method='POST')
+        if HEALTH.get(model,0)!=0 or ATTEMPTS[model]>=BUDGET[model]: continue
+        for attempt in range(1):
             try:
-                time.sleep(max(0,(13 if idx==2 else 5)-(time.monotonic()-LAST_REQUEST)))
-                LAST_REQUEST=time.monotonic()
-                ATTEMPTS[model]+=1
-                with urlopen(req,timeout=90) as r: result=json.load(r)
+                stage='review' if prompt==FIDELITY_PROMPT else ('chief' if isinstance(data,dict) and 'proposals' in data else ('writer' if isinstance(data,list) and data and 'evidence' in data[0] else 'section'))
+                result=request_model(model,payload,key,stage)
                 candidate=result['candidates'][0]
                 if candidate.get('finishReason')!='STOP': raise ValueError('finishReason='+str(candidate.get('finishReason')))
                 value=json.loads(''.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')))
@@ -74,10 +130,11 @@ def ask(prompt,data,tokens):
                 print('Gemini model:',model,'usage:',result.get('usageMetadata',{}),flush=True)
                 return value
             except HTTPError as e:
-                print(f'{model}: HTTP {e.code}',flush=True)
                 if e.code in (401,403): raise RuntimeError('Gemini authentication or access error') from None
-                if e.code in (400,404,429): break
+                if e.code in (400,404,429):
+                    HEALTH[model]=float('inf'); break
                 if e.code not in (500,502,503,504): raise RuntimeError(f'Gemini HTTP {e.code}') from None
+                HEALTH[model]=time.monotonic()+COOLDOWN
             except (ValueError,KeyError,IndexError,TypeError) as e:
                 format_failed=True
                 detail = str(e) if isinstance(e, ValueError) and str(e).startswith('finishReason=') else type(e).__name__
@@ -86,10 +143,14 @@ def ask(prompt,data,tokens):
                     raise ResponseFormatError('Split article batch') from None
             except (URLError,TimeoutError) as e:
                 print(f'{model}: {type(e).__name__}',flush=True)
-            if attempt==0: time.sleep(15+random.uniform(0,2))
+                HEALTH[model]=time.monotonic()+COOLDOWN
         print('Fallback from',model,flush=True)
+    if allow_reprobe and any(0<HEALTH.get(m,0)<=time.monotonic() and ATTEMPTS[m]<BUDGET[m] for m in MODELS):
+        probe_models(key, expired_only=True)
+        if any(HEALTH.get(m,0)==0 and ATTEMPTS[m]<BUDGET[m] for m in MODELS):
+            return ask_once(prompt,data,tokens,allow_reprobe=False)
     if format_failed: raise ResponseFormatError('AI response invalid; checkpoint retained')
-    raise RuntimeError('All allowed Gemini models unavailable; checkpoint retained; no edition published')
+    raise ModelsUnavailable('All allowed Gemini models unavailable; checkpoint retained; no edition published')
 
 def ask_stories(prompt,batch,tokens):
     try:
