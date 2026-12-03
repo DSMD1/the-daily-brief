@@ -1,0 +1,53 @@
+name: Test Chief Workload
+on:
+  workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'V52 failed run ID with all 8 cached section editors'
+        required: true
+        type: string
+      compare_provider:
+        description: "Also test free OpenRouter Qwen (requires OPENROUTER_API_KEY)"
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore exact checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_ID: ${{ inputs.resume_run_id }}
+        run: |
+          set -eu
+          [[ "$RESUME_ID" =~ ^[0-9]+$ ]]
+          gh run download "$RESUME_ID" --name v2-checkpoint --dir .resume
+          test -s .resume/raw_news.json
+          test -d .resume/.v2_checkpoint
+          cp .resume/raw_news.json raw_news.json
+          cp -r .resume/.v2_checkpoint .v2_checkpoint
+          echo "Cached responses: $(find .v2_checkpoint -name '*.json' | wc -l)"
+      - name: Diagnose actual chief request
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          COMPARE_PROVIDER: ${{ inputs.compare_provider }}
+          RESUME_ID: ${{ inputs.resume_run_id }}
+        run: python test_chief_workload.py
+      - name: Export diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chief-diagnostics
+          path: chief_diagnostics.json
+          if-no-files-found: warn
+          retention-days: 7
