@@ -15,7 +15,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,18 +32,29 @@ jobs:
         run: |
           set -eu
           target="$RESUME_ID"
-          if [ "$ATTEMPT" -gt 1 ]; then target="$RUN_ID"; fi
-          if [ -z "$target" ]; then exit 0; fi
+          if [ -z "$target" ] && [ "$ATTEMPT" -gt 1 ]; then target="$RUN_ID"; fi
+          if [ -z "$target" ]; then echo 'Fresh run requested'; exit 0; fi
           [[ "$target" =~ ^[0-9]+$ ]]
+          echo "Requested checkpoint run: $target"
           mkdir -p .resume
-          if gh run download "$target" --name v2-checkpoint --dir .resume; then
-            test -f .resume/raw_news.json
-            mv .resume/raw_news.json raw_news.json
-            if [ -d .resume/.v2_checkpoint ]; then mv .resume/.v2_checkpoint .v2_checkpoint; fi
-            echo 'Restored checkpoint and original news snapshot'
-          else
-            echo 'No downloadable checkpoint; collecting fresh news'
-          fi
+          gh run download "$target" --name v2-checkpoint --dir .resume
+          test -s .resume/raw_news.json
+          mkdir -p .resume/.v2_checkpoint
+          python - <<'PYRESTORE'
+          import json
+          from pathlib import Path
+          root=Path('.resume')
+          data=json.loads((root/'raw_news.json').read_text(encoding='utf-8'))
+          assert isinstance(data.get('articles'),list) and data['articles'], 'Invalid news snapshot'
+          files=list((root/'.v2_checkpoint').glob('*.json'))
+          for p in files:
+              assert isinstance(json.loads(p.read_text(encoding='utf-8')),dict), 'Invalid cached response'
+          print('Restored response files:',len(files))
+          print('Restored news candidates:',len(data['articles']))
+          PYRESTORE
+          mv .resume/raw_news.json raw_news.json
+          mv .resume/.v2_checkpoint .v2_checkpoint
+          echo 'Restored checkpoint and original news snapshot'
       - name: Collect news
         run: |
           if [ ! -f raw_news.json ]; then python collect_news_v2.py; fi
@@ -74,15 +85,23 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           overwrite: true
-      - name: Save V2 checkpoint
+      - name: Stage V2 checkpoint
         if: ${{ always() && !cancelled() }}
+        run: |
+          if [ -s raw_news.json ]; then
+            mkdir -p .v2_checkpoint
+            mkdir -p .checkpoint-export/.v2_checkpoint
+            cp raw_news.json .checkpoint-export/
+            find .v2_checkpoint -maxdepth 1 -name '*.json' -exec cp {} .checkpoint-export/.v2_checkpoint/ \;
+            echo "Saved response files: $(find .checkpoint-export/.v2_checkpoint -name '*.json' | wc -l)"
+          fi
+      - name: Save V2 checkpoint
+        if: ${{ always() && !cancelled() && hashFiles('.checkpoint-export/raw_news.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: v2-checkpoint
-          path: |
-            raw_news.json
-            .v2_checkpoint/*.json
+          path: .checkpoint-export/
           include-hidden-files: true
-          retention-days: 2
+          retention-days: 7
           if-no-files-found: warn
           overwrite: true
