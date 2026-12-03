@@ -1,0 +1,45 @@
+name: Test Source Discovery
+on:
+  workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Optional V47 Test News Collector run ID for Google link sample'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore optional news snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_ID: ${{ inputs.resume_run_id }}
+        run: |
+          set -eu
+          if [ -n "$RESUME_ID" ]; then
+            [[ "$RESUME_ID" =~ ^[0-9]+$ ]]
+            gh run download "$RESUME_ID" --name v2-checkpoint --dir .source-input
+            test -f .source-input/raw_news.json
+          fi
+      - name: Test publisher feeds and Google links
+        run: |
+          if [ -f .source-input/raw_news.json ]; then
+            python test_sources.py .source-input/raw_news.json
+          else
+            python test_sources.py
+          fi
+      - name: Export source diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-diagnostics
+          path: source_diagnostics.json
+          if-no-files-found: error
+          retention-days: 7
