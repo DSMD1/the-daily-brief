@@ -46,7 +46,7 @@ jobs:
           fi
       - name: Collect news
         run: |
-          if [ ! -f raw_news.json ]; then python collect_news.py; fi
+          if [ ! -f raw_news.json ]; then python collect_news_v2.py; fi
       - name: Check collected news
         run: |
           python - <<'PY'
