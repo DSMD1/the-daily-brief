@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
-from extract_article import extract
+from extract_article import extract, allowed, tokens, clean
 
 MODEL='gemini-3.1-flash-lite'
 TAGS=['熱門趨勢','商業經濟','科技 AI','國際','香港','美國','中國','東南亞']
@@ -186,6 +186,34 @@ def audit_stories(stories,enriched,date):
     return output
 
 
+def coverage(e):
+    if any(r['status']=='article' and r['text'].strip() for r in e['evidence']): return 'article_text'
+    if any(r['text'].strip() for r in e['evidence']): return 'rss_summary'
+    return 'headline_only'
+
+def alternatives(e,lookup,reserved):
+    # Conservative same-language title match, within 36 hours; do not invent URLs.
+    found=[]
+    for i,a in lookup.items():
+        if i in reserved or not allowed(a.get('url','')): continue
+        b=tokens(a['title'])
+        for j in e['source_ids']:
+            orig=lookup[j]; t=tokens(orig['title'])
+            try: hours=abs((datetime.fromisoformat(a['published_at'])-datetime.fromisoformat(orig['published_at'])).total_seconds())/3600
+            except (ValueError,TypeError): continue
+            if hours>36 or min(len(t),len(b))<5: continue
+            score=len(t&b)/len(t|b)
+            # Exact numeric tokens must agree (including digit strings in Chinese titles).
+            import re
+            if set(re.findall(r'\d+',a['title']))!=set(re.findall(r'\d+',orig['title'])): continue
+            if score>=.80: found.append((score,i)); break
+    return [i for _,i in sorted(found,reverse=True)[:3]]
+
+def brief(e):
+    row=e['evidence'][0]; title=row['title']; name=row['name']
+    # No model-generated text, even when a cached writer response exists.
+    return {'id':e['id'],'title':title,'summary':f'{name} 報道：{title}。目前僅取得標題，請參閱原始來源。','full_story':'','importance':'','watch':[],'relevance_days':7}
+
 def build():
     articles=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['articles']
     lookup={i+1:a for i,a in enumerate(articles)}
@@ -228,15 +256,28 @@ def build():
     if len(events)<10: raise RuntimeError('Fewer than 10 valid events; no edition published')
     print('Selected events:',len(events),flush=True)
     print('Total specialist proposals:',len(proposals),flush=True)
-    # Fetch every selected, supported direct source; keep bodies in memory only.
+    # Preserve original selection and assign each extra source to at most one event.
+    reserved=set(used); extra={}
+    for e in events:
+        extra[e['id']]=alternatives(e,lookup,reserved)
+        reserved.update(extra[e['id']])
     def evidence(e):
-        source_rows=[]; extracted=False; image=False
-        for i in e['source_ids']:
-            a=lookup[i]; r=extract(a)
-            extracted=extracted or r['status']=='article'; image=image or bool(r['image_candidate'])
-            source_rows.append({'id':i,'name':a['source'],'title':a['title'],'published_at':a['published_at'],'text':r['text'][:12000],'status':r['status'],'method':r.get('method','')})
-        return {**e,'evidence':source_rows,'article_available':extracted,'image_found':image}
+        rows=[]; image=False; ids=list(e['source_ids'])
+        def get(i):
+            nonlocal image
+            a=lookup[i]; r=extract(a); image=image or bool(r['image_candidate'])
+            text=clean(r.get('text','')) if r['status']!='article' else r['text']
+            if r['status']!='article' and tokens(text)<=tokens(a['title']+' '+a['source']): text=''
+            return {'id':i,'name':a['source'],'title':a['title'],'published_at':a['published_at'],'text':text[:12000],'status':r['status'],'method':r.get('method',''),'url':r.get('resolved_url') or a['url']}
+        for i in ids: rows.append(get(i))
+        if not any(r['status']=='article' for r in rows):
+            for i in extra[e['id']]:
+                r=get(i)
+                if r['status']=='article': rows.append(r); ids.append(i); break
+        return {**e,'source_ids':ids,'evidence':rows,'article_available':any(r['status']=='article' for r in rows),'image_found':image,'alternative_added':len(ids)-len(e['source_ids'])}
     with ThreadPoolExecutor(max_workers=4) as pool: enriched=list(pool.map(evidence,events))
+    print('Alternative sources added:',sum(e['alternative_added'] for e in enriched),flush=True)
+    print('Evidence gate:',dict(Counter(coverage(e) for e in enriched)),flush=True)
     print('Extraction diagnostics:',dict(Counter(r['status'] for e in enriched for r in e['evidence'])),flush=True)
     print('Extraction methods:',dict(Counter(r['method'] for e in enriched for r in e['evidence'] if r['status']=='article')),flush=True)
     print('Essential 10 article evidence:',sum(e['article_available'] for e in enriched[:10]),'/',len(enriched[:10]),flush=True)
@@ -247,21 +288,30 @@ def build():
     stories=[]
     for start in range(0,len(enriched),BATCH):
         batch=enriched[start:start+BATCH]
+        writable=[e for e in batch if coverage(e)=='article_text']
         result=ask_stories('''你是面向香港讀者的繁體中文新聞編輯。首頁是快速閱讀入口；詳細頁則服務願意深入理解事件的讀者。以原創文字整合提供的證據，不逐段翻譯、改寫或重製單一來源全文，不引用長段原文，不增加未有證據支持的事實。把來源中值得理解的重要事實、關鍵數字、日期、人物、事件經過、原因、各方有據可查的說法及必要背景保留下來；同一事實只寫一次。先確定各來源確實報導同一事件，若不相關，不可把它的內容併入故事。將事實、各方指控、未經證實消息及推論明確區分。忠實保留原文的消息歸因及確定程度；單一來源可報道其實際說法，不宣稱本站已獨立核實。標題或RSS簡介不足以支持額外細節，不自行補充。
 summary：80–150字左右，交代核心事實，避免吸引點擊的預告。
 full_story：完整的原創綜合解說，不是加長版摘要。資料充足時可寫約500–1200字或更長，這只是參考，不是最低或最高字數。不要為了精簡而刪除重要的有據細節，也不要為了字數加入空泛句子或重複內容。按事件需要自然分成數個段落，以兩個換行符分隔；較複雜事件可使用獨立小段介紹事件經過、原因、背景、數據、各方立場及已知與未知的部分。各來源說法不一時明確歸因。來源有限時提供實際可支持的內容，明確說明缺失，不假裝有全文。
 importance：明確標示編輯分析；可作合理條件式推論或標示補充背景，不得將無據事實寫入分析。解釋具體的影響機制、影響對象、短期和長遠意義，以及不確定性；只在有價值時延伸文化、商業或社會角度，勿重複摘要或泛泛而談。
-watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。''',batch,16000)
+watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。''',writable,16000) if writable else {'stories':[]}
         by_id={s['id']:s for s in result['stories'] if isinstance(s,dict) and isinstance(s.get('id'),str)}
         for e in batch:
-            s=by_id.get(e['id'],{})
-            if not all(isinstance(s.get(k),str) and s[k].strip() for k in ('title','summary','full_story','importance')): raise RuntimeError('Missing or incomplete story '+e['id'])
-            sources=[{'name':lookup[i]['source'],'url':lookup[i]['url'],'published_at':lookup[i]['published_at']} for i in e['source_ids']]
+            level=coverage(e)
+            s=by_id.get(e['id'],{}) if level=='article_text' else brief(e)
+            if level=='rss_summary':
+                # Extractive summary only: preserve actual supplied RSS wording, no invented analysis.
+                s['summary']='\n\n'.join(r['name']+'：'+r['text'] for r in e['evidence'] if r['text'].strip())
+            if level=='article_text' and not all(isinstance(s.get(k),str) and s[k].strip() for k in ('title','summary','full_story','importance')): raise RuntimeError('Missing or incomplete story '+e['id'])
+            sources=[{'name':r['name'],'url':r['url'],'published_at':r['published_at']} for r in e['evidence']]
             watch=s.get('watch',[])
-            stories.append({'id':e['id'],'category':e['tags'][0],'tags':e['tags'],'title':s['title'],'summary':s['summary'],'context':s['full_story'],'full_story':s['full_story'],'importance':s['importance'],'watch':[x for x in watch if isinstance(x,str)][:3] if isinstance(watch,list) else [],'sources':sources,'evidence_level':'article' if e['article_available'] else 'limited','image_url':None,'relevance_days':max(1,min(30,s.get('relevance_days',7))) if type(s.get('relevance_days')) is int else 7})
+            stories.append({'id':e['id'],'category':e['tags'][0],'tags':e['tags'],'title':s['title'],'summary':s['summary'],'context':s['full_story'],'full_story':s['full_story'],'importance':s['importance'],'watch':[x for x in watch if isinstance(x,str)][:3] if isinstance(watch,list) else [],'sources':sources,'evidence_level':'article' if e['article_available'] else 'limited','image_url':None,'source_coverage':level,'relevance_days':max(1,min(30,s.get('relevance_days',7))) if type(s.get('relevance_days')) is int else 7})
         print('Edited:',len(stories),'/',len(events),flush=True)
     date=datetime.fromisoformat(json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['collected_at']).astimezone(timezone(timedelta(hours=8))).date().isoformat()
-    stories=audit_stories(stories,enriched,date)
+    full=[s for s in stories if s['source_coverage']=='article_text']
+    audited={s['id']:s for s in audit_stories(full,enriched,date)}
+    stories=[audited.get(s['id'],s) for s in stories]
+    print('Evidence gate retained:',len(stories),'/',len(events),flush=True)
+    print('Headline-only full stories:',sum(bool(s['full_story']) for s in stories if s['source_coverage']=='headline_only'),flush=True)
     edition={'schema_version':2,'date':date,'essential_ids':[s['id'] for s in stories[:10]],'stories':stories}
     lengths=sorted(len(s['full_story']) for s in stories)
     print('Full story character count: min/median/max',lengths[0],(lengths[(len(lengths)-1)//2]+lengths[len(lengths)//2])/2,lengths[-1],flush=True)

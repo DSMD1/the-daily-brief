@@ -141,13 +141,52 @@ def parse_page(page,article,url):
     # Short visible news briefs can be useful, but do not inflate full article coverage.
     return '',image,'insufficient_visible_body',''
 
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.urls=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='link' and 'canonical' in (a.get('rel') or '').lower().split(): self.urls.append(a.get('href',''))
+        if tag=='meta' and (a.get('http-equiv') or '').lower()=='refresh':
+            m=re.search(r'url\s*=\s*(.+)',a.get('content',''),re.I)
+            if m: self.urls.append(m.group(1).strip(" \"'"))
+
+def google_url(url):
+    try:
+        p=urlsplit(url)
+        return p.scheme=='https' and p.hostname=='news.google.com' and not p.username and not p.password and p.port in (None,443) and bool(re.fullmatch(r'/(?:rss/)?(?:articles|read)/[A-Za-z0-9_-]+',p.path))
+    except ValueError: return False
+
+@lru_cache(maxsize=256)
+def resolve_google(url):
+    # Public redirects and explicit canonical/refresh only; no internal RPC or access bypass.
+    for _ in range(3):
+        if not google_url(url): return ''
+        if not robots('https://news.google.com').can_fetch(AGENT,url): return ''
+        try:
+            page,_=fetch_once(url,500000)
+        except HTTPError as e:
+            if e.code not in (301,302,303,307,308) or not e.headers.get('Location'): return ''
+            target=urljoin(url,e.headers['Location'])
+            if allowed(target): return target
+            url=target; continue
+        p=LinkParser(); p.feed(page)
+        targets=list(dict.fromkeys(urljoin(url,x) for x in p.urls if x and allowed(urljoin(url,x))))
+        return targets[0] if len(targets)==1 else ''
+    return ''
+
 def extract(article):
     fallback={'text':article.get('summary',''),'image_candidate':'','status':'rss_only','method':''}
     url=article.get('url','')
+    if google_url(url):
+        try: resolved=resolve_google(url)
+        except Exception: resolved=''
+        if not resolved: return {**fallback,'status':'google_news_unresolved'}
+        url=resolved
     if not allowed(url): return {**fallback,'status':'google_news_unresolved' if urlsplit(url).hostname=='news.google.com' else 'unsupported_publisher'}
     try:
         page,final=read_page(url); text,image,status,method=parse_page(page,article,final)
-        return {**fallback,'text':text or fallback['text'],'image_candidate':image,'status':status,'method':method}
+        return {**fallback,'text':text or fallback['text'],'image_candidate':image,'status':status,'method':method,'resolved_url':final if status=='article' else ''}
     except HTTPError as e: return {**fallback,'status':f'http_{e.code}'}
     except ValueError as e: return {**fallback,'status':str(e) if str(e) in ('redirect_outside_allowlist','robots_disallowed','nosnippet','redirect_limit','response_too_large') else 'parse_error'}
     except Exception as e: return {**fallback,'status':'unavailable_'+type(e).__name__}
