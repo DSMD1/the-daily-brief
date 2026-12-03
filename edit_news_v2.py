@@ -232,12 +232,15 @@ def build():
     def evidence(e):
         source_rows=[]; extracted=False; image=False
         for i in e['source_ids']:
-            a=lookup[i]; r={'status':'rss_only','text':a.get('summary',''),'image_candidate':''}
-            if 'news.google.com' not in a['url']:
-                r=extract(a); extracted=extracted or r['status']=='article'; image=image or bool(r['image_candidate'])
-            source_rows.append({'id':i,'name':a['source'],'title':a['title'],'published_at':a['published_at'],'text':r['text'][:12000],'status':r['status']})
+            a=lookup[i]; r=extract(a)
+            extracted=extracted or r['status']=='article'; image=image or bool(r['image_candidate'])
+            source_rows.append({'id':i,'name':a['source'],'title':a['title'],'published_at':a['published_at'],'text':r['text'][:12000],'status':r['status'],'method':r.get('method','')})
         return {**e,'evidence':source_rows,'article_available':extracted,'image_found':image}
     with ThreadPoolExecutor(max_workers=4) as pool: enriched=list(pool.map(evidence,events))
+    print('Extraction diagnostics:',dict(Counter(r['status'] for e in enriched for r in e['evidence'])),flush=True)
+    print('Extraction methods:',dict(Counter(r['method'] for e in enriched for r in e['evidence'] if r['status']=='article')),flush=True)
+    print('Essential 10 article evidence:',sum(e['article_available'] for e in enriched[:10]),'/',len(enriched[:10]),flush=True)
+    print('Headline-only events:',sum(not any(r['text'].strip() for r in e['evidence']) for e in enriched),'/',len(enriched),flush=True)
     print('Article evidence:',sum(e['article_available'] for e in enriched),'/',len(enriched),flush=True)
     print('Extracted source articles:',sum(r['status']=='article' for e in enriched for r in e['evidence']),flush=True)
     print('Image candidates (not published):',sum(e['image_found'] for e in enriched),'/',len(enriched),flush=True)

@@ -1,89 +1,160 @@
-"""Best-effort extraction for public publisher pages; never publish raw text."""
-import re
+"""Public publisher article extraction, with bounded requests and diagnostics."""
+import json, re, html
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urljoin
-from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+from urllib.request import Request, HTTPRedirectHandler, build_opener
+from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
 from functools import lru_cache
+from collections import Counter
 
-AGENT = 'DailyBriefReader/2.2'
-MAX_ARTICLE_CHARS = 12000
-# Only known direct publisher domains; Google News redirect links are not decoded.
-DOMAINS = ('bbc.co.uk','bbc.com','rthk.hk','theverge.com','techcrunch.com',
-           'channelnewsasia.com','thestar.com.my','inquirer.net','bangkokpost.com',
-           'vnexpress.net','thejakartapost.com')
+AGENT='DailyBriefReader/2.3'
+MAX_ARTICLE_CHARS=12000
+DOMAINS=('bbc.co.uk','bbc.com','rthk.hk','theverge.com','techcrunch.com','channelnewsasia.com','thestar.com.my','inquirer.net','bangkokpost.com','vnexpress.net','thejakartapost.com','espn.com','apnews.com','pbs.org','reuters.com','npr.org','theguardian.com','abc.net.au','straitstimes.com','rappler.com','cnbc.com','scmp.com','hk01.com','news.gov.hk','info.gov.hk')
+VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
+EXCLUDE=re.compile(r'(^|[\s_-])(nav|footer|aside|sidebar|related|recommendations?|comments?|advert(?:isement)?|newsletter|breadcrumb|social|share|paywall|subscription|cookie|caption|byline|promo)([\s_-]|$)',re.I)
+BODY=re.compile(r'article[-_ ]?(body|content|text)|story[-_ ]?(body|content|text)|news[-_ ]?(body|content|text)|itemprop:articlebody|\b(articlebody|storycontent|newscontent|itemFullText|article-content|article__body|entry-content|post-content|ckeditor)\b',re.I)
+NOISE=re.compile(r'^(read more|related (articles|stories)|sign up|subscribe|follow us|advertisement|copyright|all rights reserved|延伸閱讀|相關新聞|訂閱|廣告|更多新聞|返回頁首)(?:\b|[：: ])',re.I)
+
 def allowed(url):
-    p=urlsplit(url); host=p.hostname or ''
-    return p.scheme=='https' and not p.username and not p.password and p.port in (None,443) and any(host==d or host.endswith('.'+d) for d in DOMAINS)
+    try:
+        p=urlsplit(url); host=p.hostname or ''
+        return p.scheme=='https' and not p.username and not p.password and p.port in (None,443) and any(host==d or host.endswith('.'+d) for d in DOMAINS)
+    except ValueError: return False
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
-
 OPENER=build_opener(NoRedirect())
-def read(url, limit=2_000_000):
-    if not allowed(url): raise ValueError('unsupported publisher URL')
-    with OPENER.open(Request(url,headers={'User-Agent':AGENT}),timeout=8) as response:
-        return response.read(limit).decode(response.headers.get_content_charset() or 'utf-8',errors='replace')
 
-@lru_cache(maxsize=40)
+def fetch_once(url,limit):
+    with OPENER.open(Request(url,headers={'User-Agent':AGENT,'Accept':'text/html,text/plain,application/xhtml+xml'}),timeout=8) as response:
+        data=response.read(limit+1)
+        if len(data)>limit: raise ValueError('response_too_large')
+        return data.decode(response.headers.get_content_charset() or 'utf-8',errors='replace'),dict(response.headers.items())
+
+@lru_cache(maxsize=64)
 def robots(origin):
-    rp=RobotFileParser(); rp.parse(read(origin+'/robots.txt',200_000).splitlines()); return rp
+    rp=RobotFileParser(); rp.set_url(origin+'/robots.txt')
+    try:
+        text,_=fetch_once(origin+'/robots.txt',200000); rp.parse(text.splitlines())
+    except HTTPError as e:
+        if e.code in (404,410): rp.parse([])
+        else: raise
+    return rp
+
+def read_page(url):
+    for _ in range(4):
+        if not allowed(url): raise ValueError('redirect_outside_allowlist')
+        p=urlsplit(url); origin=f'{p.scheme}://{p.netloc}'
+        if not robots(origin).can_fetch(AGENT,url): raise ValueError('robots_disallowed')
+        try:
+            text,headers=fetch_once(url,2_000_000)
+            if 'nosnippet' in next((v for k,v in headers.items() if k.lower()=='x-robots-tag'),'').lower(): raise ValueError('nosnippet')
+            return text,url
+        except HTTPError as e:
+            if e.code not in (301,302,303,307,308) or not e.headers.get('Location'): raise
+            url=urljoin(url,e.headers['Location'])
+    raise ValueError('redirect_limit')
+
+def clean(s): return ' '.join(html.unescape(str(s or '')).split())
+def usable(s): return len(s)>=18 and not NOISE.search(s)
+def size(rows): return sum(len(x) for x in rows)
 
 class ArticleParser(HTMLParser):
     def __init__(self):
-        super().__init__(); self.stack=[]; self.paragraphs=[]; self.current=None; self.image=''; self.blocked=False
+        super().__init__(convert_charrefs=True); self.stack=[]; self.rows=[]; self.current=None; self.image=''; self.title=''; self.headline=''; self.capture=None; self.jsonld=[]; self.script=None; self.blocked=False; self.body_parts=[]
     def handle_starttag(self,tag,attrs):
-        a=dict(attrs)
+        a=dict(attrs); marker=' '.join([a.get('class','') or '',a.get('id','') or '', 'itemprop:'+str(a.get('itemprop','')),str(a.get('data-component','')),str(a.get('data-testid',''))])
         if tag=='meta':
-            if a.get('property')=='og:image': self.image=a.get('content','')
-            if a.get('name')=='robots' and 'nosnippet' in a.get('content','').lower(): self.blocked=True
-        if tag not in ('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'):
-            self.stack.append(tag)
-        if tag=='p' and any(x in self.stack for x in ('article','main')) and not any(x in self.stack for x in ('nav','aside','footer','script','style','header')):
-            self.current=[]
+            key=(a.get('property') or a.get('name') or '').lower(); val=a.get('content','') or ''
+            if key=='og:image': self.image=val
+            if key=='og:title': self.title=val
+            if key in ('robots','googlebot') and 'nosnippet' in val.lower(): self.blocked=True
+        if tag=='script' and a.get('type')=='application/ld+json': self.script=[]
+        if tag not in VOID:
+            self.stack.append((tag,tag in ('nav','aside','footer','header','script','style','noscript','form','figure') or bool(EXCLUDE.search(marker)) or 'hidden' in a or a.get('aria-hidden')=='true',bool(BODY.search(marker))))
+        if tag in ('h1','title') and self.capture is None: self.capture=(tag,[])
+        if tag=='p' and not any(x[1] for x in self.stack):
+            tier=3 if any(x[2] for x in self.stack) else 2 if any(x[0]=='article' for x in self.stack) else 1 if any(x[0]=='main' for x in self.stack) else 0
+            self.current=(tier,[])
+        if tag=='br' and self.current: self.current[1].append(' ')
+        if tag in ('br','div','p') and any(x[2] for x in self.stack) and not any(x[1] for x in self.stack): self.body_parts.append('\n')
+    def handle_startendtag(self,tag,attrs):
+        self.handle_starttag(tag,attrs)
+        if tag not in VOID: self.handle_endtag(tag)
     def handle_data(self,data):
-        if self.current is not None and not any(x in self.stack for x in ('script','style')): self.current.append(data)
+        if self.script is not None: self.script.append(data)
+        if self.capture: self.capture[1].append(data)
+        if self.current and not any(x[1] for x in self.stack): self.current[1].append(data)
+        if any(x[2] for x in self.stack) and not any(x[1] for x in self.stack): self.body_parts.append(data)
     def handle_endtag(self,tag):
-        if tag=='p' and self.current is not None:
-            text=' '.join(''.join(self.current).split()); self.current=None
-            if len(text)>=20: self.paragraphs.append(text)
-        if tag in self.stack:
-            i=len(self.stack)-1-self.stack[::-1].index(tag); del self.stack[i:]
+        if tag=='script' and self.script is not None:
+            try: self.jsonld.append(json.loads(''.join(self.script)))
+            except (ValueError,RecursionError): pass
+            self.script=None
+        if self.capture and tag==self.capture[0]:
+            value=clean(''.join(self.capture[1])); self.capture=None
+            if tag=='h1' and not self.headline: self.headline=value
+            elif tag=='title' and not self.title: self.title=value
+        if tag=='p' and self.current:
+            tier,parts=self.current; self.current=None; text=clean(''.join(parts))
+            if usable(text): self.rows.append((tier,text))
+        if tag in ('div','p') and any(x[2] for x in self.stack) and not any(x[1] for x in self.stack): self.body_parts.append('\n')
+        for i in range(len(self.stack)-1,-1,-1):
+            if self.stack[i][0]==tag: del self.stack[i:]; break
+
+def article_nodes(obj):
+    if isinstance(obj,list):
+        for x in obj: yield from article_nodes(x)
+    elif isinstance(obj,dict):
+        types=obj.get('@type',[]); types=[types] if isinstance(types,str) else types
+        if isinstance(types,list) and any(str(t).split('/')[-1] in ('NewsArticle','Article','ReportageNewsArticle','BlogPosting','AnalysisNewsArticle') for t in types): yield obj
+        if '@graph' in obj: yield from article_nodes(obj['@graph'])
+
+def tokens(s):
+    s=clean(s).casefold(); words=set(re.findall(r'[a-z0-9]{2,}',s)); han=re.findall(r'[\u3400-\u9fff]+',s)
+    words.update(w[i:i+2] for w in han for i in range(len(w)-1)); return words
+
+def matches(expected,actual):
+    a,b=tokens(expected),tokens(actual)
+    return bool(a and b and len(a&b)>=min(3,len(a)) and len(a&b)/len(a)>=.45)
+
+def parse_page(page,article,url):
+    p=ArticleParser(); p.feed(page); p.close()
+    if p.blocked: return '', '', 'nosnippet', ''
+    nodes=list(article_nodes(p.jsonld)); expected=article.get('title','')
+    titles=[p.title,p.headline]+[str(n.get('headline','')) for n in nodes]
+    if not any(matches(expected,t) for t in titles if t): return '', '', 'headline_mismatch', ''
+    if any(str(n.get('isAccessibleForFree','')).lower()=='false' for n in nodes): return '', '', 'paywall_declared', ''
+    image=urljoin(url,p.image) if p.image else ''
+    if urlsplit(image).scheme!='https': image=''
+    # Prefer visible, explicitly marked article content; never recover hidden/paywalled body from JSON-LD.
+    # Main-only pages need a matching structured article node to avoid listing pages.
+    body_rows=list(dict.fromkeys(t for x in ''.join(p.body_parts).splitlines() if usable(t:=clean(x))))
+    if len(body_rows)>=2 and size(body_rows)>=180:
+        return '\n'.join(body_rows)[:MAX_ARTICLE_CHARS],image,'article','body_marker'
+    for threshold,method in [(3,'body_marker'),(2,'article_tag'),(1,'main_tag')]:
+        if threshold==1 and not nodes: continue
+        rows=list(dict.fromkeys(t for tier,t in p.rows if tier>=threshold))
+        if len(rows)>=2 and size(rows)>=180:
+            return '\n'.join(rows)[:MAX_ARTICLE_CHARS],image,'article',method
+    # Short visible news briefs can be useful, but do not inflate full article coverage.
+    return '',image,'insufficient_visible_body',''
 
 def extract(article):
-    """Return evidence and image candidate for internal processing only."""
-    fallback={'text':article.get('summary',''),'image_candidate':'','status':'rss_only'}
+    fallback={'text':article.get('summary',''),'image_candidate':'','status':'rss_only','method':''}
     url=article.get('url','')
+    if not allowed(url): return {**fallback,'status':'google_news_unresolved' if urlsplit(url).hostname=='news.google.com' else 'unsupported_publisher'}
     try:
-        if not allowed(url): return {**fallback,'status':'unsupported_or_redirect_link'}
-        p=urlsplit(url); origin=f'{p.scheme}://{p.netloc}'
-        if not robots(origin).can_fetch(AGENT,url): return {**fallback,'status':'robots_disallowed'}
-        parser=ArticleParser(); parser.feed(read(url))
-        if parser.blocked: return {**fallback,'status':'nosnippet'}
-        text='\n'.join(dict.fromkeys(parser.paragraphs))
-        if len(text)>MAX_ARTICLE_CHARS:
-            boundary=text.rfind('\n', 0, MAX_ARTICLE_CHARS)
-            text=text[:boundary if boundary>MAX_ARTICLE_CHARS//2 else MAX_ARTICLE_CHARS]
-        image=urljoin(url,parser.image) if parser.image else ''
-        if urlsplit(image).scheme!='https': image=''
-        return {'text':text or fallback['text'],'image_candidate':image,'status':'article' if text else 'rss_only'}
-    except Exception as exc:
-        return {**fallback,'status':'unavailable_'+type(exc).__name__}
+        page,final=read_page(url); text,image,status,method=parse_page(page,article,final)
+        return {**fallback,'text':text or fallback['text'],'image_candidate':image,'status':status,'method':method}
+    except HTTPError as e: return {**fallback,'status':f'http_{e.code}'}
+    except ValueError as e: return {**fallback,'status':str(e) if str(e) in ('redirect_outside_allowlist','robots_disallowed','nosnippet','redirect_limit','response_too_large') else 'parse_error'}
+    except Exception as e: return {**fallback,'status':'unavailable_'+type(e).__name__}
 
 if __name__=='__main__':
-    import json
     from pathlib import Path
-    from collections import Counter
-    articles=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['articles']
-    sample=[]; domains=Counter()
-    for a in articles:
-        host=urlsplit(a['url']).hostname
-        if allowed(a['url']) and domains[host]<2:
-            sample.append(a); domains[host]+=1
-        if len(sample)>=10: break
-    results=[]
-    for a in sample:
-        r=extract(a); results.append(r)
-        print(f"{a['source']}: {r['status']}; text_chars={len(r['text'])}; image_candidate={bool(r['image_candidate'])}")
-    print('Extraction test:',dict(Counter(r['status'] for r in results)))
-    print('Image candidates:',sum(bool(r['image_candidate']) for r in results),'/',len(results))
+    articles=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['articles']; counts=Counter()
+    for a in articles[:10]:
+        r=extract(a); counts[r['status']]+=1; print(a['source'],r['status'],len(r['text']),r['method'])
+    print('Extraction test:',dict(counts))
