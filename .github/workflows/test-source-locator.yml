@@ -1,0 +1,41 @@
+name: Test Direct Publisher Locator (V56.2.1)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'V56.2 Test Event Source Discovery run ID (blank = latest artifact)'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  locator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python test_source_locator.py --self-test
+      - name: Download V56.2 discovery report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          target="$REQUESTED"
+          if [ -z "$target" ]; then
+            target=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=source-discovery-test -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty')
+          fi
+          [[ "$target" =~ ^[0-9]+$ ]] || { echo 'No available discovery artifact'; exit 1; }
+          gh run download "$target" --name source-discovery-test --dir .locator-input
+          test -s .locator-input/source-discovery-report.json
+      - run: python test_source_locator.py --report .locator-input/source-discovery-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-locator-test
+          path: source-locator-report.json
+          retention-days: 7
+          if-no-files-found: error
