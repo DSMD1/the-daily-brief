@@ -1,0 +1,22 @@
+name: Test Website Integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Simulate recovery and render standalone previews
+        run: python test_website_integration.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-integration-test
+          path: website_demo/
+          if-no-files-found: error
+          retention-days: 7

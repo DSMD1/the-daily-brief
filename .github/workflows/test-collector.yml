@@ -2,6 +2,13 @@ name: Test News Collector
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Normal test or one additional recovery cycle"
+        type: choice
+        options:
+          - test_or_resume
+          - manual_recovery
+        default: test_or_resume
       resume_run_id:
         description: 'Optional: previous checkpoint run ID (starts a new test cycle series)'
         required: false
@@ -29,25 +36,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           RESUME_ID: ${{ inputs.resume_run_id }}
+          MODE: ${{ inputs.mode }}
         run: |
           set -eu
           target="$RESUME_ID"
           cycle=1
-          if [ "$EVENT" = schedule ]; then
-            # Only the latest V55 state controls recovery; idle schedules make no AI calls.
-            target=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=v55-recovery-state -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty')
-            if [ -z "$target" ]; then echo 'No recovery state'; exit 0; fi
+          mode=test_or_resume
+          if [ "$EVENT" = schedule ] || [ "$MODE" = manual_recovery ]; then
+            latest=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=v55-recovery-state -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty')
+            if [ -z "$latest" ]; then
+              if [ "$EVENT" = schedule ]; then echo 'No recovery state'; exit 0; fi
+              echo 'No recovery state for manual recovery'; exit 1
+            fi
+            if [ "$EVENT" = schedule ]; then mode=automatic; else
+              mode=manual_recovery
+              if [ "$target" != "$latest" ]; then echo 'Manual recovery requires the latest recovery Run ID'; exit 1; fi
+            fi
+            target="$latest"
             gh run download "$target" --name v55-recovery-state --dir .recovery
-            cycle=$(python - <<'PY'
-          import json,time
-          from pathlib import Path
-          s=json.loads(Path('.recovery/recovery.json').read_text())
-          if s['status']=='recovering' and s['cycle']<4 and time.time()>=s['next_at'] and time.time()-s['started_at']<86400:
-              print(s['cycle']+1)
-          PY
-            )
+            cycle=$(python recovery_control.py "$mode" .recovery/recovery.json)
             if [ -z "$cycle" ]; then echo 'No recovery due'; exit 0; fi
           fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "cycle=$cycle" >> "$GITHUB_OUTPUT"
           echo "started_at=$(date +%s)" >> "$GITHUB_OUTPUT"
           echo 'run=true' >> "$GITHUB_OUTPUT"
@@ -138,6 +148,7 @@ jobs:
         if: ${{ always() && !cancelled() && steps.plan.outputs.run == 'true' }}
         env:
           CYCLE: ${{ steps.plan.outputs.cycle }}
+          MODE: ${{ steps.plan.outputs.mode }}
           STARTED: ${{ steps.plan.outputs.started_at }}
           RC: ${{ steps.editor.outputs.rc }}
           SAVED: ${{ steps.saved.outcome }}
@@ -146,13 +157,11 @@ jobs:
           python - <<'PY'
           import json,os,time
           from pathlib import Path
+          from recovery_control import finish
           cycle=int(os.environ['CYCLE']); rc=os.environ['RC']; now=time.time()
           previous=Path('.recovery/recovery.json')
           old=json.loads(previous.read_text()) if previous.exists() else {}
-          status='complete' if rc=='0' and os.environ['PREVIEW']=='success' else ('recovering' if rc in ('75','76') and cycle<4 and os.environ['SAVED']=='success' else ('exhausted' if rc in ('75','76') and cycle==4 and os.environ['SAVED']=='success' else 'blocked'))
-          reason={'75':'Gemini capacity unavailable','76':'Cycle execution time limit','0':'Preview generated' if status=='complete' else 'Preview upload failed'}.get(rc,'Non-recoverable error or checkpoint restore failed')
-          s={'cycle':cycle,'status':status,'reason':reason,'started_at':old.get('started_at',float(os.environ['STARTED'])),'cycle_started_at':float(os.environ['STARTED']),'finished_at':now,'next_at':now+[1800,3600,7200][cycle-1] if status=='recovering' else None,'run_id':os.environ['GITHUB_RUN_ID'],'exit_code':rc}
-          s['history']=old.get('history',[])+[{k:s[k] for k in ('cycle','status','reason','cycle_started_at','finished_at','run_id','exit_code')}]
+          s=finish(old,cycle,os.environ['MODE'],float(os.environ['STARTED']),now,os.environ['GITHUB_RUN_ID'],rc,os.environ['SAVED']=='success',os.environ['PREVIEW']=='success')
           Path('recovery.json').write_text(json.dumps(s,indent=2))
           print(json.dumps(s,indent=2))
           PY
@@ -165,7 +174,7 @@ jobs:
           retention-days: 7
           overwrite: true
       - name: Prepare partial preview (never publish live)
-        if: ${{ always() && !cancelled() && hashFiles('recovery.json') != '' && hashFiles('v2_partial_snapshot.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('recovery.json') != '' }}
         run: python partial_publish.py v2_partial_snapshot.json recovery.json v2_partial_preview.json
       - name: Export partial preview
         if: ${{ always() && !cancelled() && hashFiles('v2_partial_preview.json') != '' }}
@@ -175,3 +184,31 @@ jobs:
           path: v2_partial_preview.json
           retention-days: 7
           if-no-files-found: error
+      - name: Build standalone V2 website preview
+        id: website
+        if: ${{ always() && !cancelled() && steps.plan.outputs.run == 'true' && (hashFiles('v2_preview.json') != '' || hashFiles('v2_partial_preview.json') != '') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ -f v2_preview.json ] && [ "$(python -c 'import json; print(json.load(open("recovery.json"))["status"])')" = complete ]; then
+            python build_website_preview.py v2_preview.json website_preview/index.html
+          elif [ -f v2_partial_preview.json ]; then
+            # A missing/expired previous preview must not prevent partial output.
+            previous=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=v2-news-preview -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty' || true)
+            if [ -n "$previous" ] && [ "$previous" != "$GITHUB_RUN_ID" ] && gh run download "$previous" --name v2-news-preview --dir .previous-complete && python build_website_preview.py v2_partial_preview.json website_preview/index.html --previous .previous-complete/v2_preview.json; then
+              echo 'Previous complete edition included'
+            else
+              echo 'Previous complete edition not available; building current edition only'
+              python build_website_preview.py v2_partial_preview.json website_preview/index.html
+            fi
+          fi
+      - name: Export standalone website preview
+        if: ${{ always() && !cancelled() && steps.website.outcome == 'success' && hashFiles('website_preview/index.html') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-website-preview
+          path: website_preview/index.html
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
