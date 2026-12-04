@@ -1,0 +1,26 @@
+name: Test Source Enrichment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline candidate matching tests
+        run: python test_source_enrichment.py --self-test
+      - name: Collect fresh RSS pool
+        run: python collect_news_v2.py
+      - name: Probe source candidates
+        run: python test_source_enrichment.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-enrichment-test
+          path: source-enrichment-report.json
+          if-no-files-found: error
+          retention-days: 7
