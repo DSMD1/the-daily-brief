@@ -1,0 +1,47 @@
+name: Test Source Discovery
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Successful Test Collector run ID (blank uses latest available preview)'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python test_source_discovery.py --self-test
+      - name: Download same-run original pool and selected stories
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          target="$REQUESTED"
+          if [ -z "$target" ]; then
+            target=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=v2-news-preview -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty')
+          fi
+          [[ "$target" =~ ^[0-9]+$ ]] || { echo 'No available preview run; specify a valid run ID'; exit 1; }
+          gh run download "$target" --name v2-news-preview --dir .discovery-preview
+          gh run download "$target" --name v2-checkpoint --dir .discovery-raw
+          test -s .discovery-raw/raw_news.json
+          echo "run_id=$target" >> "$GITHUB_OUTPUT"
+      - name: Discover candidate sources (no Gemini)
+        env:
+          SOURCE_RUN: ${{ steps.source.outputs.run_id }}
+        run: python test_source_discovery.py --raw .discovery-raw/raw_news.json --preview .discovery-preview/v2_preview.json --run-id "$SOURCE_RUN"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-discovery-test
+          path: source-discovery-report.json
+          if-no-files-found: error
+          retention-days: 7
