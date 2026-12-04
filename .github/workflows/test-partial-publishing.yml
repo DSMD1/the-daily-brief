@@ -1,0 +1,25 @@
+name: Test Partial Publishing
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
+      - name: Run offline recovery and publishing tests
+        run: python test_recovery_engine.py
+      - name: Generate synthetic partial previews
+        run: python partial_publish.py --demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: partial-publishing-test
+          path: partial_demo/
+          if-no-files-found: error
+          retention-days: 7

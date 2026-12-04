@@ -49,6 +49,7 @@ jobs:
             if [ -z "$cycle" ]; then echo 'No recovery due'; exit 0; fi
           fi
           echo "cycle=$cycle" >> "$GITHUB_OUTPUT"
+          echo "started_at=$(date +%s)" >> "$GITHUB_OUTPUT"
           echo 'run=true' >> "$GITHUB_OUTPUT"
           if [ -n "$target" ]; then
             [[ "$target" =~ ^[0-9]+$ ]]
@@ -137,6 +138,7 @@ jobs:
         if: ${{ always() && !cancelled() && steps.plan.outputs.run == 'true' }}
         env:
           CYCLE: ${{ steps.plan.outputs.cycle }}
+          STARTED: ${{ steps.plan.outputs.started_at }}
           RC: ${{ steps.editor.outputs.rc }}
           SAVED: ${{ steps.saved.outcome }}
           PREVIEW: ${{ steps.preview.outcome }}
@@ -149,8 +151,8 @@ jobs:
           old=json.loads(previous.read_text()) if previous.exists() else {}
           status='complete' if rc=='0' and os.environ['PREVIEW']=='success' else ('recovering' if rc in ('75','76') and cycle<4 and os.environ['SAVED']=='success' else ('exhausted' if rc in ('75','76') and cycle==4 and os.environ['SAVED']=='success' else 'blocked'))
           reason={'75':'Gemini capacity unavailable','76':'Cycle execution time limit','0':'Preview generated' if status=='complete' else 'Preview upload failed'}.get(rc,'Non-recoverable error or checkpoint restore failed')
-          s={'cycle':cycle,'status':status,'reason':reason,'started_at':old.get('started_at',now),'finished_at':now,'next_at':now+[1800,3600,7200][cycle-1] if status=='recovering' else None,'run_id':os.environ['GITHUB_RUN_ID'],'exit_code':rc}
-          s['history']=old.get('history',[])+[{k:s[k] for k in ('cycle','status','finished_at','run_id','exit_code')}]
+          s={'cycle':cycle,'status':status,'reason':reason,'started_at':old.get('started_at',float(os.environ['STARTED'])),'cycle_started_at':float(os.environ['STARTED']),'finished_at':now,'next_at':now+[1800,3600,7200][cycle-1] if status=='recovering' else None,'run_id':os.environ['GITHUB_RUN_ID'],'exit_code':rc}
+          s['history']=old.get('history',[])+[{k:s[k] for k in ('cycle','status','reason','cycle_started_at','finished_at','run_id','exit_code')}]
           Path('recovery.json').write_text(json.dumps(s,indent=2))
           print(json.dumps(s,indent=2))
           PY
@@ -162,3 +164,14 @@ jobs:
           path: recovery.json
           retention-days: 7
           overwrite: true
+      - name: Prepare partial preview (never publish live)
+        if: ${{ always() && !cancelled() && hashFiles('recovery.json') != '' && hashFiles('v2_partial_snapshot.json') != '' }}
+        run: python partial_publish.py v2_partial_snapshot.json recovery.json v2_partial_preview.json
+      - name: Export partial preview
+        if: ${{ always() && !cancelled() && hashFiles('v2_partial_preview.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-partial-preview
+          path: v2_partial_preview.json
+          retention-days: 7
+          if-no-files-found: error
