@@ -88,6 +88,10 @@ class RecoveryTests(unittest.TestCase):
                 with self.assertRaises(e.ModelsUnavailable): e.build()
                 self.assertEqual(extract_mock.call_count,10)
                 self.assertFalse(Path('v2_preview.json').exists())
+                partial=json.loads(Path('v2_partial_snapshot.json').read_text())
+                self.assertEqual(partial['publication']['full_available'],2)
+                self.assertEqual(len(partial['stories']),10)
+                self.assertTrue(all(not s['full_story'] and not s['importance'] for s in partial['stories'][2:]))
             interruption=False; calls.clear()
             e.STRIKES={m:0 for m in e.MODELS}; e.BLOCKED=set(); e.HARD_BLOCKED=set(); e.ACTIVE=1; e.LAST_FAILURE={m:0 for m in e.MODELS}; e.FAILURE_SEQUENCE=0
             with patch.object(e,'extract',side_effect=AssertionError('Extraction must not run twice')):
@@ -96,5 +100,32 @@ class RecoveryTests(unittest.TestCase):
             output=json.loads(Path('v2_preview.json').read_text())
             self.assertEqual(len(output['stories']),10)
             self.assertTrue(all(s['review_status']=='source_aligned' for s in output['stories']))
+
+    def test_partial_stages_and_finalize(self):
+        from contextlib import chdir
+        from partial_publish import PartialEdition, finalize
+        raw={'collected_at':'2026-12-04T01:00:00+00:00','articles':[{'title':'Publisher headline','source':'Test','category':e.TAGS[0],'published_at':'2026-12-04T00:00:00+00:00','url':'https://example.com/news'}]}
+        with chdir(self.temp.name):
+            p=PartialEdition(raw)
+            def snapshot(): return json.loads(Path('v2_partial_snapshot.json').read_text())
+            self.assertEqual(snapshot()['essential_ids'],[])
+            self.assertEqual(len(snapshot()['raw_feed']),1)
+            p.stage='chief'; p.save(); self.assertEqual(snapshot()['publication']['stage'],'chief')
+            p.select([{'id':'1','source_ids':[1],'title':'Unverified AI title','tags':[e.TAGS[0]]}])
+            self.assertEqual(snapshot()['stories'][0]['title'],'Publisher headline')
+            for stage in ('extraction','writer','review'):
+                p.stage=stage; p.save(); self.assertFalse(snapshot()['stories'][0]['full_story'])
+            p.reviewed['1']={**snapshot()['stories'][0],'full_story':'Unresolved draft','review_status':'review_notes'}; p.save()
+            self.assertFalse(snapshot()['stories'][0]['full_story'])
+            state={'cycle':1,'status':'recovering','reason':'503','next_at':100,'history':[]}
+            Path('recovery.json').write_text(json.dumps(state))
+            self.assertTrue(finalize('v2_partial_snapshot.json','recovery.json','out.json'))
+            self.assertEqual(json.loads(Path('out.json').read_text())['publication']['status'],'recovering')
+            state.update(cycle=4,status='exhausted',next_at=None); Path('recovery.json').write_text(json.dumps(state))
+            finalize('v2_partial_snapshot.json','recovery.json','out.json')
+            self.assertEqual(json.loads(Path('out.json').read_text())['publication']['status'],'partial')
+            state['status']='complete'; Path('recovery.json').write_text(json.dumps(state))
+            self.assertFalse(finalize('v2_partial_snapshot.json','recovery.json','complete.json'))
+            self.assertFalse(Path('complete.json').exists())
 
 if __name__=='__main__': unittest.main()

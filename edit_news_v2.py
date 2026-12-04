@@ -7,6 +7,7 @@ from urllib.error import HTTPError, URLError
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from extract_article import extract, allowed, tokens, clean
+from partial_publish import PartialEdition
 
 MODEL='gemini-3.1-flash-lite'
 TAGS=['熱門趨勢','商業經濟','科技 AI','國際','香港','美國','中國','東南亞']
@@ -287,7 +288,7 @@ def apply_review(s,e,r):
     updated['source_coverage']='article_text' if any(x.get('status')=='article' for x in e['evidence']) else ('rss_summary' if any(str(x.get('text','')).strip() for x in e['evidence']) else 'headline_only')
     return updated
 
-def fidelity_batch(batch):
+def fidelity_batch(batch, on_review=None):
     marker=split_marker(FIDELITY_PROMPT,batch,8000)
     try:
         if marker.exists(): raise ResponseFormatError('Previously split batch')
@@ -295,20 +296,27 @@ def fidelity_batch(batch):
         rows=result['reviews']
         if sorted(str(r.get('id')) for r in rows if isinstance(r,dict))!=sorted(e['id'] for e in batch) or len(rows)!=len(batch): raise ResponseFormatError('Invalid review IDs')
         if not all(isinstance(r,dict) and isinstance(r.get('edits'),list) and isinstance(r.get('notes'),list) for r in rows): raise ResponseFormatError('Invalid review fields')
+        if on_review:
+            for row in rows: on_review(row)
         return rows
     except ResponseFormatError:
         if len(batch)==1: raise
         atomic_json(marker,{'split':True})
         mid=len(batch)//2
-        return fidelity_batch(batch[:mid])+fidelity_batch(batch[mid:])
+        return fidelity_batch(batch[:mid],on_review)+fidelity_batch(batch[mid:],on_review)
 
-def audit_stories(stories,enriched,date):
+def audit_stories(stories,enriched,date,partial=None):
     by_id={e['id']:e for e in enriched}; output=[]
     for start in range(0,len(stories),2):
         original=stories[start:start+2]
         batch=[{'id':s['id'],'edition_date':date,'draft':{k:s[k] for k in FIELDS},'evidence':by_id[s['id']]['evidence'],'article_available':by_id[s['id']]['article_available']} for s in original]
-        reviews={str(r['id']):r for r in fidelity_batch(batch)}
-        for s in original: output.append(apply_review(s,by_id[s['id']],reviews[s['id']]))
+        originals={s['id']:s for s in original}
+        def record(r):
+            sid=str(r['id']); updated=apply_review(originals[sid],by_id[sid],r)
+            output.append(updated)
+            if partial:
+                partial.reviewed[sid]=updated; partial.save()
+        fidelity_batch(batch,record)
         print('Source fidelity progress:',len(output),'/',len(stories),flush=True)
     print('Source fidelity review:',dict(Counter(s['review_status'] for s in output)),flush=True)
     print('Local corrections:',sum(len(s['source_review']['changes']) for s in output),flush=True)
@@ -346,7 +354,9 @@ def brief(e):
     return {'id':e['id'],'title':title,'summary':f'{name} 報道：{title}。目前僅取得標題，請參閱原始來源。','full_story':'','importance':'','watch':[],'relevance_days':7}
 
 def build():
-    articles=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['articles']
+    raw=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))
+    partial=PartialEdition(raw)
+    articles=raw['articles']
     lookup={i+1:a for i,a in enumerate(articles)}
     candidates=[{'id':i,'tags':a.get('candidate_tags',[a['category']]),'title':a['title'],'source':a['source'],'date':a['published_at'],'summary':a.get('summary','')[:240]} for i,a in lookup.items()]
     proposals=[]
@@ -373,7 +383,9 @@ def build():
             if not ids or not isinstance(e.get('title'),str) or not e['title'].strip(): continue
             proposals.append({'id':len(proposals)+1,'section':tag,'title':e['title'],'reason':str(e.get('reason',''))[:300],'source_ids':ids})
             count+=1
+        partial.sections+=1; partial.save()
         print('Section editor:',tag,count,'proposals from',len(group),'candidates',flush=True)
+    partial.stage='chief'; partial.save()
     selected_ids={i for e in proposals for i in e['source_ids']}
     prompt=f"""你是總編輯。整合各專題推薦，跨語言合併同一事件，保留具獨立閱讀價值的文化、娛樂、體育及區域新聞，不要只留下政治經濟頭條。首頁前10件按每日catch-up價值排序，兼顧重要性、話題性及多元性；其餘按閱讀價值排序。沒有分類固定配額。全站安全上限{MAX_EVENTS}件，不必硬湊。只使用候選中的實際來源ID，每事件1至3個，不能重複使用來源ID。標籤可多個，只可用{TAGS}。依來源實際報道保留消息歸因及確定程度，不因來源數不足或敏感性自動排除。不要將推論當事實。JSON格式 {{"events":[{{"source_ids":[1,2],"tags":["國際"],"title":"繁體中文標題"}}]}}。"""
     result=ask(prompt,{'proposals':proposals,'sources':[c for c in candidates if c['id'] in selected_ids]},16000)
@@ -385,6 +397,7 @@ def build():
         used.update(ids); events.append({'id':str(len(events)+1),'title':e['title'],'tags':tags,'source_ids':ids})
         if len(events)>=MAX_EVENTS: break
     if len(events)<10: raise RuntimeError('Fewer than 10 valid events; no edition published')
+    partial.select(events)
     print('Selected events:',len(events),flush=True)
     print('Total specialist proposals:',len(proposals),flush=True)
     # Preserve original selection and assign each extra source to at most one event.
@@ -425,6 +438,7 @@ def build():
     print('Article evidence:',sum(e['article_available'] for e in enriched),'/',len(enriched),flush=True)
     print('Extracted source articles:',sum(r['status']=='article' for e in enriched for r in e['evidence']),flush=True)
     print('Image candidates (not published):',sum(e['image_found'] for e in enriched),'/',len(enriched),flush=True)
+    partial.stage='writer'; partial.expected_reviews=sum(coverage(e)=='article_text' for e in enriched); partial.save()
     stories=[]
     for start in range(0,len(enriched),BATCH):
         batch=enriched[start:start+BATCH]
@@ -445,10 +459,12 @@ watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1�
             sources=[{'name':r['name'],'url':r['url'],'published_at':r['published_at']} for r in e['evidence']]
             watch=s.get('watch',[])
             stories.append({'id':e['id'],'category':e['tags'][0],'tags':e['tags'],'title':s['title'],'summary':s['summary'],'context':s['full_story'],'full_story':s['full_story'],'importance':s['importance'],'watch':[x for x in watch if isinstance(x,str)][:3] if isinstance(watch,list) else [],'sources':sources,'evidence_level':'article' if e['article_available'] else 'limited','image_url':None,'source_coverage':level,'relevance_days':max(1,min(30,s.get('relevance_days',7))) if type(s.get('relevance_days')) is int else 7})
+        partial.written=len(stories); partial.save()
         print('Edited:',len(stories),'/',len(events),flush=True)
     date=datetime.fromisoformat(json.loads(Path('raw_news.json').read_text(encoding='utf-8'))['collected_at']).astimezone(timezone(timedelta(hours=8))).date().isoformat()
     full=[s for s in stories if s['source_coverage']=='article_text']
-    audited={s['id']:s for s in audit_stories(full,enriched,date)}
+    partial.stage='review'; partial.save()
+    audited={s['id']:s for s in audit_stories(full,enriched,date,partial)}
     stories=[audited.get(s['id'],s) for s in stories]
     print('Evidence gate retained:',len(stories),'/',len(events),flush=True)
     print('Headline-only full stories:',sum(bool(s['full_story']) for s in stories if s['source_coverage']=='headline_only'),flush=True)
