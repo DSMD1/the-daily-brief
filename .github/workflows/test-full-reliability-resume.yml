@@ -1,0 +1,58 @@
+name: Test Full Reliability - Cycle 2
+on:
+  workflow_run:
+    workflows: ['Test Full Reliability - Cycle 1']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resume:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install checkpoint encryption dependency
+        run: python -m pip install 'cryptography==46.0.4'
+      - name: Restore only the triggering run's synthetic checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -eu
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$SOURCE_RUN" --name v554-synthetic-cycle1 --dir reliability-cycle1
+          test -f reliability-cycle1/recovery.json
+          test -d reliability-cycle1/.v2_checkpoint
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r=json.loads(Path('reliability-cycle1/report.json').read_text())
+          assert r['synthetic_test'] is True and r['phase']==1 and r['run_id']==os.environ['SOURCE_RUN']
+          PY
+      - name: Resume editor in independent workflow using simulated due time
+        run: python test_full_reliability.py 2 --incoming reliability-cycle1 --output reliability-cycle2 --run-id "$GITHUB_RUN_ID"
+      - name: Assemble recovery evidence and previews
+        run: |
+          set -eu
+          mkdir -p reliability-results/cycle1 reliability-results/cycle2
+          for n in 1 2; do
+            for f in report.json recovery.json edition.json index.html; do
+              cp "reliability-cycle$n/$f" "reliability-results/cycle$n/$f"
+            done
+          done
+      - name: Export full reliability results
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-reliability-test
+          path: reliability-results/
+          if-no-files-found: error
+          retention-days: 7
