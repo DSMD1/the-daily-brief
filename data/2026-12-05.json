@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-05",
+  "stories": [
+    {
+      "category": "商業經濟",
+      "title": "美國11月非農就業意外減少6000人",
+      "summary": "美國11月非農就業人數意外減少6000人，遠遜於市場預期增加9萬人的目標，同時失業率降至4%。就業數據疲軟減弱了聯儲局維持長期高利率的預期，推動金價上漲。",
+      "context": "市場此前對聯儲局貨幣政策及美國經濟強韌度有高預期，此數據表現引發市場擔憂勞動力市場是否正在降溫。",
+      "importance": "直接影響市場對聯儲局利率政策及美國經濟衰退風險的判斷，觸發金融市場震盪。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880381-20261205.htm",
+          "published_at": "2026-12-05T06:21:00+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880364-20261204.htm",
+          "published_at": "2026-12-04T21:48:38+08:00"
+        },
+        {
+          "name": "PBS",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSDAxeE5OM2M0LWtablV2MlM3ak5ZaUVESTFKU1dsaTNUaGh2TXhlalF4cUxSa3hnV1VHTXNxanNzZElDWXpKdWMwZWNiWERKTUo5OENXWkRQNml5VVlYOU1YOWFueWhBTm5wLW1keWR0SHA0U1FDWTdPeFlXQzFESXFhcXh3Tm1RTVE3SGZ0MV9OMGJxZlZHSTRVQzhoRmxxZlV2b21WUzRfR3JHUGFfWHVIeG42d210cXfSAb8BQVVfeXFMT3pMWFcxX04yY0JKV2I3MDdkcVhCMW1XY0pZdkF1VEwyeXZmRUdUdFZwaFFSbzFlYklnMmVWUjNNX2xJUTRoejFKbHc1TjRwclF1eWdXYndHQzd6QW1sejhuemlManRnbHRwbHpnRGJpS3JUQnZtdkRGb2ZFekluZzJubFA1Qk9rWkdjTmwxUUNzVUp1Y19DeEJyVkRLeDVCdGs1T2lETmEwNjhXZHozR1JBOFItY3ZWX01QV0Y0Tzg?oc=5",
+          "published_at": "2026-12-04T15:03:03+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "Nvidia行政總裁黃仁勳出席聽證會 晶片 smuggling 風波持續",
+      "summary": "Nvidia行政總裁黃仁勳於國會公開聽證會上，回應關於先進AI晶片被非法轉運至中國的質疑。儘管特朗普總統表示若調查無違法應予支持，但此事件仍引發華爾街對AI供應鏈及地緣政治風險的擔憂。",
+      "context": "Nvidia晶片被視為全球AI發展的核心，相關晶片遭非法轉運至中國引發美國國會高度關注國家安全漏洞。",
+      "importance": "該事件影響全球科技業競爭格局與美國對華技術禁令的有效性，並動搖資本市場對AI龍頭股的信心。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880380-20261205.htm",
+          "published_at": "2026-12-05T06:11:45+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880264-20261204.htm",
+          "published_at": "2026-12-04T06:25:49+08:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
+          "published_at": "2026-12-04T00:35:52+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/cmwy0w15jwe9o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-03T22:57:43+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "美軍F-16戰機在霍爾木茲海峽附近墜毀",
+      "summary": "一架美國F-16戰機在霍爾木茲海峽附近墜毀，機師已獲救。美方目前正針對失事原因展開調查。",
+      "context": "霍爾木茲海峽為全球能源運輸關鍵航道，軍事活動頻繁且局勢敏感。",
+      "importance": "涉及美軍在中東敏感地區的軍事任務安全，需關注後續調查結果是否涉及地區安全局勢升級。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880387-20261205.htm",
+          "published_at": "2026-12-05T07:36:31+08:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "比特幣跌破5萬美元 密碼技術安全憂慮加劇",
+      "summary": "加密貨幣市場顯著回調，比特幣跌幅超過8%，價格跌破5萬美元水平，市場對加密貨幣的技術基礎安全性產生擔憂。",
+      "context": "近期美國科技公司罕見公開呼籲加強密碼技術，市場解讀此舉暗示現有加密技術存在安全隱憂，影響投資信心。",
+      "importance": "反映加密貨幣市場易受基礎技術安全報告與宏觀政策影響，加劇金融市場避險情緒。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880384-20261205.htm",
+          "published_at": "2026-12-05T07:14:53+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港會計師公會系統遭惡意入侵 11萬用戶資料外洩",
+      "summary": "香港會計師公會確認部分資訊系統遭惡意入侵，約11萬名現會員、前會員及學生會員的個人資料遭竊取。公會已報警並通知私隱專員公署。",
+      "context": "近期香港多個機構接連發生資訊安全事故，醫療、教育與專業團體系統均成為目標。",
+      "importance": "涉及大量敏感專業個人資料，凸顯香港機構在網絡防護機制上的系統性漏洞。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880375-20261205.htm",
+          "published_at": "2026-12-05T02:14:32+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港醫衞局加強醫療系統防護措施",
+      "summary": "針對網絡攻擊激增，香港醫務衞生局推出五項防禦措施，包括提升「醫健通」防範機制及為高風險私營醫療機構提供一次性AI保安掃描。",
+      "context": "此前醫療系統遭受攻擊的風險顯著上升，當局為此強化跨部門與私營市場的數據及系統安全。",
+      "importance": "直接回應醫療機構受襲風險，對公眾醫療資料安全有重大保障意義。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880358-20261204.htm",
+          "published_at": "2026-12-04T20:47:22+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "YouTube宣佈打擊AI生成音樂並導入檢測技術",
+      "summary": "YouTube為保護原創音樂人權益，將針對平台上的AI生成音樂實施去貨幣化政策，並將引進新技術以識別AI深偽（Deepfake）人聲。",
+      "context": "隨著AI音樂生成工具普及，版權與原創性爭議成為音樂產業熱門話題。",
+      "importance": "大型平台對AI生成內容採取行動，標誌著科技業在AI版權監管與平台生態平衡上進入新階段。",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3Zy04cmZKelN5MW9qQXVvU216azhpekFhTXRwUE5NOTFCSWdRNXRjTDRleXZlVGxYdWNqa0YxZk9STHgwb1g0aVcwcTFzQkNSdVNGU2hlTnNVbkJjVUxEX3NsREp1TmNfTmp5ZDU4NzVtY0NMQ25F?oc=5",
+          "published_at": "2026-12-04T21:48:15+00:00"
+        },
+        {
+          "name": "Variety",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWmZyWU1ySzRyMTFKUVpYTFZ6UGFlLWpKNnRGaC1WZGFqSEh3bnV0bEtPY1ZoTEVXWThJNmcxWVgwVmdaYkZKczF2bGZnc1BuOTN0bU5BOE9NUWJ1NWV1dEFkQ3lmd3hoVkYwTHB6WkY1UEh4TnhyVmRLZk1sZG5LXw?oc=5",
+          "published_at": "2026-12-04T21:43:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "台積電加碼1000億美元擴建亞利桑那晶片廠",
+      "summary": "台積電宣佈向亞利桑那州晶片廠加碼投資1000億美元，以應對全球對高效晶片的強勁需求。美國總統特朗普親自出席奠基儀式。",
+      "context": "晶片已成為大國競爭中的戰略武器，台積電的產能佈局直接影響全球AI供應鏈。",
+      "importance": "顯示全球晶片產業持續加碼投資，以確保技術自主性與市場供應鏈穩定。",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+          "published_at": "2026-12-04T22:07:35+00:00"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSHltSUhrSjBMVzBMcDFHcU8wUFZTZV9YV1JrdlB6X0RKNE81RWNHMEFBVnZMSFNSU2x6dXlmMzJqQTExT3NRZnBtb01BcjhBMWJxWFVveFBraVhoSUdESDZGQ2NaS1dJVEoxX0lNWFhxTHZBZXlQdzNRSEJGOEtZdWNqWm1HdmxSNXRxME5SMXFYS3ktMUFBOUZzQ1lYdHNm0gGmAUFVX3lxTFAtQTA5ZmRfWHEwM2o3VTNPNzFONjZjQXR1UVdDbWlnY2tEOE1HdnIxOXJkLVFIaXJURnR2NFpnVUlUR20tdTQwRHV4LXo5amtBR3poSjUxWWZrclBFVVBqZlltZjBYOU5WX3V5OUkyT0FOTVBUZFhmVmRLLTdaOFkyazcwSUxwYTdVaHJtcDVXbGNLcHh1ZXU0emszY3RlQkR2d0dyeVE?oc=5",
+          "published_at": "2026-12-04T21:17:31+00:00"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+          "published_at": "2026-12-04T17:57:28-05:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "何立峰強調透過平等對話解決中美經貿分歧",
+      "summary": "中國國務院副總理何立峰與美國歐亞集團總裁布雷默會面，強調須持續發揮中美經貿磋商機制作用，透過平等對話解決分歧，保持經貿關係穩定。",
+      "context": "中美經貿關係是全球最重要的雙邊關係之一，近期兩國在晶片與科技制裁上的角力持續。",
+      "importance": "顯示雙方嘗試在頻繁的科技與地緣摩擦中保持溝通渠道，尋求經貿關係的緩衝。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880370-20261205.htm",
+          "published_at": "2026-12-05T00:33:10+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "瑞典新政府宣佈施政綱領",
+      "summary": "瑞典首相克里斯特松公佈內閣名單，施政核心聚焦於經濟長期增長、地區安全維護及打擊有組織犯罪。",
+      "context": "經歷兩個月組閣僵局後，瑞典議會終結了政局不明確的狀態。",
+      "importance": "新政府的成立對瑞典的社會穩定與北歐地區安全政策具決定性影響。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880374-20261205.htm",
+          "published_at": "2026-12-05T05:20:30+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港食環署13人涉串謀詐騙被捕",
+      "summary": "13名食環署人員涉嫌騙取獲批後擅離職守，遭到警方拘捕，現已獲准保釋並面臨紀律調查。部門強調對違規行為零容忍。",
+      "context": "此事件引發關於公務員紀律管理及工會運作的廣泛討論。",
+      "importance": "反映政府內部紀律管理與公眾監察的需求，對公務員體系聲譽有即時影響。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880359-20261204.htm",
+          "published_at": "2026-12-04T21:06:46+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880336-20261204.htm",
+          "published_at": "2026-12-04T17:00:27+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "俄羅斯核研中心發生意外致5死",
+      "summary": "俄羅斯薩羅夫核研究中心發生緊急事故引發火警，導致5名工作人員喪生。俄方稱事故已受控，對環境及公眾無威脅。",
+      "context": "薩羅夫核研究中心是俄羅斯關鍵核研究機構。",
+      "importance": "核設施事故具有高度敏感性，儘管官方宣稱無輻射威脅，但仍引發國際對相關設施安全性之關注。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880338-20261204.htm",
+          "published_at": "2026-12-04T17:23:42+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港機場聖誕節慶活動拉開序幕",
+      "summary": "香港機場舉辦聖誕裝置與定時飄雪活動，並有12米高聖誕樹，藉此提升旅遊體驗與機場節日氛圍。",
+      "context": "節慶行銷是促進香港旅遊業復甦及提升國際形象的一環。",
+      "importance": "作為國際航空樞紐，相關活動反映香港在旅遊與服務業上的節日規劃佈局。",
+      "sources": [
+        {
+          "name": "dotdotnews",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9KbTl6Nk4tcmx1c3l4QndnMTY3M21xT2Z1bFQyc0F5bVBaNXAwRENyX3dGMThIZTdGdzA4TUpPMmVLS0lUMG9wV1JNUklVa2xMaWhhRTRqUjR0cC01OHJxM2JRRnl5djNxLUxidWo4aDdjY2V2Qi1RXzJn?oc=5",
+          "published_at": "2026-12-04T23:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "熱門趨勢",
+      "title": "巴菲特葬禮低調舉行 安葬於家鄉奧馬哈",
+      "summary": "投資界傳奇巴菲特已於12月1日離世，家屬證實其葬禮已低調舉行，並安葬於出生地奧馬哈市。",
+      "context": "巴菲特被譽為「股神」，其過世象徵一個投資時代的結束。",
+      "importance": "全球投資者高度關注其家族對於未來巴郡經營與資產配置的規劃與追悼活動。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880377-20261205.htm",
+          "published_at": "2026-12-05T06:08:56+08:00"
+        }
+      ]
+    }
+  ]
+}
