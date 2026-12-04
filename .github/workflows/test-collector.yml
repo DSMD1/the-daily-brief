@@ -3,9 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       resume_run_id:
-        description: 'Optional: run ID of a previous V2 checkpoint'
+        description: 'Optional: previous checkpoint run ID (starts a new test cycle series)'
         required: false
         type: string
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: read
   actions: read
@@ -17,67 +19,92 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Restore checkpoint
+      - name: Select cycle
+        id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
           RESUME_ID: ${{ inputs.resume_run_id }}
-          RUN_ID: ${{ github.run_id }}
-          ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -eu
           target="$RESUME_ID"
-          if [ -z "$target" ] && [ "$ATTEMPT" -gt 1 ]; then target="$RUN_ID"; fi
-          if [ -z "$target" ]; then echo 'Fresh run requested'; exit 0; fi
-          [[ "$target" =~ ^[0-9]+$ ]]
-          echo "Requested checkpoint run: $target"
-          mkdir -p .resume
-          gh run download "$target" --name v2-checkpoint --dir .resume
-          test -s .resume/raw_news.json
-          mkdir -p .resume/.v2_checkpoint
-          python - <<'PYRESTORE'
-          import json
+          cycle=1
+          if [ "$EVENT" = schedule ]; then
+            # Only the latest V55 state controls recovery; idle schedules make no AI calls.
+            target=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=v55-recovery-state -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty')
+            if [ -z "$target" ]; then echo 'No recovery state'; exit 0; fi
+            gh run download "$target" --name v55-recovery-state --dir .recovery
+            cycle=$(python - <<'PY'
+          import json,time
           from pathlib import Path
-          root=Path('.resume')
-          data=json.loads((root/'raw_news.json').read_text(encoding='utf-8'))
-          assert isinstance(data.get('articles'),list) and data['articles'], 'Invalid news snapshot'
-          files=list((root/'.v2_checkpoint').glob('*.json'))
-          for p in files:
-              assert isinstance(json.loads(p.read_text(encoding='utf-8')),dict), 'Invalid cached response'
-          print('Restored response files:',len(files))
-          print('Restored news candidates:',len(data['articles']))
-          PYRESTORE
-          mv .resume/raw_news.json raw_news.json
-          mv .resume/.v2_checkpoint .v2_checkpoint
-          echo 'Restored checkpoint and original news snapshot'
-      - name: Collect news
-        run: |
-          if [ ! -f raw_news.json ]; then python collect_news_v2.py; fi
-      - name: Check collected news
-        run: |
-          python - <<'PY'
-          import json
-          from collections import Counter
-          from pathlib import Path
-          p=Path('raw_news.json')
-          data=json.loads(p.read_text(encoding='utf-8'))
-          # Keep only brief excerpts in the downloadable checkpoint, not article bodies.
-          for a in data['articles']:
-              a['summary']=a.get('summary','')[:240]
-          p.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
-          print('Total articles:',len(data['articles']))
-          print(Counter(a['category'] for a in data['articles']))
+          s=json.loads(Path('.recovery/recovery.json').read_text())
+          if s['status']=='recovering' and s['cycle']<4 and time.time()>=s['next_at'] and time.time()-s['started_at']<86400:
+              print(s['cycle']+1)
           PY
-      - name: Test V2 AI editor
+            )
+            if [ -z "$cycle" ]; then echo 'No recovery due'; exit 0; fi
+          fi
+          echo "cycle=$cycle" >> "$GITHUB_OUTPUT"
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+          if [ -n "$target" ]; then
+            [[ "$target" =~ ^[0-9]+$ ]]
+            mkdir -p .resume
+            gh run download "$target" --name v2-checkpoint --dir .resume
+            test -s .resume/raw_news.json
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('.resume')
+          assert json.loads((p/'raw_news.json').read_text())['articles']
+          for f in (p/'.v2_checkpoint').glob('*.json'):
+              assert isinstance(json.loads(f.read_text()),dict)
+          PY
+            mv .resume/raw_news.json raw_news.json
+            mkdir -p .v2_checkpoint
+            if [ -d .resume/.v2_checkpoint ]; then cp -a .resume/.v2_checkpoint/. .v2_checkpoint/; fi
+            echo "Restored checkpoint from $target"
+          fi
+      - name: Install checkpoint encryption dependency
+        if: steps.plan.outputs.run == 'true'
+        run: python -m pip install 'cryptography==46.0.4'
+      - name: Run offline recovery tests
+        if: steps.plan.outputs.run == 'true'
+        run: python test_recovery_engine.py
+      - name: Restore protected evidence
+        id: unseal
+        if: steps.plan.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python edit_news_v2.py
+        run: python edit_news_v2.py --unseal-checkpoint .v2_checkpoint
+      - name: Collect news if fresh
+        if: steps.plan.outputs.run == 'true'
+        run: |
+          if [ ! -f raw_news.json ]; then python collect_news_v2.py; fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('raw_news.json'); d=json.loads(p.read_text())
+          for a in d['articles']: a['summary']=a.get('summary','')[:240]
+          p.write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
+          PY
+      - name: Test V2 AI editor
+        id: editor
+        if: steps.plan.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          python edit_news_v2.py
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
       - name: Export V2 preview data
+        id: preview
+        if: steps.editor.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: v2-news-preview
@@ -85,23 +112,53 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           overwrite: true
-      - name: Stage V2 checkpoint
-        if: ${{ always() && !cancelled() }}
+      - name: Stage checkpoint
+        id: staged
+        if: ${{ always() && !cancelled() && steps.plan.outputs.run == 'true' && steps.unseal.outcome == 'success' && hashFiles('raw_news.json') != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -s raw_news.json ]; then
-            mkdir -p .v2_checkpoint
-            mkdir -p .checkpoint-export/.v2_checkpoint
-            cp raw_news.json .checkpoint-export/
-            find .v2_checkpoint -maxdepth 1 -name '*.json' -exec cp {} .checkpoint-export/.v2_checkpoint/ \;
-            echo "Saved response files: $(find .checkpoint-export/.v2_checkpoint -name '*.json' | wc -l)"
-          fi
-      - name: Save V2 checkpoint
-        if: ${{ always() && !cancelled() && hashFiles('.checkpoint-export/raw_news.json') != '' }}
+          mkdir -p .checkpoint-export/.v2_checkpoint .v2_checkpoint
+          cp raw_news.json .checkpoint-export/
+          python edit_news_v2.py --seal-checkpoint .v2_checkpoint .checkpoint-export/.v2_checkpoint
+          echo "Saved checkpoint files: $(find .checkpoint-export/.v2_checkpoint -type f | wc -l)"
+      - name: Save checkpoint
+        id: saved
+        if: ${{ always() && !cancelled() && steps.staged.outcome == 'success' && hashFiles('.checkpoint-export/raw_news.json') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: v2-checkpoint
           path: .checkpoint-export/
           include-hidden-files: true
           retention-days: 7
-          if-no-files-found: warn
+          if-no-files-found: error
+          overwrite: true
+      - name: Record recovery state
+        if: ${{ always() && !cancelled() && steps.plan.outputs.run == 'true' }}
+        env:
+          CYCLE: ${{ steps.plan.outputs.cycle }}
+          RC: ${{ steps.editor.outputs.rc }}
+          SAVED: ${{ steps.saved.outcome }}
+          PREVIEW: ${{ steps.preview.outcome }}
+        run: |
+          python - <<'PY'
+          import json,os,time
+          from pathlib import Path
+          cycle=int(os.environ['CYCLE']); rc=os.environ['RC']; now=time.time()
+          previous=Path('.recovery/recovery.json')
+          old=json.loads(previous.read_text()) if previous.exists() else {}
+          status='complete' if rc=='0' and os.environ['PREVIEW']=='success' else ('recovering' if rc in ('75','76') and cycle<4 and os.environ['SAVED']=='success' else ('exhausted' if rc in ('75','76') and cycle==4 and os.environ['SAVED']=='success' else 'blocked'))
+          reason={'75':'Gemini capacity unavailable','76':'Cycle execution time limit','0':'Preview generated' if status=='complete' else 'Preview upload failed'}.get(rc,'Non-recoverable error or checkpoint restore failed')
+          s={'cycle':cycle,'status':status,'reason':reason,'started_at':old.get('started_at',now),'finished_at':now,'next_at':now+[1800,3600,7200][cycle-1] if status=='recovering' else None,'run_id':os.environ['GITHUB_RUN_ID'],'exit_code':rc}
+          s['history']=old.get('history',[])+[{k:s[k] for k in ('cycle','status','finished_at','run_id','exit_code')}]
+          Path('recovery.json').write_text(json.dumps(s,indent=2))
+          print(json.dumps(s,indent=2))
+          PY
+      - name: Save recovery state
+        if: ${{ always() && !cancelled() && hashFiles('recovery.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: v55-recovery-state
+          path: recovery.json
+          retention-days: 7
           overwrite: true
