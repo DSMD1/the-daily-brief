@@ -56,9 +56,11 @@ class PartialEdition:
 def finalize(snapshot, recovery, output):
     state=json.loads(Path(recovery).read_text()); path=Path(snapshot)
     if state['status']=='complete': return False
-    if not path.exists(): return False
-    data=json.loads(path.read_text()); pub=data['publication']; pub['status']='recovering' if state['status']=='recovering' else ('partial' if data['stories'] or data['raw_feed'] else 'unavailable')
-    pub['recovery']={k:state.get(k) for k in ('cycle','status','reason','started_at','finished_at','next_at','run_id','history')}; pub['max_cycles']=4
+    if not path.exists():
+        data={'schema_version':2,'date':datetime.fromtimestamp(state['started_at'],timezone(timedelta(hours=8))).date().isoformat(),'essential_ids':[],'stories':[],'raw_feed':[],'publication':{'stage':'collection','selected':0,'written':0,'reviews_processed':0,'reviews_expected':None,'full_available':0,'preview_only':True,'updated_at':datetime.now(timezone.utc).isoformat()}}
+    else: data=json.loads(path.read_text())
+    pub=data['publication']; pub['status']='recovering' if state['status']=='recovering' else ('partial' if data['stories'] or data['raw_feed'] else 'unavailable')
+    pub['recovery']={k:state.get(k) for k in ('cycle','automatic_cycles','manual_cycles','mode','status','reason','started_at','cycle_started_at','finished_at','next_at','run_id','history')}; pub['max_cycles']=4
     atomic(output,data); return True
 
 def demo():
