@@ -1,7 +1,11 @@
-name: Test Hybrid Source Researcher (V56.3)
+name: Test Hybrid Source Researcher (V56.3.1)
 on:
   workflow_dispatch:
     inputs:
+      previous_run_id:
+        description: 'Previous researcher run ID (blank = latest report)'
+        required: false
+        type: string
       discovery_run_id:
         description: 'V56.2 run ID (blank = latest artifact)'
         required: false
@@ -27,11 +31,19 @@ jobs:
       - name: Restore matching discovery, locator and original evidence
         env:
           GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ inputs.previous_run_id }}
           DISCOVERY: ${{ inputs.discovery_run_id }}
           LOCATOR: ${{ inputs.locator_run_id }}
         run: |
           set -euo pipefail
           latest() { gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$1" -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty'; }
+          prev="${PREVIOUS:-$(latest source-researcher-test)}"
+          [[ "$prev" =~ ^[0-9]+$ ]]
+          gh run download "$prev" --name source-researcher-test --dir .research-previous
+          if python -c 'import json; import sys; sys.exit(json.load(open(".research-previous/source-researcher-report.json")).get("version") != "56.3.1")'; then
+            gh run download "$prev" --name source-researcher-checkpoint --dir .research-restore
+            test -s .research-restore/evidence-researcher.json.sealed
+          fi
           d="${DISCOVERY:-$(latest source-discovery-test)}"
           l="${LOCATOR:-$(latest source-locator-test)}"
           [[ "$d" =~ ^[0-9]+$ && "$l" =~ ^[0-9]+$ ]]
@@ -55,7 +67,24 @@ jobs:
         run: |
           set -euo pipefail
           python edit_news_v2.py --unseal-checkpoint .research-original/.v2_checkpoint
-          python test_source_researcher.py --discovery .research-discovery/source-discovery-report.json --locator .research-locator/source-locator-report.json --checkpoint .research-original/.v2_checkpoint
+          args=()
+          if [ -d .research-restore ]; then
+            python edit_news_v2.py --unseal-checkpoint .research-restore
+            args+=(--restore-dir .research-restore)
+          fi
+          python test_source_researcher.py --discovery .research-discovery/source-discovery-report.json --locator .research-locator/source-locator-report.json --checkpoint .research-original/.v2_checkpoint --previous .research-previous/source-researcher-report.json "${args[@]}"
+      - name: Protect diagnostic evidence checkpoint
+        if: ${{ always() && hashFiles('.research-private/evidence-researcher.json') != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python edit_news_v2.py --seal-checkpoint .research-private research-protected
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('research-protected/evidence-researcher.json.sealed') != '' }}
+        with:
+          name: source-researcher-checkpoint
+          path: research-protected/evidence-researcher.json.sealed
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ always() && hashFiles('source-researcher-report.json') != '' }}
         with:
