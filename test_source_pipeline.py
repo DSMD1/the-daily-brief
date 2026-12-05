@@ -17,6 +17,12 @@ BACKGROUND='Volcano eruption history from several years ago.'
 def row(title,i):return {'title':title,'url':f'https://www.bbc.com/news/synthetic-{i}','source':'Fictional BBC','published_at':DATE,'category':TAG,'summary':''}
 def wrap(value):return io.BytesIO(json.dumps({'candidates':[{'finishReason':'STOP','content':{'parts':[{'text':json.dumps(value)}]}}]}).encode())
 
+def proof(selected,a):
+    for d in selected:
+        anchor=a['baseline'][0]
+        d.update(relation='same_event' if d['type']=='event' else 'contextual_background',anchor_id=anchor['id'],anchor_quote=anchor['title'],identity_reason='Fixture semantic judgement: same episode or necessary context.')
+    return selected
+
 class Tests(unittest.TestCase):
     def test_pipeline_resume(self):
         e=importlib.reload(engine); raw={'collected_at':'2026-12-04T01:00:00+00:00','articles':[row(t,i) for i,t in enumerate(TITLES,1)]+[row('Harbor ferry strike timetable confirmed',11),row('Volcano eruption history archive',12)]}
@@ -37,14 +43,14 @@ class Tests(unittest.TestCase):
                     for c in a['candidates']:
                         if c['text']==QUOTE and a['id']=='1':sel.append({'id':c['id'],'type':'event','value':'new','quote':QUOTE})
                         elif c['text']==BACKGROUND and a['id']=='2':sel.append({'id':c['id'],'type':'background','value':'new','quote':BACKGROUND})
-                    out.append({'id':a['id'],'state':'sufficient','gaps':[],'selected':sel})
+                    out.append({'id':a['id'],'state':'sufficient','gaps':[],'selected':proof(sel,a)})
                 return wrap({'events':out})
             if stage=='source_plan':return wrap({'events':[{'id':a['id'],'queries':[a['title']]} for a in data]})
             if stage=='writer':
                 assert all(a['id']!='2' for a in data), 'background opened event gate'
                 assert all(type(x['id']) is int for a in data for x in a['evidence'])
                 return wrap({'stories':[{'id':a['id'],'title':a['title'],'summary':'Synthetic summary','full_story':'Synthetic story','importance':'Synthetic analysis','watch':[]} for a in data]})
-            if stage=='review':return wrap({'reviews':[{'id':a['id'],'edits':[],'notes':[]} for a in data]})
+            if stage=='review':return wrap({'reviews':[{'id':a['id'],'edits':[],'notes':[],'event_identity':'aligned','identity_reason':'Fixture same event'} for a in data]})
             raise AssertionError(stage)
         def ext(a):
             urls.append((a['url'],phase));i=int(a['url'].rsplit('-',1)[1]);txt=QUOTE if i==11 else BACKGROUND if i==12 else 'Synthetic original article body.' if i>2 else ''
@@ -98,7 +104,7 @@ class Tests(unittest.TestCase):
                         if c['text'].startswith('Confirmed event') or c['text'].startswith('Useful additional'):
                             selected.append({'id':c['id'],'type':'event','value':'new','quote':c['text']})
                     ok=a['id']=='11' or bool(selected)
-                    rows.append({'id':a['id'],'state':'sufficient' if ok else 'insufficient','gaps':[] if ok else ['current_details'],'selected':selected})
+                    rows.append({'id':a['id'],'state':'sufficient' if ok else 'insufficient','gaps':[] if ok else ['current_details'],'selected':proof(selected,a)})
                 return validator({'events':rows},batch)
         raw={'collected_at':'2026-12-04T01:00:00+00:00'}
         a=row('Harbor ferry strike revised timetable',1); b=row('Municipal library opening new wing',2)
@@ -171,5 +177,42 @@ class Tests(unittest.TestCase):
         after={**s,'source_review':{'changes':[],'notes':[],'status':'source_aligned'}}
         out=engine.merge_followup(before,after);self.assertEqual(out['review_status'],'review_notes')
         self.assertTrue(out['source_review']['notes']);self.assertEqual(out['title'],s['title'])
+
+    def test_identity_selection_contract(self):
+        anchor={'id':'1','title':'Indonesian tempeh heritage listing','url':'https://bbc.com/orig','publisher':'BBC','status':'headline_only','text':''}
+        c={'id':'c','title':'Papua unrest','status':'article','text':'Authorities increased security after Papua unrest.','url':'https://cna.com/other','publisher':'CNA'}
+        b=[{'id':'42','baseline':[anchor],'candidates':[c]}]
+        d={'id':'c','type':'event','value':'new','quote':c['text'],'relation':'different_event','anchor_id':'1','anchor_quote':anchor['title'],'identity_reason':'Same country but different event.'}
+        raw={'events':[{'id':'42','state':'sufficient','gaps':[],'selected':[d]}]}
+        with self.assertRaises(ValueError):dept.validate(raw,b,'reserve_selection',identity_required=True)
+        d['relation']='same_event';d['anchor_quote']='invented original claim'
+        with self.assertRaises(ValueError):dept.validate(raw,b,'reserve_selection',identity_required=True)
+        # The validator cannot independently judge meaning; the AI must reject unrelated evidence.
+        raw['events'][0]['selected']=[]
+        self.assertEqual(dept.validate(raw,b,'reserve_selection',identity_required=True)[0]['state'],'insufficient')
+    def test_identity_allows_update_and_correction(self):
+        a={'id':'1','title':'Ferry strike timetable expected Monday','url':'https://bbc.com/orig','publisher':'BBC','status':'headline_only','text':''}
+        c={'id':'c','title':'Ferry revised timetable confirmed Tuesday','status':'article','text':'Ferry operators confirmed the timetable starts Tuesday.','url':'https://cna.com/update','publisher':'CNA'}
+        b=[{'id':'1','baseline':[a],'candidates':[c]}]
+        for relation in ('same_event_update','same_event_correction'):
+            d={'id':'c','type':'event','value':'new','quote':c['text'],'relation':relation,'anchor_id':'1','anchor_quote':a['title'],'identity_reason':'Same ferry timetable, updated start date.'}
+            r=dept.validate({'events':[{'id':'1','state':'sufficient','gaps':[],'selected':[d]}]},b,'reserve_selection',identity_required=True)[0]
+            self.assertTrue(r['event_body_available'])
+    def test_identity_review_fallback(self):
+        anchor={'id':1,'title':'Indonesian tempeh heritage listing','name':'Original publisher','url':'https://bbc.com/orig','published_at':DATE}
+        e={'id':'42','article_available':True,'source_ids':[2],'evidence':[{'id':2,'name':'Other','title':'Papua unrest','text':'Authorities increased security.','status':'article'}],'original_event':{'id':'42','title':anchor['title'],'anchors':[anchor]}}
+        s={'id':'42','category':TAG,'tags':[TAG],'title':'Papua unrest','summary':'Other event','full_story':'Other event details','context':'Other event details','importance':'Other analysis','watch':['Other follow-up'],'sources':[{'name':'Other','url':'https://cna.com/other'}],'source_coverage':'article_text','evidence_level':'article'}
+        for verdict in ('drift','uncertain',None):
+            def review(batch,on_review=None):
+                self.assertEqual(batch[0]['original_event']['title'],anchor['title'])
+                r={'id':'42','edits':[],'notes':[],'event_identity':verdict,'identity_reason':'Original episode is not supported.'}
+                if on_review:on_review(r)
+                return [r]
+            with patch.object(engine,'FIDELITY_PROMPT',engine.FIDELITY_V5652_PROMPT),patch.object(engine,'fidelity_batch',review):
+                out=engine.audit_stories([s],[e],DATE)[0]
+            self.assertEqual(out['title'],anchor['title']);self.assertEqual(out['source_coverage'],'headline_only');self.assertFalse(out['full_story']);self.assertFalse(out['importance']);self.assertFalse(out['watch']);self.assertEqual(out['sources'][0]['url'],anchor['url']);self.assertEqual(out['id'],'42')
+    def test_publisher_name(self):
+        self.assertEqual(dept.publisher_name('www.bing.com','https://www.hk01.com/article/123'),'香港01')
+        self.assertEqual(dept.publisher_name('BBC','https://www.bbc.co.uk/article/123'),'BBC')
 
 if __name__=='__main__':unittest.main()

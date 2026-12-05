@@ -249,6 +249,8 @@ FIDELITY_PROMPT = """你是來源忠實度校對員，只比較每件新聞的 d
 FIDELITY_BASE_PROMPT=FIDELITY_PROMPT
 FIDELITY_V5651_PROMPT=FIDELITY_BASE_PROMPT+"""
 必須逐一檢查 title、summary、full_story、importance、watch，尤其是首頁標題。若發現事實或單位錯誤，檢查同一事實是否在其他欄位重複出現，為每個錯誤欄位分別提交有逐字來源證據的局部修正。注意英文 billion=十億、trillion=一兆；不要把不同時間、總額與追加額混為一談。不能單靠相同數字判定是同一事實。若輸入含 consistency_alerts，先核對警示與原始證據，只有確為同一事實時才更正，不能照抄建議。"""
+FIDELITY_V5652_PROMPT=FIDELITY_V5651_PROMPT+"""
+額外核對 original_event：它保存總編輯最初選題及原始來源。相同人物、國家或科技主題並不代表同一事件。檢查原始選題、正文證據、draft 的每個欄位，以及你提出修改後的結果，是否仍然報道同一事件。允許有證據支持的標題修正及同一事件最新進展。背景資料或另一事件不可取代原事件。若核心事件已被替換，或文章正文大量偏離主題或包含未能證實的重大指控，勿以局部修正掩蓋問題。每個 review 額外必須輸出 event_identity (aligned, drift, uncertain) 及 identity_reason（具體簡短理由）。aligned 只可用於修正後整篇仍是同一事件且具備支持核心事件的正文。若不能確認，使用 uncertain。"""
 FIELDS=('title','summary','full_story','importance','watch')
 MONEY=re.compile(r'(?<![\d.,])\d[\d,]*(?:\.\d+)?\s*(?:兆|億|萬)?\s*(?:美元|港元|港幣|人民幣|歐元|英鎊|新台幣|新臺幣|日圓|日元|韓元)')
 def money_literals(text):
@@ -340,16 +342,21 @@ def fidelity_batch(batch, on_review=None):
         mid=len(batch)//2
         return fidelity_batch(batch[:mid],on_review)+fidelity_batch(batch[mid:],on_review)
 
+def identity_fallback(s,e,verdict):
+    # Use the original feed headline only, never an extracted or enriched body that may have drifted.
+    anchor=e['original_event']['anchors'][0]
+    return {**s,'title':anchor['title'],'summary':f"{anchor['name']} 報道：{anchor['title']}。完整內容尚未確認，請參閱原始來源。",'context':'','full_story':'','importance':'','watch':[], 'sources':[{k:anchor[k] for k in ('name','url','published_at')}], 'source_coverage':'headline_only','evidence_level':'limited','review_status':'review_notes','review_verdict':'review_notes','event_identity_status':'fallback_'+('drift' if verdict=='drift' else 'uncertain'),'source_review':{'status':'review_notes','notes':['事件身份未能確認，已回退至原始來源標題。'],'changes':[],'scope':'event_identity','source_map':{str(anchor['id']):anchor['name']}}}
+
 def audit_stories(stories,enriched,date,partial=None):
     by_id={e['id']:e for e in enriched}; output=[]
     for start in range(0,len(stories),2):
         original=stories[start:start+2]
-        batch=[{'id':s['id'],'edition_date':date,'draft':{k:s[k] for k in FIELDS},'evidence':by_id[s['id']]['evidence'],'article_available':by_id[s['id']]['article_available']} for s in original]
+        batch=[{'id':s['id'],'edition_date':date,'draft':{k:s[k] for k in FIELDS},'evidence':by_id[s['id']]['evidence'],'article_available':by_id[s['id']]['article_available'],**({'original_event':by_id[s['id']].get('original_event')} if FIDELITY_PROMPT==FIDELITY_V5652_PROMPT else {})} for s in original]
         originals={s['id']:s for s in original}
         def record(r):
             sid=str(r['id']); updated=apply_review(originals[sid],by_id[sid],r)
-            if FIDELITY_PROMPT==FIDELITY_V5651_PROMPT and consistency_alerts(updated):
-                follow=[{'id':sid,'edition_date':date,'draft':{k:updated[k] for k in FIELDS},'evidence':by_id[sid]['evidence'],'article_available':by_id[sid]['article_available'],'consistency_alerts':consistency_alerts(updated)}]
+            if FIDELITY_PROMPT in (FIDELITY_V5651_PROMPT,FIDELITY_V5652_PROMPT) and consistency_alerts(updated) and (FIDELITY_PROMPT!=FIDELITY_V5652_PROMPT or r.get('event_identity')=='aligned'):
+                follow=[{'id':sid,'edition_date':date,'draft':{k:updated[k] for k in FIELDS},'evidence':by_id[sid]['evidence'],'article_available':by_id[sid]['article_available'],'consistency_alerts':consistency_alerts(updated),**({'original_event':by_id[sid].get('original_event')} if FIDELITY_PROMPT==FIDELITY_V5652_PROMPT else {})}]
                 try:
                     second=fidelity_batch(follow)[0]
                     updated=merge_followup(updated,apply_review(updated,by_id[sid],second))
@@ -358,6 +365,15 @@ def audit_stories(stories,enriched,date,partial=None):
                     updated['source_review']['notes'].append('標題金額一致性複核未能取得有效格式；需要人工核對。')
                     updated['source_review']['status']=updated['review_status']=updated['review_verdict']='review_notes'
                 updated['source_review']['consistency_alerts']=consistency_alerts(updated)
+            if FIDELITY_PROMPT==FIDELITY_V5652_PROMPT:
+                verdict=r.get('event_identity','uncertain')
+                reason=r.get('identity_reason','')
+                if updated.get('source_review',{}).get('consistency_followup'):
+                    if 'second' not in locals() or second.get('event_identity')!='aligned': verdict='uncertain'
+                if verdict!='aligned' or not isinstance(reason,str) or not reason.strip() or not by_id[sid].get('original_event') or len(updated['source_review']['changes']) < sum(1 for x in r['edits'] if not isinstance(x,dict) or x.get('old')!=x.get('new')):
+                    updated=identity_fallback(originals[sid],by_id[sid],verdict)
+                else:
+                    updated['event_identity_status']='aligned'
             output.append(updated)
             if partial:
                 partial.reviewed[sid]=updated; partial.save()
@@ -398,6 +414,13 @@ def brief(e):
     # No model-generated text, even when a cached writer response exists.
     return {'id':e['id'],'title':title,'summary':f'{name} 報道：{title}。目前僅取得標題，請參閱原始來源。','full_story':'','importance':'','watch':[],'relevance_days':7}
 
+def writer_prompt(source_enabled,revision):
+    return '''你是面向香港讀者的繁體中文新聞編輯。首頁是快速閱讀入口；詳細頁則服務願意深入理解事件的讀者。以原創文字整合提供的證據，不逐段翻譯、改寫或重製單一來源全文，不引用長段原文，不增加未有證據支持的事實。把來源中值得理解的重要事實、關鍵數字、日期、人物、事件經過、原因、各方有據可查的說法及必要背景保留下來；同一事實只寫一次。先確定各來源確實報導同一事件，若不相關，不可把它的內容併入故事。將事實、各方指控、未經證實消息及推論明確區分。忠實保留原文的消息歸因及確定程度；單一來源可報道其實際說法，不宣稱本站已獨立核實。標題或RSS簡介不足以支持額外細節，不自行補充。
+summary：80–150字左右，交代核心事實，避免吸引點擊的預告。
+full_story：完整的原創綜合解說，不是加長版摘要。資料充足時可寫約500–1200字或更長，這只是參考，不是最低或最高字數。不要為了精簡而刪除重要的有據細節，也不要為了字數加入空泛句子或重複內容。按事件需要自然分成數個段落，以兩個換行符分隔；較複雜事件可使用獨立小段介紹事件經過、原因、背景、數據、各方立場及已知與未知的部分。各來源說法不一時明確歸因。來源有限時提供實際可支持的內容，明確說明缺失，不假裝有全文。
+importance：明確標示編輯分析；可作合理條件式推論或標示補充背景，不得將無據事實寫入分析。解釋具體的影響機制、影響對象、短期和長遠意義，以及不確定性；只在有價值時延伸文化、商業或社會角度，勿重複摘要或泛泛而談。
+watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。'''+('\n資料 evidence_type=background 只作有時間標示的背景；analysis 只作具名歸因的分析，兩者不可建立當前事件。' if source_enabled else '') + ('\noriginal_event 是固定選題身份；即使新增證據較長也不可改為其他事件。只能使用支持原事件的正文；若缺乏相關正文，切勿改寫其他事件。' if revision=='56.5.2' else '')
+
 def build():
     global FIDELITY_PROMPT
     raw=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))
@@ -407,9 +430,9 @@ def build():
     else:
         fresh=not any(CACHE.glob('*.json'))
         source_enabled=os.environ.get('V2_SOURCE_DEPARTMENT')=='1' and fresh
-        mode={'enabled':source_enabled,'revision':'56.5.1' if fresh else 'legacy'}
+        mode={'enabled':source_enabled,'revision':'56.5.2' if fresh else 'legacy'}
         atomic_json(mode_path,mode)
-    FIDELITY_PROMPT=FIDELITY_V5651_PROMPT if mode.get('revision')=='56.5.1' else FIDELITY_BASE_PROMPT
+    FIDELITY_PROMPT=FIDELITY_V5652_PROMPT if mode.get('revision')=='56.5.2' else (FIDELITY_V5651_PROMPT if mode.get('revision')=='56.5.1' else FIDELITY_BASE_PROMPT)
     partial=PartialEdition(raw)
     articles=raw['articles']
     lookup={i+1:a for i,a in enumerate(articles)}
@@ -484,6 +507,10 @@ def build():
         return value
     raw_hash=hashlib.sha256(Path("raw_news.json").read_bytes()).hexdigest()
     with ThreadPoolExecutor(max_workers=4) as pool: enriched=list(pool.map(evidence,events))
+    if mode.get('revision')=='56.5.2':
+        # Anchor to original collection metadata, not extracted body or model-generated title alone.
+        for e,selected in zip(enriched,events):
+            e['original_event']={'id':selected['id'],'title':selected['title'],'anchors':[{'id':i,'name':lookup[i]['source'],'title':lookup[i]['title'],'url':lookup[i]['url'],'published_at':lookup[i]['published_at']} for i in selected['source_ids']]}
     if source_enabled:
         from source_department import enrich
         enriched=enrich(enriched,lookup,raw,sys.modules[__name__])
@@ -501,11 +528,7 @@ def build():
     for start in range(0,len(enriched),BATCH):
         batch=enriched[start:start+BATCH]
         writable=[e for e in batch if coverage(e)=='article_text']
-        result=ask_stories('''你是面向香港讀者的繁體中文新聞編輯。首頁是快速閱讀入口；詳細頁則服務願意深入理解事件的讀者。以原創文字整合提供的證據，不逐段翻譯、改寫或重製單一來源全文，不引用長段原文，不增加未有證據支持的事實。把來源中值得理解的重要事實、關鍵數字、日期、人物、事件經過、原因、各方有據可查的說法及必要背景保留下來；同一事實只寫一次。先確定各來源確實報導同一事件，若不相關，不可把它的內容併入故事。將事實、各方指控、未經證實消息及推論明確區分。忠實保留原文的消息歸因及確定程度；單一來源可報道其實際說法，不宣稱本站已獨立核實。標題或RSS簡介不足以支持額外細節，不自行補充。
-summary：80–150字左右，交代核心事實，避免吸引點擊的預告。
-full_story：完整的原創綜合解說，不是加長版摘要。資料充足時可寫約500–1200字或更長，這只是參考，不是最低或最高字數。不要為了精簡而刪除重要的有據細節，也不要為了字數加入空泛句子或重複內容。按事件需要自然分成數個段落，以兩個換行符分隔；較複雜事件可使用獨立小段介紹事件經過、原因、背景、數據、各方立場及已知與未知的部分。各來源說法不一時明確歸因。來源有限時提供實際可支持的內容，明確說明缺失，不假裝有全文。
-importance：明確標示編輯分析；可作合理條件式推論或標示補充背景，不得將無據事實寫入分析。解釋具體的影響機制、影響對象、短期和長遠意義，以及不確定性；只在有價值時延伸文化、商業或社會角度，勿重複摘要或泛泛而談。
-watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。'''+('\n資料 evidence_type=background 只作有時間標示的背景；analysis 只作具名歸因的分析，兩者不可建立當前事件。' if source_enabled else ''),writable,16000) if writable else {'stories':[]}
+        result=ask_stories(writer_prompt(source_enabled,mode.get('revision')),writable,16000) if writable else {'stories':[]}
         by_id={s['id']:s for s in result['stories'] if isinstance(s,dict) and isinstance(s.get('id'),str)}
         for e in batch:
             level=coverage(e)
@@ -524,6 +547,15 @@ watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1�
     partial.stage='review'; partial.save()
     audited={s['id']:s for s in audit_stories(full,enriched,date,partial)}
     stories=[audited.get(s['id'],s) for s in stories]
+    if mode.get('revision')=='56.5.2' and source_enabled:
+        report_path=Path('source-department-report.json')
+        report=json.loads(report_path.read_text()); final={s['id']:s for s in stories}
+        for row in report['rows']:
+            story=final[row['id']]
+            row['final_publication_coverage']=story['source_coverage']
+            row['event_identity_status']=story.get('event_identity_status','limited_not_reviewed')
+            row['recovery_retained_after_identity_review']=not row['initial_event_body'] and row['final_event_body'] and story['source_coverage']=='article_text' and story.get('event_identity_status')=='aligned'
+        atomic_json(report_path,report)
     print('Evidence gate retained:',len(stories),'/',len(events),flush=True)
     print('Headline-only full stories:',sum(bool(s['full_story']) for s in stories if s['source_coverage']=='headline_only'),flush=True)
     edition={'schema_version':2,'date':date,'essential_ids':[s['id'] for s in stories[:10]],'stories':stories}
