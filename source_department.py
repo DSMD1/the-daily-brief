@@ -29,9 +29,12 @@ def body(a): return a.get('status')=='article' and bool(a.get('text','').strip()
 
 IDENTITY_PROMPT = PROMPT + """
 Event identity is the original selected event and original source headlines, not a topic. Compare the actual action/object/actors and episode in the candidate BODY to the original anchors. Shared country, company, person, topic or keyword is insufficient. Related but distinct events must not be selected as event evidence; if genuinely necessary context, classify as background, not current-event evidence. A later development or factual correction of the SAME episode is allowed. Candidate headlines alone are not evidence. Each selected item must include relation (same_event, same_event_update, same_event_correction, contextual_background, contextual_analysis), anchor_id (string original baseline ID), anchor_quote (exact substring of that original source headline, up to 240 chars (at least 8 unless headline is shorter)), and identity_reason (concise specific explanation of how quoted evidence relates to the anchored episode). Do not select if uncertain; no speculative bridge between separate events. A quote must establish the connection, not merely mention a shared entity. A different event is not recovery. Return these additional fields inside each selected item."""
+UPDATE_PROMPT = IDENTITY_PROMPT + """
+Compare meaning across languages; exact quotations stay in the original language, never translated. Identify the episode through actors, action and object, not an exact match of dates, counts or outcome. Example: 海港渡輪罷工臨時時間表預計周一實施 and a body explicitly confirming the same temporary strike timetable now starts Tuesday describe the same episode. Select as event / same_event_update / new. A later official confirmation or explicit correction is new evidence, not an unresolved conflict. Use conflict only for unresolved competing claims, with verbatim baseline BODY proof; a headline-only baseline cannot supply that proof. Never invent a baseline quote. If the new body supports an update to a headline-only baseline, use new with exact anchor_quote from the headline and exact quote from candidate body. Do not accept unrelated episodes sharing a date or actor. For every candidate not selected, return rejected: [{"id":"candidate ID","reason":"different_event|uncertain_relationship|redundant|no_added_value|background_only|insufficient_body","detail":"brief specific explanation"}]. Every candidate must be selected or listed as rejected. No raw quotations in rejection detail.
+"""
 RELATIONS={'event':{'same_event','same_event_update','same_event_correction'},'background':{'contextual_background'},'analysis':{'contextual_analysis'}}
 
-def validate(raw, batch, stage, identity_required=False):
+def validate(raw, batch, stage, identity_required=False, diagnostics_required=False):
     if isinstance(raw,list): raw={'events':raw} # harmless wrapper normalization only
     if not isinstance(raw,dict) or not isinstance(raw.get('events'),list): raise ValueError('missing events')
     rows=raw['events']; expected={e['id']:e for e in batch}
@@ -58,7 +61,14 @@ def validate(raw, batch, stage, identity_required=False):
             accepted.append({'id':d['id'],'type':d['type'],'value':d['value'],'quote_sha256':hashlib.sha256(q.encode()).hexdigest(),'quote':q,'baseline_id':b['id'] if d['value']=='conflict' else None,'baseline_quote':bq if d['value']=='conflict' else '', 'independence':'unverified',**identity_fields})
         event_body=any(body(a) for a in e['baseline']) or any(d['type']=='event' for d in accepted)
         if not event_body: state='insufficient'; gaps=sorted(set(gaps)|{'current_details'})
-        clean.append({'id':e['id'],'state':state,'gaps':sorted(set(gaps)),'selected':accepted,'event_body_available':event_body})
+        diagnostics=[]
+        if diagnostics_required:
+            rejected=r.get('rejected'); expected_rejected=set(sources)-seen
+            if not isinstance(rejected,list) or not all(isinstance(x,dict) for x in rejected) or len(rejected)!=len(expected_rejected) or {x.get('id') for x in rejected}!=expected_rejected: raise ValueError('rejection diagnostics coverage')
+            for x in rejected:
+                if x.get('reason') not in {'different_event','uncertain_relationship','redundant','no_added_value','background_only','insufficient_body'} or not isinstance(x.get('detail'),str) or not 1<=len(x['detail'].strip())<=500: raise ValueError('rejection diagnostics fields')
+                diagnostics.append({'id':x['id'],'reason':x['reason'],'detail':x['detail']})
+        clean.append({'id':e['id'],'state':state,'gaps':sorted(set(gaps)),'selected':accepted,'event_body_available':event_body,**({'rejected':diagnostics} if diagnostics_required else {})})
     return clean
 
 def validate_plan(raw,batch):
@@ -113,9 +123,10 @@ def enrich(events, lookup, raw, engine, search=external, extract=None):
     """Persist a single private state; completed batches and probes survive cycle restarts."""
     extract=extract or extractor.extract
     mode_path=engine.CACHE/'source-department-mode.json'
-    revision=json.loads(mode_path.read_text()).get('revision') if mode_path.exists() else '56.5.2'
-    strict=revision=='56.5.2'
-    path=engine.CACHE/('source-private-department-v5652.json' if strict else 'source-private-department-v565.json')
+    revision=json.loads(mode_path.read_text()).get('revision') if mode_path.exists() else '56.5.3'
+    strict=revision in ('56.5.2','56.5.3')
+    diagnostics=revision=='56.5.3'
+    path=engine.CACHE/('source-private-department-v5653.json' if diagnostics else 'source-private-department-v5652.json' if strict else 'source-private-department-v565.json')
     identity=hashlib.sha256(json.dumps(events,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     if path.exists():
         st=json.loads(path.read_text()); assert st['identity']==identity, 'Source checkpoint mismatch'
@@ -241,12 +252,12 @@ def enrich(events, lookup, raw, engine, search=external, extract=None):
                     ask(b,PLAN_PROMPT,plan_validator,'source_plan',plan_commit);progress=True
                 for b in batches(pending):
                     def selection_validator(r,b):
-                        out=validate(r,b,'reserve_selection',identity_required=strict)
+                        out=validate(r,b,'reserve_selection',identity_required=strict,diagnostics_required=diagnostics)
                         for a in out:
                             e=next(x for x in b if x['id']==a['id']);old={x['id'] for x in (e['first_pass'] or {}).get('selected',[])}
                             if not strict and not old.issubset({x['id'] for x in a['selected']}):raise ValueError('previous evidence omitted')
                         return out
-                    ask(b,IDENTITY_PROMPT if strict else PROMPT,selection_validator,'source_select',select_commit);progress=True
+                    ask(b,UPDATE_PROMPT if diagnostics else IDENTITY_PROMPT if strict else PROMPT,selection_validator,'source_select',select_commit);progress=True
                 if not progress and not (reserve and not budget(True) and budget()):break
             exhausted=not budget()
             for w in st['work'].values():w['stop']=final_stop(w,exhausted)
@@ -263,6 +274,6 @@ def enrich(events, lookup, raw, engine, search=external, extract=None):
             if not gate:continue
             sid=max(lookup)+int(e['id'])*1000000+int(c['id'].rsplit('c',1)[1]);ids.append(sid);rows.append({'id':sid,'name':c['publisher'],'title':c['title'],'published_at':c['published_at'],'text':c['text'],'status':'article','method':c['method'],'url':c['resolved_url'],'evidence_type':c['evidence_type']})
         result.append({**e,'source_ids':ids,'evidence':rows,'article_available':gate,'alternative_added':len(ids)-len(e['source_ids'])})
-        report.append({'id':e['id'],'title':e['title'],'before':(w['before'] or {}).get('state','unassessed'),'after':(w['assessment'] or {}).get('state','unassessed'),'additions':len(ids)-len(e['source_ids']),'tried':len(w['tried']),'searches':len(w['searched']),'strategy_switches':w['switches'],'search_results':w['search_results'],'located_candidates':w['located_candidates'],'enhancement_rounds':w['enhancement_rounds'],'stop':w['stop'],'initial_event_body':any(body(r) for r in w['baseline']),'final_event_body':gate,'gaps':(w['assessment'] or {}).get('gaps',[]),'selected_sources':[{'publisher':c['publisher'],'url':c['resolved_url'],'type':c['evidence_type'],'value':c['selection']['value'],**({'relation':c['selection'].get('relation'),'anchor_id':c['selection'].get('anchor_id')} if strict else {})} for c in w['selected'] if gate]})
+        report.append({'id':e['id'],'title':e['title'],'before':(w['before'] or {}).get('state','unassessed'),'after':(w['assessment'] or {}).get('state','unassessed'),'additions':len(ids)-len(e['source_ids']),'tried':len(w['tried']),'searches':len(w['searched']),'strategy_switches':w['switches'],'search_results':w['search_results'],'located_candidates':w['located_candidates'],'enhancement_rounds':w['enhancement_rounds'],'stop':w['stop'],'initial_event_body':any(body(r) for r in w['baseline']),'final_event_body':gate,'gaps':(w['assessment'] or {}).get('gaps',[]),'rejection_reasons':dict(Counter(x['reason'] for x in (w['assessment'] or {}).get('rejected',[]))),'selected_sources':[{'publisher':c['publisher'],'url':c['resolved_url'],'type':c['evidence_type'],'value':c['selection']['value'],**({'relation':c['selection'].get('relation'),'anchor_id':c['selection'].get('anchor_id')} if strict else {})} for c in w['selected'] if gate]})
     engine.atomic_json(Path('source-department-report.json'),{'version':st['version'],'rows':report,'requests':st.get('source_requests',0),'elapsed_seconds':round(st['elapsed'],1),'note':'AI assessments, not independent verification'})
     return result

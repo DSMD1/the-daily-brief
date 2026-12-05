@@ -419,7 +419,7 @@ def writer_prompt(source_enabled,revision):
 summary：80–150字左右，交代核心事實，避免吸引點擊的預告。
 full_story：完整的原創綜合解說，不是加長版摘要。資料充足時可寫約500–1200字或更長，這只是參考，不是最低或最高字數。不要為了精簡而刪除重要的有據細節，也不要為了字數加入空泛句子或重複內容。按事件需要自然分成數個段落，以兩個換行符分隔；較複雜事件可使用獨立小段介紹事件經過、原因、背景、數據、各方立場及已知與未知的部分。各來源說法不一時明確歸因。來源有限時提供實際可支持的內容，明確說明缺失，不假裝有全文。
 importance：明確標示編輯分析；可作合理條件式推論或標示補充背景，不得將無據事實寫入分析。解釋具體的影響機制、影響對象、短期和長遠意義，以及不確定性；只在有價值時延伸文化、商業或社會角度，勿重複摘要或泛泛而談。
-watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。'''+('\n資料 evidence_type=background 只作有時間標示的背景；analysis 只作具名歸因的分析，兩者不可建立當前事件。' if source_enabled else '') + ('\noriginal_event 是固定選題身份；即使新增證據較長也不可改為其他事件。只能使用支持原事件的正文；若缺乏相關正文，切勿改寫其他事件。' if revision=='56.5.2' else '')
+watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。'''+('\n資料 evidence_type=background 只作有時間標示的背景；analysis 只作具名歸因的分析，兩者不可建立當前事件。' if source_enabled else '') + ('\noriginal_event 是固定選題身份；即使新增證據較長也不可改為其他事件。只能使用支持原事件的正文；若缺乏相關正文，切勿改寫其他事件。' if revision in ('56.5.2','56.5.3') else '')
 
 def build():
     global FIDELITY_PROMPT
@@ -430,9 +430,9 @@ def build():
     else:
         fresh=not any(CACHE.glob('*.json'))
         source_enabled=os.environ.get('V2_SOURCE_DEPARTMENT')=='1' and fresh
-        mode={'enabled':source_enabled,'revision':'56.5.2' if fresh else 'legacy'}
+        mode={'enabled':source_enabled,'revision':'56.5.3' if fresh else 'legacy'}
         atomic_json(mode_path,mode)
-    FIDELITY_PROMPT=FIDELITY_V5652_PROMPT if mode.get('revision')=='56.5.2' else (FIDELITY_V5651_PROMPT if mode.get('revision')=='56.5.1' else FIDELITY_BASE_PROMPT)
+    FIDELITY_PROMPT=FIDELITY_V5652_PROMPT if mode.get('revision') in ('56.5.2','56.5.3') else (FIDELITY_V5651_PROMPT if mode.get('revision')=='56.5.1' else FIDELITY_BASE_PROMPT)
     partial=PartialEdition(raw)
     articles=raw['articles']
     lookup={i+1:a for i,a in enumerate(articles)}
@@ -507,7 +507,7 @@ def build():
         return value
     raw_hash=hashlib.sha256(Path("raw_news.json").read_bytes()).hexdigest()
     with ThreadPoolExecutor(max_workers=4) as pool: enriched=list(pool.map(evidence,events))
-    if mode.get('revision')=='56.5.2':
+    if mode.get('revision') in ('56.5.2','56.5.3'):
         # Anchor to original collection metadata, not extracted body or model-generated title alone.
         for e,selected in zip(enriched,events):
             e['original_event']={'id':selected['id'],'title':selected['title'],'anchors':[{'id':i,'name':lookup[i]['source'],'title':lookup[i]['title'],'url':lookup[i]['url'],'published_at':lookup[i]['published_at']} for i in selected['source_ids']]}
@@ -547,7 +547,7 @@ def build():
     partial.stage='review'; partial.save()
     audited={s['id']:s for s in audit_stories(full,enriched,date,partial)}
     stories=[audited.get(s['id'],s) for s in stories]
-    if mode.get('revision')=='56.5.2' and source_enabled:
+    if mode.get('revision') in ('56.5.2','56.5.3') and source_enabled:
         report_path=Path('source-department-report.json')
         report=json.loads(report_path.read_text()); final={s['id']:s for s in stories}
         for row in report['rows']:

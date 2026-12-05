@@ -17,6 +17,9 @@ BACKGROUND='Volcano eruption history from several years ago.'
 def row(title,i):return {'title':title,'url':f'https://www.bbc.com/news/synthetic-{i}','source':'Fictional BBC','published_at':DATE,'category':TAG,'summary':''}
 def wrap(value):return io.BytesIO(json.dumps({'candidates':[{'finishReason':'STOP','content':{'parts':[{'text':json.dumps(value)}]}}]}).encode())
 
+def rejected(selected,a):
+    return [{"id":c["id"],"reason":"no_added_value","detail":"Fixture rejected candidate"} for c in a.get("candidates",[]) if c["id"] not in {d["id"] for d in selected}]
+
 def proof(selected,a):
     for d in selected:
         anchor=a['baseline'][0]
@@ -43,7 +46,7 @@ class Tests(unittest.TestCase):
                     for c in a['candidates']:
                         if c['text']==QUOTE and a['id']=='1':sel.append({'id':c['id'],'type':'event','value':'new','quote':QUOTE})
                         elif c['text']==BACKGROUND and a['id']=='2':sel.append({'id':c['id'],'type':'background','value':'new','quote':BACKGROUND})
-                    out.append({'id':a['id'],'state':'sufficient','gaps':[],'selected':proof(sel,a)})
+                    out.append({'id':a['id'],'state':'sufficient','gaps':[],'selected':proof(sel,a),'rejected':rejected(sel,a)})
                 return wrap({'events':out})
             if stage=='source_plan':return wrap({'events':[{'id':a['id'],'queries':[a['title']]} for a in data]})
             if stage=='writer':
@@ -104,7 +107,7 @@ class Tests(unittest.TestCase):
                         if c['text'].startswith('Confirmed event') or c['text'].startswith('Useful additional'):
                             selected.append({'id':c['id'],'type':'event','value':'new','quote':c['text']})
                     ok=a['id']=='11' or bool(selected)
-                    rows.append({'id':a['id'],'state':'sufficient' if ok else 'insufficient','gaps':[] if ok else ['current_details'],'selected':proof(selected,a)})
+                    rows.append({'id':a['id'],'state':'sufficient' if ok else 'insufficient','gaps':[] if ok else ['current_details'],'selected':proof(selected,a),'rejected':rejected(selected,a)})
                 return validator({'events':rows},batch)
         raw={'collected_at':'2026-12-04T01:00:00+00:00'}
         a=row('Harbor ferry strike revised timetable',1); b=row('Municipal library opening new wing',2)
@@ -198,6 +201,29 @@ class Tests(unittest.TestCase):
             d={'id':'c','type':'event','value':'new','quote':c['text'],'relation':relation,'anchor_id':'1','anchor_quote':a['title'],'identity_reason':'Same ferry timetable, updated start date.'}
             r=dept.validate({'events':[{'id':'1','state':'sufficient','gaps':[],'selected':[d]}]},b,'reserve_selection',identity_required=True)[0]
             self.assertTrue(r['event_body_available'])
+    def test_update_diagnostics_contract(self):
+        import test_event_identity as regression
+        for case in regression.CASES:
+            row,a,c,_=regression.inputs(case)
+            want=case[-1]
+            selected=[{'id':c['id'],'type':'event','value':'new','quote':c['text'],'relation':'same_event_update' if case[0] in ('101','104','105') else 'same_event','anchor_id':a['id'],'anchor_quote':a['title'],'identity_reason':'Controlled test: same event and updated information.'}] if want else []
+            rejected=[] if want else [{'id':c['id'],'reason':'different_event','detail':'Controlled rejection.'}]
+            raw={'events':[{'id':row['id'],'state':'sufficient' if want else 'insufficient','gaps':[],'selected':selected,'rejected':rejected}]}
+            result=dept.validate(raw,[row],'reserve_selection',identity_required=True,diagnostics_required=True)[0]
+            self.assertEqual(result['event_body_available'],want)
+            self.assertEqual(result['rejected'],rejected)
+            del raw['events'][0]['rejected']
+            with self.assertRaisesRegex(ValueError,'rejection diagnostics'):
+                dept.validate(raw,[row],'reserve_selection',identity_required=True,diagnostics_required=True)
+    def test_headline_update_does_not_allow_fabricated_conflict(self):
+        import test_event_identity as regression
+        row,a,c,_=regression.inputs(next(x for x in regression.CASES if x[0]=='101'))
+        d={'id':c['id'],'type':'event','value':'conflict','quote':c['text'],'baseline_id':a['id'],'baseline_quote':a['title'],'relation':'same_event_update','anchor_id':a['id'],'anchor_quote':a['title'],'identity_reason':'Same timetable, new date.'}
+        raw={'events':[{'id':row['id'],'state':'sufficient','gaps':[],'selected':[d],'rejected':[]}]}
+        with self.assertRaisesRegex(ValueError,'conflict evidence'):
+            dept.validate(raw,[row],'reserve_selection',identity_required=True,diagnostics_required=True)
+        d['value']='new'
+        self.assertTrue(dept.validate(raw,[row],'reserve_selection',identity_required=True,diagnostics_required=True)[0]['event_body_available'])
     def test_identity_review_fallback(self):
         anchor={'id':1,'title':'Indonesian tempeh heritage listing','name':'Original publisher','url':'https://bbc.com/orig','published_at':DATE}
         e={'id':'42','article_available':True,'source_ids':[2],'evidence':[{'id':2,'name':'Other','title':'Papua unrest','text':'Authorities increased security.','status':'article'}],'original_event':{'id':'42','title':anchor['title'],'anchors':[anchor]}}

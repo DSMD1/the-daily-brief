@@ -35,6 +35,11 @@ CASES=[
      '北河市火山歷史回顧',
      '北河市火山在十年前曾經噴發，當時研究團隊記錄了岩漿活動。這篇歷史回顧未包含今日噴發的任何消息。',False),
 ]
+CASES += [
+    ('104','synthetic','東灣市水管爆裂初報10戶受影響','East Bay confirms 15 households affected by same water main break','East Bay officials updated the initial count of 10 households to 15 after inspecting the same water main break.',True),
+    ('105','synthetic','北港圖書館預計七月開幕','北港圖書館官方更正開幕日期','北港圖書館官方更正早前公布的七月開幕日期，確認同一新館將於八月開幕。',True),
+    ('106','synthetic','海港渡輪罷工臨時時間表預計周一實施','Harbor ferry announces summer sightseeing timetable','Harbor ferry operators released a new summer sightseeing timetable for tourists. This is unrelated to the strike timetable.',False),
+]
 DATE='2026-12-05T00:00:00+00:00'
 
 def inputs(case):
@@ -45,9 +50,17 @@ def inputs(case):
     row={'id':sid,'title':title,'baseline':[anchor],'candidates':[candidate],'first_pass':{'id':sid,'state':'insufficient','gaps':['current_details'],'selected':[]},'original_event':identity}
     return row,anchor,candidate,identity
 
+VALIDATION_ERRORS=[]
+
 def select_batch(batch):
     try:
-        return engine.ask_once(dept.IDENTITY_PROMPT,batch,4096,validator=lambda r,b:dept.validate(r,b,'reserve_selection',identity_required=True),task_stage='source_select')
+        def validator(r,b):
+            try:
+                return dept.validate(r,b,'reserve_selection',identity_required=True,diagnostics_required=True)
+            except ValueError as exc:
+                VALIDATION_ERRORS.append({'ids':[x['id'] for x in b],'reason':str(exc)})
+                raise
+        return engine.ask_once(dept.UPDATE_PROMPT,batch,4096,validator=validator,task_stage='source_select')
     except engine.ResponseFormatError:
         if len(batch)==1: raise
         i=len(batch)//2
@@ -66,7 +79,7 @@ def story(e,draft):
     return {'id':e['id'],'category':'國際','tags':['國際'],'title':draft['title'],'summary':draft['summary'],'context':draft['full_story'],'full_story':draft['full_story'],'importance':draft['importance'],'watch':draft.get('watch',[]),'sources':[{k:x[k] for k in ('name','url','published_at')} for x in e['evidence']],'evidence_level':'article','source_coverage':'article_text','image_url':None,'relevance_days':7}
 
 def run():
-    report={'version':'56.5.2','fixture_notice':'Controlled snippets reconstructed from prior public artifacts and synthetic examples; not full original publisher articles or factual verification. No production publishing.','rows':[],'status':'running'}
+    report={'version':'56.5.3','validation_errors':VALIDATION_ERRORS,'fixture_notice':'Controlled snippets reconstructed from prior public artifacts and synthetic examples; not full original publisher articles or factual verification. No production publishing.','rows':[],'status':'running'}
     output=Path('event-identity-regression.json')
     result_by_id={}
     try:
@@ -79,13 +92,13 @@ def run():
             for case in CASES:
                 sid,kind,title,other,text,want=case
                 row=result_by_id[sid]
-                report['rows'].append({'id':sid,'fixture_kind':kind,'original_topic':title,'candidate_topic':other,'expected_event_evidence':want,'actual_event_evidence':row['event_body_available'],'selection_pass':row['event_body_available']==want,'selected_types':[d['type'] for d in row['selected']],'selected_relations':[d.get('relation') for d in row['selected']],'review_pass':None,'writer_exercised':False})
+                report['rows'].append({'id':sid,'fixture_kind':kind,'original_topic':title,'candidate_topic':other,'expected_event_evidence':want,'actual_event_evidence':row['event_body_available'],'selection_pass':row['event_body_available']==want,'rejected':row.get('rejected',[]),'selected_types':[d['type'] for d in row['selected']],'selected_relations':[d.get('relation') for d in row['selected']],'review_pass':None,'writer_exercised':False})
             engine.atomic_json(output,report)
             results={r['id']:r for r in report['rows']}
             positives=[case for case in CASES if case[-1] and result_by_id[case[0]]['event_body_available']]
             for i in range(0,len(positives),3):
                 batch=[event_for(c,True) for c in positives[i:i+3]]
-                drafts=engine.ask_stories(engine.writer_prompt(True,'56.5.2'),batch,16000)['stories']
+                drafts=engine.ask_stories(engine.writer_prompt(True,'56.5.3'),batch,16000)['stories']
                 by_id={d['id']:d for d in drafts}
                 reviewed=engine.audit_stories([story(e,by_id[e['id']]) for e in batch],batch,'2026-12-05')
                 for s in reviewed:
