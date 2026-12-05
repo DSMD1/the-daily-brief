@@ -1,0 +1,76 @@
+name: Test Editorial Selection Audit (V57.1)
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_run_id:
+        description: 'Optional V56.6 or V57.1 run ID; blank collects fresh news'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-preview-test
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
+      - run: python test_editorial_audit.py --self-test
+      - name: Restore baseline or collect
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BASELINE: ${{ inputs.baseline_run_id }}
+        run: |
+          set -eu
+          if [ -n "$BASELINE" ]; then
+            [[ "$BASELINE" =~ ^[0-9]+$ ]]
+            if ! gh run download "$BASELINE" --name editorial-audit-checkpoint --dir .audit-restore; then
+              gh run download "$BASELINE" --name enrichment-quality-checkpoint --dir .audit-restore
+            fi
+            test -s .audit-restore/checkpoint.bin
+            python test_enrichment_quality.py --restore .audit-restore/checkpoint.bin
+          else
+            python collect_news_v2.py
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('raw_news.json');d=json.loads(p.read_text())
+          for a in d['articles']:a['summary']=a.get('summary','')[:240]
+          p.write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
+          PY
+          fi
+      - name: Capture unmodified editorial pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          V2_SOURCE_DEPARTMENT: '1'
+        run: python test_editorial_audit.py
+      - name: Upload audit report
+        if: ${{ always() && !cancelled() && hashFiles('editorial-audit-report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-selection-audit
+          path: editorial-audit-report.json
+          retention-days: 7
+      - name: Seal checkpoint
+        id: seal
+        if: ${{ always() && !cancelled() && steps.restore.outcome == 'success' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_enrichment_quality.py --seal .audit-export/checkpoint.bin
+      - name: Upload checkpoint
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-audit-checkpoint
+          path: .audit-export/checkpoint.bin
+          retention-days: 7
+          if-no-files-found: error
