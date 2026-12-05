@@ -81,4 +81,95 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['state'],'insufficient');self.assertFalse(result['event_body_available'])
     def test_background_coverage(self):
         self.assertNotEqual(engine.coverage({'evidence':[{'status':'article','text':BACKGROUND,'evidence_type':'background'}]}),'article_text')
+    def run_source_fixture(self, external_success=True, request_limit=36, reserve=4, enhancement=True):
+        class FakeEngine:
+            ResponseFormatError=ValueError
+            def __init__(self,p):self.CACHE=p;self.ATTEMPTS={'fixture':0};self.stages=[]
+            def check_cycle_time(self):pass
+            def atomic_json(self,p,v):engine.atomic_json(p,v)
+            def ask_once(self,prompt,batch,tokens,validator,task_stage):
+                self.ATTEMPTS['fixture']+=1;self.stages.append(task_stage)
+                rows=[]
+                for a in batch:
+                    if task_stage=='source_plan':
+                        rows.append({'id':a['id'],'queries':['Harbor ferry revised timetable']});continue
+                    selected=[]
+                    for c in a['candidates']:
+                        if c['text'].startswith('Confirmed event') or c['text'].startswith('Useful additional'):
+                            selected.append({'id':c['id'],'type':'event','value':'new','quote':c['text']})
+                    ok=a['id']=='11' or bool(selected)
+                    rows.append({'id':a['id'],'state':'sufficient' if ok else 'insufficient','gaps':[] if ok else ['current_details'],'selected':selected})
+                return validator({'events':rows},batch)
+        raw={'collected_at':'2026-12-04T01:00:00+00:00'}
+        a=row('Harbor ferry strike revised timetable',1); b=row('Municipal library opening new wing',2)
+        internal=[row('Harbor ferry strike revised timetable',i) for i in range(3,11)]
+        extra=row('Municipal library opening new wing',20)
+        lookup={i+1:x for i,x in enumerate([a,b]+internal+([extra] if enhancement else []))}
+        target=row('Harbor ferry revised timetable official statement',99)
+        events=[{'id':'1','title':a['title'],'source_ids':[1],'evidence':[{'id':1,'name':a['source'],'title':a['title'],'url':a['url'],'status':'headline_only','text':'','published_at':DATE}], 'article_available':False}, {'id':'11','title':b['title'],'source_ids':[2],'evidence':[{'id':2,'name':b['source'],'title':b['title'],'url':b['url'],'status':'article','text':'The library has opened a new wing.','published_at':DATE}], 'article_available':True}]
+        calls=[]
+        def extract(a):
+            calls.append(('extract',a['url']))
+            if a['url']==target['url']:text='Confirmed event: new ferry timetable starts Monday.'
+            elif a['url']==extra['url']:text='Useful additional evidence: opening hours confirmed.'
+            elif not external_success and a['url']==max(x['url'] for x in internal):text='Confirmed event: ferry timetable starts Monday.'
+            else:text='Unrelated fixture article despite similar headline.'
+            return {'status':'article','text':text,'resolved_url':a['url'],'method':'fixture'}
+        def search(q,start,end):
+            calls.append(('search',q));return ([target] if external_success else []),[]
+        with tempfile.TemporaryDirectory() as tmp,chdir(tmp),patch.object(dept,'SOURCE_REQUEST_LIMIT',request_limit),patch.object(dept,'ENHANCEMENT_RESERVE',reserve):
+            e=FakeEngine(Path('cache'));out=dept.enrich(events,lookup,raw,e,search=search,extract=extract)
+            report=json.loads(Path('source-department-report.json').read_text())
+            return calls,report,out,e.stages
+    def test_switch_after_first_unproductive_batch(self):
+        calls,report,out,stages=self.run_source_fixture()
+        first=next(i for i,c in enumerate(calls) if c[0]=='search')
+        self.assertEqual(first,3)
+        self.assertTrue(out[0]['article_available']);self.assertEqual(report['rows'][0]['searches'],1)
+        self.assertEqual(report['rows'][0]['located_candidates'],1)
+        self.assertEqual(report['rows'][1]['additions'],1)
+    def test_returns_to_internal_candidates_after_empty_external(self):
+        calls,report,out,stages=self.run_source_fixture(external_success=False,enhancement=False)
+        self.assertTrue(out[0]['article_available'])
+        self.assertGreater(report['rows'][0]['tried'],6)
+        self.assertEqual(report['rows'][0]['searches'],1)
+    def test_reserves_shared_enhancement_budget(self):
+        calls,report,out,stages=self.run_source_fixture(external_success=False,request_limit=4,reserve=1)
+        self.assertEqual(report['requests'],4)
+        self.assertEqual(report['rows'][0]['stop'],'recovery_budget')
+        self.assertEqual(report['rows'][1]['additions'],1)
+        self.assertEqual(report['rows'][1]['stop'],'enhancement_checked')
+    def test_stop_categories(self):
+        base={'assessment':{'state':'sufficient'},'pool':[],'tried':[],'round':None}
+        self.assertEqual(dept.final_stop(base,True),'no_priority_enhancement')
+        self.assertEqual(dept.final_stop({**base,'assessment':None},True),'assessment_budget')
+        self.assertEqual(dept.final_stop({**base,'assessment':{'state':'insufficient'}},True),'recovery_budget')
+        self.assertEqual(dept.final_stop({**base,'enhancement_rounds':1},True),'enhancement_checked')
+        self.assertEqual(dept.final_stop({**base,'pool':[{'url':'a','tier':'priority','score':1}]},True),'enhancement_deferred_budget')
+    def test_title_followup_with_evidence(self):
+        s={'id':'1','title':'某公司宣布再加碼100億美元投資','summary':'再向廠區追加100億美元投資','full_story':'廠區將獲得新增投資，這是新一輪計劃。','importance':'分析','watch':[],'sources':[{'name':'Fixture'}]}
+        q='The company will invest another $100 billion into its campus.'
+        e={'id':'1','article_available':True,'source_ids':[1],'evidence':[{'id':1,'name':'Fixture','text':q,'title':'Investment announced','status':'article'}]}
+        def edit(field,old,new):return {'field':field,'old':old,'new':new,'reason':'billion conversion','source_ids':[1],'evidence_quotes':[{'source_id':1,'quote':q}]}
+        calls=[]
+        def review(batch,on_review=None):
+            calls.append(batch)
+            r={'id':'1','edits':[edit('title','100億美元','1000億美元')] if len(calls)>1 else [edit('summary','追加100億美元','追加1000億美元')],'notes':[]}
+            if on_review:on_review(r)
+            return [r]
+        with patch.object(engine,'FIDELITY_PROMPT',engine.FIDELITY_V5651_PROMPT),patch.object(engine,'fidelity_batch',review):
+            out=engine.audit_stories([s],[e],'2026-12-04')[0]
+        self.assertEqual(len(calls),2);self.assertTrue(calls[1][0]['consistency_alerts'])
+        self.assertIn('1000億美元',out['title']);self.assertEqual(len(out['source_review']['changes']),2)
+        self.assertFalse(out['source_review']['consistency_alerts'])
+        self.assertEqual(out['review_status'],'corrected')
+    def test_amount_boundary_and_unresolved_followup(self):
+        s={'title':'增至1100億美元','source_review':{'changes':[{'field':'summary','old':'100億美元','new':'1000億美元','source_ids':[1]}]}}
+        self.assertFalse(engine.consistency_alerts(s))
+        s['title']='追加100億美元';self.assertTrue(engine.consistency_alerts(s))
+        before={**s,'source_review':{**s['source_review'],'notes':[],'status':'corrected'}}
+        after={**s,'source_review':{'changes':[],'notes':[],'status':'source_aligned'}}
+        out=engine.merge_followup(before,after);self.assertEqual(out['review_status'],'review_notes')
+        self.assertTrue(out['source_review']['notes']);self.assertEqual(out['title'],s['title'])
+
 if __name__=='__main__':unittest.main()
