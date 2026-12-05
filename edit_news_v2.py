@@ -79,13 +79,13 @@ def protect_checkpoint(mode, source, destination=None):
     if mode=='seal':
         destination=Path(destination); destination.mkdir(parents=True,exist_ok=True)
         for f in source.glob('*.json'):
-            if f.name.startswith('evidence-'):
+            if f.name.startswith(('evidence-','source-private-')):
                 nonce=os.urandom(12)
                 sealed=nonce+cipher.encrypt(nonce,f.read_bytes(),f.name.encode())
                 (destination/(f.name+'.sealed')).write_bytes(sealed)
             else: shutil.copy2(f,destination/f.name)
     elif mode=='unseal':
-        for f in source.glob('evidence-*.json.sealed'):
+        for f in list(source.glob('evidence-*.json.sealed'))+list(source.glob('source-private-*.json.sealed')):
             name=f.name.removesuffix('.sealed'); data=f.read_bytes()
             try: plain=cipher.decrypt(data[:12],data[12:],name.encode())
             except Exception: raise RuntimeError('Protected evidence checkpoint cannot be decrypted; check key rotation or corruption') from None
@@ -120,7 +120,7 @@ def request_model(model,payload,key,stage):
 def ask(prompt,data,tokens):
     return ask_once(prompt,data,tokens)
 
-def ask_once(prompt,data,tokens):
+def ask_once(prompt,data,tokens,validator=None,task_stage=None):
     global LAST_REQUEST, ACTIVE, FAILURE_SEQUENCE
     key=os.environ.get('GEMINI_API_KEY')
     if not key: raise RuntimeError('Missing GEMINI_API_KEY')
@@ -130,7 +130,9 @@ def ask_once(prompt,data,tokens):
     fingerprint=hashlib.sha256(b'v29:'+payload).hexdigest()
     if isinstance(data,list) and data and isinstance(data[0],dict) and 'evidence' in data[0]:
         fingerprint=hashlib.sha256(b'v34-journal:'+payload).hexdigest()
-    saved=CACHE/(fingerprint+'.json')
+    if validator is not None:
+        fingerprint=hashlib.sha256(b'v565-validated:'+payload).hexdigest()
+    saved=CACHE/((('source-private-ai-' if validator is not None else '')+fingerprint)+'.json')
     if saved.exists():
         print('Checkpoint hit:',fingerprint[:12],flush=True)
         value=json.loads(saved.read_text(encoding='utf-8'))
@@ -146,11 +148,17 @@ def ask_once(prompt,data,tokens):
         idx=MODELS.index(model)
         for attempt in range(1):
             try:
-                stage='review' if prompt==FIDELITY_PROMPT else ('chief' if isinstance(data,dict) and 'proposals' in data else ('writer' if isinstance(data,list) and data and 'evidence' in data[0] else 'section'))
+                stage=task_stage or ('review' if prompt==FIDELITY_PROMPT else ('chief' if isinstance(data,dict) and 'proposals' in data else ('writer' if isinstance(data,list) and data and 'evidence' in data[0] else 'section')))
                 result=request_model(model,payload,key,stage)
                 candidate=result['candidates'][0]
                 if candidate.get('finishReason')!='STOP': raise ValueError('finishReason='+str(candidate.get('finishReason')))
                 value=json.loads(''.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')))
+                if validator is not None:
+                    value=validator(value,data)
+                    atomic_json(saved,value)
+                    ACTIVE=idx; STRIKES[model]=0
+                    print('Gemini source department:',model,'stage:',stage,flush=True)
+                    return value
                 required='reviews' if prompt==FIDELITY_PROMPT else ('stories' if '每個輸入id恰好' in prompt else 'events')
                 if not isinstance(value,dict) or not isinstance(value.get(required),list): raise ValueError('Invalid response structure')
                 if required=='events':
@@ -201,7 +209,7 @@ def ask_once(prompt,data,tokens):
                 format_failed=True
                 rejected.add(model)
                 print(f'{model}: response format error ({type(e).__name__})',flush=True)
-                if isinstance(data,list) and data and 'evidence' in data[0] and len(data)>1:
+                if isinstance(data,list) and data and (validator is not None or 'evidence' in data[0]) and len(data)>1:
                     raise ResponseFormatError('Split article batch') from None
             except (URLError,TimeoutError) as e:
                 BLOCKED.add(model)
@@ -326,7 +334,7 @@ def audit_stories(stories,enriched,date,partial=None):
 
 
 def coverage(e):
-    if any(r['status']=='article' and r['text'].strip() for r in e['evidence']): return 'article_text'
+    if any(r['status']=='article' and r['text'].strip() and r.get('evidence_type','event')=='event' for r in e['evidence']): return 'article_text'
     if any(r['text'].strip() for r in e['evidence']): return 'rss_summary'
     return 'headline_only'
 
@@ -355,6 +363,12 @@ def brief(e):
 
 def build():
     raw=json.loads(Path('raw_news.json').read_text(encoding='utf-8'))
+    mode_path=CACHE/'source-department-mode.json'
+    if mode_path.exists():
+        source_enabled=json.loads(mode_path.read_text())['enabled']
+    else:
+        source_enabled=os.environ.get('V2_SOURCE_DEPARTMENT')=='1' and not any(CACHE.glob('*.json'))
+        atomic_json(mode_path,{'enabled':source_enabled})
     partial=PartialEdition(raw)
     articles=raw['articles']
     lookup={i+1:a for i,a in enumerate(articles)}
@@ -403,7 +417,7 @@ def build():
     # Preserve original selection and assign each extra source to at most one event.
     reserved=set(used); extra={}
     for e in events:
-        extra[e['id']]=alternatives(e,lookup,reserved)
+        extra[e['id']]=[] if source_enabled else alternatives(e,lookup,reserved)
         reserved.update(extra[e['id']])
     def evidence(e):
         identity={'event':e,'extra':extra[e['id']],'raw_sha256':raw_hash}
@@ -429,6 +443,9 @@ def build():
         return value
     raw_hash=hashlib.sha256(Path("raw_news.json").read_bytes()).hexdigest()
     with ThreadPoolExecutor(max_workers=4) as pool: enriched=list(pool.map(evidence,events))
+    if source_enabled:
+        from source_department import enrich
+        enriched=enrich(enriched,lookup,raw,sys.modules[__name__])
     print('Alternative sources added:',sum(e['alternative_added'] for e in enriched),flush=True)
     print('Evidence gate:',dict(Counter(coverage(e) for e in enriched)),flush=True)
     print('Extraction diagnostics:',dict(Counter(r['status'] for e in enriched for r in e['evidence'])),flush=True)
@@ -447,7 +464,7 @@ def build():
 summary：80–150字左右，交代核心事實，避免吸引點擊的預告。
 full_story：完整的原創綜合解說，不是加長版摘要。資料充足時可寫約500–1200字或更長，這只是參考，不是最低或最高字數。不要為了精簡而刪除重要的有據細節，也不要為了字數加入空泛句子或重複內容。按事件需要自然分成數個段落，以兩個換行符分隔；較複雜事件可使用獨立小段介紹事件經過、原因、背景、數據、各方立場及已知與未知的部分。各來源說法不一時明確歸因。來源有限時提供實際可支持的內容，明確說明缺失，不假裝有全文。
 importance：明確標示編輯分析；可作合理條件式推論或標示補充背景，不得將無據事實寫入分析。解釋具體的影響機制、影響對象、短期和長遠意義，以及不確定性；只在有價值時延伸文化、商業或社會角度，勿重複摘要或泛泛而談。
-watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。''',writable,16000) if writable else {'stories':[]}
+watch：0–3項與事件直接相關、可觀察的後續。relevance_days：1至30日整數，代表事件值得補看的估計天數。不得捏造來源、引言或數據。每個輸入id恰好輸出一次，不新增事件。JSON格式 {"stories":[{"id":"1","title":"標題","summary":"摘要","full_story":"詳細內容","importance":"分析","watch":["後續"],"relevance_days":7}]}。'''+('\n資料 evidence_type=background 只作有時間標示的背景；analysis 只作具名歸因的分析，兩者不可建立當前事件。' if source_enabled else ''),writable,16000) if writable else {'stories':[]}
         by_id={s['id']:s for s in result['stories'] if isinstance(s,dict) and isinstance(s.get('id'),str)}
         for e in batch:
             level=coverage(e)
