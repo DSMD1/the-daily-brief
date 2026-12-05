@@ -1,0 +1,74 @@
+name: Test Section Editor Coverage (V57.2)
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_run_id:
+        description: 'Required: V57.1 editorial audit run ID'
+        required: true
+        type: string
+      resume_run_id:
+        description: 'Optional: V57.2 interrupted run ID'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-preview-test
+  cancel-in-progress: false
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
+      - run: python test_section_coverage.py --self-test
+      - name: Restore exact audit snapshot
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BASELINE: ${{ inputs.baseline_run_id }}
+          RESUME: ${{ inputs.resume_run_id }}
+        run: |
+          set -eu
+          [[ "$BASELINE" =~ ^[0-9]+$ ]]
+          gh run download "$BASELINE" --name editorial-selection-audit --dir .baseline-audit
+          if [ -n "$RESUME" ]; then
+            [[ "$RESUME" =~ ^[0-9]+$ ]]
+            gh run download "$RESUME" --name section-coverage-checkpoint --dir .coverage-restore
+          else
+            gh run download "$BASELINE" --name editorial-audit-checkpoint --dir .coverage-restore
+          fi
+          test -s .coverage-restore/checkpoint.bin
+          python test_enrichment_quality.py --restore .coverage-restore/checkpoint.bin
+      - name: Test improved section editors
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BASELINE: ${{ inputs.baseline_run_id }}
+        run: python test_section_coverage.py --baseline-run-id "$BASELINE"
+      - name: Upload report
+        if: ${{ always() && !cancelled() && hashFiles('section-coverage-report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: section-coverage-test
+          path: section-coverage-report.json
+          retention-days: 7
+      - name: Seal checkpoint
+        id: seal
+        if: ${{ always() && !cancelled() && steps.restore.outcome == 'success' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_enrichment_quality.py --seal .coverage-export/checkpoint.bin
+      - name: Upload checkpoint
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: section-coverage-checkpoint
+          path: .coverage-export/checkpoint.bin
+          retention-days: 7
+          if-no-files-found: error
