@@ -9,6 +9,10 @@ on:
           - test_or_resume
           - manual_recovery
         default: test_or_resume
+      source_enrichment:
+        description: 'Enable V56.5 Source Department for fresh runs (resume keeps original mode)'
+        type: boolean
+        default: true
       resume_run_id:
         description: 'Optional: previous checkpoint run ID (starts a new test cycle series)'
         required: false
@@ -84,7 +88,9 @@ jobs:
         run: python -m pip install 'cryptography==46.0.4'
       - name: Run offline recovery tests
         if: steps.plan.outputs.run == 'true'
-        run: python test_recovery_engine.py
+        run: |
+          python test_recovery_engine.py
+          python test_source_pipeline.py
       - name: Restore protected evidence
         id: unseal
         if: steps.plan.outputs.run == 'true'
@@ -107,6 +113,7 @@ jobs:
         if: steps.plan.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          V2_SOURCE_DEPARTMENT: ${{ (github.event_name == 'schedule' || inputs.source_enrichment) && '1' || '0' }}
         run: |
           set +e
           python edit_news_v2.py
@@ -123,6 +130,14 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           overwrite: true
+      - name: Export Source Department diagnostics
+        if: ${{ always() && !cancelled() && hashFiles('source-department-report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-department-report
+          path: source-department-report.json
+          retention-days: 7
+          if-no-files-found: error
       - name: Stage checkpoint
         id: staged
         if: ${{ always() && !cancelled() && steps.plan.outputs.run == 'true' && steps.unseal.outcome == 'success' && hashFiles('raw_news.json') != '' }}
