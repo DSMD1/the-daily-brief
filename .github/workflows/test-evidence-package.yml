@@ -1,0 +1,114 @@
+name: Test Evidence Package (V56.4.2)
+on:
+  workflow_dispatch:
+    inputs:
+      researcher_run_id:
+        description: 'Completed V56.3.1 researcher run (blank = latest report)'
+        required: false
+        type: string
+      discovery_run_id:
+        description: 'V56.2 discovery run (blank = latest report)'
+        required: false
+        type: string
+      locator_run_id:
+        description: 'V56.2.1 locator run (blank = latest report)'
+        required: false
+        type: string
+      restore_run_id:
+        description: 'V56.4.2 run ID to resume (blank = new diagnostic)'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
+      - name: Offline checks
+        run: |
+          python evidence_selection_rules.py --self-test
+          python test_evidence_package.py --self-test
+      - name: Restore diagnostic inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEARCHER: ${{ inputs.researcher_run_id }}
+          DISCOVERY: ${{ inputs.discovery_run_id }}
+          LOCATOR: ${{ inputs.locator_run_id }}
+          RESTORE: ${{ inputs.restore_run_id }}
+        run: |
+          set -euo pipefail
+          latest() { gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$1" -f per_page=100 --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at,.id) | last | .workflow_run.id // empty'; }
+          r="${RESEARCHER:-$(latest source-researcher-test)}"
+          d="${DISCOVERY:-$(latest source-discovery-test)}"
+          l="${LOCATOR:-$(latest source-locator-test)}"
+          [[ "$r" =~ ^[0-9]+$ && "$d" =~ ^[0-9]+$ && "$l" =~ ^[0-9]+$ ]]
+          gh run download "$r" --name source-researcher-test --dir .ep-researcher
+          gh run download "$d" --name source-discovery-test --dir .ep-discovery
+          gh run download "$l" --name source-locator-test --dir .ep-locator
+          original=$(python - <<'PY'
+          import json
+          r=json.load(open('.ep-researcher/source-researcher-report.json'))
+          d=json.load(open('.ep-discovery/source-discovery-report.json'))
+          l=json.load(open('.ep-locator/source-locator-report.json'))
+          assert r['status']=='complete', 'Researcher report incomplete'
+          assert str(r['source_run_id'])==str(d['run_id'])==str(l['source_run_id']), 'Mismatched original runs'
+          assert r['edition']==d['edition']==l['edition'], 'Mismatched editions'
+          print(d['run_id'])
+          PY
+          )
+          [[ "$original" =~ ^[0-9]+$ ]]
+          gh run download "$original" --name v2-checkpoint --dir .ep-original
+          test -d .ep-original/.v2_checkpoint
+          # Reuse prior protected candidate bodies if still available.
+          if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/artifacts" --jq '.artifacts[] | select(.name=="source-researcher-checkpoint" and .expired==false) | .id' | grep -q '[0-9]'; then
+            gh run download "$r" --name source-researcher-checkpoint --dir .ep-researcher-private
+            test -s .ep-researcher-private/evidence-researcher.json.sealed
+          fi
+          if [ -n "$RESTORE" ]; then
+            [[ "$RESTORE" =~ ^[0-9]+$ ]]
+            gh run download "$RESTORE" --name evidence-package-checkpoint --dir .ep-restore
+            test -s .ep-restore/evidence-package-test.json.sealed
+          fi
+      - name: Assess and assemble private evidence packages
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python edit_news_v2.py --unseal-checkpoint .ep-original/.v2_checkpoint
+          args=()
+          if [ -d .ep-researcher-private ]; then
+            python edit_news_v2.py --unseal-checkpoint .ep-researcher-private
+            args+=(--researcher-snapshot .ep-researcher-private/evidence-researcher.json)
+          fi
+          if [ -d .ep-restore ]; then
+            python edit_news_v2.py --unseal-checkpoint .ep-restore
+            args+=(--restore .ep-restore/evidence-package-test.json)
+          fi
+          python test_evidence_package.py --discovery .ep-discovery/source-discovery-report.json --locator .ep-locator/source-locator-report.json --researcher .ep-researcher/source-researcher-report.json --checkpoint .ep-original/.v2_checkpoint "${args[@]}"
+      - name: Encrypt private checkpoint
+        if: ${{ always() && hashFiles('.evidence-package-private/evidence-package-test.json') != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python edit_news_v2.py --seal-checkpoint .evidence-package-private .ep-protected
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('.ep-protected/evidence-package-test.json.sealed') != '' }}
+        with:
+          name: evidence-package-checkpoint
+          path: .ep-protected/evidence-package-test.json.sealed
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('evidence-package-report.json') != '' }}
+        with:
+          name: evidence-package-test
+          path: evidence-package-report.json
+          retention-days: 7
+          if-no-files-found: error
