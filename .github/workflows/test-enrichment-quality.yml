@@ -1,0 +1,82 @@
+name: Test Enrichment Quality (V56.6)
+on:
+  workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Blank for fresh paired test; previous V56.6 run ID to resume'
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-preview-test
+  cancel-in-progress: false
+jobs:
+  paired-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install encryption dependency
+        run: python -m pip install 'cryptography==46.0.4'
+      - name: Offline tests
+        run: |
+          python test_recovery_engine.py
+          python test_source_pipeline.py
+          python test_enrichment_quality.py --self-test
+      - name: Restore isolated checkpoint or collect fresh news
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESUME: ${{ inputs.resume_run_id }}
+        run: |
+          set -eu
+          if [ -n "$RESUME" ]; then
+            [[ "$RESUME" =~ ^[0-9]+$ ]]
+            gh run download "$RESUME" --name enrichment-quality-checkpoint --dir .ab-restore
+            test -s .ab-restore/checkpoint.bin
+            python test_enrichment_quality.py --restore .ab-restore/checkpoint.bin
+          else
+            python collect_news_v2.py
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('raw_news.json');d=json.loads(p.read_text())
+          for a in d['articles']:a['summary']=a.get('summary','')[:240]
+          p.write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
+          PY
+          fi
+      - name: Run paired evaluation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          V2_SOURCE_DEPARTMENT: '1'
+        run: python test_enrichment_quality.py
+      - name: Export paired report
+        if: ${{ always() && !cancelled() && hashFiles('enrichment-quality-report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: enrichment-quality-test
+          path: |
+            enrichment-quality-report.json
+            enrichment-quality-key.json
+          retention-days: 7
+      - name: Seal isolated checkpoint
+        id: seal
+        if: ${{ always() && !cancelled() && steps.restore.outcome == 'success' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python test_enrichment_quality.py --seal .ab-export/checkpoint.bin
+      - name: Upload isolated checkpoint
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: enrichment-quality-checkpoint
+          path: .ab-export/checkpoint.bin
+          retention-days: 7
+          if-no-files-found: error
