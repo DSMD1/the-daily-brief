@@ -125,6 +125,7 @@ def run(path):
     for c in plan:
         if c['component_id'] in state['reviews']:validate(state['reviews'][c['component_id']],payload(c,d,by))
     engine.atomic_json(sp,state);original=engine.request_model;stop='interrupted'
+    failed_groups=[]
     def logged(model,payload,key,stage):
         if sum(engine.ATTEMPTS.values())>=REQUEST_LIMIT:raise engine.CycleTimeLimit('Refinement request limit')
         before=engine.ATTEMPTS[model];r={'model':model,'stage':stage}
@@ -143,12 +144,35 @@ def run(path):
                 k=c['component_id']
                 if k in state['reviews']:continue
                 data=payload(c,d,by)
-                try:r=validate(engine.ask_once(PROMPT,data,12000,validator=validate,task_stage='composition_refinement'),data)
+                failures=[]
+                def checked(value, supplied):
+                    try:return validate(value,supplied)
+                    except (ValueError,KeyError,IndexError,TypeError) as exc:
+                        # Validator errors contain only structural diagnostics, not source text.
+                        detail=str(exc) if isinstance(exc,ValueError) else type(exc).__name__
+                        failures.append(detail)
+                        state['diagnostics'].append({'outcome':'validator_rejected','component_id':k,'reason':detail})
+                        engine.atomic_json(sp,state)
+                        raise
+                try:
+                    try:r=checked(engine.ask_once(PROMPT,data,12000,validator=checked,task_stage='composition_refinement'),data)
+                    except engine.ResponseFormatError:
+                        state['diagnostics'].append({'outcome':'format_validation_failed','component_id':k});engine.atomic_json(sp,state)
+                        # Different prompt bypasses the invalid response attempt; retain the same strict validator.
+                        repair=PROMPT+'\n修正模式：先核對所有 pair_id、每側 source ID、event_groups 及 articles 的完整分配。不可合併 uncertain/distinct；不確定時保留獨立文章。前次驗證問題：'+('; '.join(sorted(set(failures))) or 'JSON/輸出格式不符')
+                        r=checked(engine.ask_once(repair,data,12000,validator=checked,task_stage='composition_refinement_repair'),data)
                 except engine.ResponseFormatError:
-                    state['diagnostics'].append({'outcome':'format_validation_failed','component_id':k});engine.atomic_json(sp,state);raise
+                    failed_groups.append(k)
+                    state['diagnostics'].append({'outcome':'group_deferred_after_format_failure','component_id':k});engine.atomic_json(sp,state)
+                    write();continue
                 state['reviews'][k]=r;engine.atomic_json(sp,state);write();print('Reviewed',k,len(state['reviews']),'/',len(plan),flush=True)
-        stop='complete'
+        stop='complete' if len(state['reviews'])==len(plan) else 'format_groups_deferred'
+        if failed_groups:raise engine.ResponseFormatError('Deferred groups: '+','.join(failed_groups))
     except engine.CycleTimeLimit:stop='resource_budget';raise
+    except engine.ModelsUnavailable:stop='models_unavailable';raise
+    except RuntimeError as exc:
+        if stop=='interrupted':stop='model_or_runtime_error'
+        raise
     finally:write()
 
 class Tests(unittest.TestCase):
