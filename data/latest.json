@@ -1,221 +1,168 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "stories": [
     {
       "category": "國際",
-      "title": "以色列正直黨領袖艾森科特宣布成功組建新政府",
-      "summary": "以色列反對黨領袖艾森科特宣布成功組建新政府，以取代總理內塔尼亞胡的極右聯盟，議會將進行信任投票。",
-      "context": "艾森科特所屬陣營在去年選舉中未取得絕對多數，近期爭取到兩個阿拉伯裔政黨支持及六名團結黨議員加入，預計能通過信任投票。",
-      "importance": "以色列政局變動可能對中東局勢及對外關係產生重大影響。",
+      "title": "俄美烏三方會談陷停滯，新年前會談計劃觸礁",
+      "summary": "克里姆林宮證實，關於烏克蘭問題的俄美烏三方會談進程陷入停滯，目前未能就新年前舉行新一輪會談達成協議。",
+      "context": "儘管上月在阿布扎比的會談成功就交換俘虜達成共識，但雙方在結束衝突、領土爭議及歐洲安全架構等關鍵議題上仍存在重大分歧。",
+      "importance": "反映俄烏戰事相關外交努力在近期難有實質性突破，地緣政治風險維持高位。",
       "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880654-20261208.htm",
+          "published_at": "2026-12-08T00:34:06+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "中共中央政治局研究2027年經濟工作，強調穩中求進",
+      "summary": "中共中央政治局召開會議研究2027年經濟工作，強調堅持穩中求進、以進促穩，實施適度寬鬆的貨幣政策與更加積極的財政政策。",
+      "context": "會議提到要培育內需、推動房地產發展新模式基礎制度落地，並完善資本市場穩市機制。",
+      "importance": "確立了中國明年宏觀經濟的政策基調，對資本市場及產業規劃具指導意義。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880595-20261207.htm",
+          "published_at": "2026-12-07T15:11:39+08:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "Tesla與SpaceX終止合併談判，未能就估值達成共識",
+      "summary": "Tesla宣布終止與SpaceX的合併談判，因雙方無法在估值等核心條款上達成一致。",
+      "context": "馬斯克原希望整合兩家公司的AI、機械人及太空計算業務，但Tesla特別委員會最終放棄該計劃。",
+      "importance": "該合併案原本備受市場關注，其擱置消除了潛在的股權結構動盪，但也影響了相關科技整合的預期。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880664-20261208.htm",
+          "published_at": "2026-12-08T05:50:50+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880637-20261207.htm",
+          "published_at": "2026-12-07T20:53:46+08:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+          "published_at": "2026-12-07T14:09:15+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "河套香港園區批出五幅創科用地，中標總價12億",
+      "summary": "河套香港園區公司批出五幅創科用地及一幅人才公寓用地，共五家中標企業，涵蓋AI、生命健康及量子計算等領域。",
+      "context": "中標企業包括招商局、華潤、富途及國富量子等，發展規模達170萬平方呎，總投資額預計逾110億港元。",
+      "importance": "標誌著河套深港科技創新合作區香港園區發展邁入實質性招商引資階段。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880633-20261207.htm",
+          "published_at": "2026-12-07T20:29:53+08:00"
+        },
+        {
+          "name": "www.hkcna.hk",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE50UHRTUnEwVURHQkVDOFpnZF9VVnVzcWNkSEpqTF8wR3pIdW9aS2RnZmIwQmpDaDhnb2toNmw4dHZ5OVZORmQyWTNWOGh6bk5YTXlYZHZJNEVrQ3Nyd0VKWUxmcll1ZExQYkZjcWhLcw?oc=5",
+          "published_at": "2026-12-07T12:49:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "浸會大學任命中大醫學院前院長陳家亮為下任校長",
+      "summary": "浸大校董會接納遴選委員會建議，任命中大醫學院前院長陳家亮為下任校長。",
+      "context": "陳家亮為國際知名醫學科學家，曾在中大醫學院任職十多年，推動多項臨床指引及篩查計劃。",
+      "importance": "高等教育界領導層的重要變動，預期將為浸大在科研及醫學教育方面注入新思維。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880639-20261207.htm",
+          "published_at": "2026-12-07T20:59:25+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880614-20261207.htm",
+          "published_at": "2026-12-07T17:15:49+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "中國粒子物理學家黃燕萍入選《自然》年度影響力人物榜",
+      "summary": "中科院高能物理研究所粒子物理學家黃燕萍，因證實「膠球」亞原子粒子存在而入選《自然》雜誌年度十大影響科學界人物。",
+      "context": "「膠球」是膠子構成的亞原子粒子，尋找過程歷經數十年，此發現強化了中國在粒子物理領域的地位。",
+      "importance": "顯示中國在基礎科學研究領域的重大貢獻獲國際高度認可。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880659-20261208.htm",
+          "published_at": "2026-12-08T00:54:26+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "以色列反對派領袖艾森科特宣布成功組建新政府",
+      "summary": "正直黨領袖艾森科特宣布成功組建政府，擬取代內塔尼亞胡的看守內閣。",
+      "context": "該新政府目前主要依靠阿拉伯裔政黨支持，正面臨內塔尼亞胡陣營的強烈抵制與推翻威脅。",
+      "importance": "以色列政局動盪，新政府合法性及未來的中東政策方向將影響區域穩定。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880643-20261207.htm",
+          "published_at": "2026-12-07T21:44:08+08:00"
+        },
         {
           "name": "香港電台",
           "url": "https://news.rthk.hk/rthk/ch/component/k2/1880526-20261207.htm",
           "published_at": "2026-12-07T03:56:16+08:00"
         },
         {
-          "name": "The Journal Gazette",
-          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOU3hfVXZvWk5TamN2bVlQbjJrZFNDNlNtZ3U1aHVlaTNxUlMwOGpaTUd2THpVcXdER0oxamltU18ySUJjNkx4Z3pmM1d4V3RPd2hLaG5DYTFXcVk0bmJqeExaaXJzc3BhbTVfTUFxTmRsU09TME9GcUo5NnhsQnJ6Q1BLR2RyYUFTekd3bWY1YWhmeUdYR3FmOFFwSGJYVEVlOVUweURrUVlmNVhOekJrX0wyT18teThxY1NGVjdMak5FS25LVkU2RFlFZWVNcThKU3g1WWszOUZLRTUteTNlb1p5SlJYakxmY3EzaEZtSVpfLTI0aDcxR2xWekw?oc=5",
-          "published_at": "2026-12-06T23:15:00+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-06T22:51:59+00:00"
-        },
-        {
-          "name": "The Japan Times",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcDJFVlZrZmFVUUVtQWQzbk5uVEF0elNYVUtZbDNQOVJMMEtSN01fU0M0Smc4azl4REVLZjdBTmN4QnAwNURnOWVEX2l3ZGpveko4Y1piZGIwZUZKaE9qb0c3eUd4c19ZdTRFYVJXQmxoRUY3UGl2M3B1bTJYZGo3M0hMZ1RJSzRUakNObkloNktNcHdfWWdLdU0wOGc?oc=5",
-          "published_at": "2026-12-06T22:19:00+00:00"
-        },
-        {
-          "name": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaTVrbU5ZLVl0UXFrY2gyWmk1TTYyckxzemdiNmxtbGplNWVqbmdHRGNEN3o1QnNzQ3BCdmNXVllBRi1KWTI4TS10WW9GUHFxSGU3UGo3RXNDOHo5d2p6cGxNbjkwU0xvaEtERnl5MkpJREZLV1E0ekUzeTg3ZGlpR2V6TnBsdVNCUFNOM3phd0dKMF9rQkpWRTJnT01TOUJhSXQzd2NR?oc=5",
-          "published_at": "2026-12-06T22:08:00+00:00"
-        },
-        {
-          "name": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPc1NuYjRzQmxuZGZlOExvVEY1QXpRSUFPTnQ1T3ZqT1lnQ1JzMFlJTHNQamRPcmlIOTdBV1lkdVVKbzVudlNrNzQtQ3ZHT3JmaWM2NXFvMVNFdjludTlRTlFBS195YWxNbW9iUXo2Z0lhXzNSY09oSEZOSmpxUDBtbkpTd2JyU01HY3VwWmRPNGxOMEs3bTZiZmtwTmZUb0h0VHpWNw?oc=5",
-          "published_at": "2026-12-06T21:10:00+00:00"
-        },
-        {
-          "name": "Sky News",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5JT2JPUWZ2TlFuNEpiR21GWTRzSVFXYU1wZ1FEQlpET2VGbUZqcjFWMk80STJfMU40T0h0MmxDMERBTHdtNm45S24yNEdHYTV5WHpBenZxNGdaUWVrLVRjbEFsZU1DSmp1cW1sQlI5eXdBUkU?oc=5",
-          "published_at": "2026-12-06T19:56:22+00:00"
-        },
-        {
-          "name": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbUp6Q3lZRWc3dkNQRVNMajhvVHN1RWEyMEtjeFprUUJ0UHlHMVY2NVlvcjhtRmdrU0drYnpqN1hmVkx5U1FlUEV5dW05QUhhVVFTRDlqRkxKb05XSERzNV9VejVCcEY4NGVPVS02SzdYVWFXcUp6c2NpQ19lRFpLLUlhTm44Y2c?oc=5",
-          "published_at": "2026-12-06T19:49:00+00:00"
-        },
-        {
-          "name": "Audacy",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNGF0SjdCYTdOTUkyU1NTUnJma09CT19Uak5xb0J1Q29uc0IwS2tycWtzNEU5R2tzUFNQM29nYmx6TnBUSzIxOG80TzF4dXBWeGpmMkgwRk9xSjFlN1BQdThFT2xkVnpNcE1tSFl2eDB0V29sYTdzVmYzNmVHcnZna2Y3RnlDenR1Y2xxZ0pIQVdrUFE4cUdEUVpkOGtvQ2g4WGZjNVpnaDhLNEFTZ1ZuVnJvUVQwb0x0bWMyNA?oc=5",
-          "published_at": "2026-12-06T13:00:00+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880463-20261206.htm",
-          "published_at": "2026-12-06T09:09:25+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "美軍證實F-16戰機被己方飛機錯誤瞄準",
-      "summary": "美軍中央司令部證實，一名飛行員在霍爾木茲海峽附近緊急彈射，原因是遭另一架美軍戰機錯誤瞄準。",
-      "context": "伊朗早前曾指責墜毀的美軍戰機是被友軍誤擊，美軍隨後證實了該事件。",
-      "importance": "涉及美軍內部通訊與戰術系統的重大事故，反映區域高度動態環境下的潛在風險。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880527-20261207.htm",
-          "published_at": "2026-12-07T05:15:28+08:00"
-        },
-        {
-          "name": "U.S. News & World Report",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOOEpNZ3g4TG1YSmRqSWx0Q1VhVXlrS3dhZFk2U3pVckozSXNuVlFaM0VrTXVLMTF1SGVpakZaQUZSSm9LdVNiSmNCUjdYZHg4VWxJS3l3RHBxWGJqUXNuVlRpVXM0d3BEemVfNlhXZVloc3NLLU8ybms4UllGS1ZDRUlXU0Z4ZTdXbnZCTXZNdEFTT0tSSkxCSzdVaFNYOFZhQlZlSHBGOG1WVUVBRC1WUElBcG14UEJXR3k4NTdlRXc3NmtadGNNS3lzcFR5Y09JTHJRa3Q1cFhpNUE?oc=5",
-          "published_at": "2026-12-06T21:39:00+00:00"
-        },
-        {
           "name": "CNA",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUHk3akcyTjhwVUlyeS1PY19nbG5QcTNoSFZSdFB4SDRxM3cxZmI0eXY5cWtvMHljUUJ0OHg4TGJja2xJTXdyNWRtTWFTMnFXa2RTUF9jOVNDQThhZEp2M2pOd1IxbWRyZUlheDBVNDhUSGFiaUJUQ2t5dm9FdWdHaDVpZ09CT04zRXI4dVJOei1xUDl4cmhxN1FMeU5WNkFpS2NlYkpvd0hPNjZtdkF5dnpneFozQU8zRFZiMGJLOTk2azQ?oc=5",
-          "published_at": "2026-12-06T21:15:00+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880473-20261206.htm",
-          "published_at": "2026-12-06T11:48:23+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "美國參議院民主黨領袖舒默宣布不再連任",
-      "summary": "現任參議院民主黨領袖舒默宣布將於2028年結束任期後退休，結束近半世紀的國會生涯。",
-      "context": "舒默自1981年起服務國會，近期剛擊敗黨內挑戰者保住領袖位，但外界質疑其連任實力及黨內世代交替需求。",
-      "importance": "美國民主黨參議院領導層即將面臨重大權力交替，影響未來政治佈局。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880520-20261207.htm",
-          "published_at": "2026-12-07T01:25:19+08:00"
-        },
-        {
-          "name": "Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcEw4NW1tZ2paYmIxTGpuSG41MUQ2eFJvdDVOQVRhRFVXcEF4c2VXcnB2dTZsa1MtNzhTVV9FZUJWYmJxRm10TS1PeUNEZHN5eVlENUNjR25vSWUtaHVZbl8ySmxIanZFa2hoUVJsa21IbzM0aHV6dGtKQnI5ZmNDaXRVRUM3X0t6a3ExNktGZHhSVG5tUkhPbw?oc=5",
-          "published_at": "2026-12-06T20:01:04+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-06T18:02:44+00:00"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZE9wclN6eTIxTW9rVWx3blpEenlRY2xJekVmczhZTHlYcFZDclVHaWVRWWd5SHdQRjBCRmtudjkwakJtYkoyTzQ1cUU2TlloZGNDb1k4TlN6NDdTZ2JwMXlDZjV0UXhVcGZmdUt4dTUzU1dpSndLakoxUVRVNU1ZSUlDeWk1TnpNU0NPbEp3R2VFUmtpaVhZZlR4Mk9BTVHSAaQBQVVfeXFMTmJ6Ulg3WGhnZkQzZFo3TEdDQldQSW1wcENQdUYwN2x4LU45WUx6d2F6RWxnWlBDdzJlVlZPWkRmZkNVWjE2QlU3Y3ViWmVCT1U5aTkxVlZrR1RNUXBnZHZJU3BKNTlBWXQyOUlINTJ4UWVEUjFQUHVBUnZfdm80LVcxRktjVGQwRVNVMWpQeFcxXzRjaUVtaWVaNWlWdkM3cUdtMVQ?oc=5",
-          "published_at": "2026-12-06T16:56:47+00:00"
-        },
-        {
-          "name": "CBS News",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB4RkpTN1Y1NWdZUE1mWk5SWHV0cEZYTkpSZHIzbEpTT0c2VXdOeWNtM2dlM1B6OUw5SUJfM29JamxFZUZkSWZtSXRlWWNmWF90YVFlYThCQ2t4ZURDTHZ1d09iaTFPR0lycEtzRXpxYTlPRkFhclJveWYzbzcxQQ?oc=5",
-          "published_at": "2026-12-06T15:41:00+00:00"
-        },
-        {
-          "name": "The Jerusalem Post",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB4ZUd2MzJQREsxbHFrUXRpeFRyQl92dHA3OXFzVzVTUUFiU1RqeVI5UnI5Rm05aVVuU1hDWVA1QWdEc21sTXJGQ2VLOFFWUkl4ZFZlTGFkajdqX2phbE5NUzRhZ1E?oc=5",
-          "published_at": "2026-12-06T15:31:55+00:00"
-        },
-        {
-          "name": "The Japan Times",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNXzN1amwtQmk4WngtMkVnTFVhb1d1NC1hNk15Q1FEX1JxVUI1ZkM3WlBvWDdZZG0yOTdQN09BRjJURFBlNXNLdjVVVC1OTm5zYWtackZ1d3hKMWtTNkI0TE1tdVEtSW51R1FfSEJlRDI0RW05UzNIdGJWcXhqN0hUY3dQd2FBc2kxQkFHag?oc=5",
-          "published_at": "2026-12-06T12:26:00+00:00"
-        },
-        {
-          "name": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSExsUXNhVEJsaXRuMms0UTg1NTh3LS1UWjdNRmo5dGxPLUpzaDZEdV9BOVhNZW14djRuYm02TWN5UUUtakFfTzZ3bHFiSE8yWUpvckZvN3VmTV81NWppUlhuWm1TMGp5dE50MmJoaVZJaWgxNm90ai0xUzZRNXc5Q2l6aEx2dw?oc=5",
-          "published_at": "2026-12-06T10:00:34+00:00"
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTnlYb1JUS2FIUERfU3RjVzlYd3hGYnpDOFhGWkkydWVsUTRvbF93TXpkSmJNcUpLNmhVSU5vUXlQQUVNNW92YXR0UDVZUjJ4QzFIckZUNU5FQ1lSQ1hnZ2ZXV0h4ZndCYkI0c0dpZlZfaTVtM1lCeDFPdDBLaUNSNjNra1BaRnk1NnlNTWIwX0I0dVBsbGc?oc=5",
+          "published_at": "2026-12-06T19:35:00+00:00"
         }
       ]
     },
     {
       "category": "商業經濟",
-      "title": "全球金融市場聚焦超級央行周與美CPI數據",
-      "summary": "本周市場焦點在於聯儲局議息結果、美股啟動23小時交易，以及美國CPI通脹數據。",
-      "context": "市場預期聯儲局將加息，且美股交易時間調整可能對流動性造成影響。",
-      "importance": "影響全球資金流向、通脹預期及企業成本的核心宏觀經濟指標。",
+      "title": "金管局推出100億人民幣7天期流動性投標安排",
+      "summary": "金管局宣布本月23日起推出100億元人民幣的7天期流動性投標安排，旨在滿足市場需求及推動離岸人民幣市場發展。",
+      "context": "此安排透過回購交易提供短期流動性，為銀行提供常設渠道獲取資金。",
+      "importance": "有助於穩定香港離岸人民幣市場，增強市場深度與流動性效率。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880530-20261207.htm",
-          "published_at": "2026-12-07T06:22:23+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880613-20261207.htm",
+          "published_at": "2026-12-07T17:27:11+08:00"
         }
       ]
     },
     {
-      "category": "香港",
-      "title": "中九龍繞道（九龍灣段）正式通車",
-      "summary": "中九龍繞道（九龍灣段）啟用，標誌全長12.5公里的六號幹線全線貫通，巴士路線隨即進行調整。",
-      "context": "新路段開通預期大幅縮短由將軍澳至西九龍的車程，運輸署已啟動緊急協調中心監控流量。",
-      "importance": "香港重大交通基建落成，對九龍區物流運輸效率提升具關鍵指標意義。",
+      "category": "商業經濟",
+      "title": "內地股市下跌，創業板領跌逾2%",
+      "summary": "內地股市普遍回調，創業板指數跌2.25%，深成指跌0.95%，上證綜指跌0.5%。",
+      "context": "光刻機與電子化學板塊跌幅顯著，貴金屬與白酒板塊則逆市造好。",
+      "importance": "顯示市場在經歷近期波動後情緒審慎，資金流動趨於板塊間的輪動。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880533-20261207.htm",
-          "published_at": "2026-12-07T07:18:43+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880529-20261207.htm",
-          "published_at": "2026-12-07T06:17:10+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880499-20261206.htm",
-          "published_at": "2026-12-06T19:06:40+08:00"
-        },
-        {
-          "name": "hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9MZE4wQ0xFcVU4Y3pxWVl1cTFGZGRWd2g5U1o0UHoxVDRCWjZneGJZOU9fWUpsZUJuSHR5YkFFcktiTVhTY3VqUHhrUnI0ZEVsT1VnNnhQUVJ3a0ViRzhac2NiWXpTNVBBSDBDajNBQQ?oc=5",
-          "published_at": "2026-12-06T07:30:00+00:00"
-        },
-        {
-          "name": "香港政府新聞網",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1CS01nNk1jYXhmcmNEbE1KVkM3WHVYM0ZXV1VXTllvZjVmZGhLcUtfUm5MdDZFQkRRa1dTUE56ZFZHZ1F0VlN2MGNHd1JhRzlfZFJEM2hKQXdhRzJjX2hETW95Q1U1WHRXSS1zcC1kUGhDdGxldXRJYg?oc=5",
-          "published_at": "2026-12-06T04:34:03+00:00"
-        },
-        {
-          "name": "www.hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9CSWFTVVkwa005Y0lkUlR0WUF3Rmx2UE1jTTJ6RjQ1ZzdMdXlYZk1mUE9FYjFvQ2dMS3c4eUVnbVNJdGVjRnlwWGRhNDVLVXZ6X210Qi1zOURSdGZ0ZVM2VmVva1puU0hqN2RjdjZmcw?oc=5",
-          "published_at": "2026-12-06T04:21:00+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "沙特阿拉伯利雅得摩天大廈遭無人機襲擊",
-      "summary": "沙特利雅得地標費薩利亞塔被無人機撞擊並引發爆炸，未傳出傷亡報告。",
-      "context": "也門胡塞武裝早前曾揚言報復沙特領導聯軍對薩那的空襲。",
-      "importance": "中東地區安全緊張局勢升溫，直接威脅城市基建。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880519-20261207.htm",
-          "published_at": "2026-12-07T00:30:24+08:00"
-        },
-        {
-          "name": "DNE Africa",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBZYTdYN1pKTFduWVZVQjJtMDJJTVNkTHRTc3FhNUpVaWowZ2tSSlhKb1phMmNRVDlTSjkwYjM4UHNOTVp0djdYY0F4UEJKYWhCRC1xeDduS0VYNlQ5ejh3QnBpMnpHSHlrbUZvV0dyM3llUQ?oc=5",
-          "published_at": "2026-12-06T21:04:43+00:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880597-20261207.htm",
+          "published_at": "2026-12-07T16:01:09+08:00"
         }
       ]
     },
     {
       "category": "科技 AI",
-      "title": "美國司法部確認Nvidia及黃仁勳未涉犯罪",
-      "summary": "美國司法部長布蘭奇證實，目前無證據表明Nvidia及CEO黃仁勳涉及犯罪，且公司一直配合出口管制法律調查。",
-      "context": "早前有相關調查報導及總統對此案的言論，此表態釐清了法律立場。",
-      "importance": "全球科技業龍頭企業面臨的監管風險趨於明朗。",
+      "title": "美司法部調查：暫無證據顯示Nvidia涉罪",
+      "summary": "美國司法部長布蘭奇表示，目前未掌握證據顯示Nvidia或黃仁勳涉嫌犯罪，但調查仍在持續。",
+      "context": "此前關於Nvidia是否違反出口管制法律的疑慮引發市場不安，公司對調查表示配合。",
+      "importance": "此表態對安撫市場對AI龍頭股的合規性憂慮起到緩解作用。",
       "sources": [
         {
           "name": "香港電台",
@@ -226,223 +173,76 @@
           "name": "TechCrunch",
           "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
           "published_at": "2026-12-06T20:29:22+00:00"
-        },
-        {
-          "name": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPd2c1WjRmU01hb21SVnppVkIwY0FrekhEQWF0WmMxLTB5Z0F0X3d6UkhwMTZjb3p5aU50OWwwMURvbGVrbWVULWY4ZjFIWDMwcEt1UVlwQUIxb2NDM1B0OXpmZk5KMzFrcnhuei1aVXdsUGpZV2RaSXNRaVk1TUpyTUt5bnZiUHgt?oc=5",
-          "published_at": "2026-12-06T18:07:04+00:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "香港浸會醫院網站遭黑客入侵",
-      "summary": "浸會醫院證實網站遭黑客攻擊，導致約102名病人及員工個人資料外洩，私隱公署已介入調查。",
-      "context": "事件涉及姓名、銀行帳戶及出生日期等敏感資訊，院方已隔離伺服器。",
-      "importance": "公私營醫療機構數據保安日益受到公眾高度關注。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880517-20261207.htm",
-          "published_at": "2026-12-07T00:22:37+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880511-20261206.htm",
-          "published_at": "2026-12-06T21:57:35+08:00"
-        },
-        {
-          "name": "香港政府新聞網",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVVZYaUtJVFBCVTllMDBVLUNVTFNiQUhaT0FrQ080bEdWdlRaODAyTDY1T3RlTDlKT2ZuSXU0OHAwRjUyZkNVcm96aVFCZ0EwRDFmX2U1WDEtSVFuSGZXdk15djA1NHRwbXlDa3MyMGE4OVRpREd3Y3V3X2JnUFlpbHhFMms3WmhY?oc=5",
-          "published_at": "2026-12-06T14:51:14+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "日本群馬縣暴雨創歷史紀錄",
-      "summary": "日本九州北部等地遭暴雨侵襲，多地錄得12月歷史最高降雨量，當局發布地質災害預警。",
-      "context": "氣象廳呼籲嚴防因雨量過大引發的水浸及土石流。",
-      "importance": "氣候極端事件對區域交通與民生安全的挑戰。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880515-20261206.htm",
-          "published_at": "2026-12-06T23:41:24+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "伊朗稱女性可獲發電單車駕照",
-      "summary": "伊朗政府推出新計劃，允許女性申請電單車駕駛執照，但需滿足警方設定的特定條件，如穿著希賈布。",
-      "context": "這是伊朗社會對女性權利規範的一次修訂，具有強烈的宗教文化色彩。",
-      "importance": "伊朗女性社會權利在宗教框架下的邊緣微調。",
-      "sources": [
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-06T16:45:42+00:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "天問二號完成小行星採樣任務",
-      "summary": "中國天問二號探測器成功於小行星實施首次採樣並順利復飛，預計2027年返回地球。",
-      "context": "此為中國深空探測計劃的重大里程碑，體現航天工程精準控管能力。",
-      "importance": "中國航天實力與國際深空競爭的具體體現。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880444-20261205.htm",
-          "published_at": "2026-12-05T21:28:53+08:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "渣打銀行手機銀行服務恢復",
-      "summary": "渣打銀行早前因網絡安全防護措施暫停的網上與手機銀行服務，目前已階段性恢復正常。",
-      "context": "全球網絡攻擊威脅增加，促使銀行強化資安防護規格。",
-      "importance": "金融機構對於大規模數碼化防禦能力的依賴與挑戰。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880521-20261207.htm",
-          "published_at": "2026-12-07T01:55:13+08:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNckxCeTNvZXhHT295ejhicEZBdDZCb2FlVmJJZFFTQVZkNVU1UE5CdXZHUHhXdlB6ZFM1eFFHX1JNWkZybWJPQzBuUXIzTHhkRjYzWGMxb2hSX1VfMjg2MlBVUTd1V2JnLXJ4UWwtSi1MWDlfdmpBZEE2cFpZcGlLbG4xcnJUWmI0cmJ2X3lWUVVIYW9FVURCS2xlVDhUZmM0SGd3T21wRmljWnBFeDdnMmlpY0lza19pLVdaOE1aOGZkNi1zN2NidVZn?oc=5",
-          "published_at": "2026-12-06T17:49:10+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "美國胡德堡槍擊案兇手伏法",
-      "summary": "2009年胡德堡軍事基地槍擊案兇手哈桑被執行槍決，為美軍多年來首度執行死刑。",
-      "context": "哈桑曾造成13人死亡，多年法律訴訟後終於結案。",
-      "importance": "美軍軍事司法與懲處機制的重大執行案件。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880455-20261206.htm",
-          "published_at": "2026-12-06T06:18:34+08:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/videos/cm93rw6rx0pqo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-06T02:39:16+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-05T21:48:29+00:00"
-        },
-        {
-          "name": "Common Dreams",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9UQTYxRlFhdWp0OTVHOXpybVgwX3RSTGFHZ0VqQXF3NmJVd1RYMzJFMmJReXQ0TVkzLWVBczkza3RvX2xILVRUZEN0NHdFYi01TG5hQjZ4TnBsckxiY0FrUnA4akZmUnRiOVE?oc=5",
-          "published_at": "2026-12-05T20:07:08+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/ckr5g7840j06o?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-05T15:11:37+00:00"
         }
       ]
     },
     {
       "category": "商業經濟",
-      "title": "全球對AI潛在網絡威脅感到警惕",
-      "summary": "多國網絡安全專家與科技巨頭警告，人工智能技術可能被濫用以破解現有加密技術。",
-      "context": "OpenAI與Anthropic發現了加密系統弱點，並已通報美國政府。",
-      "importance": "AI技術迭代引發全球對網絡保安系統脆弱性的擔憂。",
+      "title": "港交所擬與上金所合作推出人民幣黃金期貨",
+      "summary": "港交所計劃明年下半年推出以人民幣計價及實物交割的黃金期貨，將連接香港衍生品市場與上金所基礎設施。",
+      "context": "新產品標的為1公斤金錠，旨在滿足多元化投資與風險管理需求。",
+      "importance": "進一步鞏固香港國際黃金交易中心地位，並深化兩地金融互聯互通。",
       "sources": [
         {
-          "name": "The American Bazaar",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTlFFRU8weFhueTlFWnpPRXZGUzdFNmdTZW1vNTBvMHJjajg0OFFhQTJ4RzBYSFNxc09STlNXc0ZlR1RiU213SXZqdUZ4cGd1XzJtUHA5WXVXUTBncUduMEpNSER2dHdueklwWTNwSGJTdk1ETFd6RDhhenFBLXE1TUlrNlVLZ1hsMzRueTZDb1dQYXJDTUlBV1VPa0w?oc=5",
-          "published_at": "2026-12-06T22:39:38+00:00"
-        },
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880615-20261207.htm",
+          "published_at": "2026-12-07T17:23:20+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "波蘭總理圖斯克抵達北京開啟訪華行程",
+      "summary": "波蘭總理圖斯克抵達北京，開啟為期三天的正式訪問，藉中波建立全面戰略伙伴關係10週年加強政治互信與務實合作。",
+      "context": "波蘭是中歐經貿合作的重要夥伴，本次訪問將探討深化政治與經濟議題。",
+      "importance": "在歐洲地緣政治環境複雜下，此訪問對維持中歐雙邊經貿關係具有戰略意義。",
+      "sources": [
         {
-          "name": "BleepingComputer",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVXRSV1EwbkRZTWFXRUpGLUc3SWxqSUJYNEVsQ1NuY0NrWlRoUEljRkp1N25pWEk0OEhpZDhFX0lYM3NySlpnRzdOa0huV28wWExZSmliSWI0U05wdGRYdERnMElsb1k4OUdweHpMXzdUTXc3RkF5RjNHR0NMamVVRVkzU3lhV1hicDJMazBnTGQwazlOVTBpb2U3SmhhRGJsSU5veTBRcWU5dUlU?oc=5",
-          "published_at": "2026-12-06T17:23:14+00:00"
-        },
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880616-20261207.htm",
+          "published_at": "2026-12-07T17:40:11+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "英國宣布向烏克蘭提供新一批「風暴之影」導彈",
+      "summary": "英國政府宣佈明年1月向烏克蘭交付新一批「風暴之影」長程巡航導彈。",
+      "context": "俄羅斯外交部強烈回應，稱將視導彈為合法打擊目標，認為英方此舉助長戰事升級。",
+      "importance": "此決定增加烏克蘭軍事籌碼，但也顯著提升了俄英緊張關係。",
+      "sources": [
         {
-          "name": "UkrMedia News",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWlpLMEJKeTRta0NSTG0wRnExbURBUUVGenhWcHdYZU1sUXIycmFsYlFoTW93VUJuVDNkVG9wVDl2SjdjVlFvNk04LV9YOGVib2IxczItNUh6WFFKbFBVS0J6VUVKLW5JMlpEc2FMRHNvV1ZHWC1mWTkxTWZMRDdSOXdQRDFIQzNPSWdab285Tnc?oc=5",
-          "published_at": "2026-12-06T16:32:48+00:00"
-        },
-        {
-          "name": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRGoyNGhuQktLbkdHY0NLa2w4c3EtanJWUGp6bi1yTUxuc2tjd3I4WFFTRU5QcVJTQ1hmTEsxcXROY0stXzBLOUpVcldjNjNFZWtHSkdncXB2NWZhRFJyRXRLTmNWWGNRT1lKN05mT1FUUTh6MWJ3ZUZuS0MyM2dpcXlwNHQ4bDhXNmtUUEZqUV9DZC1YRUJJdTdyQ3FlOHV3UUJrS2VXVlRuTmJEMTcwWW5aN3B2Nkw5WTlYdGNPMVhYTHZmSldKVVFIb3plcXo0UlE?oc=5",
-          "published_at": "2026-12-06T15:25:15+00:00"
-        },
-        {
-          "name": "Fox Business",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRklFck1seWNrYnBVRGxjX2s0NlE3SEgzZ1JIVVNXMGZmblpWaEtJQzhRMnRKTm40LW5zdGJfLWRsVzNWbV9TZG9RNTRud001V2QyOWhfcnJFZXFzLURUQUdyUF9BMmRwSTNrOERaeUxQbGxyX05EVHd3VHhjdkRCRmpIemE3T1ZBbmh5VkExQzBfalNaMmdsUUlTT2NJUEpNcG9MN05MeFFTUzltMkktNDBvUXE1VFpKanFrWEFvSG95QUtzODMzMU9sd9IBywFBVV95cUxNRklFck1seWNrYnBVRGxjX2s0NlE3SEgzZ1JIVVNXMGZmblpWaEtJQzhRMnRKTm40LW5zdGJfLWRsVzNWbV9TZG9RNTRud001V2QyOWhfcnJFZXFzLURUQUdyUF9BMmRwSTNrOERaeUxQbGxyX05EVHd3VHhjdkRCRmpIemE3T1ZBbmh5VkExQzBfalNaMmdsUUlTT2NJUEpNcG9MN05MeFFTUzltMkktNDBvUXE1VFpKanFrWEFvSG95QUtzODMzMU9sdw?oc=5",
-          "published_at": "2026-12-06T14:29:00+00:00"
-        },
-        {
-          "name": "www.hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5RLWk5enlQaTV2aWlvWHNhTlhIdVNVSzlCMHJRUUdoZmsya0Q3NUg1emVHb2xZMDZqUGpQRmU0QXFpNDZ6a3JpaXA5djl4Y1NPeGZFTjNTQ3NGUVNib3pxLXhYaFVrSm5GMGhhRWZUMA?oc=5",
-          "published_at": "2026-12-06T11:59:00+00:00"
-        },
-        {
-          "name": "DW.com",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOVTdLWTlqdzZfam5uVlRLVVJuWGFFQ0ZXcTZqdnBvNnNtTnhQQmlFZzY2RWZ4WmRXQ2RzTlJOdkJyMWNBSUhodF9od0RwckdMUnA2VnprTk8tQkZqREpWY2R0RW1oT3BhNmdILVRHbXExVGVfbi1DYU0tVi1YRjU2d0ptVDlqWEXSAYcBQVVfeXFMT1cxWXp4STJwZFkxb3lqRHVINGlKdXBRSHpzcG1zOTdMRFlDRUNaUTkzdG1Tc0syTXRObl9fZ3BCNlNTejZPYzRQNHpKQ3EzajJSZEZ1ZWV5TkNlNDJoanFsSzY1ZFNLa3FRbDNQcXpVZ0RGc1k2VFlIbmg3OWR6S1ZwemswejJv?oc=5",
-          "published_at": "2026-12-06T07:56:13+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-05T20:56:26+00:00"
-        },
-        {
-          "name": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
-          "published_at": "2026-12-05T20:22:40+00:00"
-        },
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-          "published_at": "2026-12-05T14:49:32-05:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880666-20261208.htm",
+          "published_at": "2026-12-08T05:54:01+08:00"
         }
       ]
     },
     {
       "category": "香港",
-      "title": "陳茂波稱招商引資顯效",
-      "summary": "香港財政司司長陳茂波表示，今年首十個月已協助近600家企業來港，經濟呈現穩中向好趨勢。",
-      "context": "政府計劃率團訪問內地多城，推廣香港作為國際人才集聚地。",
-      "importance": "香港政府在吸引外資與高端人才方面的政策成效觀察。",
+      "title": "百老匯院線遭網攻，外洩約3萬會員資料",
+      "summary": "百老匯院線偵測到系統受網絡攻擊，涉及約3萬名會員的個人資料，包括電話及生日，但不涉及信用卡信息。",
+      "context": "院線已報警並通知私隱專員公署，現已採取行動重設受影響帳戶密碼。",
+      "importance": "反映本地大型企業面臨日益嚴峻的網絡安全威脅，數據保護合規性備受挑戰。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880510-20261206.htm",
-          "published_at": "2026-12-06T21:35:21+08:00"
-        },
-        {
-          "name": "大公文匯網",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9JNVhjVHZqUmY3aEZiWDMzTnJaM2NsTEduMjN1d0lqc0FkVG1vSjR0akN0VEFNeHNXeFFPaTc2b09ZQk9Rc3pkX0NJbW80WmtZUU1IeXZkMDNLdVZiQmpZOURvQWx6NGF4OVdHbFdSSENCVWIt?oc=5",
-          "published_at": "2026-12-06T20:22:42+00:00"
-        },
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880641-20261207.htm",
+          "published_at": "2026-12-07T21:05:24+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "馬來西亞重啟對馬航MH370的深海搜索",
+      "summary": "馬來西亞交通部確認已重啟MH370客機殘骸搜索行動，為期60天。",
+      "context": "失事客機於2014年失蹤，儘管曾推定全員遇難，但國際社會及家屬對搜索進展仍保持關注。",
+      "importance": "回應了失蹤家屬的長年訴求，再次成為國際航空安全領域焦點。",
+      "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880481-20261206.htm",
-          "published_at": "2026-12-06T13:32:15+08:00"
-        },
-        {
-          "name": "TVB",
-          "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxNNEtQSzFpcTM1V1dKdEVqRXh6WGpnT0JxRVgtb05BUUhDVzYzYkpoVHZLVkRqM0RFeWRwMzQ1Zm5BRFFvdjNzcFJRU0g2QVBQQ3NuV3dQaUwwekZqVTJLMTVReVpES3BSRlJUZmJEdXpLMTBJbVRqYnpILVJhNURkOFRvR0d1aGVwOE5aZTdQUHFuQUg1ZnRIc1lxb0NIZ1hESmNOazgxSXFSZi04WVp2dDJfajJxVm4tbVhsZkxaVlBQSm9ZVWktQlhrOURFb3hsVGRaX2RPTDZBMmJIWVloSGVfTVZ6RUpqYm81QXR4b0lUdEpubU16amtjb2VFY2hSa2pzYUhxTHRZRG5JZDBIYXF1VThaTTBxdGRzUWU5b1ZFWUxzWXp0NHE0V3h4Q25OYVpoN2IwaTdydHkyYU9nb0FmSWFRdE5SNG9pUzhHaXYtTlZySm43blo0TjYyV0g4VWN5Z2xfZ3VIa0FZUF9EVk5YMkJaOFR3cGF1ZjJKWFlFQVRDZVY2ZW1VMTdKQzZNekxrOGx5cTE2aHBQRUh6NXBYMTQ2U0xvRmxiY2huWUtWbWF0aEZfSF9QVQ?oc=5",
-          "published_at": "2026-12-06T07:51:00+00:00"
-        },
-        {
-          "name": "香港政府新聞網",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE10SE1rajV6aUdjbDlRc0pFR0lkM3pvcnB5ZERBaW1JLUpsTUtScWpxME1xWXhNVWZ3V1VXRWZjRmlfYnJvd09LSUVzdVhzM1BaLTdqRVFPR281NjdVN2pJRXRJNkVRYkdRcnpaM19VWDNnSnpoajI1UA?oc=5",
-          "published_at": "2026-12-06T04:52:47+00:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880563-20261207.htm",
+          "published_at": "2026-12-07T10:54:00+08:00"
         }
       ]
     }
