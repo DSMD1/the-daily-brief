@@ -1,248 +1,208 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "stories": [
     {
       "category": "國際",
-      "title": "俄美烏三方會談陷停滯，新年前會談計劃觸礁",
-      "summary": "克里姆林宮證實，關於烏克蘭問題的俄美烏三方會談進程陷入停滯，目前未能就新年前舉行新一輪會談達成協議。",
-      "context": "儘管上月在阿布扎比的會談成功就交換俘虜達成共識，但雙方在結束衝突、領土爭議及歐洲安全架構等關鍵議題上仍存在重大分歧。",
-      "importance": "反映俄烏戰事相關外交努力在近期難有實質性突破，地緣政治風險維持高位。",
+      "title": "極右翼政黨「另類選擇黨」贏得德國薩安州州長選舉",
+      "summary": "德國薩安州議會選舉中，另類選擇黨候選人西格蒙德當選州長，這是二戰後德國首次選出極右翼政黨州長，具歷史指標意義。",
+      "context": "該黨在九月議會選舉中成為第一大黨，但未取得過半數席次，未來執政仍面臨挑戰。",
+      "importance": "標誌德國極右翼政治勢力在地方執政取得突破，引發國內政局穩定及極端主義抬頭的關注。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880654-20261208.htm",
-          "published_at": "2026-12-08T00:34:06+08:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "中共中央政治局研究2027年經濟工作，強調穩中求進",
-      "summary": "中共中央政治局召開會議研究2027年經濟工作，強調堅持穩中求進、以進促穩，實施適度寬鬆的貨幣政策與更加積極的財政政策。",
-      "context": "會議提到要培育內需、推動房地產發展新模式基礎制度落地，並完善資本市場穩市機制。",
-      "importance": "確立了中國明年宏觀經濟的政策基調，對資本市場及產業規劃具指導意義。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880595-20261207.htm",
-          "published_at": "2026-12-07T15:11:39+08:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "Tesla與SpaceX終止合併談判，未能就估值達成共識",
-      "summary": "Tesla宣布終止與SpaceX的合併談判，因雙方無法在估值等核心條款上達成一致。",
-      "context": "馬斯克原希望整合兩家公司的AI、機械人及太空計算業務，但Tesla特別委員會最終放棄該計劃。",
-      "importance": "該合併案原本備受市場關注，其擱置消除了潛在的股權結構動盪，但也影響了相關科技整合的預期。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880664-20261208.htm",
-          "published_at": "2026-12-08T05:50:50+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880795-20261208.htm",
+          "published_at": "2026-12-08T23:53:57+08:00"
         },
         {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880637-20261207.htm",
-          "published_at": "2026-12-07T20:53:46+08:00"
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-08T16:56:50+00:00"
         },
         {
-          "name": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
-          "published_at": "2026-12-07T14:09:15+00:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "河套香港園區批出五幅創科用地，中標總價12億",
-      "summary": "河套香港園區公司批出五幅創科用地及一幅人才公寓用地，共五家中標企業，涵蓋AI、生命健康及量子計算等領域。",
-      "context": "中標企業包括招商局、華潤、富途及國富量子等，發展規模達170萬平方呎，總投資額預計逾110億港元。",
-      "importance": "標誌著河套深港科技創新合作區香港園區發展邁入實質性招商引資階段。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880633-20261207.htm",
-          "published_at": "2026-12-07T20:29:53+08:00"
-        },
-        {
-          "name": "www.hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE50UHRTUnEwVURHQkVDOFpnZF9VVnVzcWNkSEpqTF8wR3pIdW9aS2RnZmIwQmpDaDhnb2toNmw4dHZ5OVZORmQyWTNWOGh6bk5YTXlYZHZJNEVrQ3Nyd0VKWUxmcll1ZExQYkZjcWhLcw?oc=5",
-          "published_at": "2026-12-07T12:49:00+00:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "浸會大學任命中大醫學院前院長陳家亮為下任校長",
-      "summary": "浸大校董會接納遴選委員會建議，任命中大醫學院前院長陳家亮為下任校長。",
-      "context": "陳家亮為國際知名醫學科學家，曾在中大醫學院任職十多年，推動多項臨床指引及篩查計劃。",
-      "importance": "高等教育界領導層的重要變動，預期將為浸大在科研及醫學教育方面注入新思維。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880639-20261207.htm",
-          "published_at": "2026-12-07T20:59:25+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880614-20261207.htm",
-          "published_at": "2026-12-07T17:15:49+08:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "中國粒子物理學家黃燕萍入選《自然》年度影響力人物榜",
-      "summary": "中科院高能物理研究所粒子物理學家黃燕萍，因證實「膠球」亞原子粒子存在而入選《自然》雜誌年度十大影響科學界人物。",
-      "context": "「膠球」是膠子構成的亞原子粒子，尋找過程歷經數十年，此發現強化了中國在粒子物理領域的地位。",
-      "importance": "顯示中國在基礎科學研究領域的重大貢獻獲國際高度認可。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880659-20261208.htm",
-          "published_at": "2026-12-08T00:54:26+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "以色列反對派領袖艾森科特宣布成功組建新政府",
-      "summary": "正直黨領袖艾森科特宣布成功組建政府，擬取代內塔尼亞胡的看守內閣。",
-      "context": "該新政府目前主要依靠阿拉伯裔政黨支持，正面臨內塔尼亞胡陣營的強烈抵制與推翻威脅。",
-      "importance": "以色列政局動盪，新政府合法性及未來的中東政策方向將影響區域穩定。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880643-20261207.htm",
-          "published_at": "2026-12-07T21:44:08+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880526-20261207.htm",
-          "published_at": "2026-12-07T03:56:16+08:00"
-        },
-        {
-          "name": "CNA",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTnlYb1JUS2FIUERfU3RjVzlYd3hGYnpDOFhGWkkydWVsUTRvbF93TXpkSmJNcUpLNmhVSU5vUXlQQUVNNW92YXR0UDVZUjJ4QzFIckZUNU5FQ1lSQ1hnZ2ZXV0h4ZndCYkI0c0dpZlZfaTVtM1lCeDFPdDBLaUNSNjNra1BaRnk1NnlNTWIwX0I0dVBsbGc?oc=5",
-          "published_at": "2026-12-06T19:35:00+00:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "金管局推出100億人民幣7天期流動性投標安排",
-      "summary": "金管局宣布本月23日起推出100億元人民幣的7天期流動性投標安排，旨在滿足市場需求及推動離岸人民幣市場發展。",
-      "context": "此安排透過回購交易提供短期流動性，為銀行提供常設渠道獲取資金。",
-      "importance": "有助於穩定香港離岸人民幣市場，增強市場深度與流動性效率。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880613-20261207.htm",
-          "published_at": "2026-12-07T17:27:11+08:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "內地股市下跌，創業板領跌逾2%",
-      "summary": "內地股市普遍回調，創業板指數跌2.25%，深成指跌0.95%，上證綜指跌0.5%。",
-      "context": "光刻機與電子化學板塊跌幅顯著，貴金屬與白酒板塊則逆市造好。",
-      "importance": "顯示市場在經歷近期波動後情緒審慎，資金流動趨於板塊間的輪動。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880597-20261207.htm",
-          "published_at": "2026-12-07T16:01:09+08:00"
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWDRraEhTT0ZqV2djalBJRmh1MktvRFk1Z1dZY0oyakNfNVd0YlFnWFV6aG1rTmhpUkJtMVJZTXhhN0dVaFpnVEdkTVhTWWpqNnVJZ0k4WE96RTEwRlhhM1NMLWxCSDMxSkhFRGp2Rkh2dFQ3QnpaQl9kZU40THAzeDFjbzdsRkdJMUJ3MnYyYUJpZlNydF9Sc1NhWU9rMDduZ0lOdFFBUjViSjRkcWk2ZUc4b9IBuAFBVV95cUxPRUNYNldIN2RVZndjUm1YOFBhZS10eDZ6dTVnTnhxYk92MmltdHhmUVZwRG02V0dfOGFKOUhIekNDT2RONVpmVG1xT3Z3dmZteXR2TXJuN2hpYU8wNmhHb0wzTzJ3NExMRUp6V0s2SmJVMHlHeUJfZ3N2NjcxQVdMNEdSWXRMdUVHd2hqZU9rQ3dtQktVa19kTHhDT3dCbEEtTHJwR0RnTHFiZG9fdFQ0VmJLSnVFMkJm?oc=5",
+          "published_at": "2026-12-08T18:04:14+00:00"
         }
       ]
     },
     {
       "category": "科技 AI",
-      "title": "美司法部調查：暫無證據顯示Nvidia涉罪",
-      "summary": "美國司法部長布蘭奇表示，目前未掌握證據顯示Nvidia或黃仁勳涉嫌犯罪，但調查仍在持續。",
-      "context": "此前關於Nvidia是否違反出口管制法律的疑慮引發市場不安，公司對調查表示配合。",
-      "importance": "此表態對安撫市場對AI龍頭股的合規性憂慮起到緩解作用。",
+      "title": "微軟總裁籲美國立法監管人工智慧",
+      "summary": "微軟總裁史密斯公開呼籲國會制定法律，強制要求先進AI模型接受安全測試，並賦權相關機構監管，以應對AI技術帶來的潛在危險。",
+      "context": "AI發展過快引起科技巨頭擔憂，且出現模型可能破解加密技術等重大安全隱患。",
+      "importance": "由產業巨頭帶頭呼籲監管，顯示AI安全已成為迫切的全球性政治與科技政策議題。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880528-20261207.htm",
-          "published_at": "2026-12-07T05:36:00+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880806-20261209.htm",
+          "published_at": "2026-12-09T04:44:07+08:00"
         },
         {
           "name": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
-          "published_at": "2026-12-06T20:29:22+00:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "港交所擬與上金所合作推出人民幣黃金期貨",
-      "summary": "港交所計劃明年下半年推出以人民幣計價及實物交割的黃金期貨，將連接香港衍生品市場與上金所基礎設施。",
-      "context": "新產品標的為1公斤金錠，旨在滿足多元化投資與風險管理需求。",
-      "importance": "進一步鞏固香港國際黃金交易中心地位，並深化兩地金融互聯互通。",
-      "sources": [
+          "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+          "published_at": "2026-12-08T23:06:51+00:00"
+        },
         {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880615-20261207.htm",
-          "published_at": "2026-12-07T17:23:20+08:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "波蘭總理圖斯克抵達北京開啟訪華行程",
-      "summary": "波蘭總理圖斯克抵達北京，開啟為期三天的正式訪問，藉中波建立全面戰略伙伴關係10週年加強政治互信與務實合作。",
-      "context": "波蘭是中歐經貿合作的重要夥伴，本次訪問將探討深化政治與經濟議題。",
-      "importance": "在歐洲地緣政治環境複雜下，此訪問對維持中歐雙邊經貿關係具有戰略意義。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880616-20261207.htm",
-          "published_at": "2026-12-07T17:40:11+08:00"
+          "name": "Fierce Healthcare",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQclhRaS1HcEc0c0ZEM2lYNFhmNENzMnNOVDQ2eEFWNXpjeEpfSHhETjdfejBkNUhUTUJmNl9SV1BYNDJYaGtPMW9oNHFTR0RFTFdwZmZud0pLTUhWaGtKd0tPT1pMOUNSN1gyRkhxZ1FqM0NCcVZtSDlLLWpQdWpnY19XamJlYTNyT2hzcENIdjJHX0tyMjg0TW5QajRjMS1vdjdZY2l3NExLcEVPSmcxdG42SWpBN3pvR25ibWMwNXc?oc=5",
+          "published_at": "2026-12-08T20:00:00+00:00"
         }
       ]
     },
     {
       "category": "國際",
-      "title": "英國宣布向烏克蘭提供新一批「風暴之影」導彈",
-      "summary": "英國政府宣佈明年1月向烏克蘭交付新一批「風暴之影」長程巡航導彈。",
-      "context": "俄羅斯外交部強烈回應，稱將視導彈為合法打擊目標，認為英方此舉助長戰事升級。",
-      "importance": "此決定增加烏克蘭軍事籌碼，但也顯著提升了俄英緊張關係。",
+      "title": "美國司法部起訴中國商人非法轉運Nvidia AI晶片至中國",
+      "summary": "美國司法部指控一名中國商人與新加坡公司Megaspeed合作，違反出口法規，將價值逾25億美元、內含Nvidia晶片的伺服器非法轉運至中國。",
+      "context": "涉及超微電腦（Super Micro）相關人員，美國對高性能AI晶片出口至中國執行嚴格管控。",
+      "importance": "凸顯美中在AI技術供應鏈與高科技封鎖上的角力持續升溫。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880666-20261208.htm",
-          "published_at": "2026-12-08T05:54:01+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880804-20261209.htm",
+          "published_at": "2026-12-09T02:42:03+08:00"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORHJiZVlWS3V3SlhHdjFxb0JGMGdSdnIxWlczSUI0amFLVF9lMWlWc1VLY1hnNkg5Q28ydklsVjdiMC1QQWFscks2M0ZjMzJ3LVhtR0MxMW1Ra25zdklfYUtqYlBtbkVRWHVJVTZySGhRc3F5eEVZSlNOaExKdm9NRERuMncwZ1ZfeE8yS2d3UVpnVkdoQkV2VnVOUTBIOUxyckJvWTZNeGJEd9IBrwFBVV95cUxPRXlrMUgwRW56ZFVDWXZ3Vy12MTVMMlhPdFBUVVZRelZ4T05QNkpwYk1KcE93SnpUOVMwcllZc0lzN2RYTjkxV0JxVkc5UVZ1Q1R1by1wTTluRXI2UnpGb3JrNUFvZFBmSmxYZkIwWFhqUVBlS2hHQ1RkclVzb1VNVmkzeG1yeENGNjRvcWtDZ2J3eHdWQVljLWVyNnlBU0xWZG11MkgwXzhWa2s2bjU4?oc=5",
+          "published_at": "2026-12-08T22:29:43+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-08T18:58:15+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "俄羅斯強烈抗議日本於北海道部署高超音速導彈系統",
+      "summary": "俄羅斯外交部就日本計劃年底前在北海道部署導彈系統向日方提出強烈抗議，稱此舉威脅俄國國家安全並將採取反制措施。",
+      "context": "俄日兩國長期存在南千島群島（日本稱北方四島）領土糾紛。",
+      "importance": "反映東北亞地緣政治緊張局勢加劇，軍事部署升級對地區和平構成風險。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880799-20261209.htm",
+          "published_at": "2026-12-09T00:34:47+08:00"
         }
       ]
     },
     {
       "category": "香港",
-      "title": "百老匯院線遭網攻，外洩約3萬會員資料",
-      "summary": "百老匯院線偵測到系統受網絡攻擊，涉及約3萬名會員的個人資料，包括電話及生日，但不涉及信用卡信息。",
-      "context": "院線已報警並通知私隱專員公署，現已採取行動重設受影響帳戶密碼。",
-      "importance": "反映本地大型企業面臨日益嚴峻的網絡安全威脅，數據保護合規性備受挑戰。",
+      "title": "香港簽署國際體育仲裁合作備忘錄",
+      "summary": "香港政府與多個國際體育法務機構簽署備忘錄，將亞洲體育律師協會總部及秘書處設於香港，旨在建立國際體育爭議解決中心。",
+      "context": "適逢國家及地區奧委會協會全體代表大會在港舉行，展示香港發展國際法律及爭議解決服務中心的實力。",
+      "importance": "強化香港在法律與爭議解決領域的國際競爭力，並提升其作為國際體育交流樞紐的地位。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880641-20261207.htm",
-          "published_at": "2026-12-07T21:05:24+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880787-20261208.htm",
+          "published_at": "2026-12-08T21:54:20+08:00"
+        },
+        {
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1mNWdhSXYxaHJWWDlKMENTdVNzUDBtZUdjUVg2TzB0Ny1NTkZ4TFBHNGxrSHFQWTc5V1lzRkRna1FMWVFwOW1YNjVPSE80Uno4TDE2N212Rzl2UnpwTFZ3YjZfUmMtekJzQkxXdnBBTm14OG56?oc=5",
+          "published_at": "2026-12-08T20:20:25+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880769-20261208.htm",
+          "published_at": "2026-12-08T19:06:17+08:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "香港調低三間專營巴士加價幅度",
+      "summary": "行政會議通過城巴、九巴加價申請，但幅度下調至7.3%至9%，新票價明年1月生效；龍運巴士加價申請則被否決。",
+      "context": "考慮到市民對交通開支的負擔能力，當局在財務紓緩與民生需求間進行權衡。",
+      "importance": "反映政府在維持巴士服務財政穩定性與緩解民生通脹壓力間的政策調控。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880783-20261208.htm",
+          "published_at": "2026-12-08T21:29:35+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880774-20261208.htm",
+          "published_at": "2026-12-08T19:39:33+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880761-20261208.htm",
+          "published_at": "2026-12-08T17:33:08+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "習近平會見波蘭總理圖斯克",
+      "summary": "習近平與到訪的波蘭總理圖斯克會面，強調中歐加強合作的重要性，表示分歧可在發展中解決，並深化綠色轉型等戰略對接。",
+      "context": "在全球不確定性背景下，中方積極維護對歐關係穩定。",
+      "importance": "中國試圖鞏固歐盟內部的合作基礎，尋求化解與歐洲各國在貿易及政策上的分歧。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880772-20261208.htm",
+          "published_at": "2026-12-08T19:14:04+08:00"
         }
       ]
     },
     {
       "category": "國際",
-      "title": "馬來西亞重啟對馬航MH370的深海搜索",
-      "summary": "馬來西亞交通部確認已重啟MH370客機殘骸搜索行動，為期60天。",
-      "context": "失事客機於2014年失蹤，儘管曾推定全員遇難，但國際社會及家屬對搜索進展仍保持關注。",
-      "importance": "回應了失蹤家屬的長年訴求，再次成為國際航空安全領域焦點。",
+      "title": "英國宣布明年起禁止16歲以下青少年使用社交媒體",
+      "summary": "英國政府宣布明年5月起，YouTube、Instagram、TikTok等多個主要社交平台將禁止16歲以下青少年使用，違規企業將面臨重罰。",
+      "context": "針對網上內容對青少年的潛在危害，政府採取強制限制手段。",
+      "importance": "展現全球政府對社交平台保護青少年責任的立場轉趨強硬，可能對數位產業營運造成重大影響。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880563-20261207.htm",
-          "published_at": "2026-12-07T10:54:00+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880718-20261208.htm",
+          "published_at": "2026-12-08T12:45:06+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "全球科技界針對AI風險加強安全防禦",
+      "summary": "隨AI代理人風險上升，各大企業如Anthropic、Microsoft等紛紛加強安全保護，防止AI模型被用於網路犯罪或加密破解。",
+      "context": "AI自主能力與潛在風險引起資安界高度警覺。",
+      "importance": "象徵AI產業開始從盲目追求功能擴展，轉向重視安全邊界控制的新階段。",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+          "published_at": "2026-12-08T16:31:00-05:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+          "published_at": "2026-12-08T19:45:07+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/teamviewer-urges-immediate-software-update-after-new-bug-allows-hackers-to-take-control-of-users-devices/",
+          "published_at": "2026-12-08T14:56:14+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "長者安居協會爆發網絡安全事件",
+      "summary": "協會「管家易」系統遭未經授權存取，涉及約4萬名用戶個人資料外洩，協會已報警及通報個人資料私隱專員公署。",
+      "context": "近期私隱專員公署提醒不法分子利用外洩資料進行「精準詐騙」。",
+      "importance": "凸顯安老及公共服務相關企業在數位轉型過程中的網絡安全防護漏洞。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880764-20261208.htm",
+          "published_at": "2026-12-08T18:16:12+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880790-20261208.htm",
+          "published_at": "2026-12-08T22:30:14+08:00"
         }
       ]
     }

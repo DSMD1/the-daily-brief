@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-09",
+  "stories": [
+    {
+      "category": "國際",
+      "title": "極右翼政黨「另類選擇黨」贏得德國薩安州州長選舉",
+      "summary": "德國薩安州議會選舉中，另類選擇黨候選人西格蒙德當選州長，這是二戰後德國首次選出極右翼政黨州長，具歷史指標意義。",
+      "context": "該黨在九月議會選舉中成為第一大黨，但未取得過半數席次，未來執政仍面臨挑戰。",
+      "importance": "標誌德國極右翼政治勢力在地方執政取得突破，引發國內政局穩定及極端主義抬頭的關注。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880795-20261208.htm",
+          "published_at": "2026-12-08T23:53:57+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-08T16:56:50+00:00"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWDRraEhTT0ZqV2djalBJRmh1MktvRFk1Z1dZY0oyakNfNVd0YlFnWFV6aG1rTmhpUkJtMVJZTXhhN0dVaFpnVEdkTVhTWWpqNnVJZ0k4WE96RTEwRlhhM1NMLWxCSDMxSkhFRGp2Rkh2dFQ3QnpaQl9kZU40THAzeDFjbzdsRkdJMUJ3MnYyYUJpZlNydF9Sc1NhWU9rMDduZ0lOdFFBUjViSjRkcWk2ZUc4b9IBuAFBVV95cUxPRUNYNldIN2RVZndjUm1YOFBhZS10eDZ6dTVnTnhxYk92MmltdHhmUVZwRG02V0dfOGFKOUhIekNDT2RONVpmVG1xT3Z3dmZteXR2TXJuN2hpYU8wNmhHb0wzTzJ3NExMRUp6V0s2SmJVMHlHeUJfZ3N2NjcxQVdMNEdSWXRMdUVHd2hqZU9rQ3dtQktVa19kTHhDT3dCbEEtTHJwR0RnTHFiZG9fdFQ0VmJLSnVFMkJm?oc=5",
+          "published_at": "2026-12-08T18:04:14+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "微軟總裁籲美國立法監管人工智慧",
+      "summary": "微軟總裁史密斯公開呼籲國會制定法律，強制要求先進AI模型接受安全測試，並賦權相關機構監管，以應對AI技術帶來的潛在危險。",
+      "context": "AI發展過快引起科技巨頭擔憂，且出現模型可能破解加密技術等重大安全隱患。",
+      "importance": "由產業巨頭帶頭呼籲監管，顯示AI安全已成為迫切的全球性政治與科技政策議題。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880806-20261209.htm",
+          "published_at": "2026-12-09T04:44:07+08:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+          "published_at": "2026-12-08T23:06:51+00:00"
+        },
+        {
+          "name": "Fierce Healthcare",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQclhRaS1HcEc0c0ZEM2lYNFhmNENzMnNOVDQ2eEFWNXpjeEpfSHhETjdfejBkNUhUTUJmNl9SV1BYNDJYaGtPMW9oNHFTR0RFTFdwZmZud0pLTUhWaGtKd0tPT1pMOUNSN1gyRkhxZ1FqM0NCcVZtSDlLLWpQdWpnY19XamJlYTNyT2hzcENIdjJHX0tyMjg0TW5QajRjMS1vdjdZY2l3NExLcEVPSmcxdG42SWpBN3pvR25ibWMwNXc?oc=5",
+          "published_at": "2026-12-08T20:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "美國司法部起訴中國商人非法轉運Nvidia AI晶片至中國",
+      "summary": "美國司法部指控一名中國商人與新加坡公司Megaspeed合作，違反出口法規，將價值逾25億美元、內含Nvidia晶片的伺服器非法轉運至中國。",
+      "context": "涉及超微電腦（Super Micro）相關人員，美國對高性能AI晶片出口至中國執行嚴格管控。",
+      "importance": "凸顯美中在AI技術供應鏈與高科技封鎖上的角力持續升溫。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880804-20261209.htm",
+          "published_at": "2026-12-09T02:42:03+08:00"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORHJiZVlWS3V3SlhHdjFxb0JGMGdSdnIxWlczSUI0amFLVF9lMWlWc1VLY1hnNkg5Q28ydklsVjdiMC1QQWFscks2M0ZjMzJ3LVhtR0MxMW1Ra25zdklfYUtqYlBtbkVRWHVJVTZySGhRc3F5eEVZSlNOaExKdm9NRERuMncwZ1ZfeE8yS2d3UVpnVkdoQkV2VnVOUTBIOUxyckJvWTZNeGJEd9IBrwFBVV95cUxPRXlrMUgwRW56ZFVDWXZ3Vy12MTVMMlhPdFBUVVZRelZ4T05QNkpwYk1KcE93SnpUOVMwcllZc0lzN2RYTjkxV0JxVkc5UVZ1Q1R1by1wTTluRXI2UnpGb3JrNUFvZFBmSmxYZkIwWFhqUVBlS2hHQ1RkclVzb1VNVmkzeG1yeENGNjRvcWtDZ2J3eHdWQVljLWVyNnlBU0xWZG11MkgwXzhWa2s2bjU4?oc=5",
+          "published_at": "2026-12-08T22:29:43+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-08T18:58:15+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "俄羅斯強烈抗議日本於北海道部署高超音速導彈系統",
+      "summary": "俄羅斯外交部就日本計劃年底前在北海道部署導彈系統向日方提出強烈抗議，稱此舉威脅俄國國家安全並將採取反制措施。",
+      "context": "俄日兩國長期存在南千島群島（日本稱北方四島）領土糾紛。",
+      "importance": "反映東北亞地緣政治緊張局勢加劇，軍事部署升級對地區和平構成風險。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880799-20261209.htm",
+          "published_at": "2026-12-09T00:34:47+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港簽署國際體育仲裁合作備忘錄",
+      "summary": "香港政府與多個國際體育法務機構簽署備忘錄，將亞洲體育律師協會總部及秘書處設於香港，旨在建立國際體育爭議解決中心。",
+      "context": "適逢國家及地區奧委會協會全體代表大會在港舉行，展示香港發展國際法律及爭議解決服務中心的實力。",
+      "importance": "強化香港在法律與爭議解決領域的國際競爭力，並提升其作為國際體育交流樞紐的地位。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880787-20261208.htm",
+          "published_at": "2026-12-08T21:54:20+08:00"
+        },
+        {
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1mNWdhSXYxaHJWWDlKMENTdVNzUDBtZUdjUVg2TzB0Ny1NTkZ4TFBHNGxrSHFQWTc5V1lzRkRna1FMWVFwOW1YNjVPSE80Uno4TDE2N212Rzl2UnpwTFZ3YjZfUmMtekJzQkxXdnBBTm14OG56?oc=5",
+          "published_at": "2026-12-08T20:20:25+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880769-20261208.htm",
+          "published_at": "2026-12-08T19:06:17+08:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "香港調低三間專營巴士加價幅度",
+      "summary": "行政會議通過城巴、九巴加價申請，但幅度下調至7.3%至9%，新票價明年1月生效；龍運巴士加價申請則被否決。",
+      "context": "考慮到市民對交通開支的負擔能力，當局在財務紓緩與民生需求間進行權衡。",
+      "importance": "反映政府在維持巴士服務財政穩定性與緩解民生通脹壓力間的政策調控。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880783-20261208.htm",
+          "published_at": "2026-12-08T21:29:35+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880774-20261208.htm",
+          "published_at": "2026-12-08T19:39:33+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880761-20261208.htm",
+          "published_at": "2026-12-08T17:33:08+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "習近平會見波蘭總理圖斯克",
+      "summary": "習近平與到訪的波蘭總理圖斯克會面，強調中歐加強合作的重要性，表示分歧可在發展中解決，並深化綠色轉型等戰略對接。",
+      "context": "在全球不確定性背景下，中方積極維護對歐關係穩定。",
+      "importance": "中國試圖鞏固歐盟內部的合作基礎，尋求化解與歐洲各國在貿易及政策上的分歧。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880772-20261208.htm",
+          "published_at": "2026-12-08T19:14:04+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "英國宣布明年起禁止16歲以下青少年使用社交媒體",
+      "summary": "英國政府宣布明年5月起，YouTube、Instagram、TikTok等多個主要社交平台將禁止16歲以下青少年使用，違規企業將面臨重罰。",
+      "context": "針對網上內容對青少年的潛在危害，政府採取強制限制手段。",
+      "importance": "展現全球政府對社交平台保護青少年責任的立場轉趨強硬，可能對數位產業營運造成重大影響。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880718-20261208.htm",
+          "published_at": "2026-12-08T12:45:06+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "全球科技界針對AI風險加強安全防禦",
+      "summary": "隨AI代理人風險上升，各大企業如Anthropic、Microsoft等紛紛加強安全保護，防止AI模型被用於網路犯罪或加密破解。",
+      "context": "AI自主能力與潛在風險引起資安界高度警覺。",
+      "importance": "象徵AI產業開始從盲目追求功能擴展，轉向重視安全邊界控制的新階段。",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+          "published_at": "2026-12-08T16:31:00-05:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+          "published_at": "2026-12-08T19:45:07+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/teamviewer-urges-immediate-software-update-after-new-bug-allows-hackers-to-take-control-of-users-devices/",
+          "published_at": "2026-12-08T14:56:14+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "長者安居協會爆發網絡安全事件",
+      "summary": "協會「管家易」系統遭未經授權存取，涉及約4萬名用戶個人資料外洩，協會已報警及通報個人資料私隱專員公署。",
+      "context": "近期私隱專員公署提醒不法分子利用外洩資料進行「精準詐騙」。",
+      "importance": "凸顯安老及公共服務相關企業在數位轉型過程中的網絡安全防護漏洞。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880764-20261208.htm",
+          "published_at": "2026-12-08T18:16:12+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880790-20261208.htm",
+          "published_at": "2026-12-08T22:30:14+08:00"
+        }
+      ]
+    }
+  ]
+}
