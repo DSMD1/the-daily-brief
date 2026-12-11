@@ -1,0 +1,70 @@
+name: Test Editorial Integration (V57.5)
+on:
+  workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Optional: interrupted V57.5 run ID; blank collects a fresh snapshot'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-preview-test
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
+      - name: Run integration regression tests
+        run: python test_editorial_integration.py --self-test
+      - name: Collect or restore frozen snapshot
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESUME: ${{ inputs.resume_run_id }}
+        run: |
+          set -eu
+          if [ -n "$RESUME" ]; then
+            [[ "$RESUME" =~ ^[0-9]+$ ]]
+            gh run download "$RESUME" --name editorial-integration-checkpoint --dir .integration-restore
+            test -s .integration-restore/checkpoint.bin
+            python test_editorial_integration.py --restore .integration-restore/checkpoint.bin
+          else
+            python collect_news_v2.py
+          fi
+          test -s raw_news.json
+      - name: Run same-snapshot editorial A/B pilot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_editorial_integration.py
+      - name: Upload diagnostic report and provisional handoff
+        if: ${{ always() && !cancelled() && hashFiles('editorial-integration-report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-integration-test
+          path: |
+            editorial-integration-report.json
+            editorial-plan.json
+          retention-days: 7
+      - name: Seal exact raw snapshot and integration state
+        id: seal
+        if: ${{ always() && !cancelled() && steps.restore.outcome == 'success' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_editorial_integration.py --seal .integration-export/checkpoint.bin
+      - name: Upload encrypted checkpoint
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-integration-checkpoint
+          path: .integration-export/checkpoint.bin
+          retention-days: 7
+          if-no-files-found: error
