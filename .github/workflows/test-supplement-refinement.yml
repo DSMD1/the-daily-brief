@@ -1,0 +1,69 @@
+name: Test Supplement Refinement (V57.4.3.4)
+on:
+  workflow_dispatch:
+    inputs:
+      placement_run_id:
+        description: 'Required: completed V57.4.3.3 Editorial Placement run ID'
+        required: true
+        type: string
+      resume_run_id:
+        description: 'Optional: interrupted V57.4.3.4 run ID'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v2-preview-test
+  cancel-in-progress: false
+jobs:
+  consolidation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
+      - run: python test_supplement_refinement.py --self-test
+      - name: Restore input and progress
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PLACEMENT: ${{ inputs.placement_run_id }}
+          RESUME: ${{ inputs.resume_run_id }}
+        run: |
+          set -eu
+          [[ "$PLACEMENT" =~ ^[0-9]+$ ]]
+          gh run download "$PLACEMENT" --name editorial-placement-test --dir .refinement-input
+          if [ -n "$RESUME" ]; then
+            [[ "$RESUME" =~ ^[0-9]+$ ]]
+            gh run download "$RESUME" --name supplement-refinement-checkpoint --dir .consolidation-restore
+            python test_supplement_refinement.py --restore .consolidation-restore/checkpoint.bin
+          fi
+      - name: Targeted supplement refinement
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_supplement_refinement.py
+      - name: Upload report
+        if: ${{ always() && !cancelled() && hashFiles('supplement-refinement-report.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: supplement-refinement-test
+          path: supplement-refinement-report.json
+          retention-days: 7
+      - name: Seal checkpoint
+        id: seal
+        if: ${{ always() && !cancelled() && steps.restore.outcome == 'success' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_supplement_refinement.py --seal .consolidation-export/checkpoint.bin
+      - name: Upload checkpoint
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: supplement-refinement-checkpoint
+          path: .consolidation-export/checkpoint.bin
+          retention-days: 7
