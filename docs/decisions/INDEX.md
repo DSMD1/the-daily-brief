@@ -13,3 +13,4 @@ Accepted refers to design direction, not implementation. ADR IDs assigned in thi
 | [ADR-009](ADR-009.md) | Editorial efficiency audit before changes | Accepted test plan |
 | [ADR-010](ADR-010.md) | Public docs and transparency pages | Accepted direction |
 | [ADR-011](ADR-011.md) | Knowledge recovery checkpoints | Accepted direction |
+| [ADR-012](ADR-012.md) | Development Journal and checkpoint-based continuity | Accepted |

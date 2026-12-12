@@ -31,3 +31,5 @@ V2 = reliable daily news system; V3 = cumulative understanding platform. Histori
 Source validity challenge, writer information density, fidelity correction, category and collection review, dynamic capacity, images, frontend transparency, multi-day usage and stability are still necessary before launch. V56 historical goals (body coverage75%+, Essential near100%, headline-only below10%, retention100%, daily update success99%, HK$0) were quality targets, not achieved SLA or automatic publication gates. Source F: earlier source extraction/quality goals; exact paragraph index in private archive.
 
 At each meaningful checkpoint ask: what was learned, which decision changed, what failed, what still needs checking, what is next? No extra version merely to chase arbitrary count reduction or perfect one snapshot.
+
+Documentation journal mechanism accepted in PKCI V1.2; recovery acceptance still pending. See [J010](journal/J010-knowledge-infrastructure.md). No change to engineering milestones.

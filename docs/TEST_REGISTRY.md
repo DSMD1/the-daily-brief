@@ -19,7 +19,7 @@ Historical results below transcribed from prior conversation, not independently 
 | V57.5.1 real artifact | interrupted, 6 calls, 2 tasks saved | no completed coverage/scout/joint/target/validity conclusions |
 
 ## Current V57.5.1 diagnostic (artifact-verified)
-File `editorial-efficiency-test(1).zip` → `editorial-efficiency-report.json`. Input SHA256 `beb1f325d17cbaeb8d0fc2950a48ad390eddd2063101c998dd5179610746743d`. Matching batch 0 duplicate rejection then success; batch 1 success; batch 2 missing match evidence twice then invalid reviews. 3 / 2 / 1 calls across Gemini 3.1 Flash Lite / 3.5 Flash Lite / 3.8 Flash. 645 unscouted is source count, not missed event count. 48-call audit ceiling is historical test parameter. Raw report private; publish only sanitized counts. Recovery test for documentation pending.
+File `editorial-efficiency-test(1).zip` → `editorial-efficiency-report.json`. Input SHA256 `beb1f325d17cbaeb8d0fc2950a48ad390eddd2063101c998dd5179610746743d`. Matching batch 0 duplicate rejection then success; batch 1 success; batch 2 missing match evidence twice then invalid reviews. 3 / 2 / 1 calls across Gemini 3.1 Flash Lite / 3.5 Flash Lite / 3.8 Flash. 645 unscouted is source count, not missed event count. 48-call audit ceiling is historical test parameter. Raw report private; publish only sanitized counts. Documentation recovery acceptance pending; attempts below.
 
 ## Expanded historical test evidence
 All rows below are reconstructed from conversation reports, not independently replayed. F references are XML paragraph IDs in full history; preserve exact denominators. Named examples and reasoning are in domain docs. Do not interpret candidate headlines as verified facts.
@@ -60,3 +60,10 @@ All rows below are reconstructed from conversation reports, not independently re
 - Distinguish local syntax, mock/fixture unit tests, GitHub real calls and independent factual verification. A green workflow or validated JSON does not prove quality.
 - V57.5.1 five tasks: A→B event matching (not complete bidirectional equivalence), unscouted coverage (not omitted details inside selected sources), joint two decisions (historical/non-blind comparison), targeted retrospective audit (not controlled replacement), validity requirements (not fact check). No claim of request savings until actually integrated and tested.
 - Preserve failed cases and checkpoints; update registry only at meaningful checkpoint, unless needed for handoff. Record actual run ID/commit SHA if available, never infer. Latest V57.5.2 delivery not yet uploaded/tested as of this review.
+
+## PKCI recovery tests (separate from engineering)
+| Attempt | Observed | Interpretation |
+|---|---|---|
+| #01 GitHub-only | independent response saw 129 commits, could not access docs/ADR; some code visible | owner screenshot after V1.0 showed 130; possible stale listing, exact cause unknown. No content acceptance score. |
+| #02 direct V1.1 ZIP | owner reported interrupted output and temporary chat lost after reload | no final answer to evaluate; not evidence of knowledge gaps. |
+| Next staged recovery | proposed four rounds, verify access, then reasoning and application | pending; see [J010](journal/J010-knowledge-infrastructure.md). |

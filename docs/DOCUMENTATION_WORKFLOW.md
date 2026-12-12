@@ -5,7 +5,7 @@ Canonical public knowledge in existing `the-daily-brief/docs/`. Private archive 
 ## Updates
 | Trigger | Update |
 |---|---|
-| Completed meaningful checkpoint | CURRENT_STATE, TEST_REGISTRY; consolidate interim results and unresolved items |
+| Completed meaningful checkpoint | Development Journal, CURRENT_STATE, TEST_REGISTRY; consolidate interim results and unresolved items |
 | Accepted design change | record in working context; new ADR + affected domain docs at checkpoint, earlier only when major decision/handoff risks loss |
 | Milestone | VERSION_HISTORY, ROADMAP, architecture if changed |
 | Constitution change | explicit owner agreement and ADR |
@@ -14,11 +14,17 @@ Canonical public knowledge in existing `the-daily-brief/docs/`. Private archive 
 ADR fields: context, decision, rationale, alternative, consequences, status, source anchor. Supersede rather than delete. Never let discussion-only ideas overwrite accepted policy. Test registry records input/run/commit when available, mode, scope, output, failures and limitations.
 
 ## Recovery acceptance test
-Open a new conversation with public docs (and current source/artifact only when needed). Ask it to explain: no category quota; edition-first; event vs article vs storyline; evidence sufficiency vs validity vs fidelity; two-strike policy; passive tracking; 57.5.1 failure and five audits; exact next step and unknown run ID; live vs target version; public vs private boundary. It must not infer deployment or claim verified facts from headline tests. Any incorrect/missing answer → update docs and repeat before resuming development. A new conversation test has not yet been performed.
+Open a new conversation with public docs (and current source/artifact only when needed). Ask it to explain: no category quota; edition-first; event vs article vs storyline; evidence sufficiency vs validity vs fidelity; two-strike policy; passive tracking; 57.5.1 failure and five audits; exact next step and unknown run ID; live vs target version; public vs private boundary. It must not infer deployment or claim verified facts from headline tests. Any incorrect/missing answer → update docs and repeat before resuming development. Two attempts did not complete content assessment: GitHub docs inaccessible, then direct ZIP generation interrupted. See J010.
 
 ## Checkpoint-based maintenance — owner-approved 2026-12-12
 Supersedes the earlier every-test/bug-fix update expectation. Do not require GitHub docs upload for each small step. During a development series retain meaningful outcomes, failed attempts, rationale, proposed/accepted distinction and deferred ideas in working notes; consolidate into the relevant files at completion of a meaningful checkpoint (e.g. Editorial Quality & Efficiency Audit, not each V57.5.x attempt). If a conversation may end or a major decision risks loss, produce an interim handoff. Never wait for a fixed token threshold or assume memory is complete. User owns upload/commit, assistant prepares changes in conversation; no automatic background maintenance assumed.
 
 Canonical public docs on GitHub. Private repo optional, secure local archive adequate. Do not upload raw conversation, unreviewed artifacts, credentials or private material to public. Original DOCX retained unchanged; private searchable transcript/index is aid, not public publication or replacement of attachments. At checkpoint append meaningful findings rather than overwrite history. Keep concise bootstrap, detailed domain docs and independently traceable historical record. Public site rendering remains allowlisted, not all docs blindly exposed.
 
-V1.1 completeness review expanded substantive sections and retained original historical text locally; no independent recovery test yet. A human or fresh AI should test representative cases, rationale and operational constraints using docs without archive, then locate supporting original anchors if uncertain. No claim of exhaustive semantic extraction.
+V1.1 completeness review expanded substantive sections and retained original historical text locally; independent recovery acceptance remains pending. A human or fresh AI should test representative cases, rationale and operational constraints using docs without archive, then locate supporting original anchors if uncertain. No claim of exhaustive semantic extraction.
+
+## Development Journal (V1.2, accepted)
+See [journal index](journal/INDEX.md), [template](journal/TEMPLATE.md) and [ADR-012](decisions/ADR-012.md). One journal per meaningful checkpoint; record chronology including discussion, competing approaches, rationale, attempts, test methods/metrics/failures, accepted/rejected decisions, open questions, deferred ideas and source references. Update in-chat working notes as work occurs; export interim journal before risky handoff or when important knowledge may be lost. Do not assume durable memory or automatic file updates. At checkpoint consolidate journal and affected living docs/ADR/registry/status into one delivery and user commit. Historical corrections are dated amendments, not silent erasure; current accepted domain docs/ADRs govern policy. Keep originals and sensitive artifacts private.
+
+## Portable recovery
+GitHub is canonical; reviewed ZIP is a portable snapshot, not a second knowledge base. Check revision and file access separately from comprehension. Use staged docs-only recovery (product/editorial; evidence/reliability/history; frontend/roadmap/continuity; application scenarios and gaps). Ask for completed output each round; preserve responses before changing chats. Avoid interpreting inaccessible files or interrupted generation as content failure. If a gap is substantive, fix relevant docs and retest; do not endlessly polish wording.

@@ -46,3 +46,7 @@ The original engineering version labels and product versions were not one sequen
 | V57.5–5.1 | 31126–32077 | fresh integration, audit, old collector discussion |
 
 Anchors correspond to original DOCX XML paragraphs (0-based, including empty paragraphs); local searchable transcript preserves numbering. Historical report headings are indexed separately in private archive. Neither index proves every proposed change was deployed.
+
+## Knowledge infrastructure revisions
+- V1.1: expanded domain knowledge and local searchable archive; upload not independently confirmed.
+- V1.2: journal index/template, retrospective and interim journals, ADR-012, portable recovery and checkpoint documentation policy. Owner upload and recovery acceptance pending. See [journal index](journal/INDEX.md). No engineering version advance.
