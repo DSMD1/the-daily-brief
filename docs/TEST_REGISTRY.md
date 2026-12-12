@@ -20,3 +20,43 @@ Historical results below transcribed from prior conversation, not independently 
 
 ## Current V57.5.1 diagnostic (artifact-verified)
 File `editorial-efficiency-test(1).zip` → `editorial-efficiency-report.json`. Input SHA256 `beb1f325d17cbaeb8d0fc2950a48ad390eddd2063101c998dd5179610746743d`. Matching batch 0 duplicate rejection then success; batch 1 success; batch 2 missing match evidence twice then invalid reviews. 3 / 2 / 1 calls across Gemini 3.1 Flash Lite / 3.5 Flash Lite / 3.8 Flash. 645 unscouted is source count, not missed event count. 48-call audit ceiling is historical test parameter. Raw report private; publish only sanitized counts. Recovery test for documentation pending.
+
+## Expanded historical test evidence
+All rows below are reconstructed from conversation reports, not independently replayed. F references are XML paragraph IDs in full history; preserve exact denominators. Named examples and reasoning are in domain docs. Do not interpret candidate headlines as verified facts.
+
+| Test | Historical observation | Interpretation / limitation | F anchor |
+|---|---|---|---|
+| Early article depth | 20 articles; median254 chars; 8/20 body | source/writer limitation, not desired length | 05104–05170 |
+| V44 source fidelity | 59 articles; median283 vs177; 21 corrections; 23 body/19 RSS/17 headline | reviewer can introduce error; 41 notes not 41 errors | 07164–07249 |
+| V46 extraction | 35/58 body vs22/58; essential10/10; 53 redirect failures of64 | URL-level vs article-level denominators differ | 07970–08034 |
+| V47 evidence gate | 58/58 retained; 0 headline-only full; body60.3%; alternative0 | gate improved safety not discovery | 08540–08572 |
+| V48 direct discovery | 17/25 body; 0/20 Google News; 5/7 feeds;45s,0 AI | small source samples | 08878–08915 |
+| V49 test A | 21/25 body; VnExpress5/5 vs0/5; redirect0/20;40s | failed feeds excluded | 09146–09190 |
+| V52 | all8 scouts recovered;57s; chief503 after health check | capacity not guaranteed by ping | 10215–10265 |
+| V53 | original/output cap/compact input all503; two health200; OpenRouter404 | no evidence downsizing solves; no paid fallback | 10637–10685 |
+| V54 | 4/4 HTTP success; original60 events; new prompt schema failed | same payload later works, not proof sole cause | 11260–11335 |
+| V55.4 | mock6 strikes; 2 full+8 brief→10 full; cycle2 four calls,0 extraction repeat | simulated data | 13673–13745 |
+| V56.5 | 50 articles; body72→78%;3/14 recovery;36 calls;9m33s | resource allocation bottleneck | 18714–18795 |
+| V56.5.1 | 47 articles;4/16 recovery;63 pairs;22 searches;7 sources;3 enhancements | different edition | 19122–19215 |
+| V56.5.2 | 6/7 evidence;6/6 fidelity;8 calls | failed valid ferry update | 19588–19645 |
+| V56.5.3 | 10/10 evidence and review;11 calls;0 validation errors | mixed synthetic/reconstructed cases | 19846–19920 |
+| V56.6 paired | 20/20; 9 changed packages;11 reused; body13→19; full10→17; essential6→8;36 source calls | small sample, budget density differs | 20179–20350 |
+| V57.2 | 799 sources;14/14;172 recommend+25 reserve;5/5 known cases found | not whole pool recall | 21437–21497 |
+| V57.3 | 197→158;105 relationships;9 calls;246 source IDs preserved | title-level | 22218–22290 |
+| V57.3.1 | 158→158;3 merges+3 separations;48 reviews;6 mixed;11 calls | quality not count | 22611–22680 |
+| V57.4.1 | 164/164;37 calls;7/51/71/28/7 levels | confidence not calibrated | 23464–23515 |
+| V57.4.2 | 164→153→150;114 relationships;27 calls | distinction identity/composition | 24224–24290 |
+| V57.4.2.1 | 9/9 groups;18/24 cumulative;150→153 blueprints | over-splitting remained | 24831–24945 |
+| V57.4.2.2 first | 3/5;84/164;4 storylines;14 calls;9 rejections | additive, base data preserved | 25928–26025 |
+| V57.4.3.1 third | 24/24;128/144 held;17 challenges;10 articles | homepage bias; incomplete | 28778–28875 |
+| V57.4.3.2 second | 120 events/115 articles;21/32 cumulative;10/40/65 | ranking completed, homepage overload | 29728–29820 |
+| V57.4.3.3 | 114 articles/128 events;22 home/92 category;12/40 calls | placement not published | 30298–30440 |
+| V57.4.3.4 | 14 reviews;7 detach;121 articles/128 events;9/20 | no global rerank | 30848–30970 |
+| V57.5 | fresh805;89 vs58;67+9 calls;21 home/68 category | compare events not just source IDs; provisional | 31414–31775 |
+| V57.5.1 | latest JSON: 6 attempts,2 tasks,645 unscouted;format failure | remaining five audits incomplete | current artifact |
+
+## Test discipline and unresolved hypotheses
+- Controlled paired test: same frozen inputs, source hashes, same writer/reviewer/settings except treatment; preselect samples, reuse unchanged evidence/output. Never select only successful cases.
+- Distinguish local syntax, mock/fixture unit tests, GitHub real calls and independent factual verification. A green workflow or validated JSON does not prove quality.
+- V57.5.1 five tasks: A→B event matching (not complete bidirectional equivalence), unscouted coverage (not omitted details inside selected sources), joint two decisions (historical/non-blind comparison), targeted retrospective audit (not controlled replacement), validity requirements (not fact check). No claim of request savings until actually integrated and tested.
+- Preserve failed cases and checkpoints; update registry only at meaningful checkpoint, unless needed for handoff. Record actual run ID/commit SHA if available, never infer. Latest V57.5.2 delivery not yet uploaded/tested as of this review.

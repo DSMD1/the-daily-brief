@@ -5,8 +5,8 @@ Canonical public knowledge in existing `the-daily-brief/docs/`. Private archive 
 ## Updates
 | Trigger | Update |
 |---|---|
-| Every meaningful test/bug fix | CURRENT_STATE, TEST_REGISTRY |
-| Accepted design change | new ADR + affected domain docs |
+| Completed meaningful checkpoint | CURRENT_STATE, TEST_REGISTRY; consolidate interim results and unresolved items |
+| Accepted design change | record in working context; new ADR + affected domain docs at checkpoint, earlier only when major decision/handoff risks loss |
 | Milestone | VERSION_HISTORY, ROADMAP, architecture if changed |
 | Constitution change | explicit owner agreement and ADR |
 | New conversation | checkpoint first, read START_HERE and CURRENT_STATE, then relevant files |
@@ -15,3 +15,10 @@ ADR fields: context, decision, rationale, alternative, consequences, status, sou
 
 ## Recovery acceptance test
 Open a new conversation with public docs (and current source/artifact only when needed). Ask it to explain: no category quota; edition-first; event vs article vs storyline; evidence sufficiency vs validity vs fidelity; two-strike policy; passive tracking; 57.5.1 failure and five audits; exact next step and unknown run ID; live vs target version; public vs private boundary. It must not infer deployment or claim verified facts from headline tests. Any incorrect/missing answer → update docs and repeat before resuming development. A new conversation test has not yet been performed.
+
+## Checkpoint-based maintenance — owner-approved 2026-12-12
+Supersedes the earlier every-test/bug-fix update expectation. Do not require GitHub docs upload for each small step. During a development series retain meaningful outcomes, failed attempts, rationale, proposed/accepted distinction and deferred ideas in working notes; consolidate into the relevant files at completion of a meaningful checkpoint (e.g. Editorial Quality & Efficiency Audit, not each V57.5.x attempt). If a conversation may end or a major decision risks loss, produce an interim handoff. Never wait for a fixed token threshold or assume memory is complete. User owns upload/commit, assistant prepares changes in conversation; no automatic background maintenance assumed.
+
+Canonical public docs on GitHub. Private repo optional, secure local archive adequate. Do not upload raw conversation, unreviewed artifacts, credentials or private material to public. Original DOCX retained unchanged; private searchable transcript/index is aid, not public publication or replacement of attachments. At checkpoint append meaningful findings rather than overwrite history. Keep concise bootstrap, detailed domain docs and independently traceable historical record. Public site rendering remains allowlisted, not all docs blindly exposed.
+
+V1.1 completeness review expanded substantive sections and retained original historical text locally; no independent recovery test yet. A human or fresh AI should test representative cases, rationale and operational constraints using docs without archive, then locate supporting original anchors if uncertain. No claim of exhaustive semantic extraction.

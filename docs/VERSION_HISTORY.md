@@ -23,3 +23,26 @@ Conversation-derived milestone chronology; not an exhaustive per-commit changelo
 | V57.5.1 | independent audit interrupted by response format |
 | V57.5.2 | proposed patch, paused; not confirmed implemented |
 | Docs V1.0 | recovery draft, public docs and private source traceability; new frontend transparency requirement |
+
+## Detailed historical navigation
+The original engineering version labels and product versions were not one sequence; retain both, do not infer missing version labels. This is a phase index, not a full commit log.
+| Original discussion phase | XML paragraph anchors F | Main topics |
+|---|---|---|
+| V1 / early V2 | 00000–02319 | initial idea, zero cost, repo, RSS, first deployment, regions/tags, extraction |
+| V2.3–early frontend | 02320–05089 | multi-editor, early reliability, magazine previews, data integration |
+| Preview6–10 / Image V5 | 05090–06442 | article depth, images, approved design baseline |
+| Accuracy and source fidelity | 06443–07834 | over-conservative verification, source-grounded correction |
+| V46–49 | 07835–09765 | extraction diagnostics, evidence gate, source discovery, direct RSS |
+| V51–54 | 09766–12698 | model experiments, 503 causes, free-only fallback, recovery design |
+| V55 | 12699–13990 | final spec, recovery engine, partial publishing, website, cross-run test |
+| V56 design | 13991–15475 | enrichment, research timing, V2/V3 boundary |
+| V56.1–4.3 | 15476–18499 | internal/external, direct locator, hybrid researcher, sufficiency, adaptive recovery |
+| V56.5–6 | 18500–20483 | integration, resource allocation, identity regression, paired evaluation |
+| V57.1–3.1 | 20484–23226 | coverage, reserve, consolidation, mixed review |
+| V57.4.1–2.1 | 23227–25673 | value, hierarchy, semantic discovery, group recovery |
+| V57.4.2.2 | 25674–26545 | storyline awareness and continuation |
+| V57.4.3–3.1 | 26546–29049 | global chief, auditor, held review, homepage-first failure |
+| V57.4.3.2–3.4 | 29050–31125 | edition-first, placement, sparse ranking, supplement refinement |
+| V57.5–5.1 | 31126–32077 | fresh integration, audit, old collector discussion |
+
+Anchors correspond to original DOCX XML paragraphs (0-based, including empty paragraphs); local searchable transcript preserves numbering. Historical report headings are indexed separately in private archive. Neither index proves every proposed change was deployed.

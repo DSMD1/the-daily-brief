@@ -11,3 +11,6 @@
 - Resilience: 可恢復的工作、有限資源、誠實狀態及安全發布；不讓故障摧毀已完成成果。
 - Changes require reasons and evidence. 以真實案例、對照、多日測試及閱讀價值決定改善，不為追求 Launch 速度或架構複雜度而改動。
 - Transparency: 公開產品方法、技術設計、版本及局限；明確區別 live、tested、planned；保護私人資料、憑證及受限制內容。
+
+## Durable refinements
+Completeness over brevity: optimize reading cost, not delete valuable information. Preserve meaningful independent events, give readers adequate depth when they choose to read, do not force all news onto homepage. Preserve source-derived evidence and uncertainty; a reviewer cannot replace evidence with stale model knowledge. Use value-driven engineering: a successful test or higher article count does not alone justify extra AI requests. Knowledge is an engineering asset: maintain accepted decisions, rationale, failed experiments and deferred ideas, consolidate at checkpoints rather than burdening every small step. The original discussion is retained for detail recovery, not as a source of current policy where later decisions supersede it.
