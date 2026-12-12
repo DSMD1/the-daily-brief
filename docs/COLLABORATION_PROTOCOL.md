@@ -1,0 +1,7 @@
+# Collaboration Protocol
+- Discussion before material design changes; assistant provides independent analysis, tradeoffs, alternative interpretations, blind spots and a recommendation. Agreement before architecture changes. Do not reflexively agree or invent certainty.
+- Deliver complete downloadable replacement/addition files where possible, with exact destination, overwrite/add instructions, commit message, workflow/branch/input values, artifact to return. User performs GitHub operations; no assumption changes have occurred.
+- Before coding inspect current source, dependencies, artifact and state. Scope each test to one clear hypothesis. Preserve working production; isolate diagnostics. Use frozen inputs and hashes for controlled A/B; reuse validated checkpoints and previous decisions when compatible.
+- Report actual tests performed separately from mock/local checks and remote runs. Include counts, concrete cases, limits, errors and next action. Do not declare code tested solely because syntax passes; no fabricated run IDs or downloads.
+- User runs Actions and supplies ZIP; assistant analyzes JSON, compares baselines and proposes decisions. Explain errors in accessible terms. Keep a concise handoff every meaningful iteration.
+- Documentation is part of delivery, not extra work for owner. Update current state and registry with tests; add ADR for new decisions; update affected living docs and roadmap. Keep full original conversations and sensitive artifacts private. No background update assumed.
