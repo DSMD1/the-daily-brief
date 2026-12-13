@@ -10,3 +10,6 @@
 
 ## Verified GitHub workflow (2026-12-13)
 Owner approved Branch + PR collaboration. PR #1 exercised branch creation, file updates, commits, diff comparison, PR update, run/log inspection and direct artifact retrieval. Keep one branch per meaningful goal, not each patch. Connector cannot directly disable workflows in this session; owner disabled old test collector, assistant verified. Never equate tool availability with authorization. Checkpoints do not require switching chat. Owner approval remains required for merge and material design changes.
+
+## Dec 14 operating amendment
+Use the owner-authorized private archive for original history and evidence when needed; verify actual access and extraction, never assume. At new conversation recovery inspect current open development PRs as well as canonical main. V57.6 checkpoint documentation stays on stacked PR #2 pending explicit approval; do not merge either PR or adopt opt-in mode automatically. Owner prefers moving forward with reliable V2 scope over endless identity diagnostics.

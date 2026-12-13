@@ -1,5 +1,11 @@
 # Current State — development checkpoint
-2026-12-13 (HKT/SGT). PKCI documentation V1.3 checkpoint draft. V57.5 engineering diagnostics complete; editorial evaluation and adoption pending. GitHub main is canonical after owner review/merge; this update is prepared in PR #1, not a claim of deployment.
+2026-12-14 (HKT/SGT). PKCI V1.4 checkpoint draft, stacked PR #2. V57.6 scoped identity research complete; no production adoption. Main verified fff484aedbd8cf5f8ecb90a6a76b50c721743fc8; PR #1 head c15fd82db34edaebda254ecef4ff819de8ecadbb and PR #2 tested head ab9be9d6fae40ce4995ff7a1ba94ac6b4fc98047, both open/unmerged at verification. Read the newest PR head for this documentation-only revision; never mistake it for a tested code SHA. Main remains canonical after explicit owner review/merge.
+
+## 2026-12-14 checkpoint — V57.6.4 complete (SGT)
+Engineering research checkpoint complete; not a release or automatic adoption decision. The owner approved lightweight identity handling and final scoped integration verification rather than a new graph, extra daily auditor, or endless tuning. The candidate is opt-in (relationship_mode=True) in test_editorial_integration.py; legacy remains default. Do not treat shadow merges as accepted article decisions. V57.6.4 [run 49146588512](https://github.com/DSMD1/the-daily-brief/actions/runs/49146588512), code head ab9be9d6fae40ce4995ff7a1ba94ac6b4fc98047, 21/21 fixture tests, 9/9 real title-pair reviews, 2/8 cumulative Gemini requests, zero new requests on resume, all 160 unique nominated source IDs preserved. Exact replay of old 89 articles, 93 planned events, 9 held, 4 supplements, 2 source-ownership conflicts. Shadow 102→100 units, two tentative merges and two articles needing reassessment. Residual multi-event contamination (Nvidia pay vs testimony/chip policy; political succession vs reactions/phone call) means both tentative merges are NOT accepted as semantic improvements. Existing mixed units cannot be decomposed from this shadow run. No new full edition or real downstream A/B, and no proven daily API savings. See [J011](journal/J011-editorial-gap-and-relationship.md) and [ADR-013](decisions/ADR-013.md).
+Next: close this bounded identity study; discuss Source Department integration, evidence/identity validity, resource allocation and background research, using the provisional plan and previously completed V56 tests. Source/body evidence can nominate a bounded identity correction and trigger reassessment of affected decisions; do not silently rewrite the event or auto-attach related events. No new blanket audit. Broader coverage gap, joint assessment adoption, cross-day passive tracking, V58 writing, V59 fidelity, fresh multi-day and actual production V2 launch remain open. Reopen identity specifically if material failures appear, not for 14/14 tuning.
+
+## Prior V57.5 checkpoint (historical; superseded next action below)
 
 ## Verified state
 - Live product V1; V2 under development. Main observed at `fff484aedbd8cf5f8ecb90a6a76b50c721743fc8` (daily news data update). No production source/workflow changed by the audit branch. Current deployment output has not been independently fact-checked.
@@ -15,7 +21,7 @@
 4. Targeted review: 45/45, all no_change. Potential anchoring bias; not proof original decisions correct or targeted review useless. Do not replace independent audit.
 5. Source validity: 24/24 requirements, 11 urgent/12 normal/1 routine. Some claims exceed selected title evidence; these are verification requirements, not fact checks or permission to publish.
 
-## Next action (discussion before implementation)
+## Previous next action (historical, before V57.6; superseded above)
 Review nine unmatched old articles and 81 scout nominations together, reconcile event identity, novelty and actual importance, retain accepted editorial policies and avoid adding duplicates or quotas. Compare concrete joint disagreements and investigate targeted review independence. Design bounded Editorial Feedback Loop with evidence before changing architecture; then source allocation/background, passive tracking, V58 writing, V59 fidelity and downstream milestones. Do not rerun the completed audit or raise budgets without a specific reason. Fresh multi-day validation remains required.
  
 ## Reproducibility and private archive
@@ -23,3 +29,6 @@ Frozen integration run 48851388574; input collection 2026-12-11 18:48:53 UTC. Ra
  
 ## Knowledge continuity
 PKCI V1.2 uploaded and practical recovery accepted; actual connector access to latest docs confirmed, no further recovery exams required unless material gap appears. Continue same conversation at checkpoints when practical, switch only for context risk or owner preference. See [J009](journal/J009-editorial-integration-and-audit.md), [J010](journal/J010-knowledge-infrastructure.md), [TEST_REGISTRY](TEST_REGISTRY.md), [ROADMAP](ROADMAP.md). GitHub remains canonical; original private archive is searchable, not exhaustively read.
+
+## Dual-repository recovery state
+Private archive DSMD1/the-daily-brief-archive confirmed private and owner-authorized; original full conversation DOCX, searchable history ZIP V1.1 and V57.5 evidence ZIP uploaded and listed. Both ZIPs retrieved as full-length Base64 with matching Git blob identifiers; full extraction directly from remote and remote DOCX reading remain unverified. Do not request repeat uploads of existing files by default. V57.6 report and checkpoint artifact IDs/hashes in TEST_REGISTRY; preserve a private evidence backup before Actions expiry. Archive upload is separate from this public documentation commit. No secrets, raw conversations or unreviewed report contents in public docs.
