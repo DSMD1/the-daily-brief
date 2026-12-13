@@ -23,6 +23,7 @@ import edit_news_v2 as engine
 import test_editorial_audit as baseline_audit
 import test_section_coverage as scout
 import test_event_consolidation as identity
+import event_relationship as relationship
 import test_adaptive_consolidation as adaptive
 import test_newsworthiness as newsvalue
 import test_storyline_awareness as storyline
@@ -185,6 +186,29 @@ def make_units(clean, groups, registry):
     return out
 
 
+def relationship_decisions(rows, by):
+    """Single-stage adapter used by the optional pilot and the shadow test."""
+    out={}
+    for row in rows:
+        k=row['pair_id'];a,b=pair_sort(k)
+        require(k not in out and a in by and b in by,'Invalid relationship decision')
+        out[k]=relationship.resolve(row,by[a],by[b])
+    return out
+
+
+def apply_relationship_flags(units, resolved):
+    """Preserve identity uncertainty and source conflicts separately, including merged pairs."""
+    owner={i:u for u in units for i in u['clean_proposal_ids']}
+    for u in units:u['information_review_required']=False
+    for k,r in resolved.items():
+        a,b=pair_sort(k)
+        for i in (a,b):
+            u=owner[i]
+            if 'identity_review_required' in r['flags']:u['identity_review_required']=True
+            if 'source_information_review' in r['flags']:u['information_review_required']=True
+    return units
+
+
 def make_events(units, assessments):
     exact([u['unit_id'] for u in units],assessments,'assessment units')
     events={}; lookup={}; unit_key={}
@@ -192,6 +216,8 @@ def make_events(units, assessments):
         k=f'E{n:03d}'; i=u['unit_id']; a=assessments[i]; unit_key[i]=k
         events[k]={'event_id':i,'lead_unit_id':i,'unit_ids':[i],'source_ids':list(u['source_ids']),
                    'event_title':a['event_title'],'identity_review_required':u['identity_review_required']}
+        if 'information_review_required' in u:
+            events[k]['information_review_required']=u['information_review_required']
         lookup[k]={'key':k,'title':a['event_title'],'sources':u['original_sources'],
                    'assessments':[{x:a[x] for x in ('level','reason','uncertainty','dimensions')}],
                    'scout_local_priority_advisory':u['local_scout_priority']}
@@ -250,6 +276,8 @@ def materialize(events, lookup, units, plan, ranking, worth, audit, group_res, o
                          'priority_band':r['priority_band'],'order_basis':r['order_basis'],'selection_reason':reason,
                          'requires_evidence_review':True,'identity_review_required':any(v.get('identity_review_required') for _,v in assigned),
                          'publication_authorized':False})
+        if any('information_review_required' in v for _,v in assigned):
+            selected[-1]['information_review_required']=any(v.get('information_review_required',False) for _,v in assigned)
     conflicts=source_conflicts(selected)
     conflict_keys={k for c in conflicts for k in c['event_keys']}
     for a in selected:
@@ -282,13 +310,14 @@ def compare(baseline, selected, registry):
 
 
 class Pilot:
-    def __init__(self, raw_path='raw_news.json', ask_override=None, baseline_override=None):
+    def __init__(self, raw_path='raw_news.json', ask_override=None, baseline_override=None, relationship_mode=False):
         self.raw_bytes=Path(raw_path).read_bytes(); self.raw=json.loads(self.raw_bytes); self.raw_sha=sha(self.raw_bytes)
         self.registry=source_registry(self.raw); self.ask_override=ask_override; self.baseline_override=baseline_override
-        self.sp=engine.CACHE/STATE
+        self.sp=engine.CACHE/STATE; self.relationship_mode=relationship_mode
         ident={'version':VERSION,'raw_sha256':self.raw_sha}
+        if relationship_mode:ident['relationship_mode']=True
         self.state=json.loads(self.sp.read_text()) if self.sp.exists() else {**ident,'tasks':{},'diagnostics':[],'phase':'initialized'}
-        require(all(self.state.get(k)==v for k,v in ident.items()),'Checkpoint snapshot/version mismatch')
+        require(all(self.state.get(k)==v for k,v in ident.items()) and self.state.get('relationship_mode',False)==relationship_mode,'Checkpoint snapshot/version/relationship mode mismatch')
         self.reused=0; self.override_calls=0; self.stop='interrupted'; self.save()
 
     def save(self): engine.atomic_json(self.sp,self.state)
@@ -355,6 +384,7 @@ class Pilot:
             'selected_articles':selected,'publication_ledger':s.get('publication_ledger'),
             'source_conflicts':s.get('source_conflicts',[]),'baseline':b,'comparison':s.get('comparison'),
             'limits':['Diagnostic ceiling of 100 cumulative requests, not daily production target.','No fixed article/category quotas; identity shortlist is a technical bound.','All titles, identity, storyline and article relationships provisional pending evidence.','No article text extraction or publishing; category tags are provisional.','Same-snapshot A/B measures candidate/source coverage only; not independent factual verification.','Fresh snapshot cannot be compared as if identical to the historical 799-source snapshot.','No passive cross-day tracking, evidence feedback loop or production capacity allocation yet.']}
+        if self.relationship_mode:report.update(relationship_mode=True,relationship_reviews=s.get('relationship_reviews',{}))
         # Do not export original raw RSS excerpts or the full task cache.
         engine.atomic_json(REPORT,report)
         if selected is not None:
@@ -364,6 +394,7 @@ class Pilot:
                 'articles':selected,'event_ledger':s['publication_ledger'],'source_conflicts':s['source_conflicts'],
                 'ranking':s['ranking'],'storylines':s['storylines'],'storyline_conflicts':s['storyline_conflicts'],
                 'identity_challenges':(s.get('audit') or {}).get('challenges',[]),
+                **({'relationship_reviews':s.get('relationship_reviews',{})} if self.relationship_mode else {}),
                 'source_handoff_note':'Separate primary and supplement ownership. Shared source extraction may be reused, but event-specific evidence must be validated separately. Do not feed flattened source IDs into the legacy writer as if all describe one event.'})
 
     def run_new(self):
@@ -405,11 +436,17 @@ class Pilot:
         ordered=sorted(union,key=lambda k:(k not in shared,k not in semantic,lex_order.get(k,10**9),pair_sort(k)))
         pair_plan=ordered[:INITIAL_PAIR_LIMIT]
         s['identity_discovery']={'lexical':stats,'semantic_pairs':len(semantic),'shared_source_pairs':len(shared),'union_pairs':len(union),'initial_planned':len(pair_plan),'initial_unplanned':len(union)-len(pair_plan)};self.save()
-        self.phase('identity_review'); decisions={}
+        self.phase('identity_review'); decisions={}; resolved={}
         def review_pairs(keys):
             for n,batch in enumerate(chunks(keys,PAIR_BATCH)):
                 data=[{'pair_id':k,'a':by[pair_sort(k)[0]],'b':by[pair_sort(k)[1]]} for k in batch]
-                results=self.split('identity_pairs_'+sha(canonical(batch))[:16],identity.PROMPT,data,7000,identity.validate,'relationships')
+                stage='identity_pairs_'+sha(canonical(batch))[:16]
+                if self.relationship_mode:
+                    rows=self.split(stage,relationship.PROMPT,data,10000,relationship.validate,'relationships')
+                    rr=relationship_decisions(rows,by); resolved.update(rr)
+                    s['relationship_reviews']=resolved
+                    results=[v['legacy'] for v in rr.values()]
+                else:results=self.split(stage,identity.PROMPT,data,7000,identity.validate,'relationships')
                 for r in results:
                     require(r['pair_id'] not in decisions,'Identity pair reviewed twice'); decisions[r['pair_id']]=r
                 s['identity_decisions']=decisions;self.save()
@@ -419,7 +456,9 @@ class Pilot:
             pending=adaptive.missing_links(groups,effective,blocked)
             if not pending or adaptive_count>=ADAPTIVE_PAIR_LIMIT:break
             batch=pending[:min(PAIR_BATCH,ADAPTIVE_PAIR_LIMIT-adaptive_count)]; review_pairs(batch);adaptive_count+=len(batch)
-        units=make_units(clean,groups,self.registry); s.update(units=units,blocked_merge_pairs=blocked,identity_decisions=decisions)
+        units=make_units(clean,groups,self.registry)
+        if self.relationship_mode:apply_relationship_flags(units,resolved)
+        s.update(units=units,blocked_merge_pairs=blocked,identity_decisions=decisions)
         s['identity_discovery'].update(adaptive_pairs=adaptive_count,remaining_adaptive_pairs=len(pending))
         counts.update(identity_pairs=len(decisions),editorial_units=len(units)); self.save()
         # 4. Intrinsic news value, independent of publish decision, category, or local priority.
@@ -454,6 +493,10 @@ class Pilot:
         self.phase('edition_composition')
         context={'storylines':storyline_context(stories,unit_key),'identity_relationships':identity_context(clean,units,decisions,unit_key),
                  'storyline_conflicts':story_conflicts,'warning':'All judgments provisional, identity relations are not proof of complementarity.'}
+        if self.relationship_mode:
+            owner={i:unit_key[u['unit_id']] for u in units for i in u['clean_proposal_ids']}
+            context['relationship_metadata']=[{'from':owner[pair_sort(k)[0]],'to':owner[pair_sort(k)[1]],'identity':v['identity'],'perspective':v['perspective'],'information':v['information'],'flags':v['flags']} for k,v in resolved.items()]
+            context['warning']+=' Information not_comparable only limits same-claim comparison; distinct events may still be editorially complementary. Never automatically attach or detach from identity metadata.'
         data={'eligible':[dict(lookup[k],value_decision=('uncertain' if worth[k]['decision']=='hold' else worth[k]['decision'])) for k in keys if k in eligible],'context':context}
         plan=self.call('compose',placement.COMPOSE,data,12000,lambda v,p:placement.sparse_compose(v,eligible,events)) if eligible else {'articles':[]}
         placement.compose(plan,eligible,events);s['composition']=plan;self.save()

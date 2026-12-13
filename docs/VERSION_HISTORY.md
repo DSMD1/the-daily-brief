@@ -56,3 +56,11 @@ Anchors correspond to original DOCX XML paragraphs (0-based, including empty par
 
 ## Dec 13 verified checkpoint amendment
 V1.2 docs uploaded and practical recovery accepted; standard handover protocol added. V1.3 checkpoint draft records actual GitHub runs, adopted collaboration process and current development status. No V2 production launch. V57.5.5 success run 49114162363, code commit a61d85db403a2c056c9912463ee7546a4e4782a3. See J009/TEST_REGISTRY for evidence and limitations.
+
+## V57.6 checkpoint and PKCI V1.4
+- V57.6: 90 nominated sources plus 20 controls; independent gap analysis. Potential omissions, not true recall.
+- V57.6.1: reverse pair identity test; conservative splits, conflict/over-separation risk.
+- V57.6.2: paired three-axis and contextual review; A/B confounds and contextual over-merges.
+- V57.6.3: lightweight adapter; 13/14 chosen regression checks; no new daily layer.
+- V57.6.4: opt-in integration, exact old plan replay, shadow test complete; residual mixed-event merges remain. No production adoption. Source Department integration is next.
+- PKCI V1.4: private archive verified, dual-repository handover, V57.6 checkpoint (draft stacked PR #2; main unchanged).

@@ -83,3 +83,22 @@ Earlier historical statements above retained as of their original date; the foll
 Final model requests 16/22/15; ceiling 64, no resets. 47 responses, 6 HTTP 503, 14 logged validator rejections. Final report artifact 16676206552 SHA256 4944a5f83de122353b3f94454abe6a312d05b9c58c4728116ddaf8d0e8b6b35c; encrypted checkpoint 16676331214 SHA256 30401412dd6e5b87f1ce0c44ff556bc38c8869ccdc99d7e28344d4024b23b182; expiry Dec 20 21:16 local. Tested head a61d85db403a2c056c9912463ee7546a4e4782a3, branch dev/v57.5.2-editorial-audit. Original ZIPs retained privately in prepared evidence archive; final accepted rows identical to previous accepted rows. Results are headline-level, not factual accuracy or general recall. See J009 for full counts and reasoning. Engineering tests complete; adoption pending.
 
 PKCI recovery amendment: representative docs-only content assessment followed by actual latest GitHub access; practical acceptance agreed. Initial access/output failures were not content failures. No exhaustive comprehension or deployment claim.
+
+## Verified V57.6 continuation — Dec 13 UTC / Dec 14 SGT
+Frozen V57.5 integration run 48851388574, canonical hash beb1f325d17cbaeb8d0fc2950a48ad390eddd2063101c998dd5179610746743d. All five successful JSON reports inspected locally. Each test is a selected headline-level diagnostic, not verified facts.
+| Version / final run | Requests | Result |
+|---|---:|---|
+| V57.6 / [49118186903](https://github.com/DSMD1/the-daily-brief/actions/runs/49118186903) | 20/36 | 110 sampled sources incl 90 nominations; 100 groups (83 candidate groups); 33 high/exceptional standalone no-match candidates |
+| V57.6.1 / [49136747481](https://github.com/DSMD1/the-daily-brief/actions/runs/49136747481) | 27/36 | 116 unique pairs, 22/41 groups split provisionally, 62 parts reviewed, 25 priority candidates |
+| V57.6.2 / [49141735791](https://github.com/DSMD1/the-daily-brief/actions/runs/49141735791) | 23/24 | 52 paired reviews; 42 agree; 4 contextual groups; no controlled superiority claim; 8 fixtures pass |
+| V57.6.3 / [49143452246](https://github.com/DSMD1/the-daily-brief/actions/runs/49143452246) | 2/8 | 13/14 preselected cases, 10/10 fixtures, sources retained |
+| V57.6.4 / [49146588512](https://github.com/DSMD1/the-daily-brief/actions/runs/49146588512) | 2/8 (0 new on resume) | 21/21 fixtures; 89 articles exact original replay; 9 shadow pairs; 102→100 tentative units, 160 sources retained; 2 proposed merges require reassessment |
+Failed/intermediate runs: 49139732497 (16 attempts, 50 paired reviews, 429/503/format), 49141028890 (19, no new accepted rows), 49143228256 (fixture KeyError, 0 model calls), 49145698463 (9 accepted pairs, 2 calls, final exact() parameter TypeError). Retain these lessons; no new model calls needed on final .4 recovery.
+| Version | Report artifact ID | ZIP SHA256 | Canonical JSON SHA256 |
+|---|---:|---|---|
+| .6 | 16677737581 | 5d14d4fde2ea243b54ebcc4b682a20d87ee395433769f009d5285206fe4c0834 | 605b940914947fb71b5dbcf3c47f7719afb18afaec942fa7f34cf1ab8389b4c7 |
+| .6.1 | 16686500489 | 8f8252d55afdc128f0b6006c9e81f2297076ebe188ed97897938c445b6348625 | dbc760e93ee1de58335996bbf5de6cd5e4cc8cff7489b741c5d60632754cc804 |
+| .6.2 | 16687359266 | 785b7efbcb99c75975d763cda0a6b888d31ab6c422d8f6e13480acf360226591 | 669c94cc65bdd05b456df50874a0f7f0f6eb4c5bada8b0a28d90af53fbb8a31a |
+| .6.3 | 16687524590 | 1edbcf67ab7f8980939952b0bc43d8fb1b96f89a230e101486f506f83fef49ec | 61fc2f063441acbf6c3e0c755613eec2e9cb2d6d2e49fa68c91f393f61fa7ba0 |
+| .6.4 | 16689324076 | ba348dcd4a619fe6d495f10bf3f89fbb93eb0ba6cb4b9b9159bfc534b39480d1 | 6019e6b241b71fe3a88ccc5b197be2722f0f97319eb96065fc0041976c613ab2 |
+Final .4 tested commit ab9be9d6fae40ce4995ff7a1ba94ac6b4fc98047; checkpoint artifact 16689643817, ZIP SHA256 8a458379ef1147d28e29d6aedba0b750cb9235d91c9e956208d6d9920c18851a, expires 2026-12-21 02:24:37 SGT. Other V57.6 artifacts expire Dec 20/21 local; original integration report earlier. Workflow .github/workflows/test-editorial-efficiency.yml on dev/v57.6-editorial-gap; last input integration_run_id 48851388574, resume_run_id 49145698463. No re-run required absent specific problem. See J011 for residual editorial limitations.
