@@ -105,7 +105,7 @@ class Integration(base.Audit):
                 self.out['reviews']=[]
                 for n,b in enumerate(chunks(self.data,5)):
                     self.out['reviews']+=self.split_review('shadow_'+str(n),b);self.write()
-                exact([x['pair_id'] for x in self.out['reviews']],self.scope)
+                exact(self.out['reviews'],'pair_id',self.scope)
                 self.out['shadow']=shadow(self.r,self.registry,self.by,self.scope,self.out['reviews'])
             self.stop='complete'
         except Exception as e:self.stop=type(e).__name__;raise
@@ -132,6 +132,30 @@ class Tests(unittest.TestCase):
         rr=pilot.relationship_decisions([self.row(p,'same_event','possible_conflict','different_angle')],by)
         u=[{'clean_proposal_ids':[1,2],'identity_review_required':False}]
         pilot.apply_relationship_flags(u,rr);self.assertFalse(u[0]['identity_review_required']);self.assertTrue(u[0]['information_review_required'])
+    def test_shadow_run_finalizes_cached_reviews(self):
+        raw=pilot.Tests().fixture();reg=pilot.source_registry(raw)
+        by={i:{'id':i,'origin_proposal_id':i,'source_ids':[i],
+                'original_sources':pilot.anchors(reg,[i]),'title':reg[i]['title'],
+                'event_summary':'','section':'香港','tier':'recommended',
+                'kind':'event','local_priority':False} for i in (1,2)}
+        p={'pair_id':'1:2','a':by[1],'b':by[2]}
+        scope={'1:2':{'historical_proposal_pairs':[],'original_attachments':[]}}
+        g=Integration.__new__(Integration)
+        g.r={'event_key_map':{},'selected_articles':[]}
+        g.registry=reg;g.by=by;g.scope=scope;g.data=[p]
+        g.out={};g.stop='interrupted';g.write=lambda:None
+        g.split_review=lambda name,data:[self.row(item,'same_event','possible_conflict','different_angle') for item in data]
+        # Exercise the real run tail and shadow consolidation, not only the coverage helper.
+        with patch.object(engine,'load_budget'),patch.object(engine,'BLOCKED',set()),patch(__name__+'.replay_original',return_value={'exact_match':True}):
+            g.run()
+        self.assertEqual(g.stop,'complete')
+        self.assertEqual(g.out['shadow']['shadow_units'],1)
+        self.assertEqual(g.out['shadow']['source_count'],2)
+        self.assertTrue(g.out['shadow']['units'][0]['information_review_required'])
+        g.split_review=lambda name,data:[]
+        with patch.object(engine,'load_budget'),patch.object(engine,'BLOCKED',set()),patch(__name__+'.replay_original',return_value={'exact_match':True}):
+            self.assertRaises(ValueError,g.run)
+        self.assertNotEqual(g.stop,'complete')
     def test_opt_in_pipeline(self):
         original=pilot.Tests();raw=original.fixture()
         def run(mode):
