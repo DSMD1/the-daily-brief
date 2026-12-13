@@ -62,7 +62,10 @@ def adapt_row(row,item,_):
     # Existing resumable row-level validation; only wrapper differs.
     return {'id':row['id'],'decision':model.validate_row(row['decision'],item['pair'])}
 
-PROMPT=model.PROMPT+'''本實驗輸入為 focus 陣列，每個元素有 id 和 pair（上述 pair 內容）。輸出唯一根層鍵 "reviews"，陣列中每列 {"id":"原輸入id","decision":{上述單一 relationship object}}。decision 的 pair_id 仍必須等於 pair.pair_id。不輸出其他根層鍵。'''
+# Render one unambiguous output schema for the resumable harness.
+_RUBRIC,_EXAMPLE=model.PROMPT.split('每個 pair_id 一列，僅輸出 JSON object，唯一根層鍵 relationships，值為陣列。例 ',1)
+_EXAMPLE_ROW=json.JSONDecoder().raw_decode(_EXAMPLE)[0]['relationships'][0]
+PROMPT=_RUBRIC+'本實驗輸入為 focus 陣列，每個元素有 id 和 pair。每個 id 恰好一次，decision 的 pair_id 等於 pair.pair_id。只輸出 JSON object，唯一根層鍵 reviews，值為陣列。範例：'+json.dumps({'reviews':[{'id':'1:2','decision':_EXAMPLE_ROW}]},ensure_ascii=False)
 
 class Regression(gap.Gap):
     def __init__(self,path,fake=None):
