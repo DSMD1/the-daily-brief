@@ -26,6 +26,15 @@ NUMERIC=('not_present','not_comparable','equivalent','different_scope','differen
 TREATMENT=base.RULE+'''分開判斷三個維度，不能互相推導。1 identity: same_event/distinct_related/distinct_unrelated/uncertain。核心事件是具體行動、結果或事件本身，不是主題。不同當事人、不同案件或不同決策可能獨立；同一事件受影響人物不同、報道角度不同或資訊衝突不等於不同事件。只有具體正面證據支持同一事件才確認；沒有證據證明相同也不等於證明不同，不確定用 uncertain。2 perspective: same_focus/different_angle/independent_development/background_or_analysis/topic_only/uncertain。採訪、分析、受影響人物、背景可能只是同一核心事件的不同報道角度，不等於獨立事件。3 information: equivalent/complementary/conflicting/uncertain/not_comparable。比較相同主張的對象、時間、單位、範圍。不同事件的相似數字不可當作同一主張；缺少細節不等於矛盾。兩個不同數字若可能是總數/子集或不同時間，保留不確定性；貨幣換算不自動視為新增資訊，未有匯率證據不要斷言精確等值。列出兩邊標題的重要數字及量詞逐字原文 (quantities_a/b)，scope 說明指甚麼；無數量用空陣列。numeric_relation: not_present/not_comparable/equivalent/different_scope/different_value/uncertain。a_excerpt/b_excerpt 必須各自逐字摘錄足以支撐身份判斷的標題內容，不能杜撰。三維各有具體理由，不能只寫「身份正面證據」等通用字句。每個 id 恰好一次。不估計事實真偽，不作成文決定。JSON {"reviews":[{"id":"R001","relation":"uncertain","a_excerpt":"原文","b_excerpt":"原文","reason":"具體身份理由","perspective":"different_angle","perspective_reason":"報道角度理由","information":"uncertain","information_reason":"資訊比較理由","quantities_a":[{"quote":"原文數量","scope":"數量所指"}],"quantities_b":[],"numeric_relation":"uncertain"}]}。'''
 CONTEXT=base.RULE+'''只看這個來源組的全部原始標題，獨立辨識核心事件、報道角度與後續發展。不知道舊合併或配對結果。可以提出一個或多個暫定核心事件；不同角度、訪問、分析及更新可屬同一核心事件，只在證據充分時歸入，獨立行動保留獨立身份。身份不足的來源放入 unresolved，不因不確定而假定新事件或任意合併，列 possible_core_ids（可空）。每個來源恰好出現一次，或在某一 cluster 的 members，或 unresolved。core_id 是該 cluster 自己的一個來源 ID，對應 member role 必須為 core，其他 role 為 same_focus/different_angle/update/background_or_analysis；core 只是暫定身份錨點而非主文章。各 member 及 unresolved 引用自己標題的逐字片段和具體理由。不同資訊數字或聲稱可另記於 information_notes（有來源ID和具體理由），不擅自調和，不以資訊差異決定事件身份。每個 id 恰好一次。JSON {"reviews":[{"id":"C001","clusters":[{"core_id":1,"reason":"核心事件身份理由","members":[{"source_id":1,"role":"core","excerpt":"原文","reason":"身份依據"}]}],"unresolved":[{"source_id":2,"possible_core_ids":[1],"excerpt":"原文","reason":"未能確定原因"}],"information_notes":[{"source_ids":[1,2],"reason":"待核實資訊差異"}]}]}。'''
 
+# Recovery only: preserve the original prompt/cache keys for all completed batches.
+FORMAT_RECOVERY_IDS={'R003','R022'}
+FORMAT_RECOVERY_SUFFIX='''\n輸出格式修復：必須只回傳一個 JSON object，唯一根層鍵為 "reviews"，其值為陣列，每個輸入 id 對應一個完整物件。不得回傳根層陣列、個別物件、額外包裝、Markdown 或說明文字。完整保留原有三維判斷與欄位要求；不改變語義標準。'''
+
+def recovery_prompt(arm,prompt,batch):
+    if arm=='treatment' and {u['id'] for u in batch}==FORMAT_RECOVERY_IDS and len(batch)==2:
+        return prompt+FORMAT_RECOVERY_SUFFIX
+    return prompt
+
 def prepare(r,a,g,v):
     gs,cat,tri,by,original,pairs,memberships,selected,high,ledger,provenance=verify.prepare(r,a,g)
     need(sha(canonical(v))==VERIFY_HASH and v['complete'] is True and v['integration_sha256']==gap.INTEGRATION_HASH and v['audit_sha256']==gap.AUDIT_HASH and v['gap_sha256']==verify.GAP_HASH and v['raw_sha256']==r['raw_sha256'],'Unexpected verification input')
@@ -97,7 +106,7 @@ class Refine(gap.Gap):
         need(self.s['version']==VERSION and self.s['input_sha256']==self.digest,'Checkpoint mismatch')
         self.save()
     def write(self):
-        engine.atomic_json(REPORT,{'version':VERSION,'complete':self.stop=='complete','stop_reason':self.stop,'input_sha256':self.digest,'verification_sha256':VERIFY_HASH,'integration_sha256':gap.INTEGRATION_HASH,'audit_sha256':gap.AUDIT_HASH,'gap_sha256':verify.GAP_HASH,'raw_sha256':self.r['raw_sha256'],'request_ceiling':LIMIT,'api_attempts':dict(engine.ATTEMPTS),'tasks_saved':len(self.s['tasks']),'diagnostics':self.s['diagnostics'],'panel_scope':self.scope,'context_scope':self.context_scope,'results':self.out,'limitations':['Selected failure cases and positive controls, not population accuracy.','Paired same raw inputs; prompts and output schema differ. Alternating arm order reduces systematic order bias; model fallback and stochastic variation may confound comparison.','Context review separately uses full group titles without earlier decisions; not the same comparison as pair A/B.','Title-level only: no factual verification, no automatic merging, splitting, deletion or publication.','Exact quotes are structural evidence, not proof of semantic correctness. Unresolved sources are not new confirmed events.']})
+        engine.atomic_json(REPORT,{'version':VERSION,'complete':self.stop=='complete','stop_reason':self.stop,'input_sha256':self.digest,'verification_sha256':VERIFY_HASH,'integration_sha256':gap.INTEGRATION_HASH,'audit_sha256':gap.AUDIT_HASH,'gap_sha256':verify.GAP_HASH,'raw_sha256':self.r['raw_sha256'],'request_ceiling':LIMIT,'api_attempts':dict(engine.ATTEMPTS),'tasks_saved':len(self.s['tasks']),'diagnostics':self.s['diagnostics'],'format_recovery':{'ids':sorted(FORMAT_RECOVERY_IDS),'scope':'Only previously incomplete treatment batch; root JSON format clarification, same semantic rubric; prior cache keys unchanged.'},'panel_scope':self.scope,'context_scope':self.context_scope,'results':self.out,'limitations':['Selected failure cases and positive controls, not population accuracy.','Paired same raw inputs; prompts and output schema differ. Alternating arm order reduces systematic order bias; model fallback and stochastic variation may confound comparison.','Context review separately uses full group titles without earlier decisions; not the same comparison as pair A/B.','Title-level only: no factual verification, no automatic merging, splitting, deletion or publication.','Exact quotes are structural evidence, not proof of semantic correctness. Unresolved sources are not new confirmed events.']})
     def run(self):
         engine.load_budget();orig=engine.request_model
         try:
@@ -108,7 +117,7 @@ class Refine(gap.Gap):
                     arms=[('baseline',verify.PAIR,verify.pair_row),('treatment',TREATMENT,treatment_row)]
                     if n%2:arms.reverse()
                     for arm,prompt,validator in arms:
-                        rr=self.batch(arm+'_'+str(n),prompt,b,validator)
+                        rr=self.batch(arm+'_'+str(n),recovery_prompt(arm,prompt,b),b,validator)
                         self.out[arm+'_reviews']+=rr;self.write()
                 for arm in ('baseline','treatment'):exact(self.out[arm+'_reviews'],'id',[p['id'] for p in self.panel])
                 bv={x['id']:x for x in self.out['baseline_reviews']};tv={x['id']:x for x in self.out['treatment_reviews']}
@@ -152,6 +161,12 @@ class Tests(unittest.TestCase):
         u={'id':'C1','sources':[{'id':1,'title':'Ambiguous headline'}]}
         r={'id':'C1','clusters':[],'unresolved':[{'source_id':1,'possible_core_ids':[],'excerpt':'Ambiguous','reason':'uncertain'}],'information_notes':[]}
         self.assertEqual(context_row(r,u,{}),r)
+    def test_format_recovery_scope(self):
+        pending=[{'id':'R003'},{'id':'R022'}]
+        self.assertEqual(recovery_prompt('baseline',verify.PAIR,pending),verify.PAIR)
+        self.assertEqual(recovery_prompt('treatment',TREATMENT,[{'id':'R003'}]),TREATMENT)
+        self.assertEqual(recovery_prompt('treatment',TREATMENT,[{'id':'R003'},{'id':'R021'}]),TREATMENT)
+        self.assertEqual(recovery_prompt('treatment',TREATMENT,pending),TREATMENT+FORMAT_RECOVERY_SUFFIX)
     def test_recovery_reuses_valid_rows(self):
         g=Refine.__new__(Refine);g.s={'tasks':{},'diagnostics':[]};g.out={};g.save=lambda:None;g.write=lambda:None
         focus=[{'id':'R1'},{'id':'R2'}]
