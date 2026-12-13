@@ -1,4 +1,4 @@
-name: Test Editorial Gap Verification (V57.6.1)
+name: Test Editorial Identity Refinement (V57.6.2)
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       resume_run_id:
-        description: 'Optional V57.6.1 verification checkpoint run ID; leave blank for first run'
+        description: 'Optional V57.6.2 identity refinement checkpoint run ID; leave blank for first run'
         required: false
         type: string
 permissions:
@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - run: python test_editorial_gap_verification.py --self-test
+      - run: python test_editorial_identity_refinement.py --self-test
       - name: Download and verify frozen inputs
         id: inputs
         env:
@@ -40,32 +40,33 @@ jobs:
           gh run download "$INTEGRATION" --name editorial-integration-test --dir .gap-input/integration
           gh run download 49114162363 --name editorial-efficiency-test --dir .gap-input/audit
           gh run download 49118186903 --name editorial-gap-test --dir .gap-input/gap
-          python test_editorial_gap_verification.py --input .gap-input/integration/editorial-integration-report.json --audit .gap-input/audit/editorial-efficiency-report.json --gap .gap-input/gap/editorial-gap-report.json --prepare-only
+          gh run download 49136747481 --name editorial-gap-verification-test --dir .gap-input/verification
+          python test_editorial_identity_refinement.py --input .gap-input/integration/editorial-integration-report.json --audit .gap-input/audit/editorial-efficiency-report.json --gap .gap-input/gap/editorial-gap-report.json --verification .gap-input/verification/editorial-gap-verification-report.json --prepare-only
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-gap-verification-checkpoint --dir .gap-restore
-            python test_editorial_gap_verification.py --restore .gap-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-identity-refinement-checkpoint --dir .gap-restore
+            python test_editorial_identity_refinement.py --restore .gap-restore/checkpoint.bin
           fi
-      - name: Run independent gap verification
+      - name: Run paired identity refinement
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_gap_verification.py --input .gap-input/integration/editorial-integration-report.json --audit .gap-input/audit/editorial-efficiency-report.json --gap .gap-input/gap/editorial-gap-report.json
+        run: python test_editorial_identity_refinement.py --input .gap-input/integration/editorial-integration-report.json --audit .gap-input/audit/editorial-efficiency-report.json --gap .gap-input/gap/editorial-gap-report.json --verification .gap-input/verification/editorial-gap-verification-report.json
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-gap-verification-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('editorial-identity-refinement-report.json') != '' }}
         with:
-          name: editorial-gap-verification-test
-          path: editorial-gap-verification-report.json
+          name: editorial-identity-refinement-test
+          path: editorial-identity-refinement-report.json
           retention-days: 7
       - name: Seal gap checkpoint
         id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_6_1_verify_cache/verify.json') != '' }}
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_6_2_identity_cache/refine.json') != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_gap_verification.py --seal .gap-export/checkpoint.bin
+        run: python test_editorial_identity_refinement.py --seal .gap-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-gap-verification-checkpoint
+          name: editorial-identity-refinement-checkpoint
           path: .gap-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
