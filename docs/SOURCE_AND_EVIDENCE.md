@@ -38,3 +38,6 @@ V46 extraction 從22/58到35/58正文（37.9%→60.3%），Essential 10全取得
 
 ## 後續 handoff
 V57.5 揭露來源本身可能錯誤；源頭可信與忠於來源是兩種驗證。對人物死亡、政府變動、數字歸屬、事件身份或推斷因果的候選先提出具體核實需求，不能把多個轉載當獨立證據。V57.5.1 validity audit 只標記需求；真實核實、資源優先級、feedback loop 未完成。
+
+## Next integration discussion after V57.6.4
+Use provisional event/source ownership and review flags; preserve original titles and evaluate actual body evidence. Explicitly separate validity, sufficiency and fidelity. When an original candidate is already mixed, do not trust one matching source excerpt as proof that the entire multi-source unit shares identity. Route supported corrections/independent events to bounded reassessment of affected decisions; keep old provenance, do not reuse stale ranking or composition after material changes. Reuse V56 evidence work. Resource allocation and background research design remain to agree; no new per-event blanket audit or unfounded daily cost claim.

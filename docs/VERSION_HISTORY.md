@@ -21,7 +21,10 @@ Conversation-derived milestone chronology; not an exhaustive per-commit changelo
 | V57.4.3.4 | complementarity refinement and group/orphan review |
 | V57.5 | editorial integration on fresh snapshot, provisional plan |
 | V57.5.1 | independent audit interrupted by response format |
-| V57.5.2 | proposed patch, paused; not confirmed implemented |
+| V57.5.2 | resumed with smaller focus batch; 24 validated reviews retained, format failure |
+| V57.5.3 | exact deduplication, shared source hints, per-review validation and targeted retry; 41/58 |
+| V57.5.4 | multiple valid evidence pairs per event; 58/58 matches, 645/645 scout, 48/102 joint |
+| V57.5.5 | joint pair validation, audit-only 64 ceiling; first run 102/102 joint, recovery finished all five diagnostics |
 | Docs V1.0 | recovery draft, public docs and private source traceability; new frontend transparency requirement |
 
 ## Detailed historical navigation
@@ -50,3 +53,14 @@ Anchors correspond to original DOCX XML paragraphs (0-based, including empty par
 ## Knowledge infrastructure revisions
 - V1.1: expanded domain knowledge and local searchable archive; upload not independently confirmed.
 - V1.2: journal index/template, retrospective and interim journals, ADR-012, portable recovery and checkpoint documentation policy. Owner upload and recovery acceptance pending. See [journal index](journal/INDEX.md). No engineering version advance.
+
+## Dec 13 verified checkpoint amendment
+V1.2 docs uploaded and practical recovery accepted; standard handover protocol added. V1.3 checkpoint draft records actual GitHub runs, adopted collaboration process and current development status. No V2 production launch. V57.5.5 success run 49114162363, code commit a61d85db403a2c056c9912463ee7546a4e4782a3. See J009/TEST_REGISTRY for evidence and limitations.
+
+## V57.6 checkpoint and PKCI V1.4
+- V57.6: 90 nominated sources plus 20 controls; independent gap analysis. Potential omissions, not true recall.
+- V57.6.1: reverse pair identity test; conservative splits, conflict/over-separation risk.
+- V57.6.2: paired three-axis and contextual review; A/B confounds and contextual over-merges.
+- V57.6.3: lightweight adapter; 13/14 chosen regression checks; no new daily layer.
+- V57.6.4: opt-in integration, exact old plan replay, shadow test complete; residual mixed-event merges remain. No production adoption. Source Department integration is next.
+- PKCI V1.4: private archive verified, dual-repository handover, V57.6 checkpoint (draft stacked PR #2; main unchanged).

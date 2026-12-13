@@ -1,6 +1,6 @@
 # J010 — Knowledge infrastructure and continuity
 
-Status: OPEN / interim; V1.2 journal adopted; independent documentation recovery acceptance still pending.
+Status: practical recovery and knowledge infrastructure checkpoint accepted; dated amendment below supersedes historical pending statements.
 
 Historical reconstruction from archived project conversations and PKCI V1.1; not an independently replayed test or commit audit. F references identify zero-based XML paragraphs in the private full archive. Candidate news labels are examples, not verified news claims. Missing run IDs, artifacts and dates are unknown unless stated.
 
@@ -26,3 +26,6 @@ V1.1 remote upload not independently confirmed; V1.2 upload pending. Independent
 
 ## References
 Current conversation: owner screenshots, Recovery Test #01 uploaded assessment, V1.1 public and private archive ZIPs, owner checkpoint and journal approvals. [Documentation workflow](../DOCUMENTATION_WORKFLOW.md), [ADR-011](../decisions/ADR-011.md), [ADR-012](../decisions/ADR-012.md), [current state](../CURRENT_STATE.md).
+
+## Dated continuation — 2026-12-13
+Owner uploaded V1.2 and HANDOVER_PROTOCOL.md; connector verified b1e3ff0 and actual START_HERE, CURRENT_STATE, COLLABORATION_PROTOCOL and handover file. Independent docs-only assessment recovered representative product/editorial, evidence, recovery and next-action principles; exact first/second-strike response was not fully stated, but documented policy remains authoritative. Owner and assistant accepted practical continuity; no further comprehensive exam before development. This is not a full semantic audit of every original paragraph. Owner prefers one conversation through checkpoints when practical, not mandatory chat switching; proactively remind at context risk, no exact quota visibility. GitHub operations tested in PR #1 and the six real audit runs, including logs and direct artifact ZIP retrieval. Owner approved reducing manual operations, with explicit merge approval and user-triggered resource-consuming tests. No direct disable endpoint; old Test News Collector independently confirmed disabled_manually. Private raw history remains supplementary. V1.3 checkpoint draft updates stale status and collaboration guidance; no new product policy.
