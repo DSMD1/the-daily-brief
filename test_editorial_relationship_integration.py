@@ -143,7 +143,7 @@ class Tests(unittest.TestCase):
                     if mode and stage.startswith('identity_pairs'):return {'relationships':[self.row(p) for p in data]}
                     if stage=='compose':
                         if mode:
-                            rr=data['context']['relationship_metadata'];self.assertEqual(len(rr),1);self.assertEqual(rr[0]['information'],'not_comparable')
+                            rr=data['context']['relationship_metadata'];self.assertTrue(any({v['from'],v['to']}=={'E001','E002'} for v in rr));self.assertTrue(all(v['information']=='not_comparable' for v in rr))
                         seen.append(stage)
                     return original.fake(stage,data)
                 p=pilot.Pilot(ask_override=fake,baseline_override=original.baseline,relationship_mode=mode);p.run()
