@@ -1,4 +1,4 @@
-name: Test Editorial Efficiency (V57.5.4)
+name: Test Editorial Efficiency (V57.5.5)
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       resume_run_id:
-        description: 'Optional compatible interrupted V57.5.1–V57.5.4 run ID'
+        description: 'Optional compatible interrupted V57.5.1–V57.5.5 run ID'
         required: false
         type: string
 permissions:
@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - name: Apply isolated V57.5.4 test patch
+      - name: Apply isolated V57.5.5 test patch
         run: python patch_editorial_efficiency.py
       - run: python test_editorial_efficiency.py --self-test
       - name: Download frozen report and optional checkpoint
