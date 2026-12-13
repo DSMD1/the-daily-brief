@@ -137,7 +137,7 @@ class Tests(unittest.TestCase):
         p,r=self.fixture();p['a']['original_sources'].append({'id':3,'title':'other angle'});p['a']['source_ids'].append(3)
         self.assertEqual(model.validate_row(dict(r,evidence_a={'source_id':3,'quote':'other angle'}),p)['evidence_a']['source_id'],3)
     def test_no_silent_false_pass(self):
-        p,r=self.fixture();x=assess(r,p,{'case':'fixture','identity':['different_event'],'information':['not_comparable']})
+        p,r=self.fixture();x=assess(r,p,{r['pair_id']:{'case':'fixture','identity':['different_event'],'information':['not_comparable']}})
         self.assertFalse(x['passed']);self.assertTrue(x['merged'])
     def test_resume(self):
         g=Regression.__new__(Regression);g.s={'tasks':{},'diagnostics':[]};g.out={};g.save=lambda:None;g.write=lambda:None
