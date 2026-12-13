@@ -1,4 +1,4 @@
-name: Test Editorial Relationship Regression (V57.6.3)
+name: Test Editorial Relationship Integration (V57.6.4)
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       resume_run_id:
-        description: 'Optional V57.6.3 checkpoint run ID; leave blank for first run'
+        description: 'Optional V57.6.4 checkpoint run ID; blank for first run'
         required: false
         type: string
 permissions:
@@ -17,17 +17,19 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  regression:
+  integration:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v4
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
       - run: python test_editorial_relationship.py --self-test
-      - name: Verify frozen input
+      - run: python test_editorial_integration.py --self-test
+      - run: python test_editorial_relationship_integration.py --self-test
+      - name: Verify frozen input and exact original plan replay
         id: inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,32 +40,32 @@ jobs:
           set -eu
           test "$INTEGRATION" = 48851388574
           gh run download "$INTEGRATION" --name editorial-integration-test --dir .gap-input/integration
-          python test_editorial_relationship.py --input .gap-input/integration/editorial-integration-report.json --prepare-only
+          python test_editorial_relationship_integration.py --input .gap-input/integration/editorial-integration-report.json --prepare-only
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-relationship-regression-checkpoint --dir .gap-restore
-            python test_editorial_relationship.py --restore .gap-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-relationship-integration-checkpoint --dir .gap-restore
+            python test_editorial_relationship_integration.py --restore .gap-restore/checkpoint.bin
           fi
-      - name: Run lightweight relationship regression
+      - name: Run bounded shadow integration
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_relationship.py --input .gap-input/integration/editorial-integration-report.json
+        run: python test_editorial_relationship_integration.py --input .gap-input/integration/editorial-integration-report.json
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-relationship-regression-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('editorial-relationship-integration-report.json') != '' }}
         with:
-          name: editorial-relationship-regression-test
-          path: editorial-relationship-regression-report.json
+          name: editorial-relationship-integration-test
+          path: editorial-relationship-integration-report.json
           retention-days: 7
-      - name: Seal regression checkpoint
+      - name: Seal integration checkpoint
         id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_6_3_relationship_cache/regression.json') != '' }}
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_6_4_integration_cache/integration.json') != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_relationship.py --seal .gap-export/checkpoint.bin
+        run: python test_editorial_relationship_integration.py --seal .gap-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-relationship-regression-checkpoint
+          name: editorial-relationship-integration-checkpoint
           path: .gap-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
