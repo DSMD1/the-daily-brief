@@ -1,13 +1,13 @@
-name: Test Editorial Efficiency (V57.5.5)
+name: Test Editorial Gap Analysis (V57.6)
 on:
   workflow_dispatch:
     inputs:
       integration_run_id:
-        description: 'Completed V57.5 Editorial Integration run ID'
+        description: 'Frozen V57.5 integration run ID (48851388574)'
         required: true
         type: string
       resume_run_id:
-        description: 'Optional compatible interrupted V57.5.1–V57.5.5 run ID'
+        description: 'Optional V57.6 gap-analysis checkpoint run ID; leave blank for first run'
         required: false
         type: string
 permissions:
@@ -17,7 +17,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  audit:
+  gap:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -26,10 +26,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - name: Apply isolated V57.5.5 test patch
-        run: python patch_editorial_efficiency.py
-      - run: python test_editorial_efficiency.py --self-test
-      - name: Download frozen report and optional checkpoint
+      - run: python test_editorial_gap.py --self-test
+      - name: Download and verify frozen inputs
         id: inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,34 +36,35 @@ jobs:
           RESUME: ${{ inputs.resume_run_id }}
         run: |
           set -eu
-          [[ "$INTEGRATION" =~ ^[0-9]+$ ]]
-          gh run download "$INTEGRATION" --name editorial-integration-test --dir .audit-input
-          test -s .audit-input/editorial-integration-report.json
+          test "$INTEGRATION" = 48851388574
+          gh run download "$INTEGRATION" --name editorial-integration-test --dir .gap-input/integration
+          gh run download 49114162363 --name editorial-efficiency-test --dir .gap-input/audit
+          python test_editorial_gap.py --input .gap-input/integration/editorial-integration-report.json --audit .gap-input/audit/editorial-efficiency-report.json --prepare-only
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-efficiency-checkpoint --dir .audit-restore
-            python test_editorial_efficiency.py --restore .audit-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-gap-checkpoint --dir .gap-restore
+            python test_editorial_gap.py --restore .gap-restore/checkpoint.bin
           fi
-      - name: Run editorial quality and efficiency audit
+      - name: Run independent gap analysis
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_efficiency.py --input .audit-input/editorial-integration-report.json
+        run: python test_editorial_gap.py --input .gap-input/integration/editorial-integration-report.json --audit .gap-input/audit/editorial-efficiency-report.json
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-efficiency-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('editorial-gap-report.json') != '' }}
         with:
-          name: editorial-efficiency-test
-          path: editorial-efficiency-report.json
+          name: editorial-gap-test
+          path: editorial-gap-report.json
           retention-days: 7
-      - name: Seal checkpoint
+      - name: Seal gap checkpoint
         id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' }}
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_6_gap_cache/gap.json') != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_efficiency.py --seal .audit-export/checkpoint.bin
+        run: python test_editorial_gap.py --seal .gap-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-efficiency-checkpoint
-          path: .audit-export/checkpoint.bin
+          name: editorial-gap-checkpoint
+          path: .gap-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
