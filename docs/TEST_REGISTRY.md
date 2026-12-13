@@ -67,3 +67,19 @@ All rows below are reconstructed from conversation reports, not independently re
 | #01 GitHub-only | independent response saw 129 commits, could not access docs/ADR; some code visible | owner screenshot after V1.0 showed 130; possible stale listing, exact cause unknown. No content acceptance score. |
 | #02 direct V1.1 ZIP | owner reported interrupted output and temporary chat lost after reload | no final answer to evaluate; not evidence of knowledge gaps. |
 | Next staged recovery | proposed four rounds, verify access, then reasoning and application | pending; see [J010](journal/J010-knowledge-infrastructure.md). |
+
+## Verified V57.5 continuation — 2026-12-13
+Earlier historical statements above retained as of their original date; the following actual results supersede pending status. Frozen input SHA256 beb1f325d17cbaeb8d0fc2950a48ad390eddd2063101c998dd5179610746743d; raw SHA256 eb6d6d21ef58046f7ad970c8842bfbe5b7f78c89233c5d6b4dcde3a666299508. Integration [48851388574](https://github.com/DSMD1/the-daily-brief/actions/runs/48851388574), source commit 0cbcb271b923fa72b94f3131ea8a2a1dee48d420. Real GitHub/Gemini runs, not mocks.
+
+| Version/run | New / cumulative calls | Results / limits |
+|---|---:|---|
+| [.1 / 48945177753](https://github.com/DSMD1/the-daily-brief/actions/runs/48945177753) | 6/6 | 24 matches; 2 tasks; format failure, 5 self-tests pass |
+| [.2 / 49010501581](https://github.com/DSMD1/the-daily-brief/actions/runs/49010501581) | 3/9 | 24 matches; 2 tasks; 7 self-tests; format failure |
+| [.3 / 49110215531](https://github.com/DSMD1/the-daily-brief/actions/runs/49110215531) | 10/19 | 41 matches including partial; 6 tasks; 11 self-tests; 2 HTTP 503 |
+| [.4 / 49111217894](https://github.com/DSMD1/the-daily-brief/actions/runs/49111217894) | 21/40 | all 58 matches, all 645 scout IDs, 48 joint; 23 tasks; 13 self-tests; 2 HTTP 503 |
+| [.5 / 49113027057](https://github.com/DSMD1/the-daily-brief/actions/runs/49113027057) | 8/48 | all 102 joint; 28 tasks; 17 self-tests; 2 HTTP 503; targeted interrupted |
+| [.5 recovery / 49114162363](https://github.com/DSMD1/the-daily-brief/actions/runs/49114162363) | 5/53 | complete, 33 tasks, 45 target/24 validity; 17 self-tests; zero new errors |
+
+Final model requests 16/22/15; ceiling 64, no resets. 47 responses, 6 HTTP 503, 14 logged validator rejections. Final report artifact 16676206552 SHA256 4944a5f83de122353b3f94454abe6a312d05b9c58c4728116ddaf8d0e8b6b35c; encrypted checkpoint 16676331214 SHA256 30401412dd6e5b87f1ce0c44ff556bc38c8869ccdc99d7e28344d4024b23b182; expiry Dec 20 21:16 local. Tested head a61d85db403a2c056c9912463ee7546a4e4782a3, branch dev/v57.5.2-editorial-audit. Original ZIPs retained privately in prepared evidence archive; final accepted rows identical to previous accepted rows. Results are headline-level, not factual accuracy or general recall. See J009 for full counts and reasoning. Engineering tests complete; adoption pending.
+
+PKCI recovery amendment: representative docs-only content assessment followed by actual latest GitHub access; practical acceptance agreed. Initial access/output failures were not content failures. No exhaustive comprehension or deployment claim.

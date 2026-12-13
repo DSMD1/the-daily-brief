@@ -16,7 +16,7 @@ Repository: https://github.com/DSMD1/the-daily-brief
 
 ## When to hand over
 
-- At a meaningful development checkpoint or department boundary (e.g. V57 to V58), or before a conversation becomes too long or unstable.
+- At a meaningful development checkpoint or department boundary (e.g. V57 to V58), consolidate documentation, but do not switch conversations merely because a checkpoint was reached. Hand over when the conversation becomes too long/unstable, context loss is a realistic risk, or the owner requests a new conversation. The assistant cannot see an exact remaining conversation quota.
 - Do not switch chats or update all documentation for every small bug fix. Preserve working records during development; consolidate at the checkpoint. Export an interim record sooner if continuity is at risk.
 - If the old chat is already unavailable, begin Handover In from the last saved checkpoint and reconcile later committed code and available test evidence. State what could not be recovered.
 
