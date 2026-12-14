@@ -13,7 +13,7 @@ Product V1 live historically; V2 in development. Internal engineering version �
 | V57.7 Bounded Editorial Feedback Loop | scoped shadow feasibility verified; semantic adoption, actual rank and writer consumption pending |
 | V57.7 Source Resource Allocation & Background Research | scoped research concluded: 11/12 validity, 0/3 recovery, context selection 4/4; new external context research, actual usefulness and integrated scheduling pending |
 | V57.8 Lightweight Passive Tracking | scoped retrieval, semantic and advisory-sidecar tests complete; true cross-day V2 ledger, adaptive scheduling and consumption pending |
-| V58 Article Writing & Context Presentation | pending formal development |
+| V58 Article Writing & Context Presentation | V58.1 scoped handoff passed; V58.2 next; see ACTIVE_RESEARCH and J014 |
 | V59 Fidelity & Accuracy | pending formal development |
 | Source Collection & Category Architecture Review | pending |
 | Image & Website Integration (including About pages) | pending |
@@ -40,3 +40,9 @@ V1.4 checkpoint (Dec 14): see J011/ADR-013. A richer event graph, active trackin
 V1.5 checkpoint: [J012](journal/J012-source-integration.md), [ADR-014](decisions/ADR-014.md). Do not repeat frozen tests for perfect scores; carry unresolved issues to fresh representative integration tests. Final User Handbook to include accepted/implemented/verified/deferred decisions and limitations.
 
 V1.6 checkpoint: [J013](journal/J013-passive-tracking.md), [ADR-015](decisions/ADR-015.md). V2 event-centered lightweight hints, not full storyline management. V58 Writer design next; V59 fidelity then fresh integration, including multi-day archive and While You Were Away. Do not confuse prototype sidecar with production implementation.
+
+## V58 active research roadmap — recovered 2026-12-15
+V58.1 Evidence Package & Writer Handoff (tested scoped offline); V58.2 Article Structure & Information Density (next); V58.3 Context, Analysis & Reading Depth (proposed); V58.4 Integrated Writing & Fresh Data Evaluation (proposed). V59 fidelity thereafter. Writer questions: what happened, why it happened, why it matters, what to watch, as supported and relevant; not fixed headings. Test strategy: retain frozen regression, introduce unfamiliar fresh collection during V58 with evaluation criteria before analysis, complete independent fresh writing evaluation before V58 closure, later full multi-day integration for cross-day behavior/resources/recovery. Do not rerun all prior stages. See ACTIVE_RESEARCH for exact next action and dependencies. PKCI V1.7 documentation continuity proposal is a temporary prerequisite review, not a production feature.
+
+## Recovered launch-scope clarification — 2026-12-15
+Earlier owner preference for a usable V2 baseline was followed by explicit clarification that launch need not be rushed. Foundational defects and systemic reader-quality issues merit prelaunch investigation; isolated cases need evidence of generality before another architecture change; uncertain/richer features may await real use or V3. Do not treat the earlier wish for progress as a deadline, nor treat no deadline as permission for endless tuning. See RESEARCH_COMPASS, private Conversation 001 P23918–P23935 and P24969–P24984. Preserve previously discussed final User Handbook review across actual behavior, policies, evidence, limitations and unresolved features (Conversation 002 P06590–P06592).

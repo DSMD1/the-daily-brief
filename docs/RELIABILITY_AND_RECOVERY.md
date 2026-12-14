@@ -33,3 +33,6 @@ V55.4 模擬完整流程：10則虛構新聞已完成選題、提取與寫作，
 
 ## 仍須驗證
 實際 repo 的 scheduler、artifact retention、加密 key 相容性、run input SHA、恢復時有無重做、partial publication 邊界。V57各工作流有獨立 checkpoint；舊 Test News Collector 的定時執行是否關閉仍待確認，不能誤停正式 Daily News Brief。來源 F:32029–32075。
+
+## Recovered research priority — 2026-12-15
+Owner explicitly preferred solving Gemini reliability first and using alternative model providers only if Gemini genuinely became insufficient. During V54/V55 discussion the owner corrected a shift toward skill-based task routing: efficiency/quality optimization and 503 recovery are separate questions, not competing policies. A future routing experiment may coexist with recovery but must not be claimed to solve outages without evidence. Preserve real tasks, model-specific fallback and cycle recovery rather than repeated short health checks. HK$0 remains target; no new provider or paid escalation automatically. See J004 and RESEARCH_COMPASS; private Conversation 001 P10033–P10037/P11229–P11247.

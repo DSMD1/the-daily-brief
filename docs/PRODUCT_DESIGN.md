@@ -30,3 +30,6 @@ While You Were Away: 幾天沒讀仍可補回重大事件；不能將沒有新�
 首頁 Summary 快速告知發生甚麼；In a Nutshell 提供核心資訊；The Full Story 整合多來源值得知道的事實與自然脈絡；Why It Matters 清楚解釋影響、重要性及必要背景；What to Watch 在有真實資訊價值時提供具體後續。讀者已點入文章，不應再替他刪除大部分細節。Completeness over brevity；優化的是閱讀成本，而不是資訊本身。不用固定字數，不用填充無意義段落，不逐段重製媒體全文。短而具體可勝過長而空泛。
 
 歷史測試：20 則文章 Full Story 中位數 254 字元、最長445、正文取得8/20，揭示三個限制：每事件最多一份成功正文、每來源上限5,000字元、Prompt 仍以摘要為主。這是當時程式現況，不是 V58 寫作限制。長度參考範圍曾提出簡單事件200–400、一般400–800、重要科技商業600–1,200、重大國際800–1,500、複雜專題可更長；後來確認不以長度作硬性 KPI。來源 F:05104–05184、05445–05463。
+
+## Recovered design motivation — 2026-12-15 (no new UI commitment)
+Owner's concern with the early homepage was that scanning a vertical Essential 10 list felt like finishing a checklist and provided no reason to explore. The accepted aim is quick catch-up with optional deep reading, and discovery/curiosity through a natural magazine journey rather than maximizing session length. Three natural modes (quick scan, category exploration, deep reading) need not be separate settings; time ranges discussed were illustrative. Preserve editorially curated home and broader complete edition, meaningful follow-on navigation, visual rhythm and return position. This supplements J001/J002; verify actual approved preview files before frontend integration. Source private Conversation 001 P02734–P02749, P03352–P03385, P28011–P28039 (new P namespace).
