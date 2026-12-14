@@ -25,6 +25,7 @@ perspective: same_focus / different_angle / update / independent_development / a
 information: equivalent / complementary / possible_conflict / not_comparable / uncertain。只有同一具體事件的同一主張可比較，相關獨立事件不能用數字差異判斷新資訊。若不同範圍/單位/時間或不明原因差異，不可自選真值。
 delta: no_new_information / additional_information / substantive_update / possible_correction / independent_development / not_comparable / uncertain。方向 current 相對 prior。同一事件重述才可 no_new_information；少量實質新細節 additional_information；同一事故新的確定結果等 substantive_update；可能更正但未核實 possible_correction。related_event 的獨立行動可 independent_development；different_event 用 not_comparable；uncertain 用 uncertain 或 not_comparable。相同新聞仍可能重要，未刊登/未讀也可能有閱讀價值；不要決定刊登、排名或重要性。不要把新標題字眼當作新增事實。若任何一端可能把多個行動混在一起，標記 mixed_current/mixed_prior，保留 uncertain，不強行消除身份疑問。
 每端 evidence_current/evidence_prior 含 field（title 或 summary）、quote（該端欄位逐字連續片段，1–200字，選能支持判斷的具體內容）。即使不確定也指出現有線索，不引用網址、不創造原始來源。reason 簡述事件身份，delta_reason 簡述新增資訊及限制，均繁體中文。輸出 JSON {"relationships":[{"pair_id":"P01","identity":"uncertain","perspective":"uncertain","information":"uncertain","delta":"uncertain","mixed_current":false,"mixed_prior":false,"evidence_current":{"field":"title","quote":"原文片段"},"evidence_prior":{"field":"title","quote":"原文片段"},"reason":"理由","delta_reason":"理由"}]}。不得添加其他欄位。'''
+REPAIR_PROMPT=PROMPT+'''\n格式修正：兩端 evidence_current / evidence_prior 各自只能有兩個鍵 field 和 quote。field 的值必須逐字是英文 title 或 summary，不可放入標題正文、中文欄名、record_id 或任何其他值。quote 只填該端該欄內的連續原文，不加引號符號、說明或省略號。例如 {"field":"summary","quote":"該端 summary 的連續原文字串"}。其餘欄位與語義要求完全不變。核對五組的實際 pair_id；不要照抄 P01 示例。'''
 # Synthetic known-text expectations; labels never sent to the model.
 FIXTURES=[
 ('渡輪停航','港口A渡輪因同一次罷工停航，復航日期未定。','渡輪停航','港口A渡輪因同一次罷工停航，復航日期未定。','same_event','no_new_information'),
@@ -152,12 +153,24 @@ class Pilot(base.Audit):
                  'controlled_reviewed':len(fixture_results)},
             'diagnostics':[{'task':d.get('task'),'outcome':d.get('outcome'),'model':d.get('model'),'status':d.get('status'),
                 **({'reason_code':d.get('reason') if d.get('reason') in SAFE else 'other_validation_error'} if d.get('outcome')=='validator_rejected' else {})} for d in self.s['diagnostics']],
+            'repair_provenance':self.s.get('repair_provenance'),
             'external_searches':0,'new_extractions':0,'publication_authorized':False,'production_plan_changed':False,
             'limitations':['19 purpose-selected historical pairs, six synthetic controls; no whole-archive semantic recall or factual accuracy.',
                 'Legacy generated proxies, exact excerpts establish record ownership only, never source-body evidence.',
                 'Pair-relative delta does not imply global novelty; older information may still be important or unread.',
                 'Forced benchmark pairs include retrieval misses; not a deployed hybrid scheduler or measured daily cost.',
                 'No automatic suppression, event merges, ranking, publication or persistent relation adoption.']})
+    def repair_needed(self,n):
+        return n==5 and sum(d.get('task')=='development_05' and d.get('outcome')=='validator_rejected' and d.get('reason')=='Invalid reference field' for d in self.s['diagnostics'])>=2
+    def review_batch(self,n,b,check):
+        name='development_%02d'%n
+        if not self.repair_needed(n):return self.call(name,PROMPT,b,check)
+        # Original task identity remains unchanged; the alternate prompt has its own cache key.
+        v=self.call(name+'_repair',REPAIR_PROMPT,b,check)
+        check(v,b)
+        self.s['tasks'][self.key(n,b)]=v
+        self.s['repair_provenance']={'batch':n,'repair_prompt_sha256':sha(REPAIR_PROMPT.encode()),'original_task_key':self.key(n,b),'repair_task_key':name+'_repair:'+sha(canonical([REPAIR_PROMPT,b]))}
+        self.save();return v
     def run(self):
         engine.load_budget();engine.BLOCKED.add('gemini-3.8-flash');original=engine.request_model
         try:
@@ -167,7 +180,7 @@ class Pilot(base.Audit):
                     if self.key(n,b) in self.s['tasks']:continue
                     if sum(engine.ATTEMPTS.values())>=LIMIT:break
                     def check(v,d):decode(v,d);return v
-                    try:self.call('development_%02d'%n,PROMPT,b,check);failures=0
+                    try:self.review_batch(n,b,check);failures=0
                     except engine.ResponseFormatError:failures+=1
                     self.recover();self.write()
                     if failures>=2:self.stop='consecutive_format_failures';break
@@ -202,6 +215,16 @@ class Tests(unittest.TestCase):
         b,v=self.fixture();v['relationships'][0]['evidence_prior']['quote']='invented';self.assertRaises(ValueError,decode,v,b)
     def test_coverage(self):
         b,v=self.fixture();v['relationships']=[];self.assertRaises(ValueError,decode,v,b)
+    def test_targeted_format_repair(self):
+        b,v=self.fixture();meta={b[0]['pair_id']:{'expected_identity':'same_event','expected_delta':'no_new_information'}}
+        with tempfile.TemporaryDirectory() as d,patch(__name__+'.CACHE',Path(d)):
+            a=Pilot([b],meta);a.s['diagnostics']=[{'task':'development_05','outcome':'validator_rejected','reason':'Invalid reference field'}]*2
+            self.assertFalse(a.repair_needed(4));self.assertTrue(a.repair_needed(5))
+            calls=[]
+            def fake(n,p):calls.append(n);return v
+            a.fake=fake;check=lambda x,p:(decode(x,p),x)[1]
+            a.review_batch(5,b,check);self.assertEqual(calls,['development_05_repair']);self.assertEqual(a.s['tasks'][a.key(5,b)],v)
+            self.assertEqual(a.s['repair_provenance']['batch'],5)
     def test_resume(self):
         b,v=self.fixture();meta={b[0]['pair_id']:{'expected_identity':'same_event','expected_delta':'no_new_information'}}
         with tempfile.TemporaryDirectory() as d,patch(__name__+'.CACHE',Path(d)),patch(__name__+'.REPORT',Path(d)/'report.json'),patch.object(engine,'load_budget'),patch.object(engine,'BLOCKED',set()),patch.object(engine,'ATTEMPTS',dict.fromkeys(engine.MODELS,0)):
