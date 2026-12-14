@@ -144,3 +144,6 @@ PR #5 dev/v58-writer tested SHA 90ee9888d3d0926e342a3f3036bee006834da141, manual
 
 ## PKCI V1.7 continuity evaluation (separate from engineering)
 Second actual handover recovered code/run but missed full V58 working research plan; original transcript supplement needed. Conversation 002 full body extraction CRC verified; corpus scan and focused comparison identified gaps (J015); candidate docs under review. Independent docs-only recovery acceptance NOT yet run; no claim of equivalent understanding. See RECOVERY_ACCEPTANCE.
+
+## PKCI V1.7 fourth-conversation amendment (2026-12-15)
+Live main and both open PRs verified; Writer run 49339088786 confirmed completed success at 90ee9888d3d0926e342a3f3036bee006834da141; artifact metadata confirmed unexpired, no repeat ZIP verification/decryption or new run. Conversation 003 body CRC verified, focused recovery (J015), disqualifying this session as independent docs-only evaluation. Candidate collaboration-first Knowledge Unit/commands and task 11 added; independent acceptance remains pending. No new AI news requests or production changes.

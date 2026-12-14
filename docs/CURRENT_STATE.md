@@ -11,3 +11,6 @@ Private archive: V57.8 bundle listing confirmed previously; both original conver
 
 ## Historical continuity
 Earlier V57 checkpoints and original status snapshots are preserved in [HISTORICAL_CHECKPOINTS_V57](HISTORICAL_CHECKPOINTS_V57.md), [TEST_REGISTRY](TEST_REGISTRY.md) and [journal index](journal/INDEX.md). These are history, not current next actions.
+
+## Fourth conversation recovery amendment (2026-12-15 SGT)
+Actual live verification reconfirmed main 8c39d39411d3f4d9944bfd91a4931a6dafe838a2, PR #5 tested SHA and successful run above; open PR #6 is applicable V1.7 documentation candidate. Read collaboration method before active research; refined Knowledge Unit, proactive save and commands in HANDOVER_PROTOCOL, with eleven-task independent acceptance. Owner requested candidate update, not merge. Fourth recovery consulted Conversation 003 (body CRC verified); not eligible as docs-only acceptance. See J015. V58.1 artifacts unexpired at verification, expire Dec 22 ~00:46 SGT; private backup unconfirmed. No engineering stage changed. Next: review/independently evaluate V1.7, preserve evidence and resume V58.2 design on PR #5.
