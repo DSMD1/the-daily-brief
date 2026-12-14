@@ -46,3 +46,16 @@ Owner requests comparable research understanding across chats without routine ma
 
 ## Transferable judgment and source-map extension
 Maintain RESEARCH_COMPASS as a compact cross-domain reasoning map only when a new durable lesson materially changes how the team evaluates alternatives. Do not duplicate the full domain docs or journal. For a material lesson preserve original question, owner concern, rejected alternative, reason/case evidence, accepted versus proposed status, boundary/revisit conditions, and link to canonical policy/journal. This is a semantic unit, not a per-message record. One-time both-conversation source map lives privately; routine handovers never require raw archives. Current independent acceptance tests application of original product/reliability/editorial/source thinking as well as active roadmap. Do not promise exact memory equivalence or declare no gaps without evidence.
+
+## Knowledge Unit — collaboration-first refinement
+Preserve the collaborative reasoning process, not merely outcomes. In ACTIVE_RESEARCH or the relevant open/interim journal, record:
+1. Original question/problem and motivation.
+2. Owner perspective, concern, requirement or exploratory question (not automatically approval).
+3. Independent analysis, counterarguments and assumptions.
+4. Alternatives considered.
+5. Tradeoffs and why a direction is preferred/rejected.
+6. Actual evidence, failures, uncertainty and limitations.
+7. Decision/status/explicit approval (proposed, accepted, rejected, deferred, implemented, verified are distinct).
+8. Reconsideration criteria or open questions.
+9. Next action, dependencies and source/PR/commit/run/artifact references.
+Use compact natural prose; mark pending/not applicable rather than inventing. No new file for every unit or per-bug paperwork. Record once, link from active pointer, consolidate at checkpoint. Save before substantial next work; verify exact written revision and content, otherwise disclose incomplete durability. Optional Save Research invokes the same rule. Private originals stay private. Independent evaluation includes applied collaboration method. See [COLLABORATION_PROTOCOL](COLLABORATION_PROTOCOL.md) and [HANDOVER_PROTOCOL](HANDOVER_PROTOCOL.md).
