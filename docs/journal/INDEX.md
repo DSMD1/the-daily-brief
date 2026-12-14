@@ -19,5 +19,7 @@ One evolving entry per meaningful development checkpoint, not per API call, bug 
 
 | [J012](J012-source-integration.md) | V57.7 Editorial-to-Source integration, feedback and context | Scoped research concluded; partial validity/recovery, semantic adoption and fresh full-flow pending |
 
+| [J013](J013-passive-tracking.md) | V57.8 Lightweight Passive Tracking | Scoped research concluded; fresh cross-day V2 and actual consumer integration pending |
+
 ## Maintenance
 Use [TEMPLATE](TEMPLATE.md) for future checkpoints; add meaningful attempts to the open journal as development proceeds, then consolidate once at checkpoint. When handoff is likely, produce an interim export; memory alone is insufficient. Link formal accepted decisions and tests rather than create competing definitions. Correct erroneous historical statements with dated amendments and evidence, retain superseded reasoning. When recording public cases use short test labels, no raw proprietary bodies or personal secrets. See [workflow](../DOCUMENTATION_WORKFLOW.md) and [ADR-012](../decisions/ADR-012.md).

@@ -1,10 +1,10 @@
 # The Daily Brief — START HERE
-Documentation V1.5 — V57.7 source integration checkpoint (owner review via PR #3)
+Documentation V1.6 — V57.8 lightweight passive tracking checkpoint (owner review via PR #4)
 
 ## Recovery protocol
 Read [CURRENT_STATE](CURRENT_STATE.md), [PROJECT_CONSTITUTION](PROJECT_CONSTITUTION.md) and [COLLABORATION_PROTOCOL](COLLABORATION_PROTOCOL.md) before changing code. Then consult the domain documents below, the relevant ADR and actual repository revision / test artifact. Do not assume a proposal has been implemented. Do not silently reverse accepted decisions. If source code or evidence is missing, state the gap.
 
-Product: a Traditional Chinese personal daily news magazine, designed to catch up efficiently and understand the world. HK$0 operating target. Live product V1; V2 under development; engineering checkpoint V57.7 scoped source integration research concluded; partial validity/recovery and full V2 integration pending. Documentation version is independent of these.
+Product: a Traditional Chinese personal daily news magazine, designed to catch up efficiently and understand the world. HK$0 operating target. Live product V1; V2 under development; engineering checkpoint V57.8 scoped passive tracking research concluded; V58 writing next, partial source validity/recovery and full V2 integration pending. Documentation version is independent of these.
 
 ## Reading map
 | Topic | Document |
@@ -31,3 +31,6 @@ Main remains canonical for reviewed/merged work. Latest unmerged development is 
 
 ## Latest recovery — V57.7 (supersedes older status above)
 Read CURRENT_STATE, [J012](journal/J012-source-integration.md), [ADR-014](decisions/ADR-014.md), PR #3 and actual artifacts. Latest tested code 8be22aaffc726bdda82eeba1b85a325a3b7962a2; current documentation-only revision not a new test. Original plan unchanged, shadow not adopted. Next discuss passive storyline tracking. Check main and open PR state before coding. Local private evidence bundle prepared; remote archive upload pending.
+
+## Latest recovery — V57.8 (supersedes older status above)
+Read CURRENT_STATE, [J013](journal/J013-passive-tracking.md), [ADR-015](decisions/ADR-015.md), [PR #4](https://github.com/DSMD1/the-daily-brief/pull/4) and TEST_REGISTRY. Latest tested code 611988d640aeb8e197a6c5bdce88e5e61c792594. Main remains canonical for merged work; this docs checkpoint is not a new test. Next discuss V58 Writer design. V57.7 archive status amendment (Dec 15 SGT): PR #3 merged to main d5673f5bf36146e718eacfc9dd6f28525ce03d1a after owner upload; private repository listing rechecked, the-daily-brief-v57.7-evidence-private.zip, 5,497,314 bytes, Git blob bdeea4f5deacad67426204bfae5794ab8703d9e2. Supersedes older pending-upload statements; encrypted contents not independently decrypted.

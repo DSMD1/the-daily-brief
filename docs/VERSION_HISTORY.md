@@ -72,3 +72,9 @@ V1.2 docs uploaded and practical recovery accepted; standard handover protocol a
 - V57.7.2.3 bounded feedback: one shadow split, 88 unchanged; no adopted plan.
 - V57.7.3 context: 4/4, ten candidate spans, no fresh external research; all context separate from core. Scoped research concluded, not production adoption.
 - PKCI V1.5 draft: J012, ADR-014, registry, current state and private evidence bundle (local only). Passive storyline discussion next.
+
+## V57.8 and PKCI V1.6
+- V57.8.1: chronological historical retrieval, 237 legacy proxies, zero AI.
+- V57.8.2: directional information delta, 25/25 pair reviews after targeted format repair; six synthetic expectations matched, historical ambiguity remains.
+- V57.8.3: optional sidecar over 102 ledger rows, 14/14 pair hints, original 89 articles unchanged; no production consumption.
+- PKCI V1.6: J013 and ADR-015; scoped research concluded. V57.7 archive status amendment (Dec 15 SGT): PR #3 merged to main d5673f5bf36146e718eacfc9dd6f28525ce03d1a after owner upload; private repository listing rechecked, the-daily-brief-v57.7-evidence-private.zip, 5,497,314 bytes, Git blob bdeea4f5deacad67426204bfae5794ab8703d9e2. Supersedes older pending-upload statements; encrypted contents not independently decrypted.
