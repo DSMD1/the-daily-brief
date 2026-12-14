@@ -1,4 +1,4 @@
-name: Test Editorial Source Handoff (V57.7)
+name: Test Editorial Source Validity (V57.7.1)
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       resume_run_id:
-        description: 'Optional V57.7 extraction checkpoint run ID; blank first run'
+        description: 'Optional V57.7.1 validity checkpoint run ID; blank first run'
         required: false
         type: string
 permissions:
@@ -17,20 +17,18 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  handoff:
+  validity:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - name: Offline regression tests
-        run: |
-          python test_source_pipeline.py
-          python test_editorial_source_handoff.py --self-test
-      - name: Restore original frozen snapshot and validate handoff
+      - name: Offline validation and resume tests
+        run: python test_editorial_source_validity.py --self-test
+      - name: Download pinned evidence and optional checkpoint
         id: inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,33 +38,35 @@ jobs:
         run: |
           set -eu
           test "$INTEGRATION" = 48851388574
-          gh run download "$INTEGRATION" --name editorial-integration-test --dir .handoff-input/plan
-          gh run download "$INTEGRATION" --name editorial-integration-checkpoint --dir .handoff-input/raw
-          python test_editorial_integration.py --restore .handoff-input/raw/checkpoint.bin
-          python test_editorial_source_handoff.py --report .handoff-input/plan/editorial-integration-report.json --plan .handoff-input/plan/editorial-plan.json --prepare-only
+          gh run download "$INTEGRATION" --name editorial-integration-test --dir .validity-input/integration
+          gh run download 49284194864 --name editorial-source-handoff-test --dir .validity-input/handoff
+          gh run download 49284194864 --name editorial-source-handoff-checkpoint --dir .validity-input/private
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-source-handoff-checkpoint --dir .handoff-restore
-            python test_editorial_source_handoff.py --restore .handoff-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-source-validity-checkpoint --dir .validity-restore
+            python test_editorial_source_validity.py --restore .validity-restore/checkpoint.bin
           fi
-      - name: Acquire fixed sample of original publisher sources
-        run: python test_editorial_source_handoff.py --report .handoff-input/plan/editorial-integration-report.json --plan .handoff-input/plan/editorial-plan.json
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-source-handoff-report.json') != '' }}
-        with:
-          name: editorial-source-handoff-test
-          path: editorial-source-handoff-report.json
-          retention-days: 7
-      - name: Seal private extracted evidence
-        id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_source_cache/source-private-handoff.json') != '' }}
+      - name: Assess frozen event-scoped evidence
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_source_handoff.py --seal .handoff-export/checkpoint.bin
+        run: |
+          python test_editorial_source_validity.py --integration-report .validity-input/integration/editorial-integration-report.json --handoff-report .validity-input/handoff/editorial-source-handoff-report.json --restore-handoff .validity-input/private/checkpoint.bin
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && !cancelled() && hashFiles('editorial-source-validity-report.json') != '' }}
+        with:
+          name: editorial-source-validity-test
+          path: editorial-source-validity-report.json
+          retention-days: 7
+      - name: Seal private validity checkpoint
+        id: seal
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_1_validity_cache/validity.json') != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_editorial_source_validity.py --seal .validity-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-source-handoff-checkpoint
-          path: .handoff-export/checkpoint.bin
+          name: editorial-source-validity-checkpoint
+          path: .validity-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
