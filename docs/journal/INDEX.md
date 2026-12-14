@@ -17,5 +17,7 @@ One evolving entry per meaningful development checkpoint, not per API call, bug 
 
 | [J011](J011-editorial-gap-and-relationship.md) | Editorial gap and lightweight relationship resolution | V57.6.4 scoped integration complete; opt-in candidate; evidence-stage and fresh full-flow validation pending |
 
+| [J012](J012-source-integration.md) | V57.7 Editorial-to-Source integration, feedback and context | Scoped research concluded; partial validity/recovery, semantic adoption and fresh full-flow pending |
+
 ## Maintenance
 Use [TEMPLATE](TEMPLATE.md) for future checkpoints; add meaningful attempts to the open journal as development proceeds, then consolidate once at checkpoint. When handoff is likely, produce an interim export; memory alone is insufficient. Link formal accepted decisions and tests rather than create competing definitions. Correct erroneous historical statements with dated amendments and evidence, retain superseded reasoning. When recording public cases use short test labels, no raw proprietary bodies or personal secrets. See [workflow](../DOCUMENTATION_WORKFLOW.md) and [ADR-012](../decisions/ADR-012.md).
