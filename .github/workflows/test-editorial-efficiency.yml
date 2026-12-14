@@ -1,13 +1,14 @@
-name: Test Background Research Integration (V57.7.3)
+name: Test Writer Evidence Package (V58.1)
 on:
   workflow_dispatch:
     inputs:
       integration_run_id:
-        description: 'Original frozen integration run ID (48851388574)'
+        description: 'Pinned V57.7.3 context run ID (49317479198)'
         required: true
+        default: '49317479198'
         type: string
       resume_run_id:
-        description: 'Optional V57.7.3 context checkpoint run ID; blank first run'
+        description: 'Not needed, leave blank'
         required: false
         type: string
 permissions:
@@ -17,9 +18,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  background:
+  handoff:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,47 +31,37 @@ jobs:
         run: |
           python test_editorial_bounded_feedback.py --self-test
           python test_editorial_background.py --self-test
-      - name: Restore pinned validity and feedback evidence
-        id: inputs
+          python test_writer_handoff.py --self-test
+      - name: Retrieve pinned evidence
         env:
           GH_TOKEN: ${{ github.token }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          INTEGRATION: ${{ inputs.integration_run_id }}
-          RESUME: ${{ inputs.resume_run_id }}
+          CONTEXT: ${{ inputs.integration_run_id }}
         run: |
           set -eu
-          test "$INTEGRATION" = 48851388574
-          gh run download 49289948751 --name editorial-source-validity-test --dir .background-input/validity-report
-          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .background-input/validity
-          gh run download 49305961635 --name editorial-source-recovery-test --dir .background-input/recovery
-          gh run download 49308551523 --name editorial-existing-evidence-test --dir .background-input/scope
-          gh run download 49311146072 --name editorial-bounded-feedback-test --dir .background-input/feedback
-          if [ -n "$RESUME" ]; then
-            [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-background-checkpoint --dir .background-restore
-            python test_editorial_background.py --restore .background-restore/checkpoint.bin
-          fi
-      - name: Assess context needs and existing background
+          test "$CONTEXT" = 49317479198
+          gh run download 49289948751 --name editorial-source-validity-test --dir .writer-input/validity-report
+          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .writer-input/validity
+          gh run download 49305961635 --name editorial-source-recovery-test --dir .writer-input/recovery
+          gh run download 49308551523 --name editorial-existing-evidence-test --dir .writer-input/scope
+          gh run download 49311146072 --name editorial-bounded-feedback-test --dir .writer-input/feedback
+          gh run download "$CONTEXT" --name editorial-background-test --dir .writer-input/context-report
+          gh run download "$CONTEXT" --name editorial-background-checkpoint --dir .writer-input/context
+          gh run download 49332186351 --name passive-tracking-test --dir .writer-input/passive
+      - name: Build event-scoped evidence package
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python test_editorial_background.py --validity-report .background-input/validity-report/editorial-source-validity-report.json --validity-checkpoint .background-input/validity/checkpoint.bin --recovery-report .background-input/recovery/editorial-source-recovery-report.json --scope-report .background-input/scope/editorial-existing-evidence-report.json --feedback-report .background-input/feedback/editorial-bounded-feedback-report.json
+          python test_writer_handoff.py --validity-report .writer-input/validity-report/editorial-source-validity-report.json --validity-checkpoint .writer-input/validity/checkpoint.bin --recovery-report .writer-input/recovery/editorial-source-recovery-report.json --scope-report .writer-input/scope/editorial-existing-evidence-report.json --feedback-report .writer-input/feedback/editorial-bounded-feedback-report.json --context-report .writer-input/context-report/editorial-background-report.json --context-checkpoint .writer-input/context/checkpoint.bin --passive-report .writer-input/passive/passive-tracking-report.json
+          python test_writer_handoff.py --seal .writer-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-background-report.json') != '' }}
         with:
-          name: editorial-background-test
-          path: editorial-background-report.json
-          retention-days: 7
-      - name: Seal private context checkpoint
-        id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_3_background_cache/background.json') != '' }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_background.py --seal .background-export/checkpoint.bin
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
-        with:
-          name: editorial-background-checkpoint
-          path: .background-export/checkpoint.bin
-          retention-days: 7
+          name: writer-handoff-test
+          path: writer-handoff-report.json
           if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writer-handoff-checkpoint
+          path: .writer-export/checkpoint.bin
+          if-no-files-found: error
+          retention-days: 7
