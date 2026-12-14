@@ -78,3 +78,6 @@ V1.2 docs uploaded and practical recovery accepted; standard handover protocol a
 - V57.8.2: directional information delta, 25/25 pair reviews after targeted format repair; six synthetic expectations matched, historical ambiguity remains.
 - V57.8.3: optional sidecar over 102 ledger rows, 14/14 pair hints, original 89 articles unchanged; no production consumption.
 - PKCI V1.6: J013 and ADR-015; scoped research concluded. V57.7 archive status amendment (Dec 15 SGT): PR #3 merged to main d5673f5bf36146e718eacfc9dd6f28525ce03d1a after owner upload; private repository listing rechecked, the-daily-brief-v57.7-evidence-private.zip, 5,497,314 bytes, Git blob bdeea4f5deacad67426204bfae5794ab8703d9e2. Supersedes older pending-upload statements; encrypted contents not independently decrypted.
+
+## 2026-12-15 — V58.1 and PKCI V1.7 candidate
+V57.8 PR #4 merged; V58.1 Writer handoff test succeeded on open PR #5 (26 checks, zero AI, no article generation). See J014 and TEST_REGISTRY. PKCI V1.7 candidate documentation-only improvement after actual handover gap: durable ACTIVE_RESEARCH, detailed journals, recovery evaluation. See J015/ADR-016; independent acceptance and owner review pending. No V2 production launch.
