@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-15",
+  "stories": [
+    {
+      "category": "國際",
+      "title": "習近平出席G20峰會與歐美領袖會晤",
+      "summary": "習近平在美國邁阿密出席G20峰會，期間分別與歐洲理事會主席科斯塔、歐盟委員會主席馮德萊恩及德國總理默茨會面，並強調經貿合作與互利共贏。",
+      "context": "G20峰會於美國邁阿密舉行，焦點集中於全球經濟增長與地緣政治緊張關係。",
+      "importance": "最高，涉及中國與歐盟及德國的高層戰略外交，直接影響全球政經格局。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881539-20261215.htm",
+          "published_at": "2026-12-15T06:59:09+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881514-20261214.htm",
+          "published_at": "2026-12-14T23:44:52+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881502-20261214.htm",
+          "published_at": "2026-12-14T21:32:51+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881424-20261214.htm",
+          "published_at": "2026-12-14T10:05:33+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881420-20261214.htm",
+          "published_at": "2026-12-14T09:50:26+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881398-20261214.htm",
+          "published_at": "2026-12-14T07:22:28+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "甘肅地震造成數十人遇難，災後救災全面展開",
+      "summary": "甘肅會寧縣發生5.8級地震，造成逾60人死亡及多人受傷。國家衛健委與地方政府已調派大量人員與物資進行救援及災民安置。",
+      "context": "地震於甘肅發生，災區天氣寒冷，救援工作目前正處於緊急階段。",
+      "importance": "頭條，重大災難事件，涉及大量人命傷亡與跨部門救災反應。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881513-20261214.htm",
+          "published_at": "2026-12-14T23:43:43+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881498-20261214.htm",
+          "published_at": "2026-12-14T20:58:13+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881455-20261214.htm",
+          "published_at": "2026-12-14T14:20:21+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881443-20261214.htm",
+          "published_at": "2026-12-14T12:31:25+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/c98r7638km4eo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-14T09:19:52+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "OpenAI 推出全新 Skydive 介面提升 AI 操作效率",
+      "summary": "OpenAI 宣布升級 macOS 版 ChatGPT，推出 Skydive 介面，標榜能以更高效能操控電腦程式。",
+      "context": "AI 領域近期快速發展，各科技公司競爭激烈。",
+      "importance": "頭條，科技領域熱門趨勢，代表 AI 自動化操控電腦的能力取得顯著進展。",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+          "published_at": "2026-12-14T19:38:11+00:00"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+          "published_at": "2026-12-14T14:00:00-05:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "美股連跌三日，晶片與AI板塊成重災區",
+      "summary": "美股三大指數收市跌逾 1%，受累於市場對 AI 晶片出口管制憂慮及銀行股表現疲軟。",
+      "context": "美股近期受經濟前景不確定性與科技板塊調整影響。",
+      "importance": "高，反映市場對科技股與 AI 產業的短期情緒風險。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881535-20261215.htm",
+          "published_at": "2026-12-15T06:14:33+08:00"
+        },
+        {
+          "name": "Eurasia Business News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNZUV6blNnM1lzenVvN1V4M01QNFk3Q09vMzNTOFpSLWtQcnRkd1lQbUJBaHczWDUyR3BoRllIVDhXaDY0cV9JeGJkTktteVhQOXNrU1dDY0xfbXk2WnFZQXhIVG1GTGtaQjZTNG1QYV9Nb2JGZ3I1MTFfWXVEcUVYOE40MFg0ak5yX0dDbG1aZkxaSXVYREZtTW1LWkU3VEhoekVtM0o0c1ZsTjRja1owcDdya1NDVDhJOWZUdXRDbmJBZnd3cDd6VjUxRm5SOHhtUnR4TFFGcXVIQQ?oc=5",
+          "published_at": "2026-12-14T19:13:38+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "俄羅斯宣布將在節日期間實施三次停火",
+      "summary": "俄羅斯國防部宣布於本月及明年一月期間，在烏克蘭戰場實施三次停火，試圖營造節日緩和氛圍。",
+      "context": "俄烏戰爭持續，此前特朗普曾與普京及澤連斯基討論節日停火方案。",
+      "importance": "高，涉及全球地緣衝突的重要緩解潛力。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881519-20261215.htm",
+          "published_at": "2026-12-15T01:22:01+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckq6e3jy6gv5o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-14T16:23:19+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "美印兩國達成初步貿易協議",
+      "summary": "美國與印度在 G20 峰會期間簽署初步貿易協議，特朗普形容此為雙邊關係的新篇章。",
+      "context": "協議細節尚未完全公開，但已引發全球貿易關注。",
+      "importance": "高，重大地緣經濟動作，影響國際經貿格局。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeGZUZmYwbWU2MHpGWC1MWFdpNmtMUkMxV09tNlZjV0FTeFVXZUhDWHZtWmJPZFpEb21yQWg4Rm5VVkdzMnY4ZHVXUUgyQXZHdFRBNEd3VzdzZUhUU0twR0tOMF9Pc1dpUmRIZHZKTEdHY1FVZUNFWFdVdUJoSGI3cmkxUy04NlFnRU9KVEtnMkw3dUFpUUZoMWhPVXZ6WVJZWFY5aVBvdkUxeHpQ?oc=5",
+          "published_at": "2026-12-14T23:27:21+00:00"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPNGx0R0stZmF2M3R4Rmp4Z1JPRS02dUJ4eldxZ0hzZHpNM1JnSFlEU1p5NURIUEVQeHJCY2U5SDhKUFMyS0JNVUgwT01BM0I0STJWTEx4UW53RGNFREE5LW9qTjd5R2FPUV9PMHFYR3M0Rm9sNkYtVldXRG01a3FhbFByay1ieU5JOWVDZGw2TE0wNVM4ZDhvVlhOLUhaRXlsTHRpa2hQMzFsZHRwMVdndl9MUmRKemtIb29hZHc3Y0hkbjNxbGRMWDZuazQxVi1FUzE1YkN5ekdNS3pQ?oc=5",
+          "published_at": "2026-12-14T23:23:28+00:00"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB3dWdrb3dxQzBHLTlvNlh5MW1DbFRURS0xRTVCWlRsTWRaNDhkb0ZnOWZZQU5KMHdiTEZOVk1LSHBQSWFnTS1NSHlENVNtcHpKWmJlX2piSWVtWTFCaDdTWnB1WmxtMks1UTF5Ul8wdjJhbUJxQ2RJa3ZIamU?oc=5",
+          "published_at": "2026-12-14T22:44:15+00:00"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQckxIaGQ0VTFrcHhsOW5DOXRBSXpHZVFMM0twVU5jZUdsNm9jZUVWTmN5eldDX3llOURvT3hGd0Y2X2JxMldmU3N4bnBxeE5IMnI3WlpZcTQyaXYxNTFfeEt3aE1Ga3JOVEtQblJsYlNiQllsUGFWZ044QWk4emhtVzFwV3dXUkV2V1J3MXBsYnI5MlVnTXVlbVFGSkhZOWg0UEJIRDFsbjZhdDRGU2hGeUYyS0lPZ3hrbnlUWEw0VnUxbU1vTWpZeVZaT3hNSFUtaWRCMjNhb185WERiLVk40gHkAUFVX3lxTFB5enNPTENYT1dWVlVuY2d5UEpvSTZjYzFCdEpYcVN6c2xzeElIMVN5SnQ2czltX3ByVHJpR01fM21ERmt3a09heXNBUmpxSWIwOUg0S1FiSzBGbnUwMmlzRTYzVXVuTEE1aW9TUzgzZFhHR3c5b3gtaHJBNXhRUFRtakZtZFhzbno3cU9PVXVGbDJHc19EUm5PbGs4amNsYTd2cWZVVzRUUjRVaFVETU5Ebl9CcnBxQndDaklfcTUyeXg1OHVuYzhDbUJmZ0VjNGdlRFdCV21oa3pTeGNrdllicFZiMA?oc=5",
+          "published_at": "2026-12-14T22:39:51+00:00"
+        },
+        {
+          "name": "Arab News",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObmgwbkIxZndHd0U4NGZvNGZweG1hemRwa2dkOXFJSkc1LTc0TzU0dmFfVEluVUVLQXp3bjBQd09fWDFDZ3BranUzd29VRlZkWjd4OGhRbEd5V1BlZVFMRXBDQ012WUdUMDRmYzNSQjVRVU9abWx2eXdxTW1pM2NzMVJvUWx4VUdIWEdSRzZSaWQ?oc=5",
+          "published_at": "2026-12-14T21:56:42+00:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "中財辦：今年中國經濟增長 4.6% 左右",
+      "summary": "中財辦負責人表示，預計今年中國經濟增長約 4.6%，明年財政支出將保持適度擴張。",
+      "context": "中國在經濟工作會議後對未來經濟政策給出預期指導。",
+      "importance": "高，對解讀全球經濟增長與政策方向至關重要。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881493-20261214.htm",
+          "published_at": "2026-12-14T20:43:32+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "特區政府舉辦中共二十屆五中全會精神宣講會",
+      "summary": "中央宣講團來港，針對特區政府及公務員系統進行五中全會精神宣講，強調治理效能與制度改革。",
+      "context": "香港政府官員藉此機會加強對國家規劃的領會與落實。",
+      "importance": "中，反映中央對香港治理體系與政策發展的指導。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881507-20261214.htm",
+          "published_at": "2026-12-14T22:55:36+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881503-20261214.htm",
+          "published_at": "2026-12-14T21:57:05+08:00"
+        },
+        {
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9GUjM1b1Z0UFlTVzZPbV9NSkNnU2J2RjNFZWdfYl9SSElVNzl5RHhEX1MtNUtoZTliczRmaUdwdGVQeDBjOG9NLXZFTHAyWG1QZlFJSm95eTYtYW8ybDBDblVpZlE0NnJEMmxKa1NoTGRoQlFI?oc=5",
+          "published_at": "2026-12-14T20:30:50+00:00"
+        },
+        {
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5MRnFNMTd4VmxkemtKcnhuNEo4MDZEclV6OFdCME9DNlkzRkszdkpnQ1JsNGpIS2R6ZnJXbVBWWi1JMjFmQWpadU1NT1lZeGRFaUhlT25wSEJ6bzFrb3JZQ1puZ0wxRHpwV3lraGVhQlRKVy1V?oc=5",
+          "published_at": "2026-12-14T20:27:06+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881447-20261214.htm",
+          "published_at": "2026-12-14T13:20:19+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "Meta 旗下多個社交平台發生短暫故障",
+      "summary": "WhatsApp、Instagram 與 Facebook 曾出現全球性服務中斷，現已陸續恢復正常。",
+      "context": "故障影響用戶傳送媒體檔案與廣告管理平台，對企業運作造成損失。",
+      "importance": "中，體現大型科技基礎建設的脆弱性與對經濟的影響。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881473-20261214.htm",
+          "published_at": "2026-12-14T16:52:54+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881450-20261214.htm",
+          "published_at": "2026-12-14T13:30:16+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-14T12:53:07+00:00"
+        },
+        {
+          "name": "Channel 3000",
+          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNWjdqSHlGakk3bUNQT2RYUWJKcXc5eHNtb3J3Y0xJY1dGWTEwaE5UMjdMU2ZDdHozSWFFb0I3UU1jbkZBUHBfZ2o1VUxFdlZrQUVZdURjc050R294WklDeWozTW1iSXAwcW1wNGpZS3RsZ0ttaWtGZjRGSzhjNWlidVM0LVVZSWRlcVVwX0V3c0RKZkhLTFZCMzVGZGJlQ1o2MGppMGQtNFFqWmpZU1pKcC1uTUNwMDlCeUFWZnZrQ09zMUlYcEk1UFVFQkJFTWdsVUJrWjNURGNtekVnTDJaR2p1aE44aGR0eWVkbDUteXpTSGZLeXVqVWVCMjcwUQ?oc=5",
+          "published_at": "2026-12-14T06:33:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "以色列新政府成立調查委員會審查 10.7 事件",
+      "summary": "以色列政府批准成立國家調查委員會，徹查 2023 年哈馬斯襲擊事件中所暴露的安全漏洞。",
+      "context": "該調查將涉及現任總理艾森科特過往的決策角色。",
+      "importance": "中，攸關中東局勢穩定與以色列國內政治走向。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881495-20261214.htm",
+          "published_at": "2026-12-14T20:17:08+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-14T16:03:02+00:00"
+        }
+      ]
+    }
+  ]
+}
