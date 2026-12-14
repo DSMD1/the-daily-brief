@@ -17,3 +17,4 @@ Accepted refers to design direction, not implementation. ADR IDs assigned in thi
 
 | [ADR-013](ADR-013.md) | Lightweight event relationship resolution, bounded V2 scope | Accepted direction; opt-in tested, adoption pending |
 | [ADR-014](ADR-014.md) | Bounded source-evidence feedback and context separation | Accepted direction; scoped pilots, production pending |
+| [ADR-015](ADR-015.md) | Event-centered lightweight passive tracking for V2 | Accepted design; scoped sidecar tested, production integration pending |

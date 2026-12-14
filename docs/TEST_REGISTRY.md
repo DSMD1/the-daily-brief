@@ -128,3 +128,13 @@ Final context tested commit 8be22aaffc726bdda82eeba1b85a325a3b7962a2. Resume inp
 | Context first | 16765192461 | 16764039541 |
 | Context final | 16768747204 | 16768211988 |
 Final context report ZIP SHA256 ca22f916ba053cbeb0497b3b1b6ac522c228620298e66dfe1386f8e4b9d7d6c3; canonical JSON 40e9587dee8ec958ecee9595d3d3244c746e40dec36852d24475c5da54a926e0; checkpoint ZIP b90d649ccadbe538f14fcca33ba0440a9fa03adb161bb02073bfe53a43d5b95f; expires Dec 21 23:08 SGT. Original frozen checkpoint ZIP 9e95d26426adbefe4876bce811289d372488134493d0b138452409000ad45120 downloaded before expiry. Local private bundle the-daily-brief-v57.7-evidence-private.zip contains 21 ZIPs plus manifest (5,497,314 bytes; SHA256 e2b3a0a663c5ae840b395bd68b9da0740e8fa06d79ad0a445c1a21ab35b154c8), CRC checked; private repo upload not verified/performed. See PR #3 for per-run hashes. Encrypted contents not independently decrypted. Preserve backup outside Actions.
+
+## V57.8 Passive tracking (artifact-verified, Dec 15 SGT)
+| Stage | Run | Actual result | Report / encrypted checkpoint artifacts |
+|---|---|---|---|
+| Index | 49325365892 | 9/9 tests, 237 proxies, 12/12 top5 both, zero calls | 16773279454 / none |
+| Semantic first | 49327514131 | 18/18, 15/25, 7 attempts | 16776830632 / 16776995526 |
+| Semantic resume | 49328962289 | 18/18, 20/25, 11 cumulative | 16776846538 / 16775642878 |
+| Semantic final | 49329985308 | 19/19, 25/25, 13 cumulative | 16775373869 / 16776722214 |
+| Passive integration | 49332186351 | 28/28, 14/14, 5 attempts, original plan preserved | 16778670234 / 16778026144 |
+Final tested SHA 611988d640aeb8e197a6c5bdce88e5e61c792594; final report ZIP SHA256 9cccd023bd6723280d59dd812806e906784c552d445a8799637e8ab52bf9ea7e (12539 bytes), canonical 1bf4762a287dc2bc7fe005a672cadcb8fba8d774e76deca97df43499c6979bdb; encrypted ZIP SHA256 6af984872536a50fe0cd9aa8daffeb6f7f375fd0f13cfcc351f310528a9c859c (23651 bytes). Both CRC and SHA verified, expire Dec22 00:16 SGT. Semantic final canonical ef83577ce8cf7b51361c40a5e78a3b3974abaac52f6b9c8998c5c2fa67490c5f; index canonical e144af86f1f8049eeb27cb8e862b1e3a44eb15ca5a357324a0fc54644f980ef9. Per-run hashes and findings in PR #4. 18 AI attempts across semantic and integration pilots, not daily budget. Historical source bodies not verified; no factual accuracy claim, no real production fallback run. V57.7 archive status amendment (Dec 15 SGT): PR #3 merged to main d5673f5bf36146e718eacfc9dd6f28525ce03d1a after owner upload; private repository listing rechecked, the-daily-brief-v57.7-evidence-private.zip, 5,497,314 bytes, Git blob bdeea4f5deacad67426204bfae5794ab8703d9e2. Supersedes older pending-upload statements; encrypted contents not independently decrypted.

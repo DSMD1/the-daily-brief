@@ -1,4 +1,17 @@
 # Current State — development checkpoint
+2026-12-15 SGT. PKCI V1.6 draft, [PR #4](https://github.com/DSMD1/the-daily-brief/pull/4), dev/v57.8-passive-tracking. Main d5673f5bf36146e718eacfc9dd6f28525ce03d1a (PR #3 merged), latest tested code 611988d640aeb8e197a6c5bdce88e5e61c792594. V57.8 scoped component research concluded; not production adoption.
+
+## Verified V57.8 checkpoint
+[J013](journal/J013-passive-tracking.md), [ADR-015](decisions/ADR-015.md), TEST_REGISTRY. V57.8.1: 18 days/237 V1 proxies, 9 tests, 12/12 selected pairs top5 both modes; title/URL 262 vs expanded 1030 candidates. V57.8.2 final 49329985308: 19/19 historical pairs + 6/6 controlled expectations, 19 tests, cumulative 13 attempts, residual scope and novelty errors. V57.8.3 final 49332186351: 28/28 tests, 14/14 pair reviews across seven of eight sampled events, 5 attempts. 188 prior records, 14 days, 49 excluded. All 102 ledger hashes/source lists match frozen original; 89 primary, four supplements, nine held; 89 articles. 71 title candidates, 80 reserve candidates, 54 events with any candidate (13 reserve-only), 48 none. All hints unverified; no editor/source action or writer evidence. Five same/three related/six different hints; known false-merge risk, reserve mostly unrelated. No adopted shadow or final ranking; no fresh integrated daily output. Simulated optional model failure preserved plan; live total outage/end-to-end untested.
+
+## Next recommended action
+Consolidate evidence privately and owner review/merge PR #4. Then discuss V58 Writer: reuse V56 writer, event-scoped evidence, source restrictions, attributed context, appropriate reader depth, evidence-supported narrative, retain partial recovery/identity flags; no historical proxy as factual evidence. V59 fidelity and fresh integrated multi-day tests remain. Lightweight passive tracking design accepted, test sidecar non-consumable; actual adaptive scheduling, true historical V2 ledger including unpublished events, durable IDs and reader-facing history remain integration work. No automatic suppression or active tracking. Final User Handbook at V2 acceptance.
+
+V57.7 archive status amendment (Dec 15 SGT): PR #3 merged to main d5673f5bf36146e718eacfc9dd6f28525ce03d1a after owner upload; private repository listing rechecked, the-daily-brief-v57.7-evidence-private.zip, 5,497,314 bytes, Git blob bdeea4f5deacad67426204bfae5794ab8703d9e2. Supersedes older pending-upload statements; encrypted contents not independently decrypted.
+V57.8 evidence downloads verified, private bundle to be preserved outside expiring Actions; remote upload not yet confirmed. See registry and J013.
+
+## Historical checkpoint text below (superseded status/next steps)
+# Current State — development checkpoint
 2026-12-14 (SGT). PKCI V1.5 checkpoint draft on [PR #3](https://github.com/DSMD1/the-daily-brief/pull/3). V57.7 scoped source integration research concluded; not production adoption. Main observed c497b82be59ab6e4051d7f4823108e2db19a84e3; tested branch commit 8be22aaffc726bdda82eeba1b85a325a3b7962a2. This documentation-only commit is not a new test result. Main remains canonical for reviewed work.
 
 ## Latest verified checkpoint
