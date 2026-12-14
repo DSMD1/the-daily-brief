@@ -64,3 +64,11 @@ V1.2 docs uploaded and practical recovery accepted; standard handover protocol a
 - V57.6.3: lightweight adapter; 13/14 chosen regression checks; no new daily layer.
 - V57.6.4: opt-in integration, exact old plan replay, shadow test complete; residual mixed-event merges remain. No production adoption. Source Department integration is next.
 - PKCI V1.4: private archive verified, dual-repository handover, V57.6 checkpoint (draft stacked PR #2; main unchanged).
+
+## V57.7 checkpoint and PKCI V1.5
+- V57.7 handoff and .1 validity: event ownership preserved; 11/12 validity partial.
+- V57.7.2 allocation and .2.1 recovery: routing verified, 0/3 bodies recovered; defer direct-source coverage improvement.
+- V57.7.2.2 scoped body review: six targets, four advisory nominations.
+- V57.7.2.3 bounded feedback: one shadow split, 88 unchanged; no adopted plan.
+- V57.7.3 context: 4/4, ten candidate spans, no fresh external research; all context separate from core. Scoped research concluded, not production adoption.
+- PKCI V1.5 draft: J012, ADR-014, registry, current state and private evidence bundle (local only). Passive storyline discussion next.

@@ -102,3 +102,29 @@ Failed/intermediate runs: 49139732497 (16 attempts, 50 paired reviews, 429/503/f
 | .6.3 | 16687524590 | 1edbcf67ab7f8980939952b0bc43d8fb1b96f89a230e101486f506f83fef49ec | 61fc2f063441acbf6c3e0c755613eec2e9cb2d6d2e49fa68c91f393f61fa7ba0 |
 | .6.4 | 16689324076 | ba348dcd4a619fe6d495f10bf3f89fbb93eb0ba6cb4b9b9159bfc534b39480d1 | 6019e6b241b71fe3a88ccc5b197be2722f0f97319eb96065fc0041976c613ab2 |
 Final .4 tested commit ab9be9d6fae40ce4995ff7a1ba94ac6b4fc98047; checkpoint artifact 16689643817, ZIP SHA256 8a458379ef1147d28e29d6aedba0b750cb9235d91c9e956208d6d9920c18851a, expires 2026-12-21 02:24:37 SGT. Other V57.6 artifacts expire Dec 20/21 local; original integration report earlier. Workflow .github/workflows/test-editorial-efficiency.yml on dev/v57.6-editorial-gap; last input integration_run_id 48851388574, resume_run_id 49145698463. No re-run required absent specific problem. See J011 for residual editorial limitations.
+
+## V57.7 Source integration (artifact-verified, Dec 14 SGT)
+All runs manual, isolated dev/v57.7-source-integration, workflow .github/workflows/test-editorial-efficiency.yml. Frozen original 48851388574. Scope and limits in [J012](journal/J012-source-integration.md). Do not infer end-to-end quality from fixtures or successful Actions.
+| Stage | Run(s) | Result |
+|---|---|---|
+| Handoff | 49284194864 | 22/22, 35 unique probes, 19 bodies, 12 sampled events, 0 AI |
+| Validity | 49286563586, 49288220164, 49289948751 | final partial, 19/19 fixtures, 11/12, 21 attempts; E015 pending |
+| Allocation | 49295714604 | 3/3, 12 routed, 4 queries, 22 occurrences, 0 probes |
+| Recovery | 49305961635 | 9/9, 12 probes all Google unresolved, 4 feed HTTPError, 0/3 recovered |
+| Scope | 49308551523 | 27/27, 6/6, 10 attempts, 4 nominations |
+| Feedback | 49311146072 | 16/16, 1 attempt, 88 unchanged, 89→90 shadow only |
+| Context | 49314375380, 49317479198 | 14/14, 3/4→4/4, cumulative 9 attempts, 10 spans, all available |
+Final context tested commit 8be22aaffc726bdda82eeba1b85a325a3b7962a2. Resume input 49314375380; no further run needed for this historical sample. All current plan counts/flags retained. 41 AI attempts over separate pilots, not a daily budget.
+
+| Stage | Public report artifact | Encrypted checkpoint artifact |
+|---|---:|---:|
+| Frozen V57.5 | 16559824006 | 16560018751 |
+| Handoff | 16750346164 | 16750271243 |
+| Validity final partial | 16751792410 | 16751652547 |
+| Allocation | 16754163925 | 16753999398 |
+| Recovery | 16761092422 | 16761881936 |
+| Scope | 16763380543 | 16763420552 |
+| Feedback | 16763517627 | 16763512549 |
+| Context first | 16765192461 | 16764039541 |
+| Context final | 16768747204 | 16768211988 |
+Final context report ZIP SHA256 ca22f916ba053cbeb0497b3b1b6ac522c228620298e66dfe1386f8e4b9d7d6c3; canonical JSON 40e9587dee8ec958ecee9595d3d3244c746e40dec36852d24475c5da54a926e0; checkpoint ZIP b90d649ccadbe538f14fcca33ba0440a9fa03adb161bb02073bfe53a43d5b95f; expires Dec 21 23:08 SGT. Original frozen checkpoint ZIP 9e95d26426adbefe4876bce811289d372488134493d0b138452409000ad45120 downloaded before expiry. Local private bundle the-daily-brief-v57.7-evidence-private.zip contains 21 ZIPs plus manifest (5,497,314 bytes; SHA256 e2b3a0a663c5ae840b395bd68b9da0740e8fa06d79ad0a445c1a21ab35b154c8), CRC checked; private repo upload not verified/performed. See PR #3 for per-run hashes. Encrypted contents not independently decrypted. Preserve backup outside Actions.

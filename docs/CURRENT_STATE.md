@@ -1,4 +1,17 @@
 # Current State — development checkpoint
+2026-12-14 (SGT). PKCI V1.5 checkpoint draft on [PR #3](https://github.com/DSMD1/the-daily-brief/pull/3). V57.7 scoped source integration research concluded; not production adoption. Main observed c497b82be59ab6e4051d7f4823108e2db19a84e3; tested branch commit 8be22aaffc726bdda82eeba1b85a325a3b7962a2. This documentation-only commit is not a new test result. Main remains canonical for reviewed work.
+
+## Latest verified checkpoint
+See [J012](journal/J012-source-integration.md), [ADR-014](decisions/ADR-014.md), [TEST_REGISTRY](TEST_REGISTRY.md). Final V57.7.3 run [49317479198](https://github.com/DSMD1/the-daily-brief/actions/runs/49317479198), 14/14 tests, 4/4 context tasks, 9 cumulative requests, 10 spans (8 background/2 analysis), previous three rows identical; no new search or extraction. All available, no live no-context or research-needed decision, E063 supplement not selected. Handoff 12 events/35 probes, 19 bodies; validity 11/12 partial, three recovery events 0/3, scope 6/6, shadow one article→two candidates; 88 unchanged. Original 89 articles/93 planned events/9 held unchanged, shadow 90 not adopted. 41 AI attempts across separate pilots. No actual body truth verification, no final ranking, no writer consumption, no fresh daily integrated validation.
+
+## Agreed next action
+Conclude historical V57.7 tests, preserve limitations and evidence. Recommend discuss V2 passive cross-day Storyline tracking before implementation, then V58 Writer and V59 Fidelity. Preserve V56 research architecture; defer direct-source coverage/ranking and fresh external background research tests to useful new data, not repetitive wrapper retries. Keep three unresolved no-body cases and all review flags; no background/analysis as core evidence. No production change or merge without owner approval. Final User Handbook should explain all accepted policies and implementation limits, not just successes. Full system acceptance, multi-day end-to-end, source/website/category/image/About, API capacity, V2 launch remain pending.
+
+## Evidence recovery
+Local consolidated private V57.7 bundle prepared (see TEST_REGISTRY). Original encrypted V57.5 raw checkpoint downloaded. Private repo upload not yet done; preserve outside expiring Actions. Encrypted bodies not independently decrypted. Public docs are curated, no raw copyrighted bodies/secrets.
+
+## Historical checkpoint text below (superseded status and next actions)
+# Current State — development checkpoint
 2026-12-14 (HKT/SGT). PKCI V1.4 checkpoint draft, stacked PR #2. V57.6 scoped identity research complete; no production adoption. Main verified fff484aedbd8cf5f8ecb90a6a76b50c721743fc8; PR #1 head c15fd82db34edaebda254ecef4ff819de8ecadbb and PR #2 tested head ab9be9d6fae40ce4995ff7a1ba94ac6b4fc98047, both open/unmerged at verification. Read the newest PR head for this documentation-only revision; never mistake it for a tested code SHA. Main remains canonical after explicit owner review/merge.
 
 ## 2026-12-14 checkpoint — V57.6.4 complete (SGT)

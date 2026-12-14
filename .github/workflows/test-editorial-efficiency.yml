@@ -1,13 +1,13 @@
-name: Test Editorial Relationship Integration (V57.6.4)
+name: Test Background Research Integration (V57.7.3)
 on:
   workflow_dispatch:
     inputs:
       integration_run_id:
-        description: 'Frozen V57.5 integration run ID (48851388574)'
+        description: 'Original frozen integration run ID (48851388574)'
         required: true
         type: string
       resume_run_id:
-        description: 'Optional V57.6.4 checkpoint run ID; blank for first run'
+        description: 'Optional V57.7.3 context checkpoint run ID; blank first run'
         required: false
         type: string
 permissions:
@@ -17,19 +17,20 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  integration:
+  background:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - run: python test_editorial_relationship.py --self-test
-      - run: python test_editorial_integration.py --self-test
-      - run: python test_editorial_relationship_integration.py --self-test
-      - name: Verify frozen input and exact original plan replay
+      - name: Offline regression tests
+        run: |
+          python test_editorial_bounded_feedback.py --self-test
+          python test_editorial_background.py --self-test
+      - name: Restore pinned validity and feedback evidence
         id: inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,33 +40,37 @@ jobs:
         run: |
           set -eu
           test "$INTEGRATION" = 48851388574
-          gh run download "$INTEGRATION" --name editorial-integration-test --dir .gap-input/integration
-          python test_editorial_relationship_integration.py --input .gap-input/integration/editorial-integration-report.json --prepare-only
+          gh run download 49289948751 --name editorial-source-validity-test --dir .background-input/validity-report
+          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .background-input/validity
+          gh run download 49305961635 --name editorial-source-recovery-test --dir .background-input/recovery
+          gh run download 49308551523 --name editorial-existing-evidence-test --dir .background-input/scope
+          gh run download 49311146072 --name editorial-bounded-feedback-test --dir .background-input/feedback
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-relationship-integration-checkpoint --dir .gap-restore
-            python test_editorial_relationship_integration.py --restore .gap-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-background-checkpoint --dir .background-restore
+            python test_editorial_background.py --restore .background-restore/checkpoint.bin
           fi
-      - name: Run bounded shadow integration
+      - name: Assess context needs and existing background
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_relationship_integration.py --input .gap-input/integration/editorial-integration-report.json
+        run: |
+          python test_editorial_background.py --validity-report .background-input/validity-report/editorial-source-validity-report.json --validity-checkpoint .background-input/validity/checkpoint.bin --recovery-report .background-input/recovery/editorial-source-recovery-report.json --scope-report .background-input/scope/editorial-existing-evidence-report.json --feedback-report .background-input/feedback/editorial-bounded-feedback-report.json
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-relationship-integration-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('editorial-background-report.json') != '' }}
         with:
-          name: editorial-relationship-integration-test
-          path: editorial-relationship-integration-report.json
+          name: editorial-background-test
+          path: editorial-background-report.json
           retention-days: 7
-      - name: Seal integration checkpoint
+      - name: Seal private context checkpoint
         id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_6_4_integration_cache/integration.json') != '' }}
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_3_background_cache/background.json') != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_relationship_integration.py --seal .gap-export/checkpoint.bin
+        run: python test_editorial_background.py --seal .background-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-relationship-integration-checkpoint
-          path: .gap-export/checkpoint.bin
+          name: editorial-background-checkpoint
+          path: .background-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
