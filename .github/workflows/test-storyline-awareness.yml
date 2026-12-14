@@ -1,14 +1,14 @@
-name: Test Historical Development Assessment (V57.8.2)
+name: Test Lightweight Passive Tracking (V57.8.3)
 on:
   workflow_dispatch:
     inputs:
       refinement_run_id:
-        description: 'Pinned V57.8.1 retrieval run ID (49325365892)'
+        description: 'Pinned final V57.8.2 run ID (49329985308)'
         required: true
-        default: '49325365892'
+        default: '49329985308'
         type: string
       resume_run_id:
-        description: 'Optional V57.8.2 resume run ID; blank first run'
+        description: 'Not used; leave blank'
         required: false
         type: string
 permissions:
@@ -18,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  development:
+  passive:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -31,42 +31,38 @@ jobs:
         run: |
           python test_historical_event_index.py --self-test
           python test_historical_development.py --self-test
-      - name: Restore pinned retrieval and optional progress
-        id: inputs
+          python test_passive_tracking.py --self-test
+      - name: Retrieve pinned integration and historical reports
         env:
           GH_TOKEN: ${{ github.token }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          INDEX: ${{ inputs.refinement_run_id }}
-          RESUME: ${{ inputs.resume_run_id }}
+          DEV: ${{ inputs.refinement_run_id }}
         run: |
           set -eu
-          test "$INDEX" = 49325365892
-          gh run download "$INDEX" --name historical-event-index-test --dir .development-input
-          if [ -n "$RESUME" ]; then
-            [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name historical-development-checkpoint --dir .development-restore
-            python test_historical_development.py --restore .development-restore/checkpoint.bin
-          fi
-      - name: Compare historical development and information
+          test "$DEV" = 49329985308
+          gh run download 48851388574 --name editorial-integration-test --dir .passive-input/v2
+          gh run download 49325365892 --name historical-event-index-test --dir .passive-input/index
+          gh run download "$DEV" --name historical-development-test --dir .passive-input/development
+      - name: Evaluate optional historical hints
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_historical_development.py --index-report .development-input/historical-event-index-report.json
+        run: python test_passive_tracking.py --report .passive-input/v2/editorial-integration-report.json --plan .passive-input/v2/editorial-plan.json --index .passive-input/index/historical-event-index-report.json --development .passive-input/development/historical-development-report.json
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('historical-development-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('passive-tracking-report.json') != '' }}
         with:
-          name: historical-development-test
-          path: historical-development-report.json
-          retention-days: 7
-      - name: Seal private development checkpoint
-        id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_8_2_development_cache/development.json') != '' }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_historical_development.py --seal .development-export/checkpoint.bin
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
-        with:
-          name: historical-development-checkpoint
-          path: .development-export/checkpoint.bin
+          name: passive-tracking-test
+          path: passive-tracking-report.json
           retention-days: 7
           if-no-files-found: error
+      - name: Seal private diagnostic state
+        id: seal
+        if: ${{ always() && !cancelled() && hashFiles('.v57_8_3_passive_cache/passive.json') != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then python test_passive_tracking.py --seal .passive-export/checkpoint.bin; fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' && hashFiles('.passive-export/checkpoint.bin') != '' }}
+        with:
+          name: passive-tracking-checkpoint
+          path: .passive-export/checkpoint.bin
+          retention-days: 7
