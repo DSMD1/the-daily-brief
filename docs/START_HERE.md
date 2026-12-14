@@ -1,10 +1,13 @@
 # The Daily Brief — START HERE
-Documentation V1.6 — V57.8 lightweight passive tracking checkpoint (owner review via PR #4)
+PKCI V1.7 candidate (owner review pending), 2026-12-15 SGT. V58.1 scoped Writer handoff tested; V58.2 next after continuity review.
+
+## Current recovery — read first
+Read [CURRENT_STATE](CURRENT_STATE.md) and [ACTIVE_RESEARCH](ACTIVE_RESEARCH.md) first, then verify live main and **all active development/documentation PRs** before using any stored SHA. V57.8 PR #4 merged; Writer PR #5 contains V58.1 tested code; J014 preserves the V58 plan, test strategy and evidence. [J015](journal/J015-continuity-audit.md) records actual handover gaps and the V1.7 proposal. Routine handover uses GitHub docs and actual code/test evidence, not raw transcript; consult private archive only for material missing context. Older dated recovery paragraphs below are historical, not competing current next actions.
 
 ## Recovery protocol
 Read [CURRENT_STATE](CURRENT_STATE.md), [PROJECT_CONSTITUTION](PROJECT_CONSTITUTION.md) and [COLLABORATION_PROTOCOL](COLLABORATION_PROTOCOL.md) before changing code. Then consult the domain documents below, the relevant ADR and actual repository revision / test artifact. Do not assume a proposal has been implemented. Do not silently reverse accepted decisions. If source code or evidence is missing, state the gap.
 
-Product: a Traditional Chinese personal daily news magazine, designed to catch up efficiently and understand the world. HK$0 operating target. Live product V1; V2 under development; engineering checkpoint V57.8 scoped passive tracking research concluded; V58 writing next, partial source validity/recovery and full V2 integration pending. Documentation version is independent of these.
+Product: a Traditional Chinese personal daily news magazine, designed to catch up efficiently and understand the world. HK$0 operating target. Live product V1; V2 under development; engineering checkpoint V58.1 scoped Writer evidence-package test passed; V58.2 design next, partial source validity/recovery and full V2 integration pending. Documentation version is independent of these.
 
 ## Reading map
 | Topic | Document |
@@ -26,7 +29,7 @@ For continuity, consult the current open journal alongside CURRENT_STATE. The jo
 
 At the Dec 13 checkpoint, read J009's dated continuation and CURRENT_STATE before further work. Do not confuse a completed diagnostic with an accepted production change. Verify PR/commit state and available artifacts.
 
-## Current development recovery (Dec 14)
+## Historical development recovery (Dec 14; superseded)
 Main remains canonical for reviewed/merged work. Latest unmerged development is in [PR #1](https://github.com/DSMD1/the-daily-brief/pull/1) (dev/v57.5.2-editorial-audit) and stacked [PR #2](https://github.com/DSMD1/the-daily-brief/pull/2) (dev/v57.6-editorial-gap). Check both PR heads/status before concluding main is the latest development checkpoint. The latter holds V57.6.4 plus this documentation draft. Read [J011](journal/J011-editorial-gap-and-relationship.md) and [ADR-013](decisions/ADR-013.md). Private evidence repository: https://github.com/DSMD1/the-daily-brief-archive (owner-authorized access; verify in each recovery). [HANDOVER_PROTOCOL](HANDOVER_PROTOCOL.md) explains how to use both. Do not infer access or unpacking from a file listing.
 
 ## Latest recovery — V57.7 (supersedes older status above)
