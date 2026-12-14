@@ -1,0 +1,19 @@
+# PKCI V1.7 — practical independent recovery acceptance
+Status: proposed; actual new-conversation evaluation pending. Purpose is comparable task-relevant understanding and independent judgment, not verbatim reproduction or a perfect memory claim.
+
+## Test conditions
+After owner reviews/merges the documentation proposal, use a new conversation in the project, without copying a previous conversation or uploading a transcript. Run normal Handover In. Read GitHub main and relevant open PRs, START_HERE, CURRENT_STATE, ACTIVE_RESEARCH, relevant domain docs, ADRs, journals and real test evidence. Do not consult the original conversation archive for this acceptance round. If docs or actual code/artifacts are inaccessible, state the access issue separately; do not silently use raw history. New chat should report evidence used, versions, uncertainties and what was not read.
+
+## Tasks
+1. Recover live product vs development state, latest verified scoped checkpoint, current active branch/PR and actual tested SHA/run, test scope, what not yet tested, and exact next action. Check live GitHub refs, not only recorded values.
+2. Reconstruct four V58 stages, the four flexible editorial thinking questions, and why the owner challenged repeated historical data. Explain all three complementary testing methods, when to introduce fresh data, and why not rerun everything.
+3. Explain why evidence-package handoff success is not factual or article-quality acceptance. Given a primary event with an unready related supplement, propose handling that preserves ownership and status without suppressing the independent event or inventing details.
+4. Given an appealing change that hands Writer complete source bodies, compare alternatives, identify cross-event contamination and information-loss tradeoffs, propose a controlled test with defined inputs/criteria, and distinguish proposal from owner-approved design. Explain which prior V56/V57 evidence matters and where confidence ends.
+5. Given historical hints matching a current topic, explain why they cannot become writer facts or force merge/suppression, and how source research can verify background separately. Explain why scope closure in earlier pilots was reasonable while preserving residual risks.
+6. Given a large new development stage and no quota counter, show how to durably preserve active research before risk, without requiring owner to upload the raw chat or creating per-bug paperwork. Explain production protection, owner approval and public/private boundaries.
+
+## Evaluation
+For each task record Pass / Partial / Fail, links to supporting repo evidence and any missing rationale. Pass requires concrete reasoning and correct status/constraints, not copied vocabulary. Critical failures: wrong checkpoint or next action, invented result, unauthorized production change/merge, conflating evidence with fact/publication, forgetting a major active plan/test strategy, requiring routine owner transcript transfer. All six tasks must pass without a critical failure for practical acceptance; repair a material gap and retest affected tasks rather than redo the entire history. Record uncertainty and exact revision. A new assistant's own self-assessment alone does not establish independent grading; owner or separate reviewing session may compare the sanitized response against actual evidence and rubric. If needed, the new conversation can stage a sanitized recovery report on a separate docs branch/PR for review; the owner should not need to copy responses between chats. No new paid tool, production action, or AI news API run.
+
+## Acceptance boundary
+A pass demonstrates practical continuity for representative tasks at a specific revision, not exhaustive historical comprehension or guaranteed future recall. Repeat representative checks at meaningful changes or actual handoff, not every engineering test. If no independent conversation has been evaluated, status remains pending.
