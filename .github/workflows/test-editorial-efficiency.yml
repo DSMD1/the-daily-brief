@@ -1,4 +1,4 @@
-name: Test Source Recovery Refinement (V57.7.2.1)
+name: Test Existing Evidence Review (V57.7.2.2)
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       resume_run_id:
-        description: 'Optional V57.7.2.1 recovery checkpoint run ID; blank first run'
+        description: 'Optional V57.7.2.2 scope checkpoint run ID; blank first run'
         required: false
         type: string
 permissions:
@@ -17,7 +17,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  recovery:
+  scope:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -28,9 +28,9 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline regression tests
         run: |
-          python test_editorial_source_allocation.py --self-test
-          python test_editorial_source_recovery.py --self-test
-      - name: Restore exact prior evidence and search results
+          python test_editorial_source_validity.py --self-test
+          python test_editorial_existing_evidence.py --self-test
+      - name: Restore pinned source evidence and recovery disposition
         id: inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,36 +40,34 @@ jobs:
         run: |
           set -eu
           test "$INTEGRATION" = 48851388574
-          gh run download 49289948751 --name editorial-source-validity-test --dir .recovery-input/validity-report
-          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .recovery-input/validity
-          gh run download 49295714604 --name editorial-source-allocation-test --dir .recovery-input/prior-report
-          gh run download 49295714604 --name editorial-source-allocation-checkpoint --dir .recovery-input/prior
+          gh run download 49289948751 --name editorial-source-validity-test --dir .scope-input/validity-report
+          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .scope-input/validity
+          gh run download 49305961635 --name editorial-source-recovery-test --dir .scope-input/recovery
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-source-recovery-checkpoint --dir .recovery-restore
-            python test_editorial_source_recovery.py --restore .recovery-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-existing-evidence-checkpoint --dir .scope-restore
+            python test_editorial_existing_evidence.py --restore .scope-restore/checkpoint.bin
           fi
-      - name: Replay cached candidates with safe recovery routes
+      - name: Targeted body-level scope review
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          python test_editorial_source_recovery.py --previous-report .recovery-input/prior-report/editorial-source-allocation-report.json --previous-checkpoint .recovery-input/prior/checkpoint.bin --validity-report .recovery-input/validity-report/editorial-source-validity-report.json --validity-checkpoint .recovery-input/validity/checkpoint.bin
+        run: python test_editorial_existing_evidence.py --validity-report .scope-input/validity-report/editorial-source-validity-report.json --validity-checkpoint .scope-input/validity/checkpoint.bin --recovery-report .scope-input/recovery/editorial-source-recovery-report.json
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-source-recovery-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('editorial-existing-evidence-report.json') != '' }}
         with:
-          name: editorial-source-recovery-test
-          path: editorial-source-recovery-report.json
+          name: editorial-existing-evidence-test
+          path: editorial-existing-evidence-report.json
           retention-days: 7
-      - name: Seal private recovery checkpoint
+      - name: Seal private review checkpoint
         id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_2_1_recovery_cache/source-private-recovery.json') != '' }}
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_2_2_scope_cache/scope.json') != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_source_recovery.py --seal .recovery-export/checkpoint.bin
+        run: python test_editorial_existing_evidence.py --seal .scope-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-source-recovery-checkpoint
-          path: .recovery-export/checkpoint.bin
+          name: editorial-existing-evidence-checkpoint
+          path: .scope-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
