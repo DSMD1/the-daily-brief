@@ -1,4 +1,4 @@
-name: Test Source Resource Allocation (V57.7.2)
+name: Test Source Recovery Refinement (V57.7.2.1)
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       resume_run_id:
-        description: 'Optional V57.7.2 recovery checkpoint run ID; blank first run'
+        description: 'Optional V57.7.2.1 recovery checkpoint run ID; blank first run'
         required: false
         type: string
 permissions:
@@ -17,7 +17,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  allocation:
+  recovery:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -26,8 +26,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - run: python test_editorial_source_allocation.py --self-test
-      - name: Restore pinned validity evidence
+      - name: Offline regression tests
+        run: |
+          python test_editorial_source_allocation.py --self-test
+          python test_editorial_source_recovery.py --self-test
+      - name: Restore exact prior evidence and search results
         id: inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,33 +40,36 @@ jobs:
         run: |
           set -eu
           test "$INTEGRATION" = 48851388574
-          gh run download 49289948751 --name editorial-source-validity-test --dir .allocation-input/report
-          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .allocation-input/private
+          gh run download 49289948751 --name editorial-source-validity-test --dir .recovery-input/validity-report
+          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .recovery-input/validity
+          gh run download 49295714604 --name editorial-source-allocation-test --dir .recovery-input/prior-report
+          gh run download 49295714604 --name editorial-source-allocation-checkpoint --dir .recovery-input/prior
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-source-allocation-checkpoint --dir .allocation-restore
-            python test_editorial_source_allocation.py --restore .allocation-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-source-recovery-checkpoint --dir .recovery-restore
+            python test_editorial_source_recovery.py --restore .recovery-restore/checkpoint.bin
           fi
-      - name: Bounded source recovery pilot
+      - name: Replay cached candidates with safe recovery routes
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_source_allocation.py --report .allocation-input/report/editorial-source-validity-report.json --validity-checkpoint .allocation-input/private/checkpoint.bin
+        run: |
+          python test_editorial_source_recovery.py --previous-report .recovery-input/prior-report/editorial-source-allocation-report.json --previous-checkpoint .recovery-input/prior/checkpoint.bin --validity-report .recovery-input/validity-report/editorial-source-validity-report.json --validity-checkpoint .recovery-input/validity/checkpoint.bin
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-source-allocation-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('editorial-source-recovery-report.json') != '' }}
         with:
-          name: editorial-source-allocation-test
-          path: editorial-source-allocation-report.json
+          name: editorial-source-recovery-test
+          path: editorial-source-recovery-report.json
           retention-days: 7
-      - name: Seal private allocation checkpoint
+      - name: Seal private recovery checkpoint
         id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_2_allocation_cache/source-private-allocation.json') != '' }}
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_2_1_recovery_cache/source-private-recovery.json') != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_source_allocation.py --seal .allocation-export/checkpoint.bin
+        run: python test_editorial_source_recovery.py --seal .recovery-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-source-allocation-checkpoint
-          path: .allocation-export/checkpoint.bin
+          name: editorial-source-recovery-checkpoint
+          path: .recovery-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
