@@ -1,4 +1,4 @@
-name: Test Editorial Relationship Integration (V57.6.4)
+name: Test Editorial Source Handoff (V57.7)
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       resume_run_id:
-        description: 'Optional V57.6.4 checkpoint run ID; blank for first run'
+        description: 'Optional V57.7 extraction checkpoint run ID; blank first run'
         required: false
         type: string
 permissions:
@@ -17,19 +17,20 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  integration:
+  handoff:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - run: python test_editorial_relationship.py --self-test
-      - run: python test_editorial_integration.py --self-test
-      - run: python test_editorial_relationship_integration.py --self-test
-      - name: Verify frozen input and exact original plan replay
+      - name: Offline regression tests
+        run: |
+          python test_source_pipeline.py
+          python test_editorial_source_handoff.py --self-test
+      - name: Restore original frozen snapshot and validate handoff
         id: inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,33 +40,33 @@ jobs:
         run: |
           set -eu
           test "$INTEGRATION" = 48851388574
-          gh run download "$INTEGRATION" --name editorial-integration-test --dir .gap-input/integration
-          python test_editorial_relationship_integration.py --input .gap-input/integration/editorial-integration-report.json --prepare-only
+          gh run download "$INTEGRATION" --name editorial-integration-test --dir .handoff-input/plan
+          gh run download "$INTEGRATION" --name editorial-integration-checkpoint --dir .handoff-input/raw
+          python test_editorial_integration.py --restore .handoff-input/raw/checkpoint.bin
+          python test_editorial_source_handoff.py --report .handoff-input/plan/editorial-integration-report.json --plan .handoff-input/plan/editorial-plan.json --prepare-only
           if [ -n "$RESUME" ]; then
             [[ "$RESUME" =~ ^[0-9]+$ ]]
-            gh run download "$RESUME" --name editorial-relationship-integration-checkpoint --dir .gap-restore
-            python test_editorial_relationship_integration.py --restore .gap-restore/checkpoint.bin
+            gh run download "$RESUME" --name editorial-source-handoff-checkpoint --dir .handoff-restore
+            python test_editorial_source_handoff.py --restore .handoff-restore/checkpoint.bin
           fi
-      - name: Run bounded shadow integration
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_relationship_integration.py --input .gap-input/integration/editorial-integration-report.json
+      - name: Acquire fixed sample of original publisher sources
+        run: python test_editorial_source_handoff.py --report .handoff-input/plan/editorial-integration-report.json --plan .handoff-input/plan/editorial-plan.json
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && hashFiles('editorial-relationship-integration-report.json') != '' }}
+        if: ${{ always() && !cancelled() && hashFiles('editorial-source-handoff-report.json') != '' }}
         with:
-          name: editorial-relationship-integration-test
-          path: editorial-relationship-integration-report.json
+          name: editorial-source-handoff-test
+          path: editorial-source-handoff-report.json
           retention-days: 7
-      - name: Seal integration checkpoint
+      - name: Seal private extracted evidence
         id: seal
-        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_6_4_integration_cache/integration.json') != '' }}
+        if: ${{ always() && !cancelled() && steps.inputs.outcome == 'success' && hashFiles('.v57_7_source_cache/source-private-handoff.json') != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_editorial_relationship_integration.py --seal .gap-export/checkpoint.bin
+        run: python test_editorial_source_handoff.py --seal .handoff-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() && steps.seal.outcome == 'success' }}
         with:
-          name: editorial-relationship-integration-checkpoint
-          path: .gap-export/checkpoint.bin
+          name: editorial-source-handoff-checkpoint
+          path: .handoff-export/checkpoint.bin
           retention-days: 7
           if-no-files-found: error
