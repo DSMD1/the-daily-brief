@@ -1,11 +1,11 @@
-name: Test Writer Evidence Package (V58.1)
+name: Test Writer Detail Preparation (V58.2.1)
 on:
   workflow_dispatch:
     inputs:
       integration_run_id:
-        description: 'Pinned V57.7.3 context run ID (49317479198)'
+        description: 'Pinned V58.1 Writer run ID (49339088786)'
         required: true
-        default: '49317479198'
+        default: '49339088786'
         type: string
       resume_run_id:
         description: 'Not needed, leave blank'
@@ -18,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  handoff:
+  prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -27,41 +27,33 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - name: Offline regression tests
+      - name: Offline fixtures
         run: |
-          python test_editorial_bounded_feedback.py --self-test
-          python test_editorial_background.py --self-test
-          python test_writer_handoff.py --self-test
+          python test_writer_detail_preparation.py --self-test
       - name: Retrieve pinned evidence
         env:
           GH_TOKEN: ${{ github.token }}
-          CONTEXT: ${{ inputs.integration_run_id }}
+          WRITER: ${{ inputs.integration_run_id }}
         run: |
           set -eu
-          test "$CONTEXT" = 49317479198
-          gh run download 49289948751 --name editorial-source-validity-test --dir .writer-input/validity-report
-          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .writer-input/validity
-          gh run download 49305961635 --name editorial-source-recovery-test --dir .writer-input/recovery
-          gh run download 49308551523 --name editorial-existing-evidence-test --dir .writer-input/scope
-          gh run download 49311146072 --name editorial-bounded-feedback-test --dir .writer-input/feedback
-          gh run download "$CONTEXT" --name editorial-background-test --dir .writer-input/context-report
-          gh run download "$CONTEXT" --name editorial-background-checkpoint --dir .writer-input/context
-          gh run download 49332186351 --name passive-tracking-test --dir .writer-input/passive
-      - name: Build event-scoped evidence package
+          test "$WRITER" = 49339088786
+          gh run download "$WRITER" --name writer-handoff-checkpoint --dir .detail-input/writer
+          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .detail-input/validity
+      - name: Prepare exact source-local candidates
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python test_writer_handoff.py --validity-report .writer-input/validity-report/editorial-source-validity-report.json --validity-checkpoint .writer-input/validity/checkpoint.bin --recovery-report .writer-input/recovery/editorial-source-recovery-report.json --scope-report .writer-input/scope/editorial-existing-evidence-report.json --feedback-report .writer-input/feedback/editorial-bounded-feedback-report.json --context-report .writer-input/context-report/editorial-background-report.json --context-checkpoint .writer-input/context/checkpoint.bin --passive-report .writer-input/passive/passive-tracking-report.json
-          python test_writer_handoff.py --seal .writer-export/checkpoint.bin
+          python test_writer_detail_preparation.py --writer-checkpoint .detail-input/writer/checkpoint.bin --validity-checkpoint .detail-input/validity/checkpoint.bin
+          python test_writer_detail_preparation.py --seal .detail-export/checkpoint.bin
       - uses: actions/upload-artifact@v4
         with:
-          name: writer-handoff-test
-          path: writer-handoff-report.json
+          name: writer-detail-preparation-test
+          path: writer-detail-preparation-report.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
-          name: writer-handoff-checkpoint
-          path: .writer-export/checkpoint.bin
+          name: writer-detail-preparation-checkpoint
+          path: .detail-export/checkpoint.bin
           if-no-files-found: error
           retention-days: 7
