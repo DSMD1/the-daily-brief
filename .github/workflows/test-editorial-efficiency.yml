@@ -1,4 +1,4 @@
-name: Test Evidence Refinement Audit (V58.2.4)
+name: Test Context-Complete Evidence Candidates (V58.2.5)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  audit:
+  candidates:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -18,22 +18,46 @@ jobs:
         with:
           python-version: '3.12'
       - name: Offline fixtures
-        run: python test_writer_evidence_refinement.py --self-test
-      - name: Retrieve pinned private evidence
+        run: |
+          python test_writer_evidence_refinement.py --self-test
+          python test_writer_context_candidates.py --self-test
+      - name: Retrieve private pinned evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          gh api -H 'Accept: application/vnd.github.raw+json' repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.3/run-49491107085/editorial-review.json?ref=main > "$RUNNER_TEMP/editorial-review.json"
-      - name: Audit evidence without modification
-        run: python test_writer_evidence_refinement.py --input "$RUNNER_TEMP/editorial-review.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.3/run-49491107085/editorial-review.json?ref=main' > "$RUNNER_TEMP/editorial-review.json"
+      - name: Prepare non-authorized context candidates
+        run: python test_writer_context_candidates.py --input "$RUNNER_TEMP/editorial-review.json" --private-output "$RUNNER_TEMP/context-candidates.json"
+      - name: Archive candidates privately
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -eu
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          gh auth setup-git
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/context-archive" >/dev/null 2>&1
+          cd "$RUNNER_TEMP/context-archive"
+          target=research/v58.2.5/run-49491107085
+          if [ -d "$target" ]; then
+            cmp -s "$target/context-candidates.json" "$RUNNER_TEMP/context-candidates.json" || { echo 'Existing candidate differs; refusing overwrite'; exit 1; }
+          else
+            mkdir -p "$target"
+            cp "$RUNNER_TEMP/context-candidates.json" "$target/"
+            (cd "$target" && sha256sum context-candidates.json > SHA256SUMS)
+            git add -- "$target"
+            git -c user.name='daily-brief-research' -c user.email='daily-brief-research@users.noreply.github.com' commit -m 'Archive V58.2.5 context candidates privately' >/dev/null
+            git push origin HEAD:main >/dev/null 2>&1
+          fi
+          echo 'Private candidate archive verified.'
       - uses: actions/upload-artifact@v4
         with:
-          name: writer-evidence-refinement-test
-          path: writer-evidence-refinement-report.json
+          name: writer-context-candidate-test
+          path: writer-context-candidate-report.json
           if-no-files-found: error
           retention-days: 7
-      - name: Remove private working copy
+      - name: Remove private working copies
         if: always()
-        run: rm -f "$RUNNER_TEMP/editorial-review.json"
+        run: rm -rf "$RUNNER_TEMP/editorial-review.json" "$RUNNER_TEMP/context-candidates.json" "$RUNNER_TEMP/context-archive"
