@@ -1,4 +1,4 @@
-name: Test Thinking Level Comparison (V58.2.12)
+name: Test Thinking Budget Comparison (V58.2.13)
 on:
   workflow_dispatch:
     inputs:
@@ -27,7 +27,7 @@ jobs:
       - name: Offline fixtures
         run: |
           python test_writer_eligibility.py --self-test
-          python test_writer_thinking.py --self-test
+          python test_writer_thinking_budget.py --self-test
       - name: Verify owner free-tier confirmation and private archive
         env:
           CONFIRMED: ${{ inputs.free_tier_confirmed }}
@@ -40,18 +40,18 @@ jobs:
           gh auth setup-git
           git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/thinking-archive" >/dev/null 2>&1
           cd "$RUNNER_TEMP/thinking-archive"
-          test ! -e research/v58.2.12
-          mkdir -p research/v58.2.12
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.2.12/run-id.txt
-          git add research/v58.2.12
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve single V58.2.12 experiment' >/dev/null
+          test ! -e research/v58.2.13
+          mkdir -p research/v58.2.13
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.2.13/run-id.txt
+          git add research/v58.2.13
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve single V58.2.13 experiment' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
           gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.3/run-49491107085/editorial-review.json?ref=main' > "$RUNNER_TEMP/editorial-review.json"
           gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.5/run-49491107085/context-candidates.json?ref=main' > "$RUNNER_TEMP/context-candidates.json"
       - name: Execute matched experiment
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_writer_thinking.py --free-tier-confirmed --original "$RUNNER_TEMP/editorial-review.json" --candidates "$RUNNER_TEMP/context-candidates.json" --output "$RUNNER_TEMP/thinking-output"
+        run: python test_writer_thinking_budget.py --free-tier-confirmed --original "$RUNNER_TEMP/editorial-review.json" --candidates "$RUNNER_TEMP/context-candidates.json" --output "$RUNNER_TEMP/thinking-output"
       - name: Preserve private research
         if: always()
         env:
@@ -61,19 +61,19 @@ jobs:
           if [ -d "$RUNNER_TEMP/thinking-output" ]; then
             test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
             cd "$RUNNER_TEMP/thinking-archive"
-            test "$(cat research/v58.2.12/run-id.txt)" = "$GITHUB_RUN_ID"
-            cp "$RUNNER_TEMP/thinking-output/"* research/v58.2.12/
-            git add research/v58.2.12
-            git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.12 thinking comparison' >/dev/null
+            test "$(cat research/v58.2.13/run-id.txt)" = "$GITHUB_RUN_ID"
+            cp "$RUNNER_TEMP/thinking-output/"* research/v58.2.13/
+            git add research/v58.2.13
+            git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.13 thinking budget comparison' >/dev/null
             git push origin HEAD:main >/dev/null 2>&1
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-thinking-test
-          path: writer-thinking-report.json
+          name: writer-thinking-budget-test
+          path: writer-thinking-budget-report.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/thinking-output" "$RUNNER_TEMP/thinking-archive" "$RUNNER_TEMP/editorial-review.json" "$RUNNER_TEMP/context-candidates.json" .v58_2_12_cache
+        run: rm -rf "$RUNNER_TEMP/thinking-output" "$RUNNER_TEMP/thinking-archive" "$RUNNER_TEMP/editorial-review.json" "$RUNNER_TEMP/context-candidates.json" .v58_2_13_cache
