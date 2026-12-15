@@ -33,14 +33,15 @@ jobs:
           git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/research-archive" >/dev/null 2>&1
           test ! -e "$RUNNER_TEMP/research-archive/research/v58.2.20"
           gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.19/compact-live-review.json?ref=main' > "$RUNNER_TEMP/compact-live-review.json"
-      - name: Collect ordinary fresh RSS snapshot without AI
+      - name: Restore exact privately preserved fresh snapshot
         run: |
           set -eu
           mkdir "$RUNNER_TEMP/fresh"
-          cd "$RUNNER_TEMP/fresh"
-          python "$GITHUB_WORKSPACE/collect_news_v2.py" > collector.log 2>&1
-          test -s raw_news.json
-      - name: Verify historical evidence and freeze fresh sample
+          cp "$RUNNER_TEMP/research-archive/research/v58.2.20-failed/run-49599620014/raw-news.json" "$RUNNER_TEMP/fresh/raw_news.json"
+          cp "$RUNNER_TEMP/research-archive/research/v58.2.20-failed/run-49599620014/collector.log" "$RUNNER_TEMP/fresh/collector.log"
+          echo "d1d6270e3521686ac423fbf7c6f5ed0cf99203acd7cf444e619b50ef2692aefe  $RUNNER_TEMP/fresh/raw_news.json" | sha256sum -c -
+          echo "a932c81fafbea9abd3cf9593a0ad49135ad86ed113d93d196887e8f6d65f1ca7  $RUNNER_TEMP/fresh/collector.log" | sha256sum -c -
+      - name: Verify historical evidence and freeze preserved fresh sample
         run: python test_writer_research_checkpoint.py --archive "$RUNNER_TEMP/compact-live-review.json" --snapshot "$RUNNER_TEMP/fresh/raw_news.json" --output "$RUNNER_TEMP/research-output"
       - name: Archive snapshot and diagnostics privately
         if: ${{ always() && !cancelled() }}

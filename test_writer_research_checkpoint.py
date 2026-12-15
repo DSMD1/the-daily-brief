@@ -36,6 +36,11 @@ def boundary_gate(event,ledger,selected):
     return {'event':event,'blocked':blocked,'eligible_for_further_review':[x for x in selected if x not in blocked],
             'boundary_pass':not blocked,'publication_authorized':False}
 
+def same_json(a,b):
+    # JSON archives serialize Python tuples as arrays. Compare the exact
+    # canonical JSON content, not transient Python container types.
+    return canonical(a)==canonical(b)
+
 def historical(path):
     raw=Path(path).read_bytes();need(sha(raw)==PIN,'Archive hash mismatch')
     d=json.loads(raw)
@@ -51,7 +56,7 @@ def historical(path):
         need(sha(canonical([pilot.VERSION,row['model'],sha(payload)]))==row['fingerprint'],'Fingerprint mismatch')
         actual=pilot.evaluate(row['response'],t)
         need(actual['outcome']==row['outcome'] and actual['decoded']==row['decoded'],'Replay mismatch')
-        if row['outcome']=='accepted':need(actual['validated']==row['validated'],'Validated mismatch')
+        if row['outcome']=='accepted':need(same_json(actual['validated'],row['validated']),'Validated mismatch')
         else:need(actual['reason']==row['reason'],'Rejected mismatch')
         ids=[u['unit_id'] for u in row['decoded']['units']]
         universe={u['unit_id'] for u in t['units']}
@@ -128,6 +133,12 @@ class Tests(unittest.TestCase):
     def test_sample_old(self):
         d=self.fixture();d['articles'][0]['published_at']='2026-12-01T10:00:00+00:00'
         with self.assertRaises(ValueError):sample(d)
+    def test_json_roundtrip_equivalence(self):
+        a={'links':[('U1','C1.1','same','full','attributed')]}
+        self.assertTrue(same_json(a,json.loads(json.dumps(a))))
+    def test_json_semantic_change_rejected(self):
+        self.assertFalse(same_json({'links':[('U1','C1.1','same','full','attributed')]},{'links':[['U1','C1.1','same','partial','attributed']]}))
+        self.assertFalse(same_json({'ids':['U1','U2']},{'ids':['U2','U1']}))
     def test_safe_diagnostics(self):
         self.assertEqual(safe_failure(ValueError('Task hash mismatch')),'Task hash mismatch')
         self.assertEqual(safe_failure(ValueError('private source data')),'ValueError')
