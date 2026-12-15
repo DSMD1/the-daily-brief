@@ -24,7 +24,8 @@ def reason(v):
     need(isinstance(v,str) and bool(v.strip()) and len(v)<=600,'Invalid reason')
 
 def prepare(original,candidates):
-    need(candidates==context.prepare(original),'Context candidate reconstruction mismatch')
+    # JSON round-trip normalizes Python tuple offsets to arrays; preserve exact values.
+    need(canonical(candidates)==canonical(context.prepare(original)),'Context candidate reconstruction mismatch')
     tasks=[]
     for t,c in zip(original['events'],candidates['events']):
         need(t['event_key']==c['event_key'],'Event mismatch')
@@ -125,6 +126,12 @@ class Tests(unittest.TestCase):
         t={'event':'E1','claims':[{'claim_id':'C1'}],'groups':[g]}
         v={'event':'E1','decisions':[{'group_id':'G1','reason':'scope','selections':[{'quote':'First sentence.','role':'current_event','claim_ids':['C1'],'reason':'support'}]}],'claims':[{'claim_id':'C1','status':'supported','reason':'support'}]}
         return t,v
+    def test_json_offsets(self):
+        original={'original_offsets':(0,220)}
+        restored=json.loads(json.dumps(original))
+        self.assertNotEqual(original,restored)
+        self.assertEqual(canonical(original),canonical(restored))
+        self.assertNotEqual(canonical(original),canonical({'original_offsets':[0,221]}))
     def test_valid(self):
         t,v=self.fixture();r=validate(v,t);self.assertEqual(r['selected'][0]['start'],100);self.assertFalse(r['writer_evidence_authorized'])
     def test_trim(self):
@@ -163,4 +170,8 @@ if __name__=='__main__':
     else:
         try:run(a)
         except SystemExit:raise
-        except Exception as e:print('Scope preparation failed:',type(e).__name__);raise SystemExit(1)
+        except Exception as e:
+            # Only fixed allowlisted preparation errors; never print source text.
+            safe={'Pinned archive mismatch','Context candidate reconstruction mismatch','Event mismatch','Unexpected frozen census','Original body not recovered','Invalid indexed span','Missing span','Inconsistent overlap'}
+            print('Scope preparation failed:',type(e).__name__,str(e) if str(e) in safe else 'unclassified')
+            raise SystemExit(1)
