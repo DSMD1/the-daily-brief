@@ -1,21 +1,15 @@
-name: Test Compact Evidence Live Pilot (V58.2.19)
+name: Test Research Checkpoint and Fresh Collection (V58.2.20)
 on:
   workflow_dispatch:
-    inputs:
-      free_tier_confirmed:
-        description: 'I verified the GEMINI_API_KEY project is Free Tier with billing disabled and sufficient quota for 3.1 Flash-Lite'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  thinking:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,57 +20,59 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_eligibility.py --self-test
-          python test_writer_scope_reference.py --self-test
-          python test_writer_dual_objective.py
           python test_writer_compact_contract.py --self-test
-          python test_writer_compact_live_pilot.py --self-test
-      - name: Verify owner free-tier confirmation and private archive
+          python test_writer_research_checkpoint.py --self-test
+      - name: Verify private archive and retrieve historical input
         env:
-          CONFIRMED: ${{ inputs.free_tier_confirmed }}
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test "$CONFIRMED" = true || { echo "Free-tier confirmation required; no model request made"; exit 1; }
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/thinking-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/thinking-archive"
-          test ! -e research/v58.2.19
-          mkdir -p research/v58.2.19
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.2.19/run-id.txt
-          git add research/v58.2.19
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve single V58.2.19 experiment' >/dev/null
-          git push origin HEAD:main >/dev/null 2>&1
-          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.3/run-49491107085/editorial-review.json?ref=main' > "$RUNNER_TEMP/editorial-review.json"
-          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.5/run-49491107085/context-candidates.json?ref=main' > "$RUNNER_TEMP/context-candidates.json"
-      - name: Execute matched experiment
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_writer_compact_live_pilot.py --free-tier-confirmed --original "$RUNNER_TEMP/editorial-review.json" --candidates "$RUNNER_TEMP/context-candidates.json" --output "$RUNNER_TEMP/thinking-output"
-      - name: Preserve private research
-        if: always()
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/research-archive" >/dev/null 2>&1
+          test ! -e "$RUNNER_TEMP/research-archive/research/v58.2.20"
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.19/compact-live-review.json?ref=main' > "$RUNNER_TEMP/compact-live-review.json"
+      - name: Collect ordinary fresh RSS snapshot without AI
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/fresh"
+          cd "$RUNNER_TEMP/fresh"
+          python "$GITHUB_WORKSPACE/collect_news_v2.py" > collector.log 2>&1
+          test -s raw_news.json
+      - name: Verify historical evidence and freeze fresh sample
+        run: python test_writer_research_checkpoint.py --archive "$RUNNER_TEMP/compact-live-review.json" --snapshot "$RUNNER_TEMP/fresh/raw_news.json" --output "$RUNNER_TEMP/research-output"
+      - name: Archive snapshot and diagnostics privately
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          if [ -d "$RUNNER_TEMP/thinking-output" ]; then
-            test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-            cd "$RUNNER_TEMP/thinking-archive"
-            test "$(cat research/v58.2.19/run-id.txt)" = "$GITHUB_RUN_ID"
-            cp "$RUNNER_TEMP/thinking-output/"* research/v58.2.19/
-            git add research/v58.2.19
-            git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.19 compact live pilot' >/dev/null
-            git push origin HEAD:main >/dev/null 2>&1
-          fi
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          cd "$RUNNER_TEMP/research-archive"
+          target=research/v58.2.20
+          test ! -e "$target"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/research-output/"* "$target/"
+          cp "$RUNNER_TEMP/fresh/collector.log" "$target/"
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('research/v58.2.20')
+          m=json.loads((p/'manifest.json').read_text())
+          raw=(p/'collector.log').read_bytes()
+          m['files']['collector.log']={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2))
+          PY
+          git add -- "$target"
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.20 research checkpoint and fresh snapshot' >/dev/null
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: writer-compact-live-test
-          path: writer-compact-live-report.json
-          if-no-files-found: warn
+          name: writer-research-checkpoint-test
+          path: writer-research-checkpoint-report.json
+          if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/thinking-output" "$RUNNER_TEMP/thinking-archive" "$RUNNER_TEMP/editorial-review.json" "$RUNNER_TEMP/context-candidates.json" .v58_2_19_cache
+        run: rm -rf "$RUNNER_TEMP/fresh" "$RUNNER_TEMP/research-output" "$RUNNER_TEMP/research-archive" "$RUNNER_TEMP/compact-live-review.json"
