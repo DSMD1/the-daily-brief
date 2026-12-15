@@ -128,12 +128,27 @@ class Tests(unittest.TestCase):
     def test_sample_old(self):
         d=self.fixture();d['articles'][0]['published_at']='2026-12-01T10:00:00+00:00'
         with self.assertRaises(ValueError):sample(d)
+    def test_safe_diagnostics(self):
+        self.assertEqual(safe_failure(ValueError('Task hash mismatch')),'Task hash mismatch')
+        self.assertEqual(safe_failure(ValueError('private source data')),'ValueError')
     def test_not_evaluation(self):
         self.assertFalse(sample(self.fixture())['fresh_evaluation_complete'])
 
+def safe_failure(e):
+    allowed={'Archive hash mismatch','Archive identity mismatch','Archive census mismatch','Task hash mismatch','Authorization mismatch','Task mismatch','Payload mismatch','Fingerprint mismatch','Replay mismatch','Validated mismatch','Rejected mismatch','Unknown unit','Unit mismatch','Ledger census mismatch','Duplicate observation','Empty snapshot','Missing collection timezone','Invalid article','Invalid or duplicate URL','Invalid collection window','Invalid selection','Invalid ledger','Invalid event'}
+    return str(e) if type(e) is ValueError and str(e) in allowed else type(e).__name__
+
 def run(a):
-    old=historical(a.archive)
-    raw=Path(a.snapshot).read_bytes();fresh=sample(json.loads(raw))
+    try:
+        old=historical(a.archive)
+    except Exception as e:
+        print('Historical verification failed:',safe_failure(e),flush=True);raise
+    print('Historical verification passed:',len(old),'observations',flush=True)
+    raw=Path(a.snapshot).read_bytes()
+    try:
+        fresh=sample(json.loads(raw))
+    except Exception as e:
+        print('Fresh sample verification failed:',safe_failure(e),flush=True);raise
     out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
     (out/'raw-news.json').write_bytes(raw)
     report={'version':VERSION,'historical':old,'synthetic_stress':[

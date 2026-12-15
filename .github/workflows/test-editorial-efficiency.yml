@@ -43,24 +43,34 @@ jobs:
       - name: Verify historical evidence and freeze fresh sample
         run: python test_writer_research_checkpoint.py --archive "$RUNNER_TEMP/compact-live-review.json" --snapshot "$RUNNER_TEMP/fresh/raw_news.json" --output "$RUNNER_TEMP/research-output"
       - name: Archive snapshot and diagnostics privately
+        if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
+          if [ ! -s "$RUNNER_TEMP/fresh/raw_news.json" ]; then echo "No snapshot available"; exit 0; fi
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           cd "$RUNNER_TEMP/research-archive"
-          target=research/v58.2.20
+          if [ -s "$RUNNER_TEMP/research-output/research-checkpoint.json" ]; then
+            target=research/v58.2.20
+          else
+            target="research/v58.2.20-failed/run-$GITHUB_RUN_ID"
+          fi
           test ! -e "$target"
           mkdir -p "$target"
-          cp "$RUNNER_TEMP/research-output/"* "$target/"
+          if [ -d "$RUNNER_TEMP/research-output" ]; then cp "$RUNNER_TEMP/research-output/"* "$target/"; fi
+          cp "$RUNNER_TEMP/fresh/raw_news.json" "$target/raw-news.json"
           cp "$RUNNER_TEMP/fresh/collector.log" "$target/"
+          export ARCHIVE_TARGET="$target"
           python - <<'PY'
-          import hashlib,json
+          import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.2.20')
-          m=json.loads((p/'manifest.json').read_text())
-          raw=(p/'collector.log').read_bytes()
-          m['files']['collector.log']={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+          p=Path(os.environ['ARCHIVE_TARGET'])
+          m={'version':'58.2.20','run_id':os.environ['GITHUB_RUN_ID'],'validation_complete':(p/'research-checkpoint.json').is_file(),'files':{}}
+          for f in sorted(p.iterdir()):
+              if f.name!='manifest.json':
+                  raw=f.read_bytes()
+                  m['files'][f.name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add -- "$target"
