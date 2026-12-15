@@ -99,3 +99,6 @@ Reviewer retrieved the authorized private archive ZIP as base64, decoded all 121
 
 ### Remaining actions
 Correct stale status pointers to merged PR #6 and this reviewed evaluation; keep single active resume pointer. Older journal statements are historical, not current. Owner review/acceptance and merge PR #7 are distinct from grading; no automatic merge. If approved, close PKCI V1.7 practical review and resume V58.2 design on existing PR #5, preserving frozen and fresh test plan and prior evidence. No new engineering stage adopted; actual deployment, older missing identifiers, preview/scheduler integration and V58.2 detailed treatment remain intentionally open.
+
+## 6. Owner disposition — 2026-12-15
+Owner approved practical recovery acceptance and requested PR #7 merge on 2026-12-15. Practical PKCI V1.7 review closed on owner approval, subject to successful merge verification. 11/11 reviewer passes, no critical failure identified; automatic Project summaries prevent a claim of strict blindness. No routine raw transcript export/upload required; retain existing private originals, selectively consult existing archive or request minimum missing material only if necessary. Save significant research before substantial next work on authorized PR and verify readback. V58.2 design discussion next; no engineering approval or production adoption implied.
