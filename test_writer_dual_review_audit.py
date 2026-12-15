@@ -89,7 +89,7 @@ def export(a):
         result=collect(tasks,read('source-private-paired-state.json'),read('source-private-dual-results.json'),report,read('recovery-budget.json'))
         engine.atomic_json(out/'dual-review-audit.json',result)
         shutil.copyfile(root/'scope'/'checkpoint.bin',out/'dual-checkpoint.bin')
-        shutil.copyfile(root/'report'/'writer-semantic-authorization-report.json',out/'dual-report.json')
+        shutil.copyfile(root/'report'/'writer-dual-evidence-report.json',out/'dual-report.json')
         manifest={'version':VERSION,'source_run_id':RUN,'api_requests':0,'files':{f.name:{'sha256':sha(f.read_bytes()),'bytes':f.stat().st_size} for f in sorted(out.iterdir())}}
         engine.atomic_json(out/'manifest.json',manifest)
         summary={'version':VERSION,'source_run_id':RUN,'complete':True,'accepted_events':2,'rejected_responses':2,
