@@ -1,15 +1,21 @@
-name: Test Offline Scope and Coverage (V58.2.16)
+name: Test Dual Objective Evidence (V58.2.17)
 on:
   workflow_dispatch:
+    inputs:
+      free_tier_confirmed:
+        description: 'I verified the GEMINI_API_KEY project is Free Tier with billing disabled and sufficient quota for 3.1 Flash-Lite'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  audit:
+  thinking:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,44 +26,56 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_evidence_relationship.py
+          python test_writer_eligibility.py --self-test
           python test_writer_scope_reference.py --self-test
-      - name: Retrieve pinned private research
+          python test_writer_dual_objective.py
+          python test_writer_dual_objective_pilot.py --self-test
+      - name: Verify owner free-tier confirmation and private archive
         env:
+          CONFIRMED: ${{ inputs.free_tier_confirmed }}
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
+          test "$CONFIRMED" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.15/relationship-review.json?ref=main' > "$RUNNER_TEMP/relationship-review.json"
-      - name: Replay actual outputs and manual reference annotations
-        run: python test_writer_scope_reference.py --archive "$RUNNER_TEMP/relationship-review.json" --output "$RUNNER_TEMP/reference-output"
-      - name: Archive only to private repository
+          gh auth setup-git
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/thinking-archive" >/dev/null 2>&1
+          cd "$RUNNER_TEMP/thinking-archive"
+          test ! -e research/v58.2.17
+          mkdir -p research/v58.2.17
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.2.17/run-id.txt
+          git add research/v58.2.17
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve single V58.2.17 experiment' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.3/run-49491107085/editorial-review.json?ref=main' > "$RUNNER_TEMP/editorial-review.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.5/run-49491107085/context-candidates.json?ref=main' > "$RUNNER_TEMP/context-candidates.json"
+      - name: Execute matched experiment
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python test_writer_dual_objective_pilot.py --free-tier-confirmed --original "$RUNNER_TEMP/editorial-review.json" --candidates "$RUNNER_TEMP/context-candidates.json" --output "$RUNNER_TEMP/thinking-output"
+      - name: Preserve private research
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/reference-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/reference-archive"
-          target=research/v58.2.16
-          if [ -d "$target" ]; then
-            diff -qr "$target" "$RUNNER_TEMP/reference-output" >/dev/null || { echo 'Existing reference differs; refusing overwrite'; exit 1; }
-          else
-            mkdir -p "$target"
-            cp "$RUNNER_TEMP/reference-output/"* "$target/"
-            git add -- "$target"
-            git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.16 offline reference audit' >/dev/null
+          if [ -d "$RUNNER_TEMP/thinking-output" ]; then
             test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+            cd "$RUNNER_TEMP/thinking-archive"
+            test "$(cat research/v58.2.17/run-id.txt)" = "$GITHUB_RUN_ID"
+            cp "$RUNNER_TEMP/thinking-output/"* research/v58.2.17/
+            git add research/v58.2.17
+            git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.17 dual objective pilot' >/dev/null
             git push origin HEAD:main >/dev/null 2>&1
           fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: writer-scope-reference-test
-          path: writer-scope-reference-report.json
-          if-no-files-found: error
+          name: writer-dual-objective-test
+          path: writer-dual-objective-report.json
+          if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/relationship-review.json" "$RUNNER_TEMP/reference-output" "$RUNNER_TEMP/reference-archive"
+        run: rm -rf "$RUNNER_TEMP/thinking-output" "$RUNNER_TEMP/thinking-archive" "$RUNNER_TEMP/editorial-review.json" "$RUNNER_TEMP/context-candidates.json" .v58_2_17_cache
