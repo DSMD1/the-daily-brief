@@ -1,25 +1,13 @@
-name: Test Private Editorial Review Export (V58.2.3)
+name: Test Evidence Refinement Audit (V58.2.4)
 on:
   workflow_dispatch:
-    inputs:
-      integration_run_id:
-        description: 'Pinned preparation run'
-        required: true
-        default: '49463352011'
-        type: string
-      resume_run_id:
-        description: 'Completed paired writing run'
-        required: true
-        default: '49491107085'
-        type: string
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  export:
+  audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,57 +17,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
-        run: |
-          python test_writer_paired.py --self-test
-          python test_writer_review_export.py --self-test
-      - name: Verify private archive access before decrypting
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -eu
-          test -n "$GH_TOKEN" || { echo 'Missing REVIEW_ARCHIVE_TOKEN'; exit 1; }
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-      - name: Retrieve pinned evidence
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PREP: ${{ inputs.integration_run_id }}
-          PAIRED: ${{ inputs.resume_run_id }}
-        run: |
-          set -eu
-          test "$PREP" = 49463352011
-          test "$PAIRED" = 49491107085
-          gh run download "$PREP" --name writer-detail-preparation-test --dir .review-input/preparation
-          gh run download "$PREP" --name writer-detail-preparation-checkpoint --dir .review-input/preparation
-          gh run download "$PAIRED" --name writer-paired-test --dir .review-input/paired
-          gh run download "$PAIRED" --name writer-paired-checkpoint --dir .review-input/paired
-      - name: Reconstruct authenticated private review data
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_writer_review_export.py --input .review-input --output "$RUNNER_TEMP/private-review"
-      - name: Transfer only to private archive
+        run: python test_writer_evidence_refinement.py --self-test
+      - name: Retrieve pinned private evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/review-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/review-archive"
-          target=research/v58.2.3/run-49491107085
-          if [ -d "$target" ]; then
-            diff -qr "$target" "$RUNNER_TEMP/private-review" >/dev/null || { echo 'Existing archive differs; refusing overwrite'; exit 1; }
-            echo 'Identical archive already present.'
-          else
-            mkdir -p "$target"
-            cp "$RUNNER_TEMP/private-review/"* "$target/"
-            git add -- "$target"
-            git -c user.name='daily-brief-research' -c user.email='daily-brief-research@users.noreply.github.com' commit -m 'Archive V58.2.2 private editorial review evidence' >/dev/null
-            git push origin HEAD:main >/dev/null 2>&1
-            echo 'Private archive transfer completed.'
-          fi
-      - name: Remove plaintext working copies
+          gh api -H 'Accept: application/vnd.github.raw+json' repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.3/run-49491107085/editorial-review.json?ref=main > "$RUNNER_TEMP/editorial-review.json"
+      - name: Audit evidence without modification
+        run: python test_writer_evidence_refinement.py --input "$RUNNER_TEMP/editorial-review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writer-evidence-refinement-test
+          path: writer-evidence-refinement-report.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove private working copy
         if: always()
-        run: rm -rf "$RUNNER_TEMP/private-review" "$RUNNER_TEMP/review-archive"
+        run: rm -f "$RUNNER_TEMP/editorial-review.json"
