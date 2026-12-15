@@ -59,9 +59,29 @@ def payload(t,details):
              'evidence':[material(m) for m in t['core_material']+t['context_material']+details],
              'unready_supplement_ids':t['article_plan']['unready_supplement_ids']}]
 
+STORY_FIELDS=('id','title','summary','full_story','importance','watch','relevance_days')
+def story_shape(v):
+    # No untrusted key names or values in public metadata.
+    if isinstance(v,dict):
+        if set(v)=={'stories'}:
+            x=v['stories']
+            return {'root':'stories_list','count':len(x)} if isinstance(x,list) else {'root':'stories_nonlist','value_type':type(x).__name__}
+        return {'root':'object','field_count':len(v),'known_fields':[k for k in STORY_FIELDS if k in v]}
+    if isinstance(v,list):
+        return {'root':'list','count':len(v)}
+    return {'root':'other','value_type':type(v).__name__}
+
+def story_unwrap(v):
+    if isinstance(v,dict) and set(v)=={'stories'} and isinstance(v['stories'],list) and len(v['stories'])==1:
+        return v['stories'][0],'canonical'
+    if isinstance(v,dict) and set(v)==set(STORY_FIELDS):
+        return v,'single_object'
+    if isinstance(v,list) and len(v)==1 and isinstance(v[0],dict) and set(v[0])==set(STORY_FIELDS):
+        return v[0],'single_list'
+    raise ValueError('Invalid story root')
+
 def validate_story(v,t):
-    need(isinstance(v,dict) and set(v)=={'stories'} and isinstance(v['stories'],list) and len(v['stories'])==1,'Invalid story root')
-    s=v['stories'][0];need(isinstance(s,dict) and s.get('id')==t['event_key'],'Wrong story ID')
+    s,_=story_unwrap(v);need(isinstance(s,dict) and s.get('id')==t['event_key'],'Wrong story ID')
     need(all(isinstance(s.get(k),str) and s[k].strip() for k in ('title','summary','full_story')) and isinstance(s.get('importance'),str),'Missing story text')
     need(isinstance(s.get('watch'),list) and len(s['watch'])<=3 and all(isinstance(x,str) for x in s['watch']),'Invalid watch')
     need(type(s.get('relevance_days')) is int and 1<=s['relevance_days']<=30,'Invalid relevance')
@@ -128,7 +148,7 @@ class Pilot:
                 if sum(engine.ATTEMPTS.values())>=LIMIT:raise engine.CycleTimeLimit('Pilot request ceiling')
                 before=engine.ATTEMPTS[m];start=time.monotonic()
                 row={'task':name,'model':m,'payload_bytes':len(raw),'payload_sha256':sha(raw)}
-                phase='envelope'
+                phase='envelope';response=None;v=None
                 try:
                     response=engine.request_model(m,raw,os.environ['GEMINI_API_KEY'],name)
                     row.update(response_meta(response))
@@ -138,7 +158,9 @@ class Pilot:
                     phase='decode'
                     v=json.loads(''.join(x.get('text','') for x in c['content']['parts'] if not x.get('thought')))
                     phase='validation'
+                    if '_write_' in name:row['story_shape']=story_shape(v)
                     out=validate(v)
+                    if '_write_' in name:row['story_wrapper']=story_unwrap(v)[1]
                     self.s['tasks'][name]={'fingerprint':fingerprint,'model':m,'response':v}
                     engine.STRIKES[m]=0
                     row['outcome']='accepted'
@@ -156,6 +178,8 @@ class Pilot:
                 except (ValueError,KeyError,TypeError,IndexError,AttributeError) as e:
                     invalid=True
                     row.update(outcome='invalid_response',reason_code=diagnostic(e,phase),phase=phase)
+                    # Entire state file is sealed by existing checkpoint routine.
+                    self.s.setdefault('rejected_private',[]).append({'task':name,'model':m,'attempt':sum(engine.ATTEMPTS.values()),'response':response})
                     break
                 except (URLError,TimeoutError):
                     row['outcome']='transport_failure';engine.BLOCKED.add(m);break
@@ -255,6 +279,19 @@ class Tests(unittest.TestCase):
         self.assertEqual(response_meta({'candidates':[{'finishReason':'MAX_TOKENS'}]})['finish_reason'],'MAX_TOKENS')
         self.assertEqual(response_meta({'candidates':[{'finishReason':'private text'}]})['finish_reason'],'unknown')
         self.assertEqual(response_meta({'candidates':[]}),{'candidate_count':0})
+    def test_story_wrappers(self):
+        t=self.task()
+        s={'id':'E1','title':'t','summary':'s','full_story':'f','importance':'','watch':[],'relevance_days':3}
+        for v in ({'stories':[s]},s,[s]):
+            self.assertEqual(validate_story(v,t),s)
+        for v in ([s,s],{'stories':s},{**s,'extra':'x'},[{'id':'E1'}]):
+            with self.assertRaises(ValueError):validate_story(v,t)
+        for v in ({**s,'id':'E2'},[{**s,'watch':'invalid'}],{**s,'relevance_days':31}):
+            with self.assertRaises(ValueError):validate_story(v,t)
+    def test_story_shape_privacy(self):
+        x=story_shape({'private key':'private value','id':'secret'})
+        self.assertEqual(x,{'root':'object','field_count':2,'known_fields':['id']})
+        self.assertEqual(story_shape({'stories':[{}]})['count'],1)
     def test_resume_model_mismatch(self):
         with tempfile.TemporaryDirectory() as d,patch(__name__+'.CACHE',Path(d)):
             p=Pilot({'tasks':[]})
