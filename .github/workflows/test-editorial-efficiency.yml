@@ -1,14 +1,14 @@
-name: Test Writer Detail Preparation (V58.2.1)
+name: Test Writer Paired Evaluation (V58.2.2)
 on:
   workflow_dispatch:
     inputs:
       integration_run_id:
-        description: 'Pinned V58.1 Writer run ID (49339088786)'
+        description: 'Pinned V58.2.1 preparation run (49463352011)'
         required: true
-        default: '49339088786'
+        default: '49463352011'
         type: string
       resume_run_id:
-        description: 'Not needed, leave blank'
+        description: 'Leave blank on first run; use prior V58.2.2 run for resume'
         required: false
         type: string
 permissions:
@@ -18,9 +18,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  prepare:
+  paired:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,32 +28,47 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
-        run: |
-          python test_writer_detail_preparation.py --self-test
-      - name: Retrieve pinned evidence
+        run: python test_writer_paired.py --self-test
+      - name: Retrieve pinned preparation
         env:
           GH_TOKEN: ${{ github.token }}
-          WRITER: ${{ inputs.integration_run_id }}
+          PREP: ${{ inputs.integration_run_id }}
+          RESUME: ${{ inputs.resume_run_id }}
         run: |
           set -eu
-          test "$WRITER" = 49339088786
-          gh run download "$WRITER" --name writer-handoff-checkpoint --dir .detail-input/writer
-          gh run download 49289948751 --name editorial-source-validity-checkpoint --dir .detail-input/validity
-      - name: Prepare exact source-local candidates
+          test "$PREP" = 49463352011
+          gh run download "$PREP" --name writer-detail-preparation-test --dir .paired-input/report
+          gh run download "$PREP" --name writer-detail-preparation-checkpoint --dir .paired-input/checkpoint
+          if [ -n "$RESUME" ]; then
+            gh run download "$RESUME" --name writer-paired-checkpoint --dir .paired-input/resume
+          fi
+      - name: Execute bounded writing pilot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESUME: ${{ inputs.resume_run_id }}
+        run: |
+          args=()
+          if [ -n "$RESUME" ]; then args+=(--resume .paired-input/resume/checkpoint.bin); fi
+          python test_writer_paired.py --preparation-checkpoint .paired-input/checkpoint/checkpoint.bin --preparation-report .paired-input/report/writer-detail-preparation-report.json "${args[@]}"
+      - name: Seal private checkpoint
+        if: always()
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python test_writer_detail_preparation.py --writer-checkpoint .detail-input/writer/checkpoint.bin --validity-checkpoint .detail-input/validity/checkpoint.bin
-          python test_writer_detail_preparation.py --seal .detail-export/checkpoint.bin
+          if [ -d .v58_2_2_cache ]; then
+            python test_writer_paired.py --seal .paired-export/checkpoint.bin
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: writer-detail-preparation-test
-          path: writer-detail-preparation-report.json
-          if-no-files-found: error
+          name: writer-paired-test
+          path: writer-paired-report.json
+          if-no-files-found: warn
           retention-days: 7
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: writer-detail-preparation-checkpoint
-          path: .detail-export/checkpoint.bin
-          if-no-files-found: error
+          name: writer-paired-checkpoint
+          path: .paired-export/checkpoint.bin
+          if-no-files-found: warn
           retention-days: 7
