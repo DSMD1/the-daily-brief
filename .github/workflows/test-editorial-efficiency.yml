@@ -1,15 +1,21 @@
-name: Test Context-Complete Evidence Candidates (V58.2.5)
+name: Test Semantic Evidence Authorization (V58.2.6)
 on:
   workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Leave blank initially; use prior V58.2.6 run only to resume'
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  candidates:
+  scope:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,47 +23,58 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_evidence_refinement.py --self-test
           python test_writer_context_candidates.py --self-test
-      - name: Retrieve private pinned evidence
+          python test_writer_semantic_authorization.py --self-test
+      - name: Retrieve pinned private evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.3/run-49491107085/editorial-review.json?ref=main' > "$RUNNER_TEMP/editorial-review.json"
-      - name: Prepare non-authorized context candidates
-        run: python test_writer_context_candidates.py --input "$RUNNER_TEMP/editorial-review.json" --private-output "$RUNNER_TEMP/context-candidates.json"
-      - name: Archive candidates privately
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.2.5/run-49491107085/context-candidates.json?ref=main' > "$RUNNER_TEMP/context-candidates.json"
+      - name: Restore previous scope checkpoint if requested
         env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          RESUME: ${{ inputs.resume_run_id }}
         run: |
           set -eu
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/context-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/context-archive"
-          target=research/v58.2.5/run-49491107085
-          if [ -d "$target" ]; then
-            cmp -s "$target/context-candidates.json" "$RUNNER_TEMP/context-candidates.json" || { echo 'Existing candidate differs; refusing overwrite'; exit 1; }
-          else
-            mkdir -p "$target"
-            cp "$RUNNER_TEMP/context-candidates.json" "$target/"
-            (cd "$target" && sha256sum context-candidates.json > SHA256SUMS)
-            git add -- "$target"
-            git -c user.name='daily-brief-research' -c user.email='daily-brief-research@users.noreply.github.com' commit -m 'Archive V58.2.5 context candidates privately' >/dev/null
-            git push origin HEAD:main >/dev/null 2>&1
+          if [ -n "$RESUME" ]; then
+            gh run download "$RESUME" --name writer-semantic-authorization-checkpoint --dir "$RUNNER_TEMP/scope-resume"
           fi
-          echo 'Private candidate archive verified.'
+      - name: Execute bounded semantic review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RESUME: ${{ inputs.resume_run_id }}
+        run: |
+          args=()
+          if [ -n "$RESUME" ]; then args+=(--resume "$RUNNER_TEMP/scope-resume/checkpoint.bin"); fi
+          python test_writer_semantic_authorization.py --original "$RUNNER_TEMP/editorial-review.json" --candidates "$RUNNER_TEMP/context-candidates.json" "${args[@]}"
+      - name: Seal private scope checkpoint
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -d .v58_2_6_cache ]; then
+            python test_writer_semantic_authorization.py --seal "$RUNNER_TEMP/scope-export/checkpoint.bin"
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: writer-context-candidate-test
-          path: writer-context-candidate-report.json
-          if-no-files-found: error
+          name: writer-semantic-authorization-test
+          path: writer-semantic-authorization-report.json
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: writer-semantic-authorization-checkpoint
+          path: ${{ runner.temp }}/scope-export/checkpoint.bin
+          if-no-files-found: warn
           retention-days: 7
       - name: Remove private working copies
         if: always()
-        run: rm -rf "$RUNNER_TEMP/editorial-review.json" "$RUNNER_TEMP/context-candidates.json" "$RUNNER_TEMP/context-archive"
+        run: rm -rf "$RUNNER_TEMP/editorial-review.json" "$RUNNER_TEMP/context-candidates.json" "$RUNNER_TEMP/scope-resume" "$RUNNER_TEMP/scope-export" .v58_2_6_cache
