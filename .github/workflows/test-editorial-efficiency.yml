@@ -1,4 +1,4 @@
-name: Test Evidence Integration Research (V58.2.26)
+name: Test Reader-first Verification Preparation (V58.2.27)
 on:
   workflow_dispatch:
 permissions:
@@ -23,6 +23,7 @@ jobs:
           python test_writer_reader_isolation.py --self-test
           python test_writer_reader_live.py --self-test
           python test_writer_evidence_integration.py --self-test
+          python test_writer_verification_preparation.py --self-test
       - name: Restore frozen private evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -31,34 +32,34 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/integration-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/integration-archive"
-          if [ -e research/v58.2.26 ]; then echo "Integration already archived; no rerun needed"; exit 1; fi
-      - name: Replay and integrate existing evidence without AI
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/verification-archive" >/dev/null 2>&1
+          cd "$RUNNER_TEMP/verification-archive"
+          if [ -e research/v58.2.27 ]; then echo "Verification preparation already archived; no rerun needed"; exit 1; fi
+      - name: Prepare selected and full source verification without AI
         run: |
           set -eu
-          base="$RUNNER_TEMP/integration-archive/research"
-          python test_writer_evidence_integration.py --inputs "$base/v58.2.24/reader-only-inputs.json" --plan "$base/v58.2.24/reader-comparison-plan.json" --original "$base/v58.2.22/fresh-model-inputs.json" --baseline "$base/v58.2.23/fresh-semantic-review.json" --reference "$base/v58.2.22/editorial-reference.json" --reader "$base/v58.2.25/reader-live-review.json" --output "$RUNNER_TEMP/integration-output"
+          base="$RUNNER_TEMP/verification-archive/research"
+          python test_writer_verification_preparation.py --inputs "$base/v58.2.24/reader-only-inputs.json" --plan "$base/v58.2.24/reader-comparison-plan.json" --original "$base/v58.2.22/fresh-model-inputs.json" --baseline "$base/v58.2.23/fresh-semantic-review.json" --reference "$base/v58.2.22/editorial-reference.json" --reader "$base/v58.2.25/reader-live-review.json" --output "$RUNNER_TEMP/verification-output"
       - name: Preserve private integration evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/integration-archive"
-          target=research/v58.2.26
+          cd "$RUNNER_TEMP/verification-archive"
+          target=research/v58.2.27
           test ! -e "$target"
           mkdir -p "$target"
-          cp "$RUNNER_TEMP/integration-output/"* "$target/"
+          cp "$RUNNER_TEMP/verification-output/"* "$target/"
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.26 evidence integration research' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.27 evidence integration research' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         with:
-          name: writer-integration-test
-          path: writer-integration-report.json
+          name: writer-verification-preparation-test
+          path: writer-verification-preparation-report.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/integration-archive" "$RUNNER_TEMP/integration-output"
+        run: rm -rf "$RUNNER_TEMP/verification-archive" "$RUNNER_TEMP/verification-output"
