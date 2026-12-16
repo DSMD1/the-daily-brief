@@ -1,4 +1,4 @@
-name: Test Offline Response Contract Review (V58.2.29)
+name: Test Fresh Multi-source Acquisition (V58.2.31a)
 on:
   workflow_dispatch:
 permissions:
@@ -7,9 +7,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  integrate:
+  acquire:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,13 +20,9 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_reader_isolation.py --self-test
-          python test_writer_reader_live.py --self-test
-          python test_writer_evidence_integration.py --self-test
-          python test_writer_verification_preparation.py --self-test
-          python test_writer_verification_live.py --self-test
-          python test_writer_response_contract.py --self-test
-      - name: Restore frozen private evidence
+          python test_writer_fresh_acquisition.py --self-test
+          python test_writer_multisource_acquisition.py --self-test
+      - name: Verify private destination before collection
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -34,34 +30,56 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/contract-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/contract-archive"
-          if [ -e research/v58.2.29 ]; then echo "Response contract already archived; no rerun needed"; exit 1; fi
-      - name: Replay historical response contract without AI
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/multi-archive" >/dev/null 2>&1
+          test ! -e "$RUNNER_TEMP/multi-archive/research/v58.2.31a"
+      - name: Collect ordinary fresh RSS snapshot
         run: |
           set -eu
-          base="$RUNNER_TEMP/contract-archive/research"
-          python test_writer_response_contract.py --inputs "$base/v58.2.27/verification-inputs.json" --plan "$base/v58.2.27/verification-plan.json" --archive "$base/v58.2.28/verification-live-review.json" --reference-audit "$base/v58.2.27/verification-reference-audit.json" --output "$RUNNER_TEMP/contract-output"
-      - name: Preserve private response contract evidence
+          mkdir "$RUNNER_TEMP/multi-fresh"
+          cd "$RUNNER_TEMP/multi-fresh"
+          python "$GITHUB_WORKSPACE/collect_news_v2.py" >collector.log 2>&1
+          test -s raw_news.json
+      - name: Freeze candidate groups and acquire bounded source material
+        run: python test_writer_multisource_acquisition.py --snapshot "$RUNNER_TEMP/multi-fresh/raw_news.json" --output "$RUNNER_TEMP/multi-output"
+      - name: Preserve snapshot and research privately
+        if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
+          if [ ! -s "$RUNNER_TEMP/multi-fresh/raw_news.json" ]; then echo "No snapshot available"; exit 0; fi
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/contract-archive"
-          target=research/v58.2.29
+          cd "$RUNNER_TEMP/multi-archive"
+          if [ -s "$GITHUB_WORKSPACE/writer-multisource-acquisition-report.json" ]; then
+            target=research/v58.2.31a
+          else
+            target="research/v58.2.31a-failed/run-$GITHUB_RUN_ID"
+          fi
           test ! -e "$target"
           mkdir -p "$target"
-          cp "$RUNNER_TEMP/contract-output/"* "$target/"
-          git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.29 response contract research' >/dev/null
+          cp "$RUNNER_TEMP/multi-fresh/raw_news.json" "$target/raw-news.json"
+          cp "$RUNNER_TEMP/multi-fresh/collector.log" "$target/"
+          if [ -d "$RUNNER_TEMP/multi-output" ]; then cp "$RUNNER_TEMP/multi-output/"* "$target/"; fi
+          export ARCHIVE_TARGET="$target"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ['ARCHIVE_TARGET'])
+          m={'version':'58.2.31a','run_id':os.environ['GITHUB_RUN_ID'],'files':{}}
+          for f in sorted(p.iterdir()):
+              raw=f.read_bytes()
+              m['files'][f.name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2))
+          PY
+          git add -- "$target"
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.31a fresh multisource acquisition' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         with:
-          name: writer-response-contract-test
-          path: writer-response-contract-report.json
+          name: writer-multisource-acquisition-test
+          path: writer-multisource-acquisition-report.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/contract-archive" "$RUNNER_TEMP/contract-output"
+        run: rm -rf "$RUNNER_TEMP/multi-fresh" "$RUNNER_TEMP/multi-output" "$RUNNER_TEMP/multi-archive"
