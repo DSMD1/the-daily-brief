@@ -1,15 +1,21 @@
-name: Test Reader Objective Isolation Preparation (V58.2.24)
+name: Test Reader-only Live Pilot (V58.2.25)
 on:
   workflow_dispatch:
+    inputs:
+      free_tier_confirmed:
+        description: 'I verified Free Tier, billing disabled, and quota for five 3.1 Flash-Lite requests'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  prepare:
+  reader:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,44 +26,73 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_fresh_semantic.py --self-test
           python test_writer_reader_isolation.py --self-test
-      - name: Restore private frozen evidence
+          python test_writer_reader_live.py --self-test
+      - name: Verify free tier and reserve single experiment
         env:
+          CONFIRMED: ${{ inputs.free_tier_confirmed }}
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
+          test "$CONFIRMED" = true || { echo "Free-tier confirmation required"; exit 1; }
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
           git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/reader-archive" >/dev/null 2>&1
           cd "$RUNNER_TEMP/reader-archive"
-          if [ -e research/v58.2.24 ]; then echo "Preparation already archived; no rerun needed"; exit 1; fi
-      - name: Replay baseline and freeze reader-only experiment plan
+          if [ -e research/v58.2.25 ]; then echo "Experiment already reserved; do not rerun"; exit 1; fi
+          echo "d908875307ca47a1900adfc47decdef72fd6a758a7b56a76e3fa8dd183c3df72  research/v58.2.24/reader-only-inputs.json" | sha256sum -c -
+          echo "70ec15748471630fa3cf1994c3c063100ce48e4cf0678115fbae6572bb2d94aa  research/v58.2.24/reader-comparison-plan.json" | sha256sum -c -
+          echo "bd9dd7209fbb579ae0c895b88dfa2c2fce6ac09d5a513add2ba4f8194df971b4  research/v58.2.22/editorial-reference.json" | sha256sum -c -
+          echo "124b8d3abc94c234ef06e964d6eb446834f4da78b24e622d08bf176ab6626d15  research/v58.2.22/fresh-model-inputs.json" | sha256sum -c -
+          echo "db5932c35c9a71891d42690b1542595e6c7cf4b949fc129a065a62a50563a34a  research/v58.2.23/fresh-semantic-review.json" | sha256sum -c -
+          mkdir -p research/v58.2.25
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.2.25/run-id.txt
+          git add research/v58.2.25
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.2.25 reader-only pilot' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
+      - name: Execute frozen reader-only requests
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          base="$RUNNER_TEMP/reader-archive/research"
+          python test_writer_reader_live.py --free-tier-confirmed --inputs "$base/v58.2.24/reader-only-inputs.json" --plan "$base/v58.2.24/reader-comparison-plan.json" --output "$RUNNER_TEMP/reader-output"
+      - name: Offline comparison after model calls
+        if: ${{ always() && !cancelled() }}
         run: |
           set -eu
+          if [ ! -s "$RUNNER_TEMP/reader-output/reader-live-review.json" ]; then exit 0; fi
           base="$RUNNER_TEMP/reader-archive/research"
-          python test_writer_reader_isolation.py --inputs "$base/v58.2.22/fresh-model-inputs.json" --reference "$base/v58.2.22/editorial-reference.json" --baseline "$base/v58.2.23/fresh-semantic-review.json" --output "$RUNNER_TEMP/reader-output"
-      - name: Preserve private research
+          python test_writer_reader_live.py --audit --inputs "$base/v58.2.24/reader-only-inputs.json" --plan "$base/v58.2.24/reader-comparison-plan.json" --original "$base/v58.2.22/fresh-model-inputs.json" --baseline "$base/v58.2.23/fresh-semantic-review.json" --reference "$base/v58.2.22/editorial-reference.json" --output "$RUNNER_TEMP/reader-output"
+      - name: Preserve private evidence
+        if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
+          if [ ! -s "$RUNNER_TEMP/reader-output/reader-live-review.json" ]; then exit 0; fi
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           cd "$RUNNER_TEMP/reader-archive"
-          target=research/v58.2.24
-          test ! -e "$target"
-          mkdir -p "$target"
-          cp "$RUNNER_TEMP/reader-output/"* "$target/"
-          git add -- "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.24 reader isolation preparation' >/dev/null
+          target=research/v58.2.25
+          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
+          cp "$RUNNER_TEMP/reader-output/"*.json "$target/"
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('research/v58.2.25')
+          m={'version':'58.2.25','files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json')) if f.name!='manifest.json'}}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2))
+          PY
+          git add "$target"
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.25 reader-only pilot' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: writer-reader-isolation-test
-          path: writer-reader-isolation-report.json
-          if-no-files-found: error
+          name: writer-reader-live-test
+          path: writer-reader-live-report.json
+          if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/reader-archive" "$RUNNER_TEMP/reader-output"
+        run: rm -rf "$RUNNER_TEMP/reader-archive" "$RUNNER_TEMP/reader-output" .v58_2_25_cache
