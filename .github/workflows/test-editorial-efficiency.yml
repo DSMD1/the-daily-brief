@@ -1,21 +1,15 @@
-name: Test Matched A-B Architecture (V58.2.31d)
+name: Test Writer Foundation Audit (V58.3.1)
 on:
   workflow_dispatch:
-    inputs:
-      free_tier_confirmed:
-        description: 'I verified Free Tier, billing disabled, and quota for up to 16 Gemini 3.1 Flash-Lite requests'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  comparison:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,82 +20,51 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_multisource_reference.py --self-test
+          python test_writer_scope_reference.py --self-test
           python test_writer_ab_comparison.py --self-test
-      - name: Verify free tier and restore private evidence
+          python test_writer_foundation_audit.py --self-test
+      - name: Restore pinned private evidence
         env:
-          CONFIRMED: ${{ inputs.free_tier_confirmed }}
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test "$CONFIRMED" = true || { echo "Free-tier confirmation required"; exit 1; }
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/ab-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/ab-archive"
-          if [ -e research/v58.2.31d ]; then echo "Experiment already reserved; do not rerun"; exit 1; fi
-          echo "82deaa490dbad074c757c9f102b412d42f6823bd0def723aa632b55ec46851af  research/v58.2.31c/multisource-model-inputs.json" | sha256sum -c -
-          echo "99de9f58c7b6a6cf03f8686ac9f777b0cfa70a97949333cd7bdd52714f9df100  research/v58.2.31c/editorial-reference.json" | sha256sum -c -
-          echo "4c7f37caacc64fc6856dc1414c61653c44138a433b8c4b9ad0a3806fca7ff8e2  research/v58.2.31c/reference-validation.json" | sha256sum -c -
-      - name: Validate frozen model inputs
-        run: python test_writer_ab_comparison.py --preflight --inputs "$RUNNER_TEMP/ab-archive/research/v58.2.31c/multisource-model-inputs.json"
-      - name: Reserve single experiment before requests
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/foundation-archive" >/dev/null 2>&1
+          test ! -e "$RUNNER_TEMP/foundation-archive/research/v58.3.1"
+      - name: Replay actual responses and audit evidence boundaries
+        run: |
+          base="$RUNNER_TEMP/foundation-archive/research"
+          python test_writer_foundation_audit.py --inputs "$base/v58.2.31c/multisource-model-inputs.json" --reference "$base/v58.2.31c/editorial-reference.json" --reference-audit "$base/v58.2.31c/reference-validation.json" --live "$base/v58.2.31d/ab-live-review.json" --output "$RUNNER_TEMP/foundation-output"
+      - name: Preserve private diagnostic evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/ab-archive"
-          mkdir research/v58.2.31d
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.2.31d/run-id.txt
-          git add research/v58.2.31d
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.2.31d matched architecture experiment' >/dev/null
-          git push origin HEAD:main >/dev/null 2>&1
-      - name: Execute matched comparison within request ceiling
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          python test_writer_ab_comparison.py --free-tier-confirmed --inputs "$RUNNER_TEMP/ab-archive/research/v58.2.31c/multisource-model-inputs.json" --output "$RUNNER_TEMP/ab-output"
-      - name: Offline reference comparison after model calls
-        if: ${{ always() && !cancelled() }}
-        run: |
-          set -eu
-          if [ ! -s "$RUNNER_TEMP/ab-output/ab-live-review.json" ]; then exit 0; fi
-          base="$RUNNER_TEMP/ab-archive/research/v58.2.31c"
-          python test_writer_ab_comparison.py --audit --inputs "$base/multisource-model-inputs.json" --reference "$base/editorial-reference.json" --reference-audit "$base/reference-validation.json" --output "$RUNNER_TEMP/ab-output"
-      - name: Preserve private evidence and request ledger
-        if: ${{ always() && !cancelled() }}
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -eu
-          if [ ! -s "$RUNNER_TEMP/ab-output/ab-live-review.json" ]; then exit 0; fi
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/ab-archive"
-          target=research/v58.2.31d
-          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
-          cp "$RUNNER_TEMP/ab-output/"*.json "$target/"
-          if [ -s "$GITHUB_WORKSPACE/.v58_2_31d_cache/recovery-budget.json" ]; then
-            cp "$GITHUB_WORKSPACE/.v58_2_31d_cache/recovery-budget.json" "$target/"
-          fi
+          cd "$RUNNER_TEMP/foundation-archive"
+          target=research/v58.3.1
+          test ! -e "$target"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/foundation-output/foundation-audit.json" "$target/"
           python - <<'PY'
           import hashlib,json
           from pathlib import Path
-          p=Path('research/v58.2.31d')
-          m={'version':'58.2.31d','files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json')) if f.name!='manifest.json'}}
-          (p/'manifest.json').write_text(json.dumps(m,indent=2))
+          p=Path('research/v58.3.1')
+          f=p/'foundation-audit.json'
+          raw=f.read_bytes()
+          (p/'manifest.json').write_text(json.dumps({'version':'58.3.1','run_id':__import__('os').environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}}},indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.31d matched architecture evidence' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.3.1 foundation audit' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: writer-ab-comparison-test
-          path: writer-ab-comparison-report.json
-          if-no-files-found: warn
+          name: writer-foundation-audit-test
+          path: writer-foundation-audit-report.json
+          if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/ab-archive" "$RUNNER_TEMP/ab-output" .v58_2_31d_cache
+        run: rm -rf "$RUNNER_TEMP/foundation-archive" "$RUNNER_TEMP/foundation-output"
