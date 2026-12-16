@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-17",
+  "stories": [
+    {
+      "category": "國際",
+      "title": "俄烏連續兩日大規模交換俘虜",
+      "summary": "俄羅斯與烏克蘭連續兩日進行大規模換俘行動，雙方各釋放502人，共計逾千人獲釋。此次行動在白俄羅斯與烏克蘭邊境進行，由美國總統特使威特科夫及庫什納親自到場監督。",
+      "context": "俄烏戰爭下的換俘行動，此次被視為戰爭以來規模最大的一次，且有美國特使介入參與監督。",
+      "importance": "突顯戰爭衝突下的人道進展與美國在其中的斡旋角色，是國際社會關注的重大外交突破。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881819-20261217.htm",
+          "published_at": "2026-12-17T04:18:16+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881789-20261216.htm",
+          "published_at": "2026-12-16T19:49:41+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-16T14:22:58+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "以軍空襲敘利亞誤擊聯合國設施造成維和人員傷亡",
+      "summary": "以色列軍隊在敘利亞南部軍事行動中，一枚炮彈偏離目標擊中聯合國維和部隊哨所，造成尼泊爾籍維和人員傷亡。以色列總理艾森科特已下令對此嚴重事件展開調查。",
+      "context": "以軍目前在敘利亞戈蘭高地附近的軍事緩衝區內活動，聯合國曾指控其違反停火協議。",
+      "importance": "涉及維和部隊安全及國際法爭議，導致地區局勢進一步升級與敘利亞強烈譴責。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881823-20261217.htm",
+          "published_at": "2026-12-17T06:28:52+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881818-20261217.htm",
+          "published_at": "2026-12-17T02:08:01+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-16T20:46:34+00:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "美國12月商業活動擴張放緩 製造業一年半來首度收縮",
+      "summary": "標普全球數據顯示美國12月商業活動擴張放慢，製造業產出出現一年半以來的首次收縮，反映高利率及政治不確定性對企業銷售造成壓力。",
+      "context": "近期美國經濟數據顯示製造業景氣下滑，市場對聯儲局下月加息預期仍維持高檔。",
+      "importance": "直接反映美國實體經濟的疲態，影響全球市場對美國明年經濟前景的判斷。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881810-20261216.htm",
+          "published_at": "2026-12-16T23:36:22+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881809-20261216.htm",
+          "published_at": "2026-12-16T23:25:15+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "中美元首於G20峰會達成合作共識",
+      "summary": "中國國家主席習近平結束出席二十國集團峰會，與美國總統特朗普會談並出席私人晚宴。中方指雙方在科技、經濟及地緣政治議題達成新的合作共識，包括同意在晶片領域合作。",
+      "context": "此為兩國元首本年第四次會晤，釋放中美關係總體穩定的訊號。",
+      "importance": "中美作為全球最大兩大經濟體，兩國關係的穩定性牽動全球政治與經濟局勢。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881808-20261216.htm",
+          "published_at": "2026-12-16T23:14:43+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881738-20261216.htm",
+          "published_at": "2026-12-16T12:24:52+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881709-20261216.htm",
+          "published_at": "2026-12-16T07:27:05+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "美國四州聯手起訴AI巨頭要求加強安全監管",
+      "summary": "包括新墨西哥州在內的美國四個州份正式起訴多家AI科技巨頭，指控其開發「高風險」模型而缺乏必要安全措施，要求對人工智慧產業施加更嚴格的獨立監督。",
+      "context": "AI發展引發監管爭議，法律界開始嘗試利用現有法規對AI開發商問責。",
+      "importance": "標誌著司法系統針對人工智慧安全問題採取更激進的法律行動，對科技產業發展具指標意義。",
+      "sources": [
+        {
+          "name": "AP News",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQam04emFTQWljRFZ3MUg1dkVlWlVoX0poVzk2OVBhUmJJM2dEb0Rla0QwUGhrSlJ6Q3l3OUItbXFYYktOQm1lV1RORU81eU9mbmJ3TU53YXVjczF2bFJINmhCZ0xad2kwa1FPRnVkS2xaUHQ4Z09BMHpCdHd3ODcyQVA1WjFCRkQ4V3h3Wm1SU196Nm1tWUJkbURIaTc3OUxPWWpaS3V5cHlmZjg?oc=5",
+          "published_at": "2026-12-16T22:22:00+00:00"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQkZnZHJZUnFxT1hHbVRoQ3NDQTEwUlRpakhackRZM3lOcXdCYkZrOXJHMEduX1JLM2Q1dlJkLUJfcC12cjFDNUZqRFFfVXFUWlJoM1FIcmxudXBQeXlhWENHb2NJRHFVZWhWRlVDdHYyRnZab0drMTJKRTBrXzRITzl3UGphRmU3ZnZjY19Hb1FZNGZfTmxVVGIzYnctaWgwQXZ1azY3ZnBGcXltTFpGajdvWWlLQll0ZHBfclFSWnd6dw?oc=5",
+          "published_at": "2026-12-16T19:08:45+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-16T19:05:16+00:00"
+        },
+        {
+          "name": "NPR",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQV2xWaFpqWlE4cVFIYVlmX2dhVlJJbFB1dmJNWW8xR2FtcFNkVEh2alZ1VVhTXzRRckJkaktUZzd1MzJVRUdUUHpibEIyRUxCZXB2QURpcFg3NFlVSk1IZzlfdGdtS1VvRnVMZ0ZqOFl0ajFMVEs1TVZJR3JkNlJId2YxVGNvX0c0N2k0NW5wTQ?oc=5",
+          "published_at": "2026-12-16T13:00:03+00:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "甘肅白銀地震災後重建持續",
+      "summary": "甘肅白銀市會寧縣5.8級地震發生超過60小時，善後工作全面展開。災區已設置多個活動板房安置點，絕大多數受災學校已恢復線下教學。",
+      "context": "該地震導致嚴重損毀，當地政府正全力進行物資分配及心理輔導。",
+      "importance": "顯示中國內地在重大自然災害後的動員能力及災民安置進度。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881815-20261217.htm",
+          "published_at": "2026-12-17T01:09:19+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "國台辦支持金門共用廈門翔安機場",
+      "summary": "國台辦發言人陳斌華表示，廈門翔安機場將於下月啟用，機場內已預留金門專用航站樓空間。此舉旨在構建廈金海陸空交通網，打造更緊密的「同城生活圈」。",
+      "context": "此為兩岸基礎設施合作的新模式，旨在便利金門地區交通與經濟發展。",
+      "importance": "具政治與經濟指標意義，影響兩岸互動模式及區域整合。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881791-20261216.htm",
+          "published_at": "2026-12-16T20:01:26+08:00"
+        },
+        {
+          "name": "www.hkcna.hk",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBsa1J2SVVpUHh0bl8tZnNwT09GamlzQXpSMXNDN0ZFOUpDUmVNTThyS3lELUNRaWhGQmw5QjBKMmh3eDlYMk9sb3MyMl9zSWthaVg4RGRocVVHMnE3b1NxUlp4M1dUZ0lVRDlyYTF0OA?oc=5",
+          "published_at": "2026-12-16T11:24:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "廣華醫院爆發耐藥性金黃葡萄球菌感染",
+      "summary": "廣華醫院新生嬰兒深切治療部有3名男嬰確診帶有耐藥性金黃葡萄球菌。目前已進行隔離措施及環境清潔，以防止細菌進一步擴散。",
+      "context": "醫院感染控制是公共衞生的重要課題，尤其針對初生嬰兒等脆弱群體。",
+      "importance": "涉及醫療環境安全，引發公眾對醫院感染控制能力的關注。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881790-20261216.htm",
+          "published_at": "2026-12-16T19:51:32+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "啟德智慧綠色集運系統將於2031年服務",
+      "summary": "政府宣佈啟德智慧綠色集體運輸系統由綠色智軌集團投得，將採用智能軌道快運系統，預計2031年投入服務。每程票價預計約6元，班次密集。",
+      "context": "啟德交通規劃長期備受關注，此系統為解決區內交通便捷度之方案。",
+      "importance": "香港重大基建工程，將大幅改善啟德區交通連結性與發展潛力。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881779-20261216.htm",
+          "published_at": "2026-12-16T18:13:05+08:00"
+        },
+        {
+          "name": "香港政府新聞網",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNODlUcjM4NVJQZEs3dTd0QTF2RmcxSXQ2YlhtZG94eTNLTjZZcUpEbVFNcUZmcTFxQ3V5UUcydVYxUUVTdkJQU2Vmb3VXeURVYllMazN1RFBXT2FUR1JGcFhzSnI1M0xnQjFsM1JNcVNFSFloZElMUF9SM290NzJfUDlkdzZsNGtv?oc=5",
+          "published_at": "2026-12-16T16:07:30+00:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "港股ADR普遍向下 恒指創年內新低",
+      "summary": "受美元偏強與市場觀望氛圍影響，港股預託證券（ADR）普遍下跌，恒生指數昨日跌幅雖收窄至169點，但仍創下年內收市新低。",
+      "context": "香港股市受內外因素夾擊，資金流向顯得謹慎。",
+      "importance": "直接反映香港金融市場的波動現狀及投資者信心問題。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881833-20261217.htm",
+          "published_at": "2026-12-17T06:57:33+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881765-20261216.htm",
+          "published_at": "2026-12-16T16:49:07+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881744-20261216.htm",
+          "published_at": "2026-12-16T13:13:22+08:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "英國擬向每戶家庭徵收強制性費用資助BBC",
+      "summary": "英國政府宣佈將改革BBC資金來源，擬於2028年起取消電視牌照費，改為向全國每戶家庭每年徵收150英鎊的強制性費用。",
+      "context": "BBC正面臨轉型挑戰，資金來源的改動旨在紓緩嚴峻的經營成本壓力。",
+      "importance": "影響英國公共廣播機構的運作模式及公眾負擔。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881771-20261216.htm",
+          "published_at": "2026-12-16T16:52:27+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-16T15:56:17+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "Google與FTC達成和解需支付10億美元",
+      "summary": "Google同意與美國聯邦貿易委員會達成和解，支付10億美元罰款，並將允許學校在搜查功能中關閉AI工具，此舉旨在回應對AI在校園應用的質疑。",
+      "context": "科技巨頭面臨多方壓力，需調整產品策略以符合公眾與監管要求。",
+      "importance": "大型科技公司在AI技術推廣與教育隱私保護間的重大政策妥協。",
+      "sources": [
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-16T21:15:58+00:00"
+        },
+        {
+          "name": "ABC News - Breaking News, Latest News and Videos",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeWFVOG9mZHp2TlRIQ29LR0xHdld6cTdQaWNZWDFJZ2UxMmhTS0dYSUtJMkFyeWk5NzN4QnBkUWpNVWNvVlFhWnVTdW5YOG1tRndsVS0tcFpkV2R2WTR3R3R0bzhVM05pQTQyZ054MS1mZGp3UjVSZWxMU0RxY005YnZiZ2RXdHZQZTZoZnVTWHFaSGgta3lZVlJnVEladUJ40gGmAUFVX3lxTE5SODFnU1ZOWlA1cHZDejdZeG9Wd2hHQ1FLdllDSWV4ZkJMSVFIN2NKallURDhaTDVOWTBvREhIdE5pb0xJeFpfX0d3OG1BZWh2eVBvdFBBakVCQm1lZnhDaDkzdWlpRFNmc1VsWUp5cENMNkU4YjhyU2xHem1FLWxrb1BuWlBjNjUtaVZKcnBENlY2a280a3FjRWZ5b2VIS0NBS2Zxdmc?oc=5",
+          "published_at": "2026-12-16T20:03:45+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+          "published_at": "2026-12-16T17:39:53+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "朝鮮向西部海域發射多枚彈道導彈",
+      "summary": "韓國軍方監測到朝鮮從平安北道發射包括短程彈道導彈在內的多枚飛行器，此為今年以來第21次試射。韓美日已保持緊密監視與應對。",
+      "context": "朝鮮半島緊張局勢持續，頻繁的導彈試射被視為其軍事姿態的展現。",
+      "importance": "加劇區域軍事緊張氣氛，影響東北亞地緣政治安全。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881785-20261216.htm",
+          "published_at": "2026-12-16T19:23:45+08:00"
+        },
+        {
+          "name": "Taipei Times",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE02TlJFOThPdVVmYXktczk2Zy02Q0ZxYjZkOU84a2dGYWNvSmhtWkpRLWs4UGF4NnFVd1dxb2JITGp3X3dzV0xXcEJoYXM1QURSNVcxZnRWdWxCcDVhaGlkSjlnbXkwbUQySzh0dnRoWjRIOXlvU1FEaw?oc=5",
+          "published_at": "2026-12-16T16:00:00+00:00"
+        },
+        {
+          "name": "NBC News",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTDd5MjA1Wnh4WmJ3bTlKamd0QUo2UWNBTl9aWDd4UlFZUFA1ZV8wYVBuRDNCSkItTy1rRkZfajNzdHZnUjNGU3BhdVdjNTdhT2pwSVFZQVNZaEZzV3pPWFNjcTlSVlRVc3N4OGJ3dW43c3NZckNLVTJIejFicm1oT1FJTDlmSlVWUENxUV92djBvTWVxZGdZdm9PdXlhdmtJWGdJcXg1ZjhLd0cyam1QSXVhQWFaZDg?oc=5",
+          "published_at": "2026-12-16T13:46:51+00:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "外交部副部長華春瑩將再度出任發言人",
+      "summary": "國務院新聞辦發布名錄顯示，現任外交部副部長華春瑩將再度兼任新聞發言人。",
+      "context": "發言人陣容調整反映外交事務傳播策略的變化。",
+      "importance": "涉及中國外交對外發言的人事更迭，對國際溝通有一定影響。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881822-20261217.htm",
+          "published_at": "2026-12-17T03:16:00+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "巴西、加拿大與墨西哥啟動三邊礦產合作",
+      "summary": "三國在G20峰會期間宣佈啟動合作框架，將在關鍵礦產、糧食安全與氣候變化等領域展開深層合作，旨在促進美洲區域韌性。",
+      "context": "在全球供應鏈重組的背景下，礦產安全已成為各國戰略重點。",
+      "importance": "反映美洲主要國家在關鍵物資供應鏈上的區域整合策略。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881763-20261216.htm",
+          "published_at": "2026-12-16T16:11:53+08:00"
+        }
+      ]
+    }
+  ]
+}
