@@ -1,21 +1,15 @@
-name: Test Fresh Semantic Understanding (V58.2.23)
+name: Test Reader Objective Isolation Preparation (V58.2.24)
 on:
   workflow_dispatch:
-    inputs:
-      free_tier_confirmed:
-        description: 'I verified the Gemini project is Free Tier with billing disabled and sufficient quota for five 3.1 Flash-Lite requests'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  fresh:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,67 +20,44 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_fresh_reference.py --self-test
           python test_writer_fresh_semantic.py --self-test
-      - name: Verify owner free-tier confirmation and reserve private experiment
+          python test_writer_reader_isolation.py --self-test
+      - name: Restore private frozen evidence
         env:
-          CONFIRMED: ${{ inputs.free_tier_confirmed }}
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test "$CONFIRMED" = true || { echo "Free-tier confirmation required; no model request made"; exit 1; }
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/fresh-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/fresh-archive"
-          test ! -e research/v58.2.23
-          echo "124b8d3abc94c234ef06e964d6eb446834f4da78b24e622d08bf176ab6626d15  research/v58.2.22/fresh-model-inputs.json" | sha256sum -c -
-          echo "bd9dd7209fbb579ae0c895b88dfa2c2fce6ac09d5a513add2ba4f8194df971b4  research/v58.2.22/editorial-reference.json" | sha256sum -c -
-          mkdir -p research/v58.2.23
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.2.23/run-id.txt
-          git add research/v58.2.23
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve single V58.2.23 fresh semantic pilot' >/dev/null
-          git push origin HEAD:main >/dev/null 2>&1
-      - name: Execute source-only experiment
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python test_writer_fresh_semantic.py --free-tier-confirmed --inputs "$RUNNER_TEMP/fresh-archive/research/v58.2.22/fresh-model-inputs.json" --output "$RUNNER_TEMP/fresh-output"
-      - name: Compare with frozen reference after model execution
-        if: ${{ always() && !cancelled() }}
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/reader-archive" >/dev/null 2>&1
+          cd "$RUNNER_TEMP/reader-archive"
+          if [ -e research/v58.2.24 ]; then echo "Preparation already archived; no rerun needed"; exit 1; fi
+      - name: Replay baseline and freeze reader-only experiment plan
         run: |
           set -eu
-          if [ ! -s "$RUNNER_TEMP/fresh-output/fresh-semantic-review.json" ]; then exit 0; fi
-          python test_writer_fresh_semantic.py --audit --inputs "$RUNNER_TEMP/fresh-archive/research/v58.2.22/fresh-model-inputs.json" --reference "$RUNNER_TEMP/fresh-archive/research/v58.2.22/editorial-reference.json" --output "$RUNNER_TEMP/fresh-output"
-      - name: Preserve private evidence
-        if: ${{ always() && !cancelled() }}
+          base="$RUNNER_TEMP/reader-archive/research"
+          python test_writer_reader_isolation.py --inputs "$base/v58.2.22/fresh-model-inputs.json" --reference "$base/v58.2.22/editorial-reference.json" --baseline "$base/v58.2.23/fresh-semantic-review.json" --output "$RUNNER_TEMP/reader-output"
+      - name: Preserve private research
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          if [ ! -s "$RUNNER_TEMP/fresh-output/fresh-semantic-review.json" ]; then exit 0; fi
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/fresh-archive"
-          target=research/v58.2.23
-          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
-          cp "$RUNNER_TEMP/fresh-output/"*.json "$target/"
-          python - <<'PY'
-          import hashlib,json
-          from pathlib import Path
-          p=Path('research/v58.2.23')
-          m={'version':'58.2.23','files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json')) if f.name!='manifest.json'}}
-          (p/'manifest.json').write_text(json.dumps(m,indent=2))
-          PY
-          git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.23 fresh semantic observations' >/dev/null
+          cd "$RUNNER_TEMP/reader-archive"
+          target=research/v58.2.24
+          test ! -e "$target"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/reader-output/"* "$target/"
+          git add -- "$target"
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.24 reader isolation preparation' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: writer-fresh-semantic-test
-          path: writer-fresh-semantic-report.json
-          if-no-files-found: warn
+          name: writer-reader-isolation-test
+          path: writer-reader-isolation-report.json
+          if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/fresh-archive" "$RUNNER_TEMP/fresh-output" .v58_2_23_cache
+        run: rm -rf "$RUNNER_TEMP/reader-archive" "$RUNNER_TEMP/reader-output"
