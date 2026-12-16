@@ -1,4 +1,4 @@
-name: Test Fresh Evidence Acquisition (V58.2.21)
+name: Test Independent Editorial Reference (V58.2.22)
 on:
   workflow_dispatch:
 permissions:
@@ -7,9 +7,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  acquire:
+  reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,12 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
-        run: |
-          python test_writer_research_checkpoint.py --self-test
-          python test_writer_fresh_acquisition.py --self-test
-      - name: Verify private archive and restore pinned inputs
+        run: python test_writer_fresh_reference.py --self-test
+      - name: Restore frozen private source and pre-model reference
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -30,51 +27,35 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/research-archive" >/dev/null 2>&1
-          test ! -e "$RUNNER_TEMP/research-archive/research/v58.2.21"
-      - name: Acquire frozen candidate sources without AI
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/reference-archive" >/dev/null 2>&1
+          cd "$RUNNER_TEMP/reference-archive"
+          test ! -e research/v58.2.22
+          test "$(git hash-object research/v58.2.22-predeclared/editorial-reference.json)" = 9df435c795726b31158e292b73211fbc06e5e3c2
+      - name: Validate references and separate future model inputs
         run: |
           set -eu
-          base="$RUNNER_TEMP/research-archive/research"
-          python test_writer_fresh_acquisition.py --checkpoint "$base/v58.2.20/research-checkpoint.json" --raw "$base/v58.2.20/raw-news.json" --old "$base/v58.2.3/run-49491107085/editorial-review.json" --output "$RUNNER_TEMP/fresh-output"
-      - name: Preserve available acquisition evidence privately
-        if: ${{ always() && !cancelled() }}
+          base="$RUNNER_TEMP/reference-archive/research"
+          python test_writer_fresh_reference.py --source "$base/v58.2.21/fresh-evidence-review.json" --reference "$base/v58.2.22-predeclared/editorial-reference.json" --output "$RUNNER_TEMP/reference-output"
+      - name: Preserve reference and model inputs privately
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          if [ ! -s "$RUNNER_TEMP/fresh-output/fresh-evidence-review.json" ]; then echo "No acquisition report available"; exit 0; fi
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/research-archive"
-          if [ -s "$GITHUB_WORKSPACE/writer-fresh-evidence-report.json" ]; then
-            target=research/v58.2.21
-          else
-            target="research/v58.2.21-failed/run-$GITHUB_RUN_ID"
-          fi
+          cd "$RUNNER_TEMP/reference-archive"
+          target=research/v58.2.22
           test ! -e "$target"
           mkdir -p "$target"
-          cp "$RUNNER_TEMP/fresh-output/fresh-evidence-review.json" "$target/"
-          export ARCHIVE_TARGET="$target"
-          python - <<'PY'
-          import hashlib,json,os
-          from pathlib import Path
-          p=Path(os.environ['ARCHIVE_TARGET'])
-          raw=(p/'fresh-evidence-review.json').read_bytes()
-          d=json.loads(raw)
-          m={'version':'58.2.21','run_id':os.environ['GITHUB_RUN_ID'],'acquisition_complete':d['metrics']['acquisition_complete'],
-             'files':{'fresh-evidence-review.json':{'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}}}
-          (p/'manifest.json').write_text(json.dumps(m,indent=2))
-          PY
+          cp "$RUNNER_TEMP/reference-output/"* "$target/"
           git add -- "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.2.21 fresh source acquisition' >/dev/null
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive validated V58.2.22 editorial reference and separated inputs' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         with:
-          name: writer-fresh-evidence-test
-          path: writer-fresh-evidence-report.json
+          name: writer-fresh-reference-test
+          path: writer-fresh-reference-report.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/research-archive" "$RUNNER_TEMP/fresh-output"
+        run: rm -rf "$RUNNER_TEMP/reference-archive" "$RUNNER_TEMP/reference-output"
