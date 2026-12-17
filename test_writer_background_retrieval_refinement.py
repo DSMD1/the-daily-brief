@@ -48,7 +48,21 @@ class Budget(prior.Budget):
         need(self.calls<LIMIT,'Refinement fetch ceiling')
         return super().fetch(url,limit)
 def document_parse(page):
-    p=ex.ArticleParser(MARKER);p.feed(page);p.close()
+    # A document-only parser excludes generic news body markers and requires
+    # visible paragraphs actually descended from the GOV.UK rich-text marker.
+    class DocumentParser(ex.ArticleParser):
+        def handle_starttag(self,tag,attrs):
+            before=len(self.stack)
+            super().handle_starttag(tag,attrs)
+            if len(self.stack)>before:
+                t,hidden,_=self.stack[-1]
+                a=dict(attrs)
+                hidden=hidden or bool(re.search(r'(?i)(?:display\s*:\s*none|visibility\s*:\s*hidden)',a.get('style','') or '')) or bool(set((a.get('class') or '').split())&{'govuk-visually-hidden','visually-hidden','hidden'})
+                marked=bool(MARKER.search(a.get('class','') or ''))
+                self.stack[-1]=(t,hidden,marked)
+                if tag=='p':
+                    self.current=(3,[]) if any(x[2] for x in self.stack) and not any(x[1] for x in self.stack) else None
+    p=DocumentParser(MARKER);p.feed(page);p.close()
     # Capture document metadata, never use hidden structured body text.
     dates=[]
     def nodes(x):
@@ -130,6 +144,12 @@ class Tests(unittest.TestCase):
     def test_document(self):
         status,body,_=document_parse(self.html());self.assertEqual(status,'document');self.assertNotIn('Hidden content',body);self.assertNotIn('Navigation content',body)
     def test_missing_marker(self):self.assertEqual(document_parse(self.html(marker='ordinary'))[0],'document_marker_missing')
+    def test_unrelated_news_marker(self):
+        page=self.html(marker='ordinary')+'<div class="govspeak"></div><div class="article-body"><p>'+('Unrelated content. '*30)+'</p><p>'+('Another unrelated paragraph. '*30)+'</p></div>'
+        self.assertEqual(document_parse(page)[0],'insufficient_visible_body')
+    def test_inline_hidden(self):
+        page=self.html().replace('</div><nav>','<p style="display:none">Secret hidden text.</p></div><nav>')
+        self.assertNotIn('Secret hidden text',document_parse(page)[1])
     def test_nosnippet(self):self.assertEqual(document_parse(self.html('<meta name="robots" content="nosnippet">'))[0],'nosnippet')
     def test_paywall(self):self.assertEqual(document_parse(self.html('<script type="application/ld+json">{"isAccessibleForFree":false}</script>'))[0],'paywall_declared')
     def test_budget(self):
