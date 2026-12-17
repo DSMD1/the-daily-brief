@@ -1,4 +1,4 @@
-name: Test Reader Question Context Coverage (V58.3.5d)
+name: Test Targeted Background Acquisition (V58.3.5e)
 on:
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ concurrency:
 jobs:
   coverage:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,9 +20,9 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_ab_comparison.py --self-test
-          python test_writer_background_gap.py --self-test
+          python test_writer_fresh_acquisition.py --self-test
           python test_writer_context_coverage.py --self-test
+          python test_writer_targeted_background.py --self-test
       - name: Restore private pinned inputs
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -32,35 +32,35 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
           git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/background-archive" >/dev/null 2>&1
-          test ! -e "$RUNNER_TEMP/background-archive/research/v58.3.5d"
-      - name: Build manual reference coverage and routing
+          test ! -e "$RUNNER_TEMP/background-archive/research/v58.3.5e"
+      - name: Acquire bounded background candidates
         run: |
-          python test_writer_context_coverage.py --inputs "$RUNNER_TEMP/background-archive/research/v58.3.5a/background-gap-inputs.json" --output "$RUNNER_TEMP/background-output"
-      - name: Preserve private reference evidence
+          python test_writer_targeted_background.py --inputs "$RUNNER_TEMP/background-archive/research/v58.3.5a/background-gap-inputs.json" --reference "$RUNNER_TEMP/background-archive/research/v58.3.5d/context-coverage-reference.json" --original "$RUNNER_TEMP/background-archive/research/v58.2.31c/multisource-model-inputs.json" --output "$RUNNER_TEMP/background-output"
+      - name: Preserve private acquisition evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           cd "$RUNNER_TEMP/background-archive"
-          target=research/v58.3.5d
+          target=research/v58.3.5e
           test ! -e "$target"
           mkdir -p "$target"
           cp "$RUNNER_TEMP/background-output/"*.json "$target/"
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.3.5d')
-          m={'version':'58.3.5d','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json'))}}
+          p=Path('research/v58.3.5e')
+          m={'version':'58.3.5e','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json'))}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.3.5d reader question coverage reference' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.3.5e targeted background acquisition diagnostic' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         with:
-          name: writer-context-coverage-test
-          path: writer-context-coverage-report.json
+          name: writer-targeted-background-test
+          path: writer-targeted-background-report.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
