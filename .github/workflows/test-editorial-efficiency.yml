@@ -1,21 +1,15 @@
-name: Test Actual Writing Pilot (V58.3.3)
+name: Test Background Gap Preparation (V58.3.5a)
 on:
   workflow_dispatch:
-    inputs:
-      free_tier_confirmed:
-        description: 'I verified Free Tier, billing disabled, and quota for up to 8 Gemini 3.1 Flash-Lite requests'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  writing:
+  preparation:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,71 +20,49 @@ jobs:
       - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures
         run: |
-          python test_writer_context_preparation.py --self-test
-          python test_writer_actual_writing.py --self-test
-      - name: Confirm free tier and restore private inputs
+          python test_editorial_background.py --self-test
+          python test_writer_background_gap.py --self-test
+      - name: Restore pinned private evidence
         env:
-          CONFIRMED: ${{ inputs.free_tier_confirmed }}
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test "$CONFIRMED" = true || { echo "Free-tier confirmation required"; exit 1; }
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/writing-archive" >/dev/null 2>&1
-          test ! -e "$RUNNER_TEMP/writing-archive/research/v58.3.3"
-      - name: Validate pinned matched inputs
-        run: python test_writer_actual_writing.py --preflight --inputs "$RUNNER_TEMP/writing-archive/research/v58.3.2/matched-writing-inputs.json"
-      - name: Reserve experiment before requests
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/background-archive" >/dev/null 2>&1
+          test ! -e "$RUNNER_TEMP/background-archive/research/v58.3.5a"
+      - name: Prepare paired context controls
+        run: |
+          base="$RUNNER_TEMP/background-archive/research"
+          python test_writer_background_gap.py --inputs "$base/v58.2.31c/multisource-model-inputs.json" --reference-audit "$base/v58.2.31c/reference-validation.json" --output "$RUNNER_TEMP/background-output"
+      - name: Preserve private prepared inputs and reference
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/writing-archive"
-          mkdir research/v58.3.3
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.3.3/run-id.txt
-          git add research/v58.3.3
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.3.3 actual writing experiment' >/dev/null
-          git push origin HEAD:main >/dev/null 2>&1
-      - name: Generate diagnostic drafts within eight-request ceiling
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          python test_writer_actual_writing.py --free-tier-confirmed --inputs "$RUNNER_TEMP/writing-archive/research/v58.3.2/matched-writing-inputs.json" --output "$RUNNER_TEMP/writing-output"
-      - name: Preserve private drafts and request ledger
-        if: ${{ always() && !cancelled() }}
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -eu
-          if [ ! -s "$RUNNER_TEMP/writing-output/writing-live-review.json" ]; then exit 0; fi
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/writing-archive"
-          target=research/v58.3.3
-          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
-          cp "$RUNNER_TEMP/writing-output/"*.json "$target/"
-          if [ -s "$GITHUB_WORKSPACE/.v58_3_3_cache/recovery-budget.json" ]; then
-            cp "$GITHUB_WORKSPACE/.v58_3_3_cache/recovery-budget.json" "$target/"
-          fi
+          cd "$RUNNER_TEMP/background-archive"
+          target=research/v58.3.5a
+          test ! -e "$target"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/background-output/"*.json "$target/"
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.3.3')
-          m={'version':'58.3.3','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json')) if f.name!='manifest.json'}}
+          p=Path('research/v58.3.5a')
+          m={'version':'58.3.5a','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json'))}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.3.3 diagnostic writing evidence' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.3.5a background gap preparation' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: writer-actual-writing-test
-          path: writer-actual-writing-report.json
-          if-no-files-found: warn
+          name: writer-background-gap-test
+          path: writer-background-gap-report.json
+          if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/writing-archive" "$RUNNER_TEMP/writing-output" .v58_3_3_cache
+        run: rm -rf "$RUNNER_TEMP/background-archive" "$RUNNER_TEMP/background-output"
