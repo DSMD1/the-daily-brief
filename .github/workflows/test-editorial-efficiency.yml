@@ -1,15 +1,21 @@
-name: Test Background Integration Preparation (V58.3.5h)
+name: Test Combined Researcher Live Comparison (V58.3.5i)
 on:
   workflow_dispatch:
+    inputs:
+      free_tier_confirmed:
+        description: 'I verified Free Tier, billing disabled, and quota for up to 8 Gemini 3.1 Flash-Lite requests'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  coverage:
+  assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,46 +29,70 @@ jobs:
           python test_writer_ab_comparison.py --self-test
           python test_writer_context_coverage.py --self-test
           python test_writer_background_integration.py --self-test
-      - name: Restore private pinned inputs
+          python test_writer_background_integration_live.py --self-test
+      - name: Confirm free tier and restore private inputs
         env:
+          CONFIRMED: ${{ inputs.free_tier_confirmed }}
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
+          test "$CONFIRMED" = true || { echo "Free-tier confirmation required"; exit 1; }
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
           git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/background-archive" >/dev/null 2>&1
-          test ! -e "$RUNNER_TEMP/background-archive/research/v58.3.5h"
-      - name: Prepare matched research and constrained handoff views
-        run: |
-          python test_writer_background_integration.py --inputs "$RUNNER_TEMP/background-archive/research/v58.3.5a/background-gap-inputs.json" --original "$RUNNER_TEMP/background-archive/research/v58.2.31c/multisource-model-inputs.json" --handoff "$RUNNER_TEMP/background-archive/research/v58.3.5g/background-handoff-review.json" --output "$RUNNER_TEMP/background-output"
-      - name: Preserve private handoff review
+          test ! -e "$RUNNER_TEMP/background-archive/research/v58.3.5i"
+      - name: Validate pinned paired inputs
+        run: python test_writer_background_integration_live.py --preflight --inputs "$RUNNER_TEMP/background-archive/research/v58.3.5h/combined-research-preparation.json"
+      - name: Reserve experiment before requests
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           cd "$RUNNER_TEMP/background-archive"
-          target=research/v58.3.5h
-          test ! -e "$target"
-          mkdir -p "$target"
+          mkdir research/v58.3.5i
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.3.5i/run-id.txt
+          git add research/v58.3.5i
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.3.5i combined researcher comparison experiment' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
+      - name: Compare combined researchers within eight-request ceiling
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python test_writer_background_integration_live.py --free-tier-confirmed --inputs "$RUNNER_TEMP/background-archive/research/v58.3.5h/combined-research-preparation.json" --output "$RUNNER_TEMP/background-output"
+      - name: Preserve private responses and request ledger
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -eu
+          if [ ! -s "$RUNNER_TEMP/background-output/combined-research-live-review.json" ]; then exit 0; fi
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          cd "$RUNNER_TEMP/background-archive"
+          target=research/v58.3.5i
+          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
           cp "$RUNNER_TEMP/background-output/"*.json "$target/"
+          if [ -s "$GITHUB_WORKSPACE/.v58_3_5i_cache/recovery-budget.json" ]; then
+            cp "$GITHUB_WORKSPACE/.v58_3_5i_cache/recovery-budget.json" "$target/"
+          fi
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.3.5h')
-          m={'version':'58.3.5h','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json'))}}
+          p=Path('research/v58.3.5i')
+          m={'version':'58.3.5i','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json')) if f.name!='manifest.json'}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.3.5h background integration preparation' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.3.5i combined researcher comparison evidence' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: writer-background-integration-test
-          path: writer-background-integration-report.json
-          if-no-files-found: error
+          name: writer-combined-research-live-test
+          path: writer-combined-research-live-report.json
+          if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/background-archive" "$RUNNER_TEMP/background-output"
+        run: rm -rf "$RUNNER_TEMP/background-archive" "$RUNNER_TEMP/background-output" .v58_3_5i_cache
