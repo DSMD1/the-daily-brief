@@ -79,7 +79,7 @@ jobs:
           import hashlib,json,os
           from pathlib import Path
           p=Path('research/v58.3.5c')
-          m={'version':'58.3.5b','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json')) if f.name!='manifest.json'}}
+          m={'version':'58.3.5c','run_id':os.environ['GITHUB_RUN_ID'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json')) if f.name!='manifest.json'}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
