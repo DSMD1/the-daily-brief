@@ -142,3 +142,7 @@ Final tested SHA 611988d640aeb8e197a6c5bdce88e5e61c792594; final report ZIP SHA2
 
 ## V58 interim checkpoint (2026-12-18)
 See [J014 interim evidence index](journal/J014-V58.3-interim-handover.md) and PR #5 detailed per-run anchors. Last tested .5i run50222335740, SHA deb6b58a40eb3832d9918180d555c0a3abd7c538, 45/45 fixtures, eight calls, seven valid; no semantic acceptance. .6 engineering SHA dbabb6b29b67926d41e13342a84dd4b25908c8a0, 15 fixtures defined, max2 calls proposed, no run found. No production change. Earlier main registry must be reconciled, not overwritten.
+
+
+## V58.3.6 actual result (2026-12-18)
+Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961616) job155059696961, head18904ad5f8df3fb1eb42975e26594c9f9640d522, 15/15 fixtures, two accepted draft structures, two Gemini 3.1 Flash-Lite calls, no search/fallback/retry. T04 same 48 core units vs +2 background spans/metadata/cautions; 4696 vs5163 tokens, total9859. No explicit use of both background spans, no clear incremental reader value, non-use may be warranted; both drafts contain material arithmetic/scope/qualifier or depth limitations. One familiar event only, no generalization or publication. Private manifest/evidence paths, hashes and semantic review in [J014 KU10](journal/J014-V58.3-interim-handover.md#ku10--v5836-actual-writer-background-comparison-and-phase-closure-2026-12-18). Public metadata artifact17214848422, 581 bytes, expires Dec25 18:08 HKT (ZIP not separately downloaded). Previous .6 pending pointer superseded. No new production behavior.
