@@ -159,3 +159,7 @@ Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961
 
 ## V58.4.3 Recovery actual result (2026-12-18)
 [50324758676 #89](https://github.com/DSMD1/the-daily-brief/actions/runs/50324758676), tested994bba7853638b8502bc913c547abe4fa681e5de, job155236613475, 60/60, 6 new/11 cumulative attempts, 18959/34365 tokens, 4 structural valid Writer outputs, 2 matched blind-eligible pairs, N01/N05 D ID1 rejected, N05 A skipped; original run unchanged. Artifact17238727392 (expires Dec25 23:19 HKT), private manifest and replay/reader review [J014 KU19](journal/J014-V58.3-interim-handover.md#ku19--v5843-recovery-actual-result-and-blinded-reader-assessment-2026-12-18). Exploratory only, no publication/architecture adoption.
+
+
+## V58.4.4 actual result (2026-12-19 HKT)
+[50334172241 #90](https://github.com/DSMD1/the-daily-brief/actions/runs/50334172241), tested307258a462ef3b09bc188a16252b18a95161544e, job155269440915, 48/48 offline, 8 pinned historical views bind; 792 articles/34 of35 feeds/222 direct/208 eligible/2 lexical groups/4 attempts/3 bodies/6 extraction calls/0 Gemini. No genuinely fresh independent multisource pair after review; no writing. Artifact17243781034 expiry Dec26 00:07 HKT; evidence [J014 KU21](journal/J014-V58.3-interim-handover.md#ku21--v5844-actual-remote-result-and-fresh-multisource-coverage-limitation-2026-12-19-hkt). No source/publication authority or architecture adoption.
