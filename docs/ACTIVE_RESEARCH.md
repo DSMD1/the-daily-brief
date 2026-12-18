@@ -1,3 +1,9 @@
+# V58.4.1 candidate design awaiting owner agreement
+
+[KU11](journal/J014-V58.3-interim-handover.md#ku11--v584-first-design-proposal-not-yet-approved-2026-12-18) proposes zero-Gemini offline replay/preparation of a defensible A-proxy and D* under the same source/event scope; role-preserving non-authorizing projection, negative-probe/held/exclusion guards, common Writer, fresh candidate freeze after preparation. Existing code has no real automatic A authorization bridge. Exact mapping and design pending owner agreement, live budget not approved. Avoid replacing production or testing another familiar draft pair; no new calls. See KU10 for completed .6.
+
+---
+
 # V58.3 scoped research closure and V58.4 next design — 2026-12-18
 
 [KU10](journal/J014-V58.3-interim-handover.md#ku10--v5836-actual-writer-background-comparison-and-phase-closure-2026-12-18) records verified .6 run 50272961616 (#85), tested 18904ad5f8df3fb1eb42975e26594c9f9640d522, 15/15 offline, two accepted drafts, two calls, no searches, archived evidence reviewed. Added background did not yield explicit background consumption or clear reader benefit; no current-law overclaim from extra material, but both drafts have omission/arithmetic/qualification issues and treatment overstates outcomes. One familiar case, not generalized; do not rerun .6 or .5i. Recommend close scoped V58.3 with A working direction and A_context deferred; no production adoption. Now design V58.4 fresh A vs direct-source pilot: actual A has no automated authorization bridge; explicit A-proxy and D* manual boundaries if needed; shared scope/validity controls, common writer/settings, predeclared reader assessment and full resource accounting. See KU8/KU9 and prior SRR-01. Live budget/architecture still require owner decision. No new live call or merge. Earlier resume pointers below are historical.
