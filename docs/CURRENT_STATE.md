@@ -1,3 +1,6 @@
+# Current handover amendment — 2026-12-18
+Candidate PR #5, not main. Read main PKCI V1.7 protocols first; [ACTIVE_RESEARCH](ACTIVE_RESEARCH.md) is latest working pointer; [interim journal](journal/J014-V58.3-interim-handover.md) contains exact state and evidence. V1 unchanged, V2 not released. V58.3.6 committed dbabb6b29b67926d41e13342a84dd4b25908c8a0, no run found; last tested .5i deb6b58a40eb3832d9918180d555c0a3abd7c538 run50222335740. A retained as working direction, A_context deferred, .6 two-request experimental Writer test next after owner free-tier confirmation. Older text below historical; reconcile with newer main docs at reviewed merge.
+
 # Current State — development checkpoint
 2026-12-15 SGT. PKCI V1.6 draft, [PR #4](https://github.com/DSMD1/the-daily-brief/pull/4), dev/v57.8-passive-tracking. Main d5673f5bf36146e718eacfc9dd6f28525ce03d1a (PR #3 merged), latest tested code 611988d640aeb8e197a6c5bdce88e5e61c792594. V57.8 scoped component research concluded; not production adoption.
 
