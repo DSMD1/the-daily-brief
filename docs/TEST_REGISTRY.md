@@ -155,3 +155,7 @@ Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961
 
 ## V58.4.3 actual result (2026-12-18)
 [Run50306149306 #88](https://github.com/DSMD1/the-daily-brief/actions/runs/50306149306), tested25637dfbf7dcf68e6306da7d7fee900120b6bb42, job155172302326, 52/52 fixtures; five Gemini 3.1 Flash-Lite attempts/15406 tokens, 4 accepted research structures, 1 invalid A Writer, zero D* calls and zero matched pairs. No retries or quota failure; stop complete not quality acceptance. Artifact17231595815 918 bytes, expiry Dec25 21:36 HKT, original evidence and offline diagnosis [J014 KU17](journal/J014-V58.3-interim-handover.md#ku17--v5843-observed-zero-matched-pairs-diagnostic-recovery-proposed-2026-12-18). Proposed seven-call continuation not approved or implemented. No publication authority.
+
+
+## V58.4.3 Recovery actual result (2026-12-18)
+[50324758676 #89](https://github.com/DSMD1/the-daily-brief/actions/runs/50324758676), tested994bba7853638b8502bc913c547abe4fa681e5de, job155236613475, 60/60, 6 new/11 cumulative attempts, 18959/34365 tokens, 4 structural valid Writer outputs, 2 matched blind-eligible pairs, N01/N05 D ID1 rejected, N05 A skipped; original run unchanged. Artifact17238727392 (expires Dec25 23:19 HKT), private manifest and replay/reader review [J014 KU19](journal/J014-V58.3-interim-handover.md#ku19--v5843-recovery-actual-result-and-blinded-reader-assessment-2026-12-18). Exploratory only, no publication/architecture adoption.
