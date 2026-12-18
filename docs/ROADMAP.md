@@ -44,3 +44,7 @@ V1.6 checkpoint: [J013](journal/J013-passive-tracking.md), [ADR-015](decisions/A
 
 ## V58 interim amendment (2026-12-18)
 See ACTIVE_RESEARCH and J014 interim. .6 experimental Writer comparison next, .4 fresh integrated acceptance, V59 fidelity, then remaining V2 integration/collection/frontend/API/multi-day/User Handbook. A_context automatic background expansion deferred; Selective Reading deferred, no immediate separate research. No release or merge approval.
+
+
+## V58.3 closure amendment (2026-12-18)
+.6 actual run finished; A_context deferred, no further same-case background tuning. V58.4 fresh direct-source writing comparison preparation next, not production adoption; establish explicit A-proxy/D* scope and full resource cost before owner-approved live pilot. V59 fidelity and all subsequent integration/recovery/User Handbook/V2 acceptance milestones unchanged. See ACTIVE_RESEARCH and J014 KU10.
