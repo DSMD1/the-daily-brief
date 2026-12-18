@@ -23,3 +23,7 @@ One evolving entry per meaningful development checkpoint, not per API call, bug 
 
 ## Maintenance
 Use [TEMPLATE](TEMPLATE.md) for future checkpoints; add meaningful attempts to the open journal as development proceeds, then consolidate once at checkpoint. When handoff is likely, produce an interim export; memory alone is insufficient. Link formal accepted decisions and tests rather than create competing definitions. Correct erroneous historical statements with dated amendments and evidence, retain superseded reasoning. When recording public cases use short test labels, no raw proprietary bodies or personal secrets. See [workflow](../DOCUMENTATION_WORKFLOW.md) and [ADR-012](../decisions/ADR-012.md).
+
+
+## V58 active interim record
+[J014 V58.3 handover](J014-V58.3-interim-handover.md) — unfinished, includes V58.2 closure links, seven knowledge units, .6 pending test and evidence risks.
