@@ -50,7 +50,7 @@ A 23/24 狀態吻合。匹配三案 A、B 各 17/18，Reader Groups 分別 11/24
 ## E4 Writer、背景和自然重複
 
 - [.3.1](https://github.com/DSMD1/the-daily-brief/actions/runs/49858505728) v58.3.1/foundation-audit.json，16 次中 15 份可檢，11 份缺 71 個標記關聯，並非 71 個事實錯誤。人工拆解八個分量只是參考。
-- [.3.3](https://github.com/DSMD1/the-daily-brief/actions/runs/49970465867) v58.3.3/writing-live-review.json。8 次，6 個結構通過，3 組可配對，T04 兩稿 ID 均是 1 而非 T04。基準 12,883、結構 14,976，輸入 9,394 vs 11,505，輸出 3,489 vs 3,471。增加 2,093 tokens 幾乎全由輸入造成。有效配對 9,554 vs 11,065。只有 T06 有匿名讀者直接評價，兩篇相若，較短的乙是 structured，不能等同研究架構 B。見 [讀者回覆](https://github.com/DSMD1/the-daily-brief/pull/5#issuecomment-7794811914) 及 J014 .3.4。
+- [.3.3](https://github.com/DSMD1/the-daily-brief/actions/runs/49970465867) v58.3.3/writing-live-review.json。8 次，6 個結構通過，3 組可配對，T04 兩稿 ID 均是 1 而非 T04。基準 12,883、結構 14,976，輸入 9,394 vs 11,505，輸出 3,489 vs 3,471。增加 2,093 tokens 幾乎全由輸入造成。有效配對 9,554 vs 11,065。只有 T06 有匿名讀者直接評價，兩篇相若，較短的乙是 structured，不能等同研究架構 B。見 [讀者回覆](https://github.com/DSMD1/the-daily-brief/pull/5#issuecomment-7794679569) 及 J014 .3.4。
 - T02 內文保留金額上限而標題或摘要弱化，推出時間混合。T03 角色、時間、歸因和年齡範圍。T04 H 已有 S1-P10 及 S2-P2，兩稿提及部分適用範圍但未明示部分只看非 BBC 點播服務者的影響，費額變化不能推出機構總收入變化。T06 批准、推出、局部測試範圍及訂閱資訊。錯 ID 稿只能診斷。這些是相對提供來源的檢視，無獨立世界真值核證。
 - .5a 人工移除後由 144 降至 128 段。.5b v58.3.5b/background-gap-live-review.json 8 次 0 有效，缺 root reason。.5c v58.3.5c/background-gap-refinement-review.json 4/4 有效但沒有自發缺口。樣本也縮至 T03、T04，不能全歸因 Prompt。.5d v58.3.5d/context-coverage-reference.json 是人工答案。
 - .5e 54 筆搜尋記錄、52 URL、7 次探測零正文。.5f 重用資料，6 次 fetch_once 取得 3 份正文，選樣與解析有變。.5g 59 段，4 候選、55 保留不使用。.5h T04 減量組移去 S1-P10、P30、P31 和 S2-P2，並非只移除單一因素。2020 官方資料只作歷史說明，具名評論不是現行法核實，另一來源時間疑點未解除。禁止背景補足核心事實。
