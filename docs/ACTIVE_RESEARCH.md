@@ -1,3 +1,9 @@
+# V58.4.1 implemented — offline replay verified locally (2026-12-18)
+
+Owner approved KU11 design; [KU12](journal/J014-V58.3-interim-handover.md#ku12--v5841-implementation-and-actual-local-replay-2026-12-18) records exact mapping, guardrails and observed local evidence. Candidate code/workflow head be8f8a66f1dce33d89a6dd9aa87cb84a09b8757c, readback verified. Local Python 3.12.16 18/18 fixtures; four pinned historical cases projected A-proxy28/D*144 original units, 51 excluded, one unrelated reader link blocked, one dependency added, 14 probes ignored, T01/T05 held. No API, Writer execution, actual draft quality, automatic handoff or fresh live comparison. Next owner manually runs Test Direct-source Writing Preparation (V58.4.1), dev/v58-writer, no inputs, zero Gemini requests, private archive token only. Verify run/private manifest and safe metadata before moving to fresh ordinary data. Prior A saw unscoped text for two cases; human scope and core review are retrospective. Future live design needs same scoped A/D inputs and separate total budget approval. No production or merge authority. Previous candidate pointers superseded only for offline implementation.
+
+---
+
 # V58.4.1 candidate design awaiting owner agreement
 
 [KU11](journal/J014-V58.3-interim-handover.md#ku11--v584-first-design-proposal-not-yet-approved-2026-12-18) proposes zero-Gemini offline replay/preparation of a defensible A-proxy and D* under the same source/event scope; role-preserving non-authorizing projection, negative-probe/held/exclusion guards, common Writer, fresh candidate freeze after preparation. Existing code has no real automatic A authorization bridge. Exact mapping and design pending owner agreement, live budget not approved. Avoid replacing production or testing another familiar draft pair; no new calls. See KU10 for completed .6.
