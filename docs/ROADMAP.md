@@ -40,3 +40,7 @@ V1.4 checkpoint (Dec 14): see J011/ADR-013. A richer event graph, active trackin
 V1.5 checkpoint: [J012](journal/J012-source-integration.md), [ADR-014](decisions/ADR-014.md). Do not repeat frozen tests for perfect scores; carry unresolved issues to fresh representative integration tests. Final User Handbook to include accepted/implemented/verified/deferred decisions and limitations.
 
 V1.6 checkpoint: [J013](journal/J013-passive-tracking.md), [ADR-015](decisions/ADR-015.md). V2 event-centered lightweight hints, not full storyline management. V58 Writer design next; V59 fidelity then fresh integration, including multi-day archive and While You Were Away. Do not confuse prototype sidecar with production implementation.
+
+
+## V58 interim amendment (2026-12-18)
+See ACTIVE_RESEARCH and J014 interim. .6 experimental Writer comparison next, .4 fresh integrated acceptance, V59 fidelity, then remaining V2 integration/collection/frontend/API/multi-day/User Handbook. A_context automatic background expansion deferred; Selective Reading deferred, no immediate separate research. No release or merge approval.
