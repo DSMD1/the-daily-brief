@@ -1,9 +1,9 @@
-name: Test Fresh Direct-source Paired Writing (V58.4.3)
+name: Test Fresh Direct-source Writing Recovery (V58.4.3)
 on:
   workflow_dispatch:
     inputs:
       free_tier_confirmed:
-        description: 'Confirm Gemini free tier, billing disabled and at least 12 requests available'
+        description: 'Confirm Gemini free tier, billing disabled and at least 7 requests available'
         type: boolean
         required: true
         default: false
@@ -34,6 +34,7 @@ jobs:
           python test_writer_actual_writing.py --self-test
           python test_writer_direct_source_preparation.py --self-test
           python test_writer_direct_source_live.py --self-test
+          python test_writer_direct_source_recovery.py --self-test
       - name: Restore and preflight exact private inputs before reservation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -42,61 +43,66 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/direct-paired-archive" >/dev/null 2>&1
-          python test_writer_direct_source_live.py --preflight \
-            --acquisition "$RUNNER_TEMP/direct-paired-archive/research/v58.4.2" \
-            --plan "$RUNNER_TEMP/direct-paired-archive/research/v58.4.3-preparation/editorial-plan.json"
-          cd "$RUNNER_TEMP/direct-paired-archive"
-          test ! -e research/v58.4.3
-          mkdir research/v58.4.3
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.3/run-id.txt
-          git add research/v58.4.3
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.3 paired writing' >/dev/null
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/direct-recovery-archive" >/dev/null 2>&1
+          python test_writer_direct_source_recovery.py --preflight \
+            --acquisition "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.2" \
+            --plan "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.3-preparation/editorial-plan.json" \
+            --original "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.3" \
+            --recovery-plan "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.3-recovery-preparation/recovery-plan.json"
+          cd "$RUNNER_TEMP/direct-recovery-archive"
+          test ! -e research/v58.4.3-recovery
+          mkdir research/v58.4.3-recovery
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.3-recovery/run-id.txt
+          git add research/v58.4.3-recovery
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.3 recovery' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
-      - name: Run bounded paired diagnostic
+      - name: Run bounded recovery diagnostic
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python test_writer_direct_source_live.py --free-tier-confirmed \
-            --acquisition "$RUNNER_TEMP/direct-paired-archive/research/v58.4.2" \
-            --plan "$RUNNER_TEMP/direct-paired-archive/research/v58.4.3-preparation/editorial-plan.json" \
-            --output "$RUNNER_TEMP/direct-paired-output"
+          python test_writer_direct_source_recovery.py --free-tier-confirmed \
+            --acquisition "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.2" \
+            --plan "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.3-preparation/editorial-plan.json" \
+            --original "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.3" \
+            --recovery-plan "$RUNNER_TEMP/direct-recovery-archive/research/v58.4.3-recovery-preparation/recovery-plan.json" \
+            --output "$RUNNER_TEMP/direct-recovery-output"
       - name: Preserve private drafts and partial evidence
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test -d "$RUNNER_TEMP/direct-paired-output" || exit 0
+          test -d "$RUNNER_TEMP/direct-recovery-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/direct-paired-archive"
-          target=research/v58.4.3
+          cd "$RUNNER_TEMP/direct-recovery-archive"
+          target=research/v58.4.3-recovery
           test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
-          cp "$RUNNER_TEMP/direct-paired-output/"*.json "$target/"
-          if test -f "$RUNNER_TEMP/direct-paired-output/budget/recovery-budget.json"; then
-            cp "$RUNNER_TEMP/direct-paired-output/budget/recovery-budget.json" "$target/"
+          cp "$RUNNER_TEMP/direct-recovery-output/"*.json "$target/"
+          if test -f "$RUNNER_TEMP/direct-recovery-output/budget/recovery-budget.json"; then
+            cp "$RUNNER_TEMP/direct-recovery-output/budget/recovery-budget.json" "$target/"
           fi
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.4.3')
-          s=json.loads((p/'paired-summary.json').read_text())
-          m={'version':'58.4.3','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
-             'stop':s['stop'],'matched_pairs':s['matched_pairs'],'semantic_evaluation_complete':False,
+          p=Path('research/v58.4.3-recovery')
+          s=json.loads((p/'recovery-summary.json').read_text())
+          m={'version':'58.4.3-recovery','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'stop':s['stop'],'matched_blind_eligible_pairs':s['matched_blind_eligible_pairs'],
+             'n01_unblinded_diagnostic_pair':s['n01_unblinded_diagnostic_pair'],'semantic_evaluation_complete':False,
              'publication_authorized':False,
              'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.3 paired writing evidence' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.3 recovery evidence' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-direct-source-paired-test
-          path: ${{ runner.temp }}/direct-paired-output/paired-summary.json
+          name: writer-direct-source-recovery-test
+          path: ${{ runner.temp }}/direct-recovery-output/recovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/direct-paired-archive" "$RUNNER_TEMP/direct-paired-output"
+        run: rm -rf "$RUNNER_TEMP/direct-recovery-archive" "$RUNNER_TEMP/direct-recovery-output"
