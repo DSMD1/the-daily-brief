@@ -1,6 +1,12 @@
-name: Test Fresh Direct-source Collection (V58.4.2)
+name: Test Fresh Direct-source Paired Writing (V58.4.3)
 on:
   workflow_dispatch:
+    inputs:
+      free_tier_confirmed:
+        description: 'Confirm Gemini free tier, billing disabled and at least 12 requests available'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -18,11 +24,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - name: Offline fixtures (no API)
+      - name: Verify authorization and offline fixtures
+        env:
+          FREE_TIER_CONFIRMED: ${{ inputs.free_tier_confirmed }}
         run: |
-          python test_writer_fresh_acquisition.py --self-test
-          python test_writer_direct_source_fresh.py --self-test
-      - name: Restore private history and reserve frozen collection
+          set -eu
+          test "$FREE_TIER_CONFIRMED" = true
+          python test_writer_ab_comparison.py --self-test
+          python test_writer_actual_writing.py --self-test
+          python test_writer_direct_source_preparation.py --self-test
+          python test_writer_direct_source_live.py --self-test
+      - name: Restore and preflight exact private inputs before reservation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -30,51 +42,61 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/direct-fresh-archive" >/dev/null 2>&1
-          cd "$RUNNER_TEMP/direct-fresh-archive"
-          test ! -e research/v58.4.2
-          mkdir research/v58.4.2
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.2/run-id.txt
-          git add research/v58.4.2
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.2 fresh collection' >/dev/null
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/direct-paired-archive" >/dev/null 2>&1
+          python test_writer_direct_source_live.py --preflight \
+            --acquisition "$RUNNER_TEMP/direct-paired-archive/research/v58.4.2" \
+            --plan "$RUNNER_TEMP/direct-paired-archive/research/v58.4.3-preparation/editorial-plan.json"
+          cd "$RUNNER_TEMP/direct-paired-archive"
+          test ! -e research/v58.4.3
+          mkdir research/v58.4.3
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.3/run-id.txt
+          git add research/v58.4.3
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.3 paired writing' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
-      - name: Freeze ordinary collection, candidate plan and bounded extraction
+      - name: Run bounded paired diagnostic
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python test_writer_direct_source_fresh.py \
-            --history "$RUNNER_TEMP/direct-fresh-archive/research/v58.2.31c/multisource-model-inputs.json" \
-            --output "$RUNNER_TEMP/direct-fresh-output"
-      - name: Preserve private snapshot and results even on failure
+          python test_writer_direct_source_live.py --free-tier-confirmed \
+            --acquisition "$RUNNER_TEMP/direct-paired-archive/research/v58.4.2" \
+            --plan "$RUNNER_TEMP/direct-paired-archive/research/v58.4.3-preparation/editorial-plan.json" \
+            --output "$RUNNER_TEMP/direct-paired-output"
+      - name: Preserve private drafts and partial evidence
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test -d "$RUNNER_TEMP/direct-fresh-output" || exit 0
+          test -d "$RUNNER_TEMP/direct-paired-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/direct-fresh-archive"
-          target=research/v58.4.2
+          cd "$RUNNER_TEMP/direct-paired-archive"
+          target=research/v58.4.3
           test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
-          cp "$RUNNER_TEMP/direct-fresh-output/"* "$target/" || exit 1
+          cp "$RUNNER_TEMP/direct-paired-output/"*.json "$target/"
+          if test -f "$RUNNER_TEMP/direct-paired-output/budget/recovery-budget.json"; then
+            cp "$RUNNER_TEMP/direct-paired-output/budget/recovery-budget.json" "$target/"
+          fi
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.4.2')
-          s=p/'fresh-summary.json'
-          complete=s.exists() and json.loads(s.read_text()).get('acquisition_complete') is True
-          m={'version':'58.4.2','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
-             'acquisition_complete':complete,'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
+          p=Path('research/v58.4.3')
+          s=json.loads((p/'paired-summary.json').read_text())
+          m={'version':'58.4.3','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'stop':s['stop'],'matched_pairs':s['matched_pairs'],'semantic_evaluation_complete':False,
+             'publication_authorized':False,
+             'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.2 fresh collection evidence' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.3 paired writing evidence' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-direct-source-fresh-test
-          path: ${{ runner.temp }}/direct-fresh-output/fresh-summary.json
+          name: writer-direct-source-paired-test
+          path: ${{ runner.temp }}/direct-paired-output/paired-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/direct-fresh-archive" "$RUNNER_TEMP/direct-fresh-output"
+        run: rm -rf "$RUNNER_TEMP/direct-paired-archive" "$RUNNER_TEMP/direct-paired-output"
