@@ -1,4 +1,4 @@
-name: Test Direct-source Writing Preparation (V58.4.1)
+name: Test Fresh Direct-source Collection (V58.4.2)
 on:
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ concurrency:
 jobs:
   assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,9 +17,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install 'cryptography==46.0.4'
       - name: Offline fixtures (no API)
-        run: python test_writer_direct_source_preparation.py --self-test
-      - name: Restore pinned private evidence
+        run: |
+          python test_writer_fresh_acquisition.py --self-test
+          python test_writer_direct_source_fresh.py --self-test
+      - name: Restore private history and reserve frozen collection
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -27,44 +30,51 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/direct-source-archive" >/dev/null 2>&1
-          test ! -e "$RUNNER_TEMP/direct-source-archive/research/v58.4.1"
-      - name: Replay historical A and common human scope (zero Gemini requests)
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/direct-fresh-archive" >/dev/null 2>&1
+          cd "$RUNNER_TEMP/direct-fresh-archive"
+          test ! -e research/v58.4.2
+          mkdir research/v58.4.2
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.2/run-id.txt
+          git add research/v58.4.2
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.2 fresh collection' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
+      - name: Freeze ordinary collection, candidate plan and bounded extraction
         run: |
-          set -eu
-          archive="$RUNNER_TEMP/direct-source-archive/research"
-          python test_writer_direct_source_preparation.py \
-            --inputs "$archive/v58.2.31c/multisource-model-inputs.json" \
-            --reference "$archive/v58.2.31c/editorial-reference.json" \
-            --audit "$archive/v58.2.31c/reference-validation.json" \
-            --replay "$archive/v58.2.31d/ab-live-review.json" \
-            --output "$RUNNER_TEMP/direct-source-output"
-      - name: Preserve private projection and safe summary
+          python test_writer_direct_source_fresh.py \
+            --history "$RUNNER_TEMP/direct-fresh-archive/research/v58.2.31c/multisource-model-inputs.json" \
+            --output "$RUNNER_TEMP/direct-fresh-output"
+      - name: Preserve private snapshot and results even on failure
+        if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
+          test -d "$RUNNER_TEMP/direct-fresh-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/direct-source-archive"
-          target=research/v58.4.1
-          mkdir "$target"
-          cp "$RUNNER_TEMP/direct-source-output/"*.json "$target/"
+          cd "$RUNNER_TEMP/direct-fresh-archive"
+          target=research/v58.4.2
+          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
+          cp "$RUNNER_TEMP/direct-fresh-output/"* "$target/" || exit 1
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.4.1')
-          manifest={'version':'58.4.1','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.json'))}}
-          (p/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          p=Path('research/v58.4.2')
+          s=p/'fresh-summary.json'
+          complete=s.exists() and json.loads(s.read_text()).get('acquisition_complete') is True
+          m={'version':'58.4.2','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'acquisition_complete':complete,'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.1 offline direct-source preparation' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.2 fresh collection evidence' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: writer-direct-source-preparation-test
-          path: ${{ runner.temp }}/direct-source-output/direct-source-summary.json
-          if-no-files-found: error
+          name: writer-direct-source-fresh-test
+          path: ${{ runner.temp }}/direct-fresh-output/fresh-summary.json
+          if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/direct-source-archive" "$RUNNER_TEMP/direct-source-output"
+        run: rm -rf "$RUNNER_TEMP/direct-fresh-archive" "$RUNNER_TEMP/direct-fresh-output"
