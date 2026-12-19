@@ -1,6 +1,12 @@
-name: Test Source Discovery Expansion (V58.4.5)
+name: Test Held-out Multisource Writer (V58.4.6)
 on:
   workflow_dispatch:
+    inputs:
+      free_tier_confirmed:
+        description: 'Confirm Gemini free tier; at most 6 requests, only if provenance passes'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -21,71 +27,70 @@ jobs:
       - name: Offline fixtures (no API)
         run: |
           python test_writer_single_event_contract.py
-          python test_writer_fresh_acquisition.py --self-test
-          python test_writer_direct_source_fresh.py --self-test
-          python test_writer_multisource_fresh.py --self-test
-          python test_writer_source_expansion.py --self-test
-      - name: Reserve private fresh collection
+          python test_writer_heldout_multisource.py --self-test
+      - name: Verify approval and reserve private diagnostic
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+          CONFIRMED: ${{ inputs.free_tier_confirmed }}
         run: |
           set -eu
+          test "$CONFIRMED" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/source-expansion-archive" >/dev/null 2>&1
-          python test_writer_single_event_contract.py --preflight "$RUNNER_TEMP/source-expansion-archive/research/v58.4.3-recovery/recovery-input-views.json"
-          python test_writer_source_expansion.py --preflight \
-            --history "$RUNNER_TEMP/source-expansion-archive/research/v58.2.31c/multisource-model-inputs.json" \
-            --previous "$RUNNER_TEMP/source-expansion-archive/research/v58.4.2" \
-            --latest "$RUNNER_TEMP/source-expansion-archive/research/v58.4.4"
-          cd "$RUNNER_TEMP/source-expansion-archive"
-          test ! -e research/v58.4.5
-          mkdir research/v58.4.5
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.5/run-id.txt
-          git add research/v58.4.5
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.5 multisource collection' >/dev/null
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/heldout-archive" >/dev/null 2>&1
+          python test_writer_heldout_multisource.py --preflight \
+            --acquisition "$RUNNER_TEMP/heldout-archive/research/v58.4.5" \
+            --plan "$RUNNER_TEMP/heldout-archive/research/v58.4.6-plan/editorial-plan.json"
+          cd "$RUNNER_TEMP/heldout-archive"
+          test ! -e research/v58.4.6
+          mkdir research/v58.4.6
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.6/run-id.txt
+          git add research/v58.4.6
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.6 held-out pilot' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
-      - name: Freeze paired source pools and bounded candidate plan
+      - name: Provenance gate and conditional matched Writer pilot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python test_writer_source_expansion.py \
-            --history "$RUNNER_TEMP/source-expansion-archive/research/v58.2.31c/multisource-model-inputs.json" \
-            --previous "$RUNNER_TEMP/source-expansion-archive/research/v58.4.2" \
-            --latest "$RUNNER_TEMP/source-expansion-archive/research/v58.4.4" \
-            --output "$RUNNER_TEMP/source-expansion-output"
-      - name: Preserve private snapshot and partial evidence
+          python test_writer_heldout_multisource.py --free-tier-confirmed \
+            --acquisition "$RUNNER_TEMP/heldout-archive/research/v58.4.5" \
+            --plan "$RUNNER_TEMP/heldout-archive/research/v58.4.6-plan/editorial-plan.json" \
+            --output "$RUNNER_TEMP/heldout-output"
+      - name: Preserve private evidence and partial attempts
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test -d "$RUNNER_TEMP/source-expansion-output" || exit 0
+          test -d "$RUNNER_TEMP/heldout-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/source-expansion-archive"
-          target=research/v58.4.5
+          cd "$RUNNER_TEMP/heldout-archive"
+          target=research/v58.4.6
           test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
-          cp "$RUNNER_TEMP/source-expansion-output/"* "$target/"
+          find "$RUNNER_TEMP/heldout-output" -maxdepth 1 -type f -exec cp '{}' "$target/" ';'
+          if test -f "$RUNNER_TEMP/heldout-output/budget/recovery-budget.json"; then
+            cp "$RUNNER_TEMP/heldout-output/budget/recovery-budget.json" "$target/"
+          fi
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.4.5')
-          s=p/'fresh-summary.json'
-          complete=s.exists() and json.loads(s.read_text()).get('acquisition_complete') is True
-          m={'version':'58.4.5','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
-             'acquisition_complete':complete,'publication_authorized':False,
+          p=Path('research/v58.4.6')
+          m={'version':'58.4.6','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'publication_authorized':False,
              'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.5 multisource collection evidence' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.6 held-out pilot evidence' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-source-expansion-test
-          path: ${{ runner.temp }}/source-expansion-output/fresh-summary.json
+          name: writer-heldout-multisource-test
+          path: ${{ runner.temp }}/heldout-output/paired-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/source-expansion-archive" "$RUNNER_TEMP/source-expansion-output"
+        run: rm -rf "$RUNNER_TEMP/heldout-archive" "$RUNNER_TEMP/heldout-output"
