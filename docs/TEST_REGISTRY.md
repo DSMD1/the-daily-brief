@@ -168,3 +168,5 @@ Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961
 - V58.4.5 source expansion, local 56/56 including 8 new offline fixtures; YAML parsed. Manual diagnostic pending; no live feed/source validity/novelty/writing claim. See J014 KU22.
 
 - V58.4.5 remote #91 run50442304207: 56/56, 214→326 direct metadata, 2→10 hints, 7/8 supplemental RSS, 12/21 bodies, 3 dual-body groups (not 3 eligible), zero Gemini; held-out cases pending review/owner approval, no baseline body comparison or production adoption; KU23.
+
+- V58.4.6 local25/25 (17 existing contract+8 new), actual frozen-case preflight, synthetic projection both, no live requests; conditional provenance/Writer workflow pending, KU24.
