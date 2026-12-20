@@ -176,3 +176,7 @@ Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961
 - V58.4.7 local45/45, actual two-draft human reference replay11 edits (A5/D6) including one omission, unchanged spans/expected hashes verified. No Gemini, not AI correctness, remote pending. KU26.
 
 - V58.4.7 actual remote #94 run50651655488: 45/45, human reference replay A5/D6, one omission, unchanged spans, 0 calls, three manifest hashes verified and two files match local exactly. No AI semantic detection. KU27.
+
+
+## V58.4.8 bounded live Fidelity diagnostic (implementation verified locally; live pending)
+57/57 local contract fixtures (17+8+20+12); frozen actual M07 original A/D preflight passed, same 35 scoped units, no AI requests. Workflow a75df8656b29617785a505c1247a87378a8e058e. One request per draft max2 Gemini3.1 Flash-Lite, no retry, free-tier confirmation required, private research/v58.4.8, public writer-fidelity-live-test aggregate. No model correctness/entailment/reader-quality result yet; known development case only. See KU28.
