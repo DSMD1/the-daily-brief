@@ -188,3 +188,7 @@ Run50659041829 #95, 57/57 fixtures, two Gemini3.1 Flash-Lite requests, archive6/
 
 ## V58.4.9 offline authority implementation (KU30)
 77/77 fixtures local; actual frozen .48 four proposals replayed with pinned retrospective analyst decisions: A0/D1 candidate edits, 2 held, 1 rejected; untouched spans verified, zero Gemini, no publication/semantic authority. Synthetic tests verify decision-policy contract, not semantic extraction. Remote replay pending, workflow460e420ec6e6a2938f7ada92584c5759e3a69fab. See KU30.
+
+
+## V58.4.9 actual remote result (KU31)
+Run50660000137 #96 77/77, zero Gemini, archive3/3 SHA256+bytes verified; review and summary byte-identical local. 1 permit/2 hold/1 reject, A0/D1 candidate edits, supported timing preserved. Analyst-adjudicated regression; no model capability/accuracy/publication claim. Next fresh diagnostic proposed, no new API authorization.
