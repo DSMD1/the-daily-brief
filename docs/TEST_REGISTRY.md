@@ -170,3 +170,5 @@ Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961
 - V58.4.5 remote #91 run50442304207: 56/56, 214→326 direct metadata, 2→10 hints, 7/8 supplemental RSS, 12/21 bodies, 3 dual-body groups (not 3 eligible), zero Gemini; held-out cases pending review/owner approval, no baseline body comparison or production adoption; KU23.
 
 - V58.4.6 local25/25 (17 existing contract+8 new), actual frozen-case preflight, synthetic projection both, no live requests; conditional provenance/Writer workflow pending, KU24.
+
+- V58.4.6 actual run50457088484: 25/25 remote, 1/2 provenance eligible, 3/6 model calls, 1 matched structural pair; D* reader preference with fidelity issues both; A7920 vs D5807 tokens, 9 vs35 units, archive SHA verified/replay exact. One case, not production or cost proof. KU25.
