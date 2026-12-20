@@ -1,12 +1,6 @@
-name: Test Held-out Multisource Writer (V58.4.6)
+name: Test Local Fidelity Preparation (V58.4.7)
 on:
   workflow_dispatch:
-    inputs:
-      free_tier_confirmed:
-        description: 'Confirm Gemini free tier; at most 6 requests, only if provenance passes'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -15,7 +9,7 @@ concurrency:
 jobs:
   assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,73 +18,66 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography==46.0.4'
-      - name: Offline fixtures (no API)
+      - name: Offline contract fixtures
         run: |
           python test_writer_single_event_contract.py
           python test_writer_heldout_multisource.py --self-test
-      - name: Verify approval and reserve private diagnostic
+          python test_writer_fidelity_preparation.py --self-test
+      - name: Reserve private offline review
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-          CONFIRMED: ${{ inputs.free_tier_confirmed }}
         run: |
           set -eu
-          test "$CONFIRMED" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/heldout-archive" >/dev/null 2>&1
-          python test_writer_heldout_multisource.py --preflight \
-            --acquisition "$RUNNER_TEMP/heldout-archive/research/v58.4.5" \
-            --plan "$RUNNER_TEMP/heldout-archive/research/v58.4.6-plan/editorial-plan.json"
-          cd "$RUNNER_TEMP/heldout-archive"
-          test ! -e research/v58.4.6
-          mkdir research/v58.4.6
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.6/run-id.txt
-          git add research/v58.4.6
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.6 held-out pilot' >/dev/null
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/fidelity-archive" >/dev/null 2>&1
+          cd "$RUNNER_TEMP/fidelity-archive"
+          test ! -e research/v58.4.7
+          mkdir research/v58.4.7
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.7/run-id.txt
+          git add research/v58.4.7
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.7 offline Fidelity review' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
-      - name: Provenance gate and conditional matched Writer pilot
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Replay frozen drafts and human reference (no API)
         run: |
-          python test_writer_heldout_multisource.py --free-tier-confirmed \
-            --acquisition "$RUNNER_TEMP/heldout-archive/research/v58.4.5" \
-            --plan "$RUNNER_TEMP/heldout-archive/research/v58.4.6-plan/editorial-plan.json" \
-            --output "$RUNNER_TEMP/heldout-output"
-      - name: Preserve private evidence and partial attempts
+          python test_writer_fidelity_preparation.py \
+            --acquisition "$RUNNER_TEMP/fidelity-archive/research/v58.4.5" \
+            --plan "$RUNNER_TEMP/fidelity-archive/research/v58.4.6-plan/editorial-plan.json" \
+            --results "$RUNNER_TEMP/fidelity-archive/research/v58.4.6" \
+            --reference "$RUNNER_TEMP/fidelity-archive/research/v58.4.7-reference/fidelity-reference.json" \
+            --output "$RUNNER_TEMP/fidelity-output"
+      - name: Preserve private results
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -eu
-          test -d "$RUNNER_TEMP/heldout-output" || exit 0
+          test -d "$RUNNER_TEMP/fidelity-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          cd "$RUNNER_TEMP/heldout-archive"
-          target=research/v58.4.6
+          cd "$RUNNER_TEMP/fidelity-archive"
+          target=research/v58.4.7
           test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
-          find "$RUNNER_TEMP/heldout-output" -maxdepth 1 -type f -exec cp '{}' "$target/" ';'
-          if test -f "$RUNNER_TEMP/heldout-output/budget/recovery-budget.json"; then
-            cp "$RUNNER_TEMP/heldout-output/budget/recovery-budget.json" "$target/"
-          fi
+          find "$RUNNER_TEMP/fidelity-output" -maxdepth 1 -type f -exec cp '{}' "$target/" ';'
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.4.6')
-          m={'version':'58.4.6','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
-             'publication_authorized':False,
+          p=Path('research/v58.4.7')
+          m={'version':'58.4.7','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'publication_authorized':False,'gemini_api_requests':0,
              'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.6 held-out pilot evidence' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.7 offline Fidelity evidence' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-heldout-multisource-test
-          path: ${{ runner.temp }}/heldout-output/paired-summary.json
+          name: writer-fidelity-preparation-test
+          path: ${{ runner.temp }}/fidelity-output/fidelity-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/heldout-archive" "$RUNNER_TEMP/heldout-output"
+        run: rm -rf "$RUNNER_TEMP/fidelity-archive" "$RUNNER_TEMP/fidelity-output"
