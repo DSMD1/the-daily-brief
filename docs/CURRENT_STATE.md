@@ -1,3 +1,9 @@
+# V58.4.7 actual result — offline Fidelity replay reproducible; live diagnostic proposal next (2026-12-21 HKT)
+
+[KU27](journal/J014-V58.3-interim-handover.md#ku27--v5847-actual-remote-offline-result-and-next-fidelity-diagnostic-proposal-2026-12-21-hkt) run50651655488 #94 success45/45, real two-draft human reference A5/D6 edits, one omission, unchanged spans, 0 Gemini. All three archive SHA256 verified, two result files byte-identical local replay. Structural/reference verification only; no model detection or semantic acceptance. Propose V58.4.8 same frozen original M07 A/D drafts and common35 scoped paragraphs, no gold exposed, one model Fidelity request per draft max2, no retry, compare actual supported repairs/false positives/missed issues/reader depth and A+F/D+F total measured cost; development-seen, later fresh held-out test required. Await owner approval, no live budget/code/production/merge.
+
+---
+
 # V58.4.7 implemented — offline localized Fidelity preparation, remote replay pending (2026-12-20 HKT)
 
 [KU26](journal/J014-V58.3-interim-handover.md#ku26--v5847-offline-localized-fidelity-referencecontract-implementation-2026-12-20-hkt): Owner accepted offline direction. Existing V56 QC retained; isolated paragraph-bound immutable transaction, cumulative size guard, meaningful omission insertion, preserve untouched text. Human reference on .46 M07 actual A/D original drafts, 5+6 local edits including one A material omission from common scoped text outside its Writer view. Local45/45 + exact actual replay and untouched spans/expected hashes verified. Not AI error detection, no entailment proof or publication authority. Private reference pinned; manual Workflow V58.4.7 dev/v58-writer no inputs/Gemini, same direct link https://github.com/DSMD1/the-daily-brief/actions/workflows/test-editorial-efficiency.yml (main UI name may be V57.7.3). No production/merge. Next verify remote, discuss bounded live Fidelity test before any API.
