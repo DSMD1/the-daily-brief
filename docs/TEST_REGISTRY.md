@@ -174,3 +174,5 @@ Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961
 - V58.4.6 actual run50457088484: 25/25 remote, 1/2 provenance eligible, 3/6 model calls, 1 matched structural pair; D* reader preference with fidelity issues both; A7920 vs D5807 tokens, 9 vs35 units, archive SHA verified/replay exact. One case, not production or cost proof. KU25.
 
 - V58.4.7 local45/45, actual two-draft human reference replay11 edits (A5/D6) including one omission, unchanged spans/expected hashes verified. No Gemini, not AI correctness, remote pending. KU26.
+
+- V58.4.7 actual remote #94 run50651655488: 45/45, human reference replay A5/D6, one omission, unchanged spans, 0 calls, three manifest hashes verified and two files match local exactly. No AI semantic detection. KU27.
