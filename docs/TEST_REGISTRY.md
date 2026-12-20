@@ -180,3 +180,7 @@ Run [50272961616](https://github.com/DSMD1/the-daily-brief/actions/runs/50272961
 
 ## V58.4.8 bounded live Fidelity diagnostic (implementation verified locally; live pending)
 57/57 local contract fixtures (17+8+20+12); frozen actual M07 original A/D preflight passed, same 35 scoped units, no AI requests. Workflow a75df8656b29617785a505c1247a87378a8e058e. One request per draft max2 Gemini3.1 Flash-Lite, no retry, free-tier confirmation required, private research/v58.4.8, public writer-fidelity-live-test aggregate. No model correctness/entailment/reader-quality result yet; known development case only. See KU28.
+
+
+## V58.4.8 actual live result (KU29)
+Run50659041829 #95, 57/57 fixtures, two Gemini3.1 Flash-Lite requests, archive6/6 SHA256 and exact frozen-payload/response replay. A1/D3 local proposals, untouched spans verified; one clear benefit, one harmful date deletion, one mixed watch correction, one ambiguous title correction; reference A0/5 D1/6 addressed (nonexhaustive, not accuracy rate). Total A+F13022/3, D+F11486/2; D+F +45.0% vs A alone. Neither publication-ready, one familiar development case; no further API authorized. See KU29.
