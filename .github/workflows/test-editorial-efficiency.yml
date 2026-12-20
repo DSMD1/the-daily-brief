@@ -1,6 +1,12 @@
-name: Test Local Fidelity Preparation (V58.4.7)
+name: Test Live Fidelity Validation (V58.4.8)
 on:
   workflow_dispatch:
+    inputs:
+      free_tier_confirmed:
+        description: "Confirm Gemini free tier; at most 2 Fidelity requests, no retry"
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -9,7 +15,7 @@ concurrency:
 jobs:
   assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,29 +29,37 @@ jobs:
           python test_writer_single_event_contract.py
           python test_writer_heldout_multisource.py --self-test
           python test_writer_fidelity_preparation.py --self-test
-      - name: Reserve private offline review
+          python test_writer_fidelity_live.py --self-test
+      - name: Verify approval and reserve private live review
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+          CONFIRMED: ${{ inputs.free_tier_confirmed }}
         run: |
           set -eu
+          test "$CONFIRMED" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           gh auth setup-git
           git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/fidelity-archive" >/dev/null 2>&1
+          python test_writer_fidelity_live.py --preflight \
+            --acquisition "$RUNNER_TEMP/fidelity-archive/research/v58.4.5" \
+            --plan "$RUNNER_TEMP/fidelity-archive/research/v58.4.6-plan/editorial-plan.json" \
+            --results "$RUNNER_TEMP/fidelity-archive/research/v58.4.6"
           cd "$RUNNER_TEMP/fidelity-archive"
-          test ! -e research/v58.4.7
-          mkdir research/v58.4.7
-          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.7/run-id.txt
-          git add research/v58.4.7
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.7 offline Fidelity review' >/dev/null
+          test ! -e research/v58.4.8
+          mkdir research/v58.4.8
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.4.8/run-id.txt
+          git add research/v58.4.8
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.4.8 live Fidelity diagnostic' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
-      - name: Replay frozen drafts and human reference (no API)
+      - name: Review frozen originals (max 2 requests)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python test_writer_fidelity_preparation.py \
+          python test_writer_fidelity_live.py --free-tier-confirmed \
             --acquisition "$RUNNER_TEMP/fidelity-archive/research/v58.4.5" \
             --plan "$RUNNER_TEMP/fidelity-archive/research/v58.4.6-plan/editorial-plan.json" \
             --results "$RUNNER_TEMP/fidelity-archive/research/v58.4.6" \
-            --reference "$RUNNER_TEMP/fidelity-archive/research/v58.4.7-reference/fidelity-reference.json" \
             --output "$RUNNER_TEMP/fidelity-output"
       - name: Preserve private results
         if: ${{ always() && !cancelled() }}
@@ -56,26 +70,29 @@ jobs:
           test -d "$RUNNER_TEMP/fidelity-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           cd "$RUNNER_TEMP/fidelity-archive"
-          target=research/v58.4.7
+          target=research/v58.4.8
           test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
           find "$RUNNER_TEMP/fidelity-output" -maxdepth 1 -type f -exec cp '{}' "$target/" ';'
+          if test -f "$RUNNER_TEMP/fidelity-output/budget/recovery-budget.json"; then
+            cp "$RUNNER_TEMP/fidelity-output/budget/recovery-budget.json" "$target/"
+          fi
           python - <<'PY'
           import hashlib,json,os
           from pathlib import Path
-          p=Path('research/v58.4.7')
-          m={'version':'58.4.7','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
-             'publication_authorized':False,'gemini_api_requests':0,
+          p=Path('research/v58.4.8')
+          m={'version':'58.4.8','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'publication_authorized':False,
              'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
           (p/'manifest.json').write_text(json.dumps(m,indent=2))
           PY
           git add "$target"
-          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.7 offline Fidelity evidence' >/dev/null
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.4.8 live Fidelity evidence' >/dev/null
           git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-fidelity-preparation-test
-          path: ${{ runner.temp }}/fidelity-output/fidelity-summary.json
+          name: writer-fidelity-live-test
+          path: ${{ runner.temp }}/fidelity-output/fidelity-live-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
