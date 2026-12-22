@@ -192,3 +192,7 @@ Run50659041829 #95, 57/57 fixtures, two Gemini3.1 Flash-Lite requests, archive6/
 
 ## V58.4.9 actual remote result (KU31)
 Run50660000137 #96 77/77, zero Gemini, archive3/3 SHA256+bytes verified; review and summary byte-identical local. 1 permit/2 hold/1 reject, A0/D1 candidate edits, supported timing preserved. Analyst-adjudicated regression; no model capability/accuracy/publication claim. Next fresh diagnostic proposed, no new API authorization.
+
+
+## V58.5.1 fresh Fidelity acquisition implementation (KU32)
+73/73 local regression fixtures, real 62-record historical index preflight, zero Gemini/network collection locally. Fixed multisource rank, S1/S2 screen, semantic novelty/provenance/reference pending; workflow f90cf0ddba034d49c733cd2e88a7b1aeb08bfca6. Actual fresh collection pending; no semantic or publication authority.
