@@ -1,4 +1,4 @@
-name: Test Integrated Writer Source Check (V58.6.1)
+name: Test Integrated Writer Fresh Case Acquisition (V58.6.2)
 on:
   workflow_dispatch:
 permissions:
@@ -7,9 +7,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  offline-contract:
+  assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,19 +17,81 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Offline paired payload and regression checks
-        shell: bash
+      - run: python -m pip install 'cryptography==46.0.4'
+      - name: Offline fixtures (no API)
         run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/integrated-check"
-          {
-            python test_writer_single_event_contract.py
-            python test_writer_fresh_direct_writing.py --self-test
-            python test_writer_integrated_source_check.py
-          } 2>&1 | tee "$RUNNER_TEMP/integrated-check/offline-tests.txt"
+          python test_writer_single_event_contract.py
+          python test_writer_fresh_acquisition.py --self-test
+          python test_writer_direct_source_fresh.py --self-test
+          python test_writer_multisource_fresh.py --self-test
+          python test_writer_source_expansion.py --self-test
+          python test_writer_fresh_fidelity_acquisition.py --self-test
+          python test_writer_integrated_fresh_acquisition.py --self-test
+      - name: Reserve private fresh collection
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -eu
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          gh auth setup-git
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/integrated-fresh-archive" >/dev/null 2>&1
+          python test_writer_single_event_contract.py --preflight "$RUNNER_TEMP/integrated-fresh-archive/research/v58.4.3-recovery/recovery-input-views.json"
+          python test_writer_integrated_fresh_acquisition.py --preflight \
+            --history "$RUNNER_TEMP/integrated-fresh-archive/research/v58.2.31c/multisource-model-inputs.json" \
+            --previous "$RUNNER_TEMP/integrated-fresh-archive/research/v58.4.2" \
+            --latest "$RUNNER_TEMP/integrated-fresh-archive/research/v58.4.4" \
+            --expanded-previous "$RUNNER_TEMP/integrated-fresh-archive/research/v58.4.5" \
+            --fresh-previous "$RUNNER_TEMP/integrated-fresh-archive/research/v58.5.1"
+          cd "$RUNNER_TEMP/integrated-fresh-archive"
+          test ! -e research/v58.6.2
+          mkdir research/v58.6.2
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.6.2/run-id.txt
+          git add research/v58.6.2
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.6.2 multisource collection' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
+      - name: Freeze new expanded source pool and bounded candidate plan
+        run: |
+          python test_writer_integrated_fresh_acquisition.py \
+            --history "$RUNNER_TEMP/integrated-fresh-archive/research/v58.2.31c/multisource-model-inputs.json" \
+            --previous "$RUNNER_TEMP/integrated-fresh-archive/research/v58.4.2" \
+            --latest "$RUNNER_TEMP/integrated-fresh-archive/research/v58.4.4" \
+            --expanded-previous "$RUNNER_TEMP/integrated-fresh-archive/research/v58.4.5" \
+            --fresh-previous "$RUNNER_TEMP/integrated-fresh-archive/research/v58.5.1" \
+            --output "$RUNNER_TEMP/integrated-fresh-output"
+      - name: Preserve private snapshot and partial evidence
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -eu
+          test -d "$RUNNER_TEMP/integrated-fresh-output" || exit 0
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          cd "$RUNNER_TEMP/integrated-fresh-archive"
+          target=research/v58.6.2
+          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
+          cp "$RUNNER_TEMP/integrated-fresh-output/"* "$target/"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path('research/v58.6.2')
+          s=p/'fresh-summary.json'
+          complete=s.exists() and json.loads(s.read_text()).get('acquisition_complete') is True
+          m={'version':'58.6.2','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'acquisition_complete':complete,'publication_authorized':False,
+             'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2))
+          PY
+          git add "$target"
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.6.2 multisource collection evidence' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-integrated-source-check-test
-          path: ${{ runner.temp }}/integrated-check/offline-tests.txt
+          name: writer-integrated-fresh-acquisition-test
+          path: ${{ runner.temp }}/integrated-fresh-output/fresh-summary.json
           if-no-files-found: warn
+          retention-days: 7
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/integrated-fresh-archive" "$RUNNER_TEMP/integrated-fresh-output"
