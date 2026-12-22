@@ -208,3 +208,7 @@ Run51058723821 #97, 73/73, zero Gemini, archive8/8 rehashed, candidate rank/scre
 
 ## V58.5.2 actual fresh D baseline (KU35)
 Run51063015798 #98,55/55, archive7/7 rehashed, four named bylines/body hashes pass,6 HTTP,2 D Writer calls, exact binding/response replay. M04 4666/M06 4508 tokens, 9174 total, both core and substantial quality but residual source/fidelity issues. Baseline frozen pre-Fidelity with 5/6 nonexhaustive opportunities, varying severity; no accuracy or publication claim. Fidelity max2 proposed separately, no budget authorized.
+
+
+## V58.5.3 fresh Fidelity implementation (KU36)
+95/95 local fixtures, actual .52 Writer originals/baseline pinned and replayed, same 30/27 original units; unchanged .48 Fidelity and structural patch guard, 2 requests max, no retry/Writer/reacquisition. Random original/candidate labels, no matching candidate when held/invalid, no semantic authority. Workflow d7458fb82cb5a3004b6023dcea84a010443a09a8; live pending, 0 API locally. See KU36.
