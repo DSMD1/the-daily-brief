@@ -196,3 +196,7 @@ Run50660000137 #96 77/77, zero Gemini, archive3/3 SHA256+bytes verified; review 
 
 ## V58.5.1 fresh Fidelity acquisition implementation (KU32)
 73/73 local regression fixtures, real 62-record historical index preflight, zero Gemini/network collection locally. Fixed multisource rank, S1/S2 screen, semantic novelty/provenance/reference pending; workflow f90cf0ddba034d49c733cd2e88a7b1aeb08bfca6. Actual fresh collection pending; no semantic or publication authority.
+
+
+## V58.5.1 actual fresh acquisition (KU33)
+Run51058723821 #97, 73/73, zero Gemini, archive8/8 rehashed, candidate rank/screen exact replay. 738 ordinary rows/33 of35 feeds,338 direct,10 pairs/20 observations,15 bodies/5 paywalls,5 pending screens. M04/M06 provisional scoped30/27 units and pre-generation reference; original-page provenance pending. No final eligibility or model authorization.
