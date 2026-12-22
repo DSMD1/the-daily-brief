@@ -212,3 +212,7 @@ Run51063015798 #98,55/55, archive7/7 rehashed, four named bylines/body hashes pa
 
 ## V58.5.3 fresh Fidelity implementation (KU36)
 95/95 local fixtures, actual .52 Writer originals/baseline pinned and replayed, same 30/27 original units; unchanged .48 Fidelity and structural patch guard, 2 requests max, no retry/Writer/reacquisition. Random original/candidate labels, no matching candidate when held/invalid, no semantic authority. Workflow d7458fb82cb5a3004b6023dcea84a010443a09a8; live pending, 0 API locally. See KU36.
+
+
+## V58.5.3 partial live result (KU37)
+Run51066220287 #99 failure M06 transport;95/95 fixtures,2 attempts, archive6/6 rehashed, M04 response/patch and all bindings/summary replay. M04 one supported context addition,0/5 known material/mixed issue opportunities resolved, offline authority held; 4666+4290=8956 (+91.9%); M06 no response/usage unknown, not semantic failure. Incomplete study, no pooled accuracy or additional budget. See KU37.
