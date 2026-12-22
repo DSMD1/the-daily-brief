@@ -204,3 +204,7 @@ Run51058723821 #97, 73/73, zero Gemini, archive8/8 rehashed, candidate rank/scre
 
 ## V58.5.2 fresh D Writer implementation (KU34)
 55/55 local fixtures, pinned original 30/27-unit views, no gold, exact binding. Both provenance cases required before any call, max2 distinct D-only requests, no retry/fallback or Fidelity. Workflow a996e3c5a439b19c4aa4df4e90777bee5786cef1; remote pending, no actual model quality/semantic/publication authority.
+
+
+## V58.5.2 actual fresh D baseline (KU35)
+Run51063015798 #98,55/55, archive7/7 rehashed, four named bylines/body hashes pass,6 HTTP,2 D Writer calls, exact binding/response replay. M04 4666/M06 4508 tokens, 9174 total, both core and substantial quality but residual source/fidelity issues. Baseline frozen pre-Fidelity with 5/6 nonexhaustive opportunities, varying severity; no accuracy or publication claim. Fidelity max2 proposed separately, no budget authorized.
