@@ -181,8 +181,11 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--self-test",action="store_true")
     p.add_argument("--preflight",action="store_true")
+    p.add_argument("--collection-version",choices=("58.6.2","58.6.2b"),default=VERSION,
+                   help="Separate immutable collection archive; sampling policy unchanged")
     for n in ("history","previous","latest","expanded-previous","fresh-previous","output"): p.add_argument("--"+n)
     args=p.parse_args()
+    VERSION=args.collection_version
     if args.self_test: unittest.main(argv=[__file__])
     elif args.preflight: print("Pinned historical source records:",len(history_index(args)),"; no API")
     else: run(args)
