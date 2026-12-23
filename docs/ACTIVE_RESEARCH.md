@@ -1,3 +1,8 @@
+# V58.6.2b implemented — separate later fresh collection; run pending (2026-12-23 HKT)
+
+[KU42](journal/J014-V58.3-interim-handover.md#ku42--v5862-original-evidence-replay-and-separate-later-collection-2026-12-23-hkt): #102 original workflow 85/85, reserve stopped on existing archive, no collection/Gemini. #101 private archive 9/9 hashes/lengths and exact history/expanded pool/rank35/1/34/0/empty screens replayed. Prepare 58.6.2b distinct identity/reservation only; same cutoff/rank/source rules/82 history, no relaxation or original overwrite. Local85/85, preflight82, compile/YAML/shell. Workflow5b5a709d3e96b672ae12564b781fcda2c728ffe8, run [existing manual workflow](https://github.com/DSMD1/the-daily-brief/actions/workflows/test-editorial-efficiency.yml) dev/v58-writer, no inputs, zero Gemini, private research/v58.6.2b, public writer-integrated-fresh-acquisition-test-b. Remote pending; review/freeze eligible cases or hold, separate live budget needed, no production/merge.
+
+---
 # V58.6.2 early actual collection — no qualifying pairs; hold (2026-12-22 HKT)
 
 [KU41](journal/J014-V58.3-interim-handover.md#ku41--v5862-early-collection-result-2026-12-22-hkt): owner accidentally executed early; run51071606772 #101 success85/85, 82 historical source records, snapshot13:38:34 UTC (~64min after .5.1),35 fresh direct/1 prior exclusion/34 eligible/0 groups/0 observations/0 Gemini. Private manifest and summary read; full hash/rank replay pending. No eligible case or model failure. Preserve completed original one-run reservation; do not rerun/overwrite. When resumed, separately version later collection with unchanged selection rules after owner agreement. No API budget or production/merge.
