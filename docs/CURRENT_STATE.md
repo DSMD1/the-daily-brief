@@ -1,3 +1,9 @@
+# V58.6.5 implemented — bounded same-response fresh acquisition; run pending (2026-12-23 HKT)
+
+[KU48](journal/J014-V58.3-interim-handover.md#ku48--v5865-bounded-integrated-same-response-acquisition-implementation-2026-12-23-hkt): owner approved; local151/151, pinned historical102 records including 20 .6.2b observations; unchanged deterministic direct-only frozen selection, same-response strict named Person, bounded private gzip snapshots and verified remote archive replay; 32MiB decoded total, directive hold, public aggregate only. No real publisher/Gemini calls yet, no production. Manual test-editorial-efficiency.yml on dev/v58-writer, no inputs, one run; private research/v58.6.5, artifact writer-integrated-provenance-acquisition-test. Private Git retention until research closure/owner review, not auto-expiry; public aggregate7 days. Review actual coverage and semantic eligibility before any Writer.
+
+---
+
 # V58.6.4 verified — 85/85 actual offline tests; V58.6.5 fresh capture proposal (2026-12-23 HKT)
 
 [KU47](journal/J014-V58.3-interim-handover.md#ku47--v5864-actual-offline-verification-and-bounded-acquisition-proposal-2026-12-23-hkt): run51337964199 #105 exact head092456c4, job158601658485 success85/85, artifact uploaded; verified offline contracts, no real source coverage or Writer evidence. Next proposed .6.5: bounded frozen direct-only fresh acquisition with same-response archive/pin/replay, history through .6.2b, unchanged author policy, diagnostic coverage funnel and private evidence storage safeguards, no replacements/retries or Gemini. Owner agreement pending; semantic event/independent reporting and reference review precede any paired generation. No production/merge.
