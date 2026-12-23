@@ -1,3 +1,9 @@
+# V58.6.5b prepared — same-design repeat after 2026-12-24 17:00 HKT
+
+[KU50](journal/J014-V58.3-interim-handover.md#ku50--v5865b-same-design-repeat-prepared-2026-12-23-hkt): owner approved, local154/154, original empty predecessor9/9 pinned, 102 history and .6.2b cutoff unchanged, no change to candidate/source/author policy. Manual existing test-editorial-efficiency.yml on dev/v58-writer, one run only after Dec24 17:00 HKT (09:00Z); hard gate before reservation/collection; no automatic trigger. Separate private research/v58.6.5b and public writer-integrated-provenance-acquisition-test-b. Actual live result pending, zero Gemini and no production changes.
+
+---
+
 # V58.6.5 actual — empty frozen plan; timing diagnostic, fresh repeat proposed (2026-12-23 HKT)
 
 [KU49](journal/J014-V58.3-interim-handover.md#ku49--v5865-actual-empty-frozen-plan-and-timing-diagnostic-2026-12-23-hkt): run51341466899 #106 success151/151; private manifest9/9 and exact merge/selection replay; 737 raw/868 expanded, 89 fresh direct/4 excluded/85 eligible metadata, zero lexical pairs, ZERO actual article capture or author evidence and no Gemini. Gap4.38h; 2989 distinct/time-eligible pairs, only 6 shared-token pairs, none at threshold. Frozen counterfactual 8/12/18/24h windows each 2 lexical pairs, 36h 4 (not accepted; semantic novelty unverified). Proposed unchanged .6.5b single separate archive/reservation after >=24h from .6.2b (2026-12-24 16:53:22 HKT), retain original cutoff and 102 history (no new .6.5 observations), await owner agreement. No production/merge.
