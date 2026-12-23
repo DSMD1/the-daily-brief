@@ -7,7 +7,7 @@ import json
 import re
 import unittest
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -21,12 +21,19 @@ old, multi, expansion, acquisition = prior.old, prior.multi, prior.expansion, pr
 ex, need, sha = old.ex, old.need, old.sha
 VERSION = "58.6.5"
 AFTER = datetime.fromisoformat("2026-12-23T08:53:22.112504+00:00")
+REPEAT_EARLIEST = datetime.fromisoformat("2026-12-24T09:00:00+00:00")
+EMPTY_MANIFEST_PIN = "36610297df748612e0baa3df4291485c28429aa6faf887ddd26605471e0f60a5"
 MANIFEST_PIN = "17defa8cd7ac70a72694a379c9e5fd25546013e32f61f8d9b0edc520cb925bf1"
 MAX_ARCHIVE_BYTES = 32 * 1024 * 1024
 POLICY = prior.POLICY + " V58.6.5 extends through .6.2b; same-response strict Person gate, no replacement or retry."
 AUTH = {"source_evidence_authorized":False,"publication_authorized":False}
 KNOWN_ERRORS = {"network_budget_exhausted","robots_disallowed","nosnippet","redirect_outside_allowlist",
                 "redirect_limit","response_too_large","Outlet drift","Decoded page bound"}
+
+
+def repeat_time_gate(now):
+    need(now.tzinfo is not None and now >= REPEAT_EARLIEST,
+         "Wait until 2026-12-24 17:00 HKT. No acquisition or archive reservation authorized before then.")
 
 
 def read_manifest(folder, pin=None):
@@ -67,7 +74,24 @@ def extend_history(history, folder):
     return list(history)+added
 
 
+def verify_empty_predecessor(folder):
+    m=read_manifest(folder,EMPTY_MANIFEST_PIN)
+    need(m["version"]=="58.6.5" and m["run_id"]=="51341466899" and
+         m["acquisition_complete"] is True and m["publication_authorized"] is False,"Empty predecessor identity")
+    p=Path(folder)
+    plan=json.loads((p/"candidate-plan.json").read_text())
+    obs=json.loads((p/"fresh-acquisition.json").read_text())
+    need(plan["groups"]==[] and obs["rows"]==[] and
+         obs["candidate_plan_sha256"]==m["files"]["candidate-plan.json"]["sha256"] and
+         obs["metrics"]["planned_candidates"]==obs["metrics"]["observed_candidates"]==
+         obs["metrics"]["http_fetch_calls"]==obs["metrics"]["gemini_api_requests"]==0 and
+         not any(n.endswith(".html.gz") for n in m["files"]),"Predecessor is not empty")
+
+
 def history_index(args):
+    if VERSION=="58.6.5b":
+        need(bool(args.empty_previous),"Missing pinned empty predecessor")
+        verify_empty_predecessor(args.empty_previous)
     h=prior.history_index(args)
     need(len(h)==82,"Prior 82-record census")
     return extend_history(h,args.integrated_previous)
@@ -189,6 +213,7 @@ def screen(out,groups,rows):
 
 
 def run(args):
+    if VERSION=="58.6.5b": repeat_time_gate(datetime.now(timezone.utc))
     history=history_index(args)
     out=Path(args.output).resolve(); out.mkdir(parents=True,exist_ok=False,mode=0o700)
     old.write_json(out/"historical-source-index.json",{"version":VERSION,"rows":history,**AUTH})
@@ -353,6 +378,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(obs["metrics"]["gemini_api_requests"],0)
         self.assertTrue(all(r["publication_authorized"] is False for r in obs["rows"]))
         self.assertNotIn("text",json.loads((target/"fresh-summary.json").read_text()))
+    def test_repeat_gate_before(self):
+        with self.assertRaises(ValueError): repeat_time_gate(REPEAT_EARLIEST-timedelta(microseconds=1))
+    def test_repeat_gate_boundary(self):
+        repeat_time_gate(REPEAT_EARLIEST)
+        repeat_time_gate(REPEAT_EARLIEST+timedelta(seconds=1))
+        with self.assertRaises(ValueError): repeat_time_gate(REPEAT_EARLIEST.replace(tzinfo=None))
+    def test_empty_predecessor_pin(self):
+        (self.out/"manifest.json").write_text("{}")
+        with self.assertRaises(ValueError): verify_empty_predecessor(self.out)
     def test_manifest_integrity(self):
         p=self.out/"test.json"; p.write_bytes(b"abc")
         m={"files":{"test.json":{"bytes":3,"sha256":sha(b"abc")}}}
@@ -381,10 +415,17 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--self-test",action="store_true"); p.add_argument("--preflight",action="store_true")
     p.add_argument("--verify-archive")
-    for n in ("history","previous","latest","expanded-previous","fresh-previous","integrated-previous","output"):
+    p.add_argument("--collection-version",choices=("58.6.5","58.6.5b"),default=VERSION)
+    p.add_argument("--time-gate",action="store_true")
+    for n in ("history","previous","latest","expanded-previous","fresh-previous","integrated-previous","empty-previous","output"):
         p.add_argument("--"+n)
     args=p.parse_args()
-    if args.self_test: unittest.main(argv=[__file__])
+    VERSION=args.collection_version
+    if args.time_gate:
+        need(VERSION=="58.6.5b","Time gate only applies to repeat")
+        repeat_time_gate(datetime.now(timezone.utc))
+        print("Repeat collection time gate passed")
+    elif args.self_test: unittest.main(argv=[__file__])
     elif args.preflight: print("Pinned historical source records:",len(history_index(args)),"; no API")
     elif args.verify_archive:
         need(verify_archive(args.verify_archive),"Incomplete archived acquisition")
