@@ -1,4 +1,4 @@
-name: Test Same-Response Source Provenance (V58.6.4)
+name: Test Fresh Same-Response Provenance Acquisition (V58.6.5)
 on:
   workflow_dispatch:
 permissions:
@@ -7,9 +7,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  offline-contract:
+  assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,22 +17,106 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Offline source and capture regression checks
-        shell: bash
+      - run: python -m pip install 'cryptography==46.0.4'
+      - name: Offline regression checks
+        run: |
+          set -e
+          python test_writer_single_event_contract.py
+          python test_writer_fresh_acquisition.py --self-test
+          python test_writer_direct_source_fresh.py --self-test
+          python test_writer_multisource_fresh.py --self-test
+          python test_writer_source_expansion.py --self-test
+          python test_writer_fresh_fidelity_acquisition.py --self-test
+          python test_writer_integrated_fresh_acquisition.py --self-test
+          python test_writer_heldout_multisource.py --self-test
+          python test_writer_integrated_fresh_paired.py --self-test
+          python test_writer_source_provenance_capture.py
+          python test_writer_integrated_provenance_acquisition.py --self-test
+      - name: Verify history and reserve private collection
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/provenance-capture"
-          {
-            python test_writer_single_event_contract.py
-            python test_writer_fresh_acquisition.py --self-test
-            python test_writer_direct_source_fresh.py --self-test
-            python test_writer_heldout_multisource.py --self-test
-            python test_writer_integrated_fresh_paired.py --self-test
-            python test_writer_source_provenance_capture.py
-          } 2>&1 | tee "$RUNNER_TEMP/provenance-capture/offline-tests.txt"
+          test "$GITHUB_REF" = refs/heads/dev/v58-writer
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          gh auth setup-git
+          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/provenance-archive" >/dev/null 2>&1
+          base="$RUNNER_TEMP/provenance-archive/research"
+          python test_writer_single_event_contract.py --preflight "$base/v58.4.3-recovery/recovery-input-views.json"
+          python test_writer_integrated_provenance_acquisition.py --preflight \
+            --history "$base/v58.2.31c/multisource-model-inputs.json" \
+            --previous "$base/v58.4.2" --latest "$base/v58.4.4" \
+            --expanded-previous "$base/v58.4.5" --fresh-previous "$base/v58.5.1" \
+            --integrated-previous "$base/v58.6.2b"
+          cd "$RUNNER_TEMP/provenance-archive"
+          test ! -e research/v58.6.5
+          mkdir research/v58.6.5
+          printf '%s\n' "$GITHUB_RUN_ID" > research/v58.6.5/run-id.txt
+          git add research/v58.6.5
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Reserve V58.6.5 provenance acquisition' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
+      - name: Collect frozen candidates and same-response provenance
+        run: |
+          set -euo pipefail
+          umask 077
+          base="$RUNNER_TEMP/provenance-archive/research"
+          python test_writer_integrated_provenance_acquisition.py \
+            --history "$base/v58.2.31c/multisource-model-inputs.json" \
+            --previous "$base/v58.4.2" --latest "$base/v58.4.4" \
+            --expanded-previous "$base/v58.4.5" --fresh-previous "$base/v58.5.1" \
+            --integrated-previous "$base/v58.6.2b" --output "$RUNNER_TEMP/provenance-output"
+      - name: Preserve private evidence and verify archived replay
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -d "$RUNNER_TEMP/provenance-output" || exit 0
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          cd "$RUNNER_TEMP/provenance-archive"
+          target=research/v58.6.5
+          test "$(cat "$target/run-id.txt")" = "$GITHUB_RUN_ID"
+          cp "$RUNNER_TEMP/provenance-output/"* "$target/"
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path('research/v58.6.5')
+          s=p/'fresh-summary.json'
+          complete=s.exists() and json.loads(s.read_text()).get('acquisition_complete') is True
+          m={'version':'58.6.5','run_id':os.environ['GITHUB_RUN_ID'],'head_sha':os.environ['GITHUB_SHA'],
+             'acquisition_complete':complete,'publication_authorized':False,
+             'retention_policy':'Restricted private Git research archive; retain pending research closure and owner review; deletion from branch does not purge Git history.',
+             'files':{f.name:{'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size}
+                      for f in sorted(p.iterdir()) if f.is_file() and f.name!='manifest.json'}}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2))
+          PY
+          git add "$target"
+          git -c user.name=daily-brief-research -c user.email=daily-brief-research@users.noreply.github.com commit -m 'Archive V58.6.5 private source capture evidence' >/dev/null
+          git push origin HEAD:main >/dev/null 2>&1
+          git fetch --depth 1 origin main >/dev/null 2>&1
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          # Read back the archived tree, not the acquisition working files.
+          git archive FETCH_HEAD "$target" | tar -x -C "$RUNNER_TEMP"
+          cd "$GITHUB_WORKSPACE"
+          python test_writer_integrated_provenance_acquisition.py --verify-archive "$RUNNER_TEMP/$target"
+          python - <<'PY'
+          import os,json,hashlib,subprocess
+          from pathlib import Path
+          base=Path(os.environ['RUNNER_TEMP'])
+          p=base/'research/v58.6.5'
+          s=json.loads((p/'fresh-summary.json').read_text())
+          s.update(private_archive_verified=True,private_manifest_sha256=hashlib.sha256((p/'manifest.json').read_bytes()).hexdigest(),
+                   private_archive_commit=subprocess.check_output(['git','-C',str(base/'provenance-archive'),'rev-parse','FETCH_HEAD'],text=True).strip())
+          (base/'provenance-public-summary.json').write_text(json.dumps(s,indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: writer-source-provenance-capture-test
-          path: ${{ runner.temp }}/provenance-capture/offline-tests.txt
+          name: writer-integrated-provenance-acquisition-test
+          path: ${{ runner.temp }}/provenance-public-summary.json
           if-no-files-found: warn
+          retention-days: 7
+      - name: Cleanup restricted workspace
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/provenance-archive" "$RUNNER_TEMP/provenance-output" "$RUNNER_TEMP/research/v58.6.5"
