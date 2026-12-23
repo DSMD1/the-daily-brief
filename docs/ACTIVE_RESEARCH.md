@@ -1,3 +1,9 @@
+# V58.6.4 verified — 85/85 actual offline tests; V58.6.5 fresh capture proposal (2026-12-23 HKT)
+
+[KU47](journal/J014-V58.3-interim-handover.md#ku47--v5864-actual-offline-verification-and-bounded-acquisition-proposal-2026-12-23-hkt): run51337964199 #105 exact head092456c4, job158601658485 success85/85, artifact uploaded; verified offline contracts, no real source coverage or Writer evidence. Next proposed .6.5: bounded frozen direct-only fresh acquisition with same-response archive/pin/replay, history through .6.2b, unchanged author policy, diagnostic coverage funnel and private evidence storage safeguards, no replacements/retries or Gemini. Owner agreement pending; semantic event/independent reporting and reference review precede any paired generation. No production/merge.
+
+---
+
 # V58.6.4 implemented — same-response source provenance offline design; run pending (2026-12-23 HKT)
 
 [KU46](journal/J014-V58.3-interim-handover.md#ku46--v5864-same-response-provenance-offline-design-2026-12-23-hkt): offline-only prototype and 85/85 local regressions; same decoded page provides exact article body and strict matched named Person author evidence, timestamp/outlet/hash, independent pin and deterministic replay. No author acceptance relaxation, no fresh acquisition/model requests, no production changes. Manual test-editorial-efficiency.yml on dev/v58-writer, no inputs; artifact writer-source-provenance-capture-test; actual GitHub run pending. Next decision after verified offline run: bounded fresh capture integration, private evidence storage, exact history through .6.2b, semantic case/independence review; separate authorization needed. No Writer performance claim or publication permission.
