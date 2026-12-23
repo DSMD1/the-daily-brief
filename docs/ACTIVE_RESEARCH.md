@@ -1,3 +1,9 @@
+# V58.6.5 actual — empty frozen plan; timing diagnostic, fresh repeat proposed (2026-12-23 HKT)
+
+[KU49](journal/J014-V58.3-interim-handover.md#ku49--v5865-actual-empty-frozen-plan-and-timing-diagnostic-2026-12-23-hkt): run51341466899 #106 success151/151; private manifest9/9 and exact merge/selection replay; 737 raw/868 expanded, 89 fresh direct/4 excluded/85 eligible metadata, zero lexical pairs, ZERO actual article capture or author evidence and no Gemini. Gap4.38h; 2989 distinct/time-eligible pairs, only 6 shared-token pairs, none at threshold. Frozen counterfactual 8/12/18/24h windows each 2 lexical pairs, 36h 4 (not accepted; semantic novelty unverified). Proposed unchanged .6.5b single separate archive/reservation after >=24h from .6.2b (2026-12-24 16:53:22 HKT), retain original cutoff and 102 history (no new .6.5 observations), await owner agreement. No production/merge.
+
+---
+
 # V58.6.5 implemented — bounded same-response fresh acquisition; run pending (2026-12-23 HKT)
 
 [KU48](journal/J014-V58.3-interim-handover.md#ku48--v5865-bounded-integrated-same-response-acquisition-implementation-2026-12-23-hkt): owner approved; local151/151, pinned historical102 records including 20 .6.2b observations; unchanged deterministic direct-only frozen selection, same-response strict named Person, bounded private gzip snapshots and verified remote archive replay; 32MiB decoded total, directive hold, public aggregate only. No real publisher/Gemini calls yet, no production. Manual test-editorial-efficiency.yml on dev/v58-writer, no inputs, one run; private research/v58.6.5, artifact writer-integrated-provenance-acquisition-test. Private Git retention until research closure/owner review, not auto-expiry; public aggregate7 days. Review actual coverage and semantic eligibility before any Writer.
