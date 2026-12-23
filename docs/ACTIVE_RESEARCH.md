@@ -1,3 +1,9 @@
+# V58.6.4 implemented — same-response source provenance offline design; run pending (2026-12-23 HKT)
+
+[KU46](journal/J014-V58.3-interim-handover.md#ku46--v5864-same-response-provenance-offline-design-2026-12-23-hkt): offline-only prototype and 85/85 local regressions; same decoded page provides exact article body and strict matched named Person author evidence, timestamp/outlet/hash, independent pin and deterministic replay. No author acceptance relaxation, no fresh acquisition/model requests, no production changes. Manual test-editorial-efficiency.yml on dev/v58-writer, no inputs; artifact writer-source-provenance-capture-test; actual GitHub run pending. Next decision after verified offline run: bounded fresh capture integration, private evidence storage, exact history through .6.2b, semantic case/independence review; separate authorization needed. No Writer performance claim or publication permission.
+
+---
+
 # V58.6.3 actual result — both pairs held on provenance; same-capture proposal (2026-12-23 HKT)
 
 [KU45](journal/J014-V58.3-interim-handover.md#ku45--v5863-actual-provenance-hold-and-next-acquisition-design-question-2026-12-23-hkt): run51334061709 #104 success82/82, manifest7/7 hashes, exact views/payload/binding/gate replay; 8 helper HTTP, 1/4 sources pass, 2 body mismatches, 2 no matching named Person, 0 Gemini and no drafts. Causes unverified; not Writer result. Proposed .6.4 offline same-response publisher body+identity+provenance capture, immutable timestamp/hash and auditable source metadata, unchanged safeguards, no guessed byline, separate diagnostic for alternate explicit metadata. Avoid later mutable body equality gate by binding provenance to original snapshot, no claims of current facts. Extend history through .6.2b, no rerun or source substitution, fresh candidate acquisition and paired live budget separately approved; owner agreement before implementation. No production/merge.
