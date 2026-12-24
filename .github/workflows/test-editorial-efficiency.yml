@@ -1,4 +1,4 @@
-name: Test Direct Official Discovery (V58.8.5)
+name: Test Real Source Writer Context Pair (V58.9.1)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  probe:
+  preparation:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -17,24 +17,57 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate development branch and fixtures
+      - name: Validate unchanged D Writer and real-source pair contracts
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
-          python test_source_channel_probe.py --self-test
-          python test_complementary_source_probe.py --self-test
-          python test_source_role_shadow.py --self-test
-          python test_event_driven_discovery.py --self-test
-          python test_direct_official_discovery.py --self-test
-          python test_source_discovery.py --self-test
-          python test_source_locator.py --self-test
           python test_writer_single_event_contract.py
           python test_writer_source_permission_contract.py
-      - name: Recover and shortlist direct official metadata leads
-        run: python test_direct_official_discovery.py --output "$RUNNER_TEMP/direct-official-discovery.json"
+          python test_writer_official_context_pair.py --self-test
+      - name: Verify private archive
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+      - name: Acquire bounded real source pair and bind original D Writer
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_writer_official_context_pair.py --output "$RUNNER_TEMP/v5891-output"
+      - name: Save source pair only to existing private research archive
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          python - <<'PY2'
+          import base64,hashlib,json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5891-output"
+          files=[p/"source-pair-private.json",p/"summary.json"]
+          run=os.environ["GITHUB_RUN_ID"]
+          assert run.isdigit()
+          manifest={"version":"58.9.1","run_id":run,"head_sha":os.environ["GITHUB_SHA"],"model_requests":0,
+                    "publication_authorized":False,
+                    "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
+          (p/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+          for f in files+[p/"manifest.json"]:
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.9.1/"+run+"/"+f.name
+              payload=json.dumps({"message":"Archive V58.9.1 bounded official source pair: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
+              remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
+              local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
+              assert remote==local,"Archive readback mismatch"
+          PY2
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: direct-official-discovery-v58.8.5
-          path: ${{ runner.temp }}/direct-official-discovery.json
+          name: real-source-writer-context-pair-v58.9.1
+          path: ${{ runner.temp }}/v5891-output/summary.json
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/v5891-output"
