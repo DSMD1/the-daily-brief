@@ -1,16 +1,6 @@
-name: Test Qwen Writer Context Continuation (V58.10.4)
+name: Test Offline Editorial Boundary (V58.11.1)
 on:
   workflow_dispatch:
-    inputs:
-      confirmed:
-        description: "Confirm Workers FREE (not paid), permitted account/model use, available daily allowance, no concurrent AI use"
-        type: boolean
-        required: true
-        default: false
-      available_neurons:
-        description: "Conservative remaining daily free Neurons from dashboard (4500-10000)"
-        type: string
-        required: true
 permissions:
   contents: read
 concurrency:
@@ -19,7 +9,7 @@ concurrency:
 jobs:
   comparison:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,11 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate original contracts and one-case continuation
+      - name: Validate retained Writer contracts and offline editorial boundary
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
-          test "$GITHUB_RUN_ATTEMPT" = 1
           python test_writer_single_event_contract.py
           python test_writer_source_permission_contract.py
           python test_writer_official_context_pair.py --self-test
@@ -41,96 +30,34 @@ jobs:
           python test_writer_real_event_batch_recovery.py --self-test
           python test_writer_real_event_batch_live.py --self-test
           python test_writer_real_event_batch_resume.py --self-test
-      - name: Confirm eligible free account and available daily allowance before reservation
-        env:
-          CONFIRMED: ${{ inputs.confirmed }}
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          test "$CONFIRMED" = true
-          test -n "$CLOUDFLARE_API_TOKEN"
-          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]
-          python - <<'PY2'
-          import os
-          from test_writer_real_event_batch_live import validate_budget
-          validate_budget(os.environ["AVAILABLE_NEURONS"])
-          PY2
-      - name: Retrieve frozen case packets and immutable prior batch from private archive
+          python test_writer_editorial_boundary.py --self-test
+      - name: Retrieve immutable private evidence and retrospective reference
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir "$RUNNER_TEMP/v58104-source"
+          mkdir "$RUNNER_TEMP/v58111-source" "$RUNNER_TEMP/v58111-history" "$RUNNER_TEMP/v58111-latest" "$RUNNER_TEMP/v58111-reference"
           for f in manifest.json summary.json source-batch-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/51626911301/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58104-source/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/51626911301/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58111-source/$f"
           done
-          mkdir "$RUNNER_TEMP/v58104-history"
           for f in run-id.txt manifest.json batch-summary.json batch-review-private.json reader-drafts.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58104-history/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58111-history/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58111-latest/$f"
           done
-          python test_writer_real_event_batch_resume.py --preflight --source "$RUNNER_TEMP/v58104-source" --history "$RUNNER_TEMP/v58104-history"
-      - name: Reserve one private context-only continuation
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.11.1-plan/editorial-boundary-reference.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v58111-reference/editorial-boundary-reference.json"
+      - name: Replay exact originals and exercise editorial boundary, no AI or publisher access
         run: |
           set -euo pipefail
           umask 077
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58104-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v58104-reservation-request.json"
-          import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58104-reservation.txt"
-          print(json.dumps({"message":"Reserve V58.10.4 one previously unattempted Qwen Writer case","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
-          PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/run-id.txt --input "$RUNNER_TEMP/v58104-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58104-reservation.txt")"
-      - name: Execute only the previously unattempted Fosse context request
-        env:
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          python test_writer_real_event_batch_resume.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --source "$RUNNER_TEMP/v58104-source" --history "$RUNNER_TEMP/v58104-history" --reservation "$RUNNER_TEMP/v58104-reservation.txt" --output "$RUNNER_TEMP/v58104-output"
-      - name: Preserve private originals and all completed or partial evidence
-        if: ${{ always() && !cancelled() }}
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test -d "$RUNNER_TEMP/v58104-output" || exit 0
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58104-reservation.txt")"
-          python - <<'PY2'
-          import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58104-output"
-          files=[p/n for n in ("reader-drafts.json","batch-review-private.json","batch-summary.json") if (p/n).exists()]
-          assert files,"No evidence to preserve"
-          m={"version":"58.10.4","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],
-             "publication_authorized":False,"source_run":"51626911301","history_run":"51628962601",
-             "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
-          manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
-          for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/"+f.name
-              payload=json.dumps({"message":"Archive V58.10.4 Writer batch evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
-              subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
-              remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
-              local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
-              assert remote==local,"Archive readback mismatch"
-          PY2
+          python test_writer_editorial_boundary.py --source "$RUNNER_TEMP/v58111-source" --history "$RUNNER_TEMP/v58111-history" --latest "$RUNNER_TEMP/v58111-latest" --reference "$RUNNER_TEMP/v58111-reference/editorial-boundary-reference.json" --output "$RUNNER_TEMP/v58111-output/editorial-boundary-summary.json"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: real-event-qwen-writer-context-v58.10.4
-          path: ${{ runner.temp }}/v58104-output/batch-summary.json
-          if-no-files-found: warn
+          name: editorial-boundary-v58.11.1
+          path: ${{ runner.temp }}/v58111-output/editorial-boundary-summary.json
+          if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58104-source" "$RUNNER_TEMP/v58104-history" "$RUNNER_TEMP/v58104-output" "$RUNNER_TEMP/v58104-reservation.txt" "$RUNNER_TEMP/v58104-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v58111-source" "$RUNNER_TEMP/v58111-history" "$RUNNER_TEMP/v58111-latest" "$RUNNER_TEMP/v58111-reference" "$RUNNER_TEMP/v58111-output"
