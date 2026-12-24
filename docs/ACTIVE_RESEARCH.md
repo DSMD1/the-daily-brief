@@ -1,3 +1,9 @@
+# V58.6.5b actual — 10 groups, 22 observations, two replayable pages, all pairs held (2026-12-24 HKT)
+
+[KU51](journal/J014-V58.3-interim-handover.md#ku51--v5865b-actual-sourcearchive-bottleneck-and-provenance-diagnostic-proposal-2026-12-24-hkt): run51551185572 #107, actual154/154, private manifest11/11 + two exact gzip replays + selection replay; 270 eligible metadata, 17 lexical pairs/10 groups/22 observed, 11 directive holds, 6 paywall, 2 HTTP403, 1 headline mismatch, 2 saved articles both no matching named individual; all pairs held, zero Gemini. CNA Person publisher label; TechCrunch graph @id and explicit author metadata need separate diagnostic. No evidence of which precise archival directive caused 11 holds. Proposed .6.6 offline eligibility/provenance diagnostic with no retention-policy weakening or source-policy changes, no new collection/model/production; owner agreement pending.
+
+---
+
 # V58.6.5b prepared — same-design repeat after 2026-12-24 17:00 HKT
 
 [KU50](journal/J014-V58.3-interim-handover.md#ku50--v5865b-same-design-repeat-prepared-2026-12-23-hkt): owner approved, local154/154, original empty predecessor9/9 pinned, 102 history and .6.2b cutoff unchanged, no change to candidate/source/author policy. Manual existing test-editorial-efficiency.yml on dev/v58-writer, one run only after Dec24 17:00 HKT (09:00Z); hard gate before reservation/collection; no automatic trigger. Separate private research/v58.6.5b and public writer-integrated-provenance-acquisition-test-b. Actual live result pending, zero Gemini and no production changes.
