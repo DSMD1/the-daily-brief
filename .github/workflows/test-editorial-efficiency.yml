@@ -1,4 +1,4 @@
-name: Test Source Channel Discovery (V58.8.1)
+name: Test Complementary Source Discovery (V58.8.2)
 on:
   workflow_dispatch:
 permissions:
@@ -22,11 +22,12 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           python test_source_channel_probe.py --self-test
-      - name: Probe three public discovery endpoints
-        run: python test_source_channel_probe.py --output "$RUNNER_TEMP/source-channel-probe.json"
+          python test_complementary_source_probe.py --self-test
+      - name: Probe complementary and reference discovery feeds
+        run: python test_complementary_source_probe.py --output "$RUNNER_TEMP/complementary-source-probe.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: source-channel-probe-v58.8.1
-          path: ${{ runner.temp }}/source-channel-probe.json
+          name: complementary-source-probe-v58.8.2
+          path: ${{ runner.temp }}/complementary-source-probe.json
           retention-days: 7
           if-no-files-found: error
