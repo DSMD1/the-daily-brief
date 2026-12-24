@@ -1,15 +1,21 @@
-name: Test Real Source Writer Context Pair (V58.9.1)
+name: Test Cloudflare Real Source Writer Pair (V58.9.2)
 on:
   workflow_dispatch:
+    inputs:
+      confirmed:
+        description: "Confirm Workers FREE (not paid), remaining daily quota, applicable account/model terms, two calls"
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  preparation:
+  comparison:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,57 +23,93 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate unchanged D Writer and real-source pair contracts
+      - name: Validate isolated candidate transport and original D contracts
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
+          test "$GITHUB_RUN_ATTEMPT" = 1
           python test_writer_single_event_contract.py
           python test_writer_source_permission_contract.py
           python test_writer_official_context_pair.py --self-test
-      - name: Verify private archive
+          python test_writer_cloudflare_context_pair.py --self-test
+      - name: Confirm free account and required credentials before reserving any attempt
+        env:
+          CONFIRMED: ${{ inputs.confirmed }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRMED" = true
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]
+      - name: Retrieve exact frozen source pair privately and verify both candidate bindings
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
+          umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-      - name: Acquire bounded real source pair and bind original D Writer
-        run: |
-          set -euo pipefail
-          umask 077
-          python test_writer_official_context_pair.py --output "$RUNNER_TEMP/v5891-output"
-      - name: Save source pair only to existing private research archive
+          mkdir "$RUNNER_TEMP/v5892-source"
+          for f in manifest.json summary.json source-pair-private.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.9.1/51612403719/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5892-source/$f"
+          done
+          python test_writer_cloudflare_context_pair.py --preflight --source "$RUNNER_TEMP/v5892-source"
+      - name: Reserve one bounded private candidate experiment
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5892-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v5892-reservation-request.json"
+          import base64,json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5892-reservation.txt"
+          print(json.dumps({"message":"Reserve V58.9.2 Cloudflare Qwen paired Writer run","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          PY2
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.9.2/run-id.txt --input "$RUNNER_TEMP/v5892-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.9.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5892-reservation.txt")"
+      - name: Execute matched real-source pair using direct Cloudflare Workers AI only
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_writer_cloudflare_context_pair.py --confirmed --source "$RUNNER_TEMP/v5892-source" --reservation "$RUNNER_TEMP/v5892-reservation.txt" --output "$RUNNER_TEMP/v5892-output"
+      - name: Preserve private originals and partial evidence
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -d "$RUNNER_TEMP/v5892-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.9.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5892-reservation.txt")"
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5891-output"
-          files=[p/"source-pair-private.json",p/"summary.json"]
-          run=os.environ["GITHUB_RUN_ID"]
-          assert run.isdigit()
-          manifest={"version":"58.9.1","run_id":run,"head_sha":os.environ["GITHUB_SHA"],"model_requests":0,
-                    "publication_authorized":False,
-                    "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
-          (p/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
-          for f in files+[p/"manifest.json"]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.9.1/"+run+"/"+f.name
-              payload=json.dumps({"message":"Archive V58.9.1 bounded official source pair: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5892-output"
+          files=[p/n for n in ("reader-label-key.json","reader-draft-pairs.json","paired-review.json","paired-summary.json") if (p/n).exists()]
+          assert files,"No evidence to preserve"
+          m={"version":"58.9.2","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
+             "source_run":"51612403719","files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
+          manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
+          for f in files+[manifest]:
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.9.2/"+f.name
+              payload=json.dumps({"message":"Archive V58.9.2 candidate paired Writer evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
-              assert remote==local,"Archive readback mismatch"
+              assert remote==local,"Archive readback blob mismatch"
           PY2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: real-source-writer-context-pair-v58.9.1
-          path: ${{ runner.temp }}/v5891-output/summary.json
-          retention-days: 7
+          name: cloudflare-real-source-writer-pair-v58.9.2
+          path: ${{ runner.temp }}/v5892-output/paired-summary.json
           if-no-files-found: warn
+          retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5891-output"
+        run: rm -rf "$RUNNER_TEMP/v5892-source" "$RUNNER_TEMP/v5892-output" "$RUNNER_TEMP/v5892-reservation.txt" "$RUNNER_TEMP/v5892-reservation-request.json"
