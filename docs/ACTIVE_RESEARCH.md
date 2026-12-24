@@ -1,3 +1,9 @@
+# V58.6.6 verified — actual178/178; evidence preservation diagnostic proposed (2026-12-24 HKT)
+
+[KU53](journal/J014-V58.3-interim-handover.md#ku53--v5866-actual-diagnostic-verified-evidence-preservation-design-question-2026-12-24-hkt): run51556760261 #108 success178/178, downloaded artifact and JSON exact hashes match local; CNA held, TechCrunch diagnostic Person + corroboration, no acceptance change. Next proposed .6.7 bounded technical directive diagnosis of exact 11 held source URLs (current responses only), non-content aggregate enum reasons, no raw/body/header persistence, unchanged access/retention safeguards, no fresh event time gate or model. Distinguish minimal authorized audit evidence from full replay; no permission assumption or policy change. Await owner agreement, no production/merge.
+
+---
+
 # V58.6.6 implemented — offline source provenance diagnosis, local actual replay (2026-12-24 HKT)
 
 [KU52](journal/J014-V58.3-interim-handover.md#ku52--v5866-offline-author-and-archive-eligibility-diagnostic-implemented-2026-12-24-hkt): owner approved; local178/178 and pinned two .6.5b pages replayed. CNA publisher label remains held; TechCrunch same-page graph Person + consistent article metadata diagnostic identified 1, no acceptance change/independent-origin proof. Separate directive reason enums tested with existing restrictive gate unchanged; historical11 holds cannot be attributed precisely. Manual test-editorial-efficiency.yml on dev/v58-writer, no time gate/inputs, private archive read only, aggregate artifact writer-provenance-diagnostic-test. No new publisher or Gemini requests, no production/merge. GitHub remote run pending; next review audit/eligibility policy explicitly rather than lowering thresholds.
