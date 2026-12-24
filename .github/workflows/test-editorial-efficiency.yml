@@ -1,4 +1,4 @@
-name: Test Real Event Writer Batch Preparation (V58.10.1)
+name: Test Real Event Writer Batch Recovery (V58.10.2)
 on:
   workflow_dispatch:
 permissions:
@@ -28,6 +28,7 @@ jobs:
           python test_writer_cloudflare_context_pair.py --self-test
           python test_writer_cloudflare_context_resume.py --self-test
           python test_writer_real_event_batch_preparation.py --self-test
+          python test_writer_real_event_batch_recovery.py --self-test
       - name: Confirm private research archive before source access
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -35,33 +36,33 @@ jobs:
           set -euo pipefail
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-      - name: Acquire four fixed official source documents and build three Writer packets without calling AI
+      - name: Acquire the same four fixed documents once and preserve independent case packets without AI
         run: |
           set -euo pipefail
           umask 077
-          python test_writer_real_event_batch_preparation.py --output "$RUNNER_TEMP/v58101-output"
-      - name: Save only selected source prose and reference to the private archive
+          python test_writer_real_event_batch_recovery.py --output "$RUNNER_TEMP/v58102-output"
+      - name: Save valid selected sources, complete packets and partial metadata privately
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v58101-output" || exit 0
+          test -d "$RUNNER_TEMP/v58102-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58101-output"
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58102-output"
           files=[p/n for n in ("summary.json","source-batch-private.json") if (p/n).exists()]
           assert files,"No evidence to preserve"
           run=os.environ["GITHUB_RUN_ID"];assert run.isdigit()
-          m={"version":"58.10.1","run_id":run,"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
-             "model_requests":0,
+          m={"version":"58.10.2","run_id":run,"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
+             "model_requests":0,"previous_run":"51625634154",
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.1/"+run+"/"+f.name
-              payload=json.dumps({"message":"Archive V58.10.1 source batch: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/"+run+"/"+f.name
+              payload=json.dumps({"message":"Archive V58.10.2 controlled recovery: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -70,10 +71,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: real-event-writer-batch-preparation-v58.10.1
-          path: ${{ runner.temp }}/v58101-output/summary.json
+          name: real-event-writer-batch-recovery-v58.10.2
+          path: ${{ runner.temp }}/v58102-output/summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58101-output"
+        run: rm -rf "$RUNNER_TEMP/v58102-output"
