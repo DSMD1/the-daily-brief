@@ -1,6 +1,12 @@
-name: Test Controlled Writer Benchmark Preparation (V58.7.1)
+name: Test Controlled Writer Paired Comparison (V58.7.2)
 on:
   workflow_dispatch:
+    inputs:
+      confirmed:
+        description: "Confirm free-tier quota (4 calls) and fictional input data-use terms"
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -9,7 +15,7 @@ concurrency:
 jobs:
   assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Offline regression and fictional Writer benchmark preparation
+      - name: Offline regression and frozen Writer comparison
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
@@ -37,10 +43,67 @@ jobs:
           python test_writer_archive_directive_diagnostic.py --self-test
           python test_writer_source_permission_contract.py
           python test_writer_controlled_benchmark.py --output "$RUNNER_TEMP/controlled-writer-benchmark-summary.json"
+          python test_writer_controlled_benchmark_live.py --self-test
+          python test_writer_controlled_benchmark_live.py --preflight
+      - name: Verify owner confirmation and reserve private run
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+          CONFIRMED: ${{ inputs.confirmed }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$CONFIRMED" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5872-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v5872-reservation-request.json"
+          import base64,json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5872-reservation.txt"
+          print(json.dumps({"message":"Reserve V58.7.2 fictional paired Writer run","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          PY2
+          # No SHA supplied: create only, a duplicate reservation must fail.
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.7.2/run-id.txt --input "$RUNNER_TEMP/v5872-reservation-request.json" --silent
+          expected="$(git hash-object "$RUNNER_TEMP/v5872-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.7.2/run-id.txt?ref=main' --jq .sha)" = "$expected"
+      - name: Compare frozen fictional Writer pairs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_writer_controlled_benchmark_live.py --confirmed --reservation "$RUNNER_TEMP/v5872-reservation.txt" --output "$RUNNER_TEMP/v5872-output"
+      - name: Preserve private originals and partial evidence
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -d "$RUNNER_TEMP/v5872-output" || exit 0
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.7.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5872-reservation.txt")"
+          python - <<'PY2'
+          import base64,hashlib,json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5872-output"
+          files=[p/n for n in ("reader-label-key.json","reader-draft-pairs.json","paired-review.json","paired-summary.json") if (p/n).exists()]
+          assert files, "No evidence to preserve"
+          m={"version":"58.7.2","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,"files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
+          manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
+          for f in files+[manifest]:
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.7.2/"+f.name
+              payload=json.dumps({"message":"Archive V58.7.2 fictional paired Writer evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
+              remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
+              local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
+              assert remote==local,"Archive readback blob mismatch"
+          PY2
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
-          name: writer-controlled-benchmark-preparation-test
-          path: ${{ runner.temp }}/controlled-writer-benchmark-summary.json
-          if-no-files-found: error
+          name: writer-controlled-paired-comparison-test
+          path: ${{ runner.temp }}/v5872-output/paired-summary.json
+          if-no-files-found: warn
           retention-days: 7
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/v5872-output" "$RUNNER_TEMP/v5872-reservation.txt" "$RUNNER_TEMP/v5872-reservation-request.json"
