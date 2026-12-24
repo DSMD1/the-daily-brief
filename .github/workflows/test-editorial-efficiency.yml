@@ -1,4 +1,4 @@
-name: Test Real Event Qwen Writer Batch (V58.10.3)
+name: Test Qwen Writer Context Continuation (V58.10.4)
 on:
   workflow_dispatch:
     inputs:
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate source, output contract, and bounded multi-event candidate runner
+      - name: Validate original contracts and one-case continuation
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
@@ -40,6 +40,7 @@ jobs:
           python test_writer_real_event_batch_preparation.py --self-test
           python test_writer_real_event_batch_recovery.py --self-test
           python test_writer_real_event_batch_live.py --self-test
+          python test_writer_real_event_batch_resume.py --self-test
       - name: Confirm eligible free account and available daily allowance before reservation
         env:
           CONFIRMED: ${{ inputs.confirmed }}
@@ -56,7 +57,7 @@ jobs:
           from test_writer_real_event_batch_live import validate_budget
           validate_budget(os.environ["AVAILABLE_NEURONS"])
           PY2
-      - name: Retrieve exact frozen case packets from private archive and verify candidate bindings
+      - name: Retrieve frozen case packets and immutable prior batch from private archive
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -64,26 +65,30 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir "$RUNNER_TEMP/v58103-source"
+          mkdir "$RUNNER_TEMP/v58104-source"
           for f in manifest.json summary.json source-batch-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/51626911301/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58103-source/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/51626911301/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58104-source/$f"
           done
-          python test_writer_real_event_batch_live.py --preflight --source "$RUNNER_TEMP/v58103-source"
-      - name: Reserve one bounded private Writer batch
+          mkdir "$RUNNER_TEMP/v58104-history"
+          for f in run-id.txt manifest.json batch-summary.json batch-review-private.json reader-drafts.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58104-history/$f"
+          done
+          python test_writer_real_event_batch_resume.py --preflight --source "$RUNNER_TEMP/v58104-source" --history "$RUNNER_TEMP/v58104-history"
+      - name: Reserve one private context-only continuation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58103-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v58103-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58104-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v58104-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58103-reservation.txt"
-          print(json.dumps({"message":"Reserve V58.10.3 one bounded Qwen Writer batch","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58104-reservation.txt"
+          print(json.dumps({"message":"Reserve V58.10.4 one previously unattempted Qwen Writer case","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
           PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/run-id.txt --input "$RUNNER_TEMP/v58103-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58103-reservation.txt")"
-      - name: Execute at most three frozen event Writer requests using direct Cloudflare only
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/run-id.txt --input "$RUNNER_TEMP/v58104-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58104-reservation.txt")"
+      - name: Execute only the previously unattempted Fosse context request
         env:
           AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -91,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python test_writer_real_event_batch_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --source "$RUNNER_TEMP/v58103-source" --reservation "$RUNNER_TEMP/v58103-reservation.txt" --output "$RUNNER_TEMP/v58103-output"
+          python test_writer_real_event_batch_resume.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --source "$RUNNER_TEMP/v58104-source" --history "$RUNNER_TEMP/v58104-history" --reservation "$RUNNER_TEMP/v58104-reservation.txt" --output "$RUNNER_TEMP/v58104-output"
       - name: Preserve private originals and all completed or partial evidence
         if: ${{ always() && !cancelled() }}
         env:
@@ -99,21 +104,21 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v58103-output" || exit 0
+          test -d "$RUNNER_TEMP/v58104-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58103-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58104-reservation.txt")"
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58103-output"
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58104-output"
           files=[p/n for n in ("reader-drafts.json","batch-review-private.json","batch-summary.json") if (p/n).exists()]
           assert files,"No evidence to preserve"
-          m={"version":"58.10.3","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],
-             "publication_authorized":False,"source_run":"51626911301",
+          m={"version":"58.10.4","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],
+             "publication_authorized":False,"source_run":"51626911301","history_run":"51628962601",
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/"+f.name
-              payload=json.dumps({"message":"Archive V58.10.3 Writer batch evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/"+f.name
+              payload=json.dumps({"message":"Archive V58.10.4 Writer batch evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -122,10 +127,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: real-event-qwen-writer-batch-v58.10.3
-          path: ${{ runner.temp }}/v58103-output/batch-summary.json
+          name: real-event-qwen-writer-context-v58.10.4
+          path: ${{ runner.temp }}/v58104-output/batch-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58103-source" "$RUNNER_TEMP/v58103-output" "$RUNNER_TEMP/v58103-reservation.txt" "$RUNNER_TEMP/v58103-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v58104-source" "$RUNNER_TEMP/v58104-history" "$RUNNER_TEMP/v58104-output" "$RUNNER_TEMP/v58104-reservation.txt" "$RUNNER_TEMP/v58104-reservation-request.json"
