@@ -1,3 +1,9 @@
+# V58.7.2 implemented — bounded fictional Writer paired comparison; live run pending (2026-12-24 HKT)
+
+[KU60](journal/J014-V58.3-interim-handover.md#ku60--v5872-bounded-fictional-paired-writer-diagnostic-implemented-2026-12-24-hkt): local266/266 (250+16), exact .7.1 frozen plan, manual existing workflow dev/v58-writer once, confirmed=true only after owner confirms free-tier quota/data-use terms. Max4 actual one-POST attempts, no retries/fallback/Fidelity, stop first error, preserve partial states. Private create-only reservation research/v58.7.2 and evidence, public summary writer-controlled-paired-comparison-test. No real publisher/old archive content reads, model calls zero during implementation; actual remote result and billing unknown. No production/merge; real rights/V1 review unresolved.
+
+---
+
 # V58.7.1 verified — actual250/250; paired Writer diagnostic proposed (2026-12-24 HKT)
 
 [KU59](journal/J014-V58.3-interim-handover.md#ku59--v5871-actual-offline-benchmark-verified-bounded-live-comparison-proposed-2026-12-24-hkt): run51578694324 #111 actual250/250, downloaded artifact exact digest, JSON19 new tests and remainder exact frozen plan (two views/four bindings). Zero publisher/model/drafts, no semantic/publication authority. Proposed V58.7.2 bounded paired actual Writer: only four original fictional source texts, max4 attempts, balanced D/Integrated D, same existing model/config/payload, no retry/fallback/Fidelity, preserve incomplete runs, labelled comparison and source-based reader review. Await explicit owner consent to fictional content transfer under applicable service terms and confirmation actual project/model free-tier quota/no paid usage; no calls until confirmed. No real publisher access, real-source/production rights review separate, no production/merge.
