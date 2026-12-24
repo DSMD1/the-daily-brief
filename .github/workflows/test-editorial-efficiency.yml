@@ -1,4 +1,4 @@
-name: Test Retrospective Archive Directive Diagnosis (V58.6.7)
+name: Test Source Permission and Evidence Contract (V58.6.8)
 on:
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ concurrency:
 jobs:
   assessment:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Offline regression and provenance diagnostics
+      - name: Offline regression and synthetic permission contract
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
@@ -35,27 +35,11 @@ jobs:
           python test_writer_integrated_provenance_acquisition.py --self-test
           python test_writer_provenance_diagnostic.py --self-test
           python test_writer_archive_directive_diagnostic.py --self-test
-      - name: Read pinned historical observations (private archive read only)
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          gh auth setup-git
-          git clone --depth 1 --branch main https://github.com/DSMD1/the-daily-brief-archive.git "$RUNNER_TEMP/archive-directive-diagnostic-archive" >/dev/null 2>&1
-      - name: Diagnose exactly 11 historical URL observations
-        run: |
-          set -euo pipefail
-          umask 077
-          python test_writer_archive_directive_diagnostic.py --archive "$RUNNER_TEMP/archive-directive-diagnostic-archive/research/v58.6.5b" --output "$RUNNER_TEMP/archive-directive-diagnostic-summary.json"
+          python test_writer_source_permission_contract.py --output "$RUNNER_TEMP/source-permission-contract-summary.json"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: writer-archive-directive-diagnostic-test
-          path: ${{ runner.temp }}/archive-directive-diagnostic-summary.json
+          name: writer-source-permission-contract-test
+          path: ${{ runner.temp }}/source-permission-contract-summary.json
           if-no-files-found: error
           retention-days: 7
-      - name: Cleanup restricted workspace
-        if: always()
-        run: rm -rf "$RUNNER_TEMP/archive-directive-diagnostic-archive" "$RUNNER_TEMP/archive-directive-diagnostic-summary.json"
