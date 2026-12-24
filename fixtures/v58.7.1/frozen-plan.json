@@ -1,0 +1,78 @@
+{
+  "version": "58.7.1",
+  "scope": "fictional_offline_preparation",
+  "input_sha256": {
+    "source-cases.json": "6813076e2bac9b06956b1cde2cbcb80482e544ba225da1591c10b2cb4caceb8e",
+    "editorial-reference.json": "3f62fa68a749d2a29b4beb694e7fb9049c3e0c1c345782cc862366abda336b22"
+  },
+  "model": "gemini-3.1-flash-lite",
+  "configuration": {
+    "maxOutputTokens": 12000,
+    "responseMimeType": "application/json",
+    "temperature": 0.2
+  },
+  "prompt_sha256": "c04ca75a5a5bfceacb4da3a905b3787de31f6346d19f772bf156fb1eeebea8ec",
+  "integrated_delta_sha256": "2e17a5da736a5cb43a7824811aba6beeb37ae7fa141e4ad60927fbd85f086ec3",
+  "views": [
+    {
+      "event": "F71-01",
+      "view_sha256": "021f04f8f34c60bcfc3e0d794bdd7eb308feee58cdb5046b6d8c63a71e6766cf",
+      "sources": 2,
+      "units": 14,
+      "words": 621,
+      "reader_questions": 3,
+      "reference_items": 6
+    },
+    {
+      "event": "F71-02",
+      "view_sha256": "aba0072807cfc4fcac82b5d05024ece9ce9c81c772d72320e9da3b8916d7b54f",
+      "sources": 2,
+      "units": 14,
+      "words": 593,
+      "reader_questions": 3,
+      "reference_items": 6
+    }
+  ],
+  "planned_pairs": 2,
+  "planned_attempt_ceiling": 4,
+  "bindings": [
+    {
+      "event": "F71-01",
+      "arm": "D_star",
+      "payload_sha256": "4459ab8779b5c87940ecbd1478fe256fc6a35f2b97abf9fe3a85bdedc5872076",
+      "binding_id": "c97fa2c5ecbfc9ab2c4f51e97257cf40d82ec33a5538aa275ec3db8afec5f444",
+      "payload_bytes": 11067,
+      "input_units": 14
+    },
+    {
+      "event": "F71-01",
+      "arm": "D_integrated",
+      "payload_sha256": "cdda7525d100c5ba527a8040566fb269ff7f3a4eebad23dde0ed3dfef52cc4f0",
+      "binding_id": "c527268e7b7efd9000574af3f90bfc84ab9ce17d7f3207b6c423fc10a2b3b250",
+      "payload_bytes": 11780,
+      "input_units": 14
+    },
+    {
+      "event": "F71-02",
+      "arm": "D_integrated",
+      "payload_sha256": "654575d30c5a7df2f434e91279890604e46215033d05e4087152511f5a38aa9e",
+      "binding_id": "8b64c9972c017b79d74cfc24282fae23b03b4ceb91983ef1d4681eaee41db5ab",
+      "payload_bytes": 11396,
+      "input_units": 14
+    },
+    {
+      "event": "F71-02",
+      "arm": "D_star",
+      "payload_sha256": "3d83ce4be5a33f7857c12222d730a811114f87742e5b54919331f776fe788594",
+      "binding_id": "9b0d36b3292633ddd1a8798d7050ff5e679041a0cc5902ff1fecf7c40702cf42",
+      "payload_bytes": 10683,
+      "input_units": 14
+    }
+  ],
+  "publisher_requests": 0,
+  "model_requests": 0,
+  "actual_drafts": 0,
+  "model_requests_authorized": false,
+  "semantic_evaluation_complete": false,
+  "publication_authorized": false
+}
