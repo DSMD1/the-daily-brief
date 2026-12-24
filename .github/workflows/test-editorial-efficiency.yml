@@ -1,4 +1,4 @@
-name: Test Event Driven Discovery (V58.8.4)
+name: Test Direct Official Discovery (V58.8.5)
 on:
   workflow_dispatch:
 permissions:
@@ -25,15 +25,16 @@ jobs:
           python test_complementary_source_probe.py --self-test
           python test_source_role_shadow.py --self-test
           python test_event_driven_discovery.py --self-test
+          python test_direct_official_discovery.py --self-test
           python test_source_discovery.py --self-test
           python test_source_locator.py --self-test
           python test_writer_single_event_contract.py
           python test_writer_source_permission_contract.py
-      - name: Compare general and source-targeted metadata searches
-        run: python test_event_driven_discovery.py --output "$RUNNER_TEMP/event-driven-discovery.json"
+      - name: Recover and shortlist direct official metadata leads
+        run: python test_direct_official_discovery.py --output "$RUNNER_TEMP/direct-official-discovery.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: event-driven-discovery-v58.8.4
-          path: ${{ runner.temp }}/event-driven-discovery.json
+          name: direct-official-discovery-v58.8.5
+          path: ${{ runner.temp }}/direct-official-discovery.json
           retention-days: 7
           if-no-files-found: error
