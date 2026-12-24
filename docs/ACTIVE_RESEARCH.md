@@ -1,3 +1,9 @@
+# V58.6.7 implemented — retrospective source directive diagnosis; run pending (2026-12-24 HKT)
+
+[KU54](journal/J014-V58.3-interim-handover.md#ku54--v5867-retrospective-archive-directive-diagnosis-implemented-2026-12-24-hkt): owner approved; local198/198, exact 11 pinned prior holds validated, single guarded traversal/64 helper cap, diagnostic enums and body status only, no new raw source persistence or model. Current response not original historical reason, no retention or source authority. Manual existing test-editorial-efficiency.yml on dev/v58-writer once, no time gate/inputs, private read only, artifact writer-archive-directive-diagnostic-test; actual remote result pending. No production/merge, no policy change.
+
+---
+
 # V58.6.6 verified — actual178/178; evidence preservation diagnostic proposed (2026-12-24 HKT)
 
 [KU53](journal/J014-V58.3-interim-handover.md#ku53--v5866-actual-diagnostic-verified-evidence-preservation-design-question-2026-12-24-hkt): run51556760261 #108 success178/178, downloaded artifact and JSON exact hashes match local; CNA held, TechCrunch diagnostic Person + corroboration, no acceptance change. Next proposed .6.7 bounded technical directive diagnosis of exact 11 held source URLs (current responses only), non-content aggregate enum reasons, no raw/body/header persistence, unchanged access/retention safeguards, no fresh event time gate or model. Distinguish minimal authorized audit evidence from full replay; no permission assumption or policy change. Await owner agreement, no production/merge.
