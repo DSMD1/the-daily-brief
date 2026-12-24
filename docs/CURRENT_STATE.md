@@ -1,3 +1,9 @@
+# V58.7.2 verified — four actual Writer drafts, baseline retained proposal (2026-12-24 HKT)
+
+[KU61](journal/J014-V58.3-interim-handover.md#ku61--v5872-actual-fictional-paired-writer-result-baseline-retained-proposal-2026-12-24-hkt): run51588062158 #112 actual266/266, 4/4 actual structurally accepted requests, 2 complete pairs, private manifest4/4 + raw/binding/reader replay exact; label-first assessment saved before mapping. Case1 no clear winner (integrated no-finding overstatement, D verified-count/February decision overstatement); case2 D safer, integrated two wrong 2025 watch years; integrated survey nuance; both retain reader depth but omit trial-data caveat. D6912 vs integrated7251 (+4.9%), billing unverified. Two fictional cases, analyst not independent, no real source/semantic generalization or production adoption. Recommend retain D working baseline, no mandatory Fidelity or integrated default; next V58.8 scoped genuinely authorized source-channel research before real-news trial, no unverified article collection/model. Await owner agreement, V1 and archive rights open, no production/merge.
+
+---
+
 # V58.7.2 implemented — bounded fictional Writer paired comparison; live run pending (2026-12-24 HKT)
 
 [KU60](journal/J014-V58.3-interim-handover.md#ku60--v5872-bounded-fictional-paired-writer-diagnostic-implemented-2026-12-24-hkt): local266/266 (250+16), exact .7.1 frozen plan, manual existing workflow dev/v58-writer once, confirmed=true only after owner confirms free-tier quota/data-use terms. Max4 actual one-POST attempts, no retries/fallback/Fidelity, stop first error, preserve partial states. Private create-only reservation research/v58.7.2 and evidence, public summary writer-controlled-paired-comparison-test. No real publisher/old archive content reads, model calls zero during implementation; actual remote result and billing unknown. No production/merge; real rights/V1 review unresolved.
