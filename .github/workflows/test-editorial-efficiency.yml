@@ -1,4 +1,4 @@
-name: Test Complementary Source Discovery (V58.8.2)
+name: Test Source Role Shadow (V58.8.3)
 on:
   workflow_dispatch:
 permissions:
@@ -23,11 +23,14 @@ jobs:
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           python test_source_channel_probe.py --self-test
           python test_complementary_source_probe.py --self-test
-      - name: Probe complementary and reference discovery feeds
-        run: python test_complementary_source_probe.py --output "$RUNNER_TEMP/complementary-source-probe.json"
+          python test_source_role_shadow.py --self-test
+          python test_writer_single_event_contract.py
+          python test_writer_source_permission_contract.py
+      - name: Compare role-aware and lexical-only metadata leads
+        run: python test_source_role_shadow.py --output "$RUNNER_TEMP/source-role-shadow.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: complementary-source-probe-v58.8.2
-          path: ${{ runner.temp }}/complementary-source-probe.json
+          name: source-role-shadow-v58.8.3
+          path: ${{ runner.temp }}/source-role-shadow.json
           retention-days: 7
           if-no-files-found: error
