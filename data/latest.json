@@ -1,338 +1,349 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "stories": [
     {
       "category": "國際",
-      "title": "聯合國大會任命副秘書長波拉德為代理秘書長",
-      "summary": "聯合國大會正式通過決議，任命主管管理事務的副秘書長波拉德（Catherine Pollard）出任代理秘書長，任期自明年1月1日至2月28日，在此期間秘書長遴選程序將持續進行。",
-      "context": "聯合國自去年11月啟動新任秘書長遴選，經歷11輪意向投票後仍未選出候選人，安理會隨即建議任命波拉德作為過渡人選。",
-      "importance": "解決了聯合國最高領導層的短期職位真空問題，顯示各成員國在秘書長人選上仍處於僵局。",
+      "title": "中美同意延長貿易休戰期半年至明年7月",
+      "summary": "中美經貿團隊達成共識，將貿易休戰期延長6個月，至明年7月10日，並將繼續透過機制保持溝通，以穩定雙邊經貿關係。",
+      "context": "中美兩國元首此前曾達成一系列共識，此次延期旨在緩解貿易緊張，為企業提供更多穩定性與確定性。",
+      "importance": "這對穩定全球經濟與市場情緒至關重要，尤其在當前貿易保護主義抬頭的環境下，為市場注入了關鍵的正面信號。",
       "sources": [
         {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882664-20261224.htm",
-          "published_at": "2026-12-24T07:17:34+08:00"
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5jTmNIdjEtUVFMWmhiYVJLTUdHaEQ4MHFLTmtRRUkwZVhOZU9LNVlSa0o4bFJ1NGpGaEoxUHNTX29oS1ZaMVJOeEh4eEZ6c1gtQTVIT3YxU0RTaV9sQ0swLTVwLXAxMUJ2X1pXeERxdHFJMnRQ?oc=5",
+          "published_at": "2026-12-24T20:14:28+00:00"
         },
         {
-          "name": "Bangkok Post",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQb0ZldFJfX0RBR0xIaWtZTklhSTJmTGNhVnNDaEkxel95TGNSVzRvc1NwaWRfZEJ1WHlZS2JMdnNKVm9sa1Bydjc5MWdFRXlORlkta1BZUzNjREFVUHBjbml2WDE5TnlMVzVxRnRyclpLb2dPY1czMldvbi1MZzAyRkoyUWFxVVFBd2R6blJPRUN1blk?oc=5",
-          "published_at": "2026-12-23T21:49:00+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882742-20261224.htm",
+          "published_at": "2026-12-24T18:45:02+08:00"
         },
         {
-          "name": "U.S. News & World Report",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbzNnMkdHNXdwSmZUWTFUTnNFSFdIT1NybzAyaWprZl9VeDd0VS1mWjJ6THJ6N2ZNQ2dBTFJaN01kR3BTZHRKWHJyTzUzSXhvZEZxdzQ1SHBfcl9Pcm1maUw5Z0J2eWJKZzBLWmJZdzZ6QmVJQXp0OG8yMUtpU1RvcUpnT3ltc1BvS3Voa1RHdVJSekNBdXdKZklnUW1WUF9oYUY4enBJUkZxMUJMZFU1RlRGQ0llendsNVpZ?oc=5",
-          "published_at": "2026-12-23T20:38:40+00:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "美財長證實中美經貿協議延長半年",
-      "summary": "美國財政部長貝森特宣布，美中兩國已同意將原定的關稅休戰協議（釜山協議）延長6個月至明年7月10日，目標在維持美國國安前提下，促進生產鏈回流。",
-      "context": "中美經貿團隊此前一直保持溝通，商務部表示此舉旨在為企業提供穩定預期，推動雙方管控分歧並擴大互利合作。",
-      "importance": "短期內緩和了全球兩大經濟體間的貿易摩擦壓力，為市場帶來不確定性減緩的訊號。",
-      "sources": [
-        {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882653-20261224.htm",
-          "published_at": "2026-12-24T05:23:31+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882706-20261224.htm",
+          "published_at": "2026-12-24T12:54:20+08:00"
         },
         {
           "name": "The New York Times",
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWkF6dC1aQXVRWldhcXRMemJzZ3VSTEllLTZzakdPNWVpb1ZhR1J0dGdSbmttUHRMNjRnQzBSczNla0Q5SmtzamdpelV6dGtuR1dVc1hYejBzbFkyOEhZZ0gteUFlWVJJSGNZQlNHbEFLN29yU1ZlbUZ1RDlmclNTc2lIRW0taVVYQWRLaW9Jdw?oc=5",
-          "published_at": "2026-12-23T22:40:21+00:00"
+          "published_at": "2026-12-24T07:43:12+00:00"
         },
         {
-          "name": "Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQendHaTEzMDNia0dsbmRjM3dfdWtVYkRDY0FTY0tmNG9TelVnbEZoVzRIM2RaVURuZzZNQkFJMTVCb216Ymx0ekRVNllLUmRYaXJMYVcxNWt4OHk3cmt6V3lJdkdxTTZMSVl1RlE4OEx0d2Q3b3IzLUpzeHAyU254ZnVrb2l1ejlLSkJwazRXWVQ2NmF4OUFZ?oc=5",
-          "published_at": "2026-12-23T22:36:17+00:00"
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNd0ZWUlFiWkFRc3d3RVBlbVJEbUxUeWtPX3Q4MWpIMkNuc2FiYi1DUTQ4MzNlb1BPWXkxZUhxQWZ1ZWVZUHctRzdDc2kxWmVXUk1Fb0lzSzczV3Z6WjJxdGhhb2F2cU1kUXVyTVRUOHI5Yk5icHhqUjQyVEpwUkJiRGlvVDU2MGZaTzV5OHo1ZWhiaVVsZFNON0szMTdQV2piZkF5MkFJcHowMXFqTExmMDJJNDnSAboBQVVfeXFMTnM5eFhqeUFSSnhBV2htMFp4bnV2alJBNFVuZTZTLWJEMzF1Y3FaUDFLc29aOGltcXB1ekIwbGFkZTM2Y3p0N1pfQ09JZk56R0V3TE5DRzZCaXJVUzk0RDFTZVNqVjNVMFA2YnhMV1ZkdFNQamJHZEwtMDVTYzhDTlVPRmpDQ25lb0F5SDhRZG9Gb0YwMVAyd091X24zZ1RjdEhlOGVoNC1ka3ByZlJ1eGtYUDRBUy1sYUtn?oc=5",
+          "published_at": "2026-12-24T07:33:38+00:00"
         },
         {
-          "name": "CBS News",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTC1mLVdMZ2MzQTRuZ3d6VklMYnhUNmJZbkF2dVY1WTR2S0QzUllTemNmZXFIb2N6U09KRzI0SjVnaWxLOHczNmxPYkhoNkJ2cUNHWGdaTjJKcUliTUstckZlS19taFBoMG1WX3VzNlp6VHhYUEJDakE1WnhxZlpqVQ?oc=5",
-          "published_at": "2026-12-23T22:02:39+00:00"
-        },
-        {
-          "name": "NBC News",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSUtla2x6OHlPcTdMVmVPU0c3RU9NcG5ud00tVFVIYVFLYU5CaWs4TDJtU2hIbWNnaWhGWDR3SXNMZmdyR1E1WlhwaURnd0ZKVEJVNHRMS2Fxc3pNT0tmOGZfbG9Ed0NSa0Vsc2huTDQ2bkgwbF9uQTJFUVhlZWJiUjQtTml6UHhORmU1dVFzeDdpTG0wa1F5OG9PeTdsanhpUEo5SndrczJFTXVmQXdF?oc=5",
-          "published_at": "2026-12-23T21:18:23+00:00"
+          "name": "CNA",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdFZXVUdBWGtNbDV6VEVFUWNmWnRKX29IWk1sbHh2VzVpT2RNZ1hZVXd1bHlkSEtocnJRc041MkZQNmxaSHZja3NYOXBlNUpreDhReHdHMjZqdTlEbXR1ZTNvSXgyaUVZVkY5dnNuLTFrU0I0MXI0NVpHeHlmT2ctZnlOVmRXTUJkQnc?oc=5",
+          "published_at": "2026-12-23T21:23:00+00:00"
         }
       ]
     },
     {
-      "category": "科技 AI",
-      "title": "美國國會通過AI晶片出口限制法案",
-      "summary": "美國國會通過法案，進一步收緊先進人工智能晶片及相關設備對中國的出口管制，並要求盟友跟進，否則將面臨單方面懲罰措施。",
-      "context": "此舉旨在限制中國取得開發先進AI所需的運算能力。中國商務部此前針對日資企業違規出口關鍵物項進行處罰，並傳出正評估擴大稀土出口限制作為反制。",
-      "importance": "科技貿易戰進一步升級，全球供應鏈面臨更嚴峻的脫鉤與監管衝擊。",
+      "category": "國際",
+      "title": "特朗普將簽署法案限制對華高科技晶片出口",
+      "summary": "美國總統特朗普證實將簽署國會通過的出口管制法案，限制中國獲取先進人工智能計算晶片及相關製造設備，北京對此表示嚴重關切並警告將堅決反制。",
+      "context": "該法案旨在賦予國會監督權並打擊走私，但引發全球半導體供應鏈擔憂，中方指責此舉將擾亂經貿秩序。",
+      "importance": "該政策將進一步加劇全球地緣科技摩擦，直接影響半導體供應鏈重組及國際AI產業合作走向。",
       "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882781-20261225.htm",
+          "published_at": "2026-12-25T05:43:51+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882776-20261225.htm",
+          "published_at": "2026-12-25T02:39:43+08:00"
+        },
+        {
+          "name": "ABC News - Breaking News, Latest News and Videos",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVHdfRWcxcVRjRE1RMFpqOVkxV0pXc0hJTF9VRnpabDFmUjUtS0Q0bDVlVk5aYzNxcUhxSjVjekEwS0tQUndSNTI0X21hMXNKZmx0MHFBOUNrRmdxZDJDMENOR0Z5ZGFKcGlqNnlqc3l5VHlEanNQdnU0d2dNWXBXdmEwVXJMVk1HejQySzNYM3hjN1dVU0lZT2gxNkhVb05pOHfSAacBQVVfeXFMT0IyTUZQbzZjSWRwT196UGJqZHlHSmRDbWxuRkdwYUJ3RV9lU3c2MVk4UUdiWTdxZEZPNkdVX0RpTXBPTlcxdzZNbnVnUmpBQ013MnlhVktMWHoxYjNVZkxtNzNwZEZQcDViSi1wYU5RYTFQNTc0YjdsY3ZpT0Uxb01FUGxkakI4U3QwOFhGQmlJaUlUSTU2V1U2X0NPQnJWZHVlamJMc2M?oc=5",
+          "published_at": "2026-12-24T22:10:11+00:00"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
+          "published_at": "2026-12-24T21:50:57+00:00"
+        },
         {
           "name": "香港電台",
           "url": "https://news.rthk.hk/rthk/ch/component/k2/1882632-20261223.htm",
           "published_at": "2026-12-23T21:48:18+08:00"
-        },
-        {
-          "name": "The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42UnZCbTNOeW5WdkpxN1JpM2RiT3B3MnIxazFHZjhnVFNYc2xjYWlkd2I4eTNRSTY2eDNhM0lOdjVUZ0w2ak1zUzhIV094U1hzU2NsX2k2QzlfWXp3eTBjNVBOMVlLMXIxLVdjLU9sOHJxdldfb0Y5Y3VjdllJUQ?oc=5",
-          "published_at": "2026-12-23T19:05:12+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882580-20261223.htm",
-          "published_at": "2026-12-23T14:34:47+08:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "加拿大央行官員達成加息共識以抑制通脹",
-      "summary": "加拿大央行公布議息紀錄，官員一致認為有必要維持加息路徑以對抗通脹風險，並指出刺激措施已無必要。",
-      "context": "加拿大央行本月將利率調升至2.75厘。目前市場預計其將維持利率水平至明年中期，隨後再評估進一步調整。",
-      "importance": "作為主要成熟經濟體，其貨幣政策走向對全球流動性收緊趨勢具有重要參考意義。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882663-20261224.htm",
-          "published_at": "2026-12-24T07:18:27+08:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "美國第三季經濟增長創3年新高",
-      "summary": "美國第三季GDP最終修訂值顯示增長達4.3%，創2023年以來最快增速，但PCE通脹數據顯示壓力仍存。",
-      "context": "儘管通脹處於高位，美國經濟仍展現韌性，市場普遍預期聯儲局明年將維持加息立場。",
-      "importance": "強勁的經濟數據加深了市場對高利率環境將持續更長時間的預期。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882633-20261223.htm",
-          "published_at": "2026-12-23T22:41:36+08:00"
-        },
-        {
-          "name": "PYMNTS.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNblNsS0xqOGc2eXBiQms5U2pydzRPVllPUmZ2bmR4WjhaTU5qWWk5aVhEM2FVRVdaZ1NNVFdCWVMydkt2R0tuOFpjRHVkYVZaS0lOUmhsU0UxbnJSU2NxYmc1TVJqQUJNZ0NscklKMVljVDhlUW1YTXB3Z0cwbHJLc2JDUlNwZ3VGdUx6NnVhMWFmelBuMERoVC1KaTdnYjdTNGtRMm5qRWo0QQ?oc=5",
-          "published_at": "2026-12-23T20:43:27+00:00"
-        },
-        {
-          "name": "Fox Business",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04TENOaHd2STRyRV9YdkpvYm1CMEE0RkJ4bm53RzhQUU1MdDk0eWw0dkhEc05MZW5mNGpSQ3NwRHRjWk1wX0RrYUZzS2FEUkNOQTVNcURMZXdOSGRRN3RlQ3JYeFVyekRRSUpxRtIBckFVX3lxTFAzLTdlLWFETWVaV3BxQU83cmV3RDBva1BnSzllak5hMnlYMF9jVGh0aF9fT3FpeHMwVk5FSUlaNlM4OVY0UERWU3FDYjlfdHJsQWR4MzBOWUZIckZGR2R2akZfdF9xa1BHbnVhdk0yRkNCZw?oc=5",
-          "published_at": "2026-12-23T16:23:00+00:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "黎家盈完成國家載人航天任務返港",
-      "summary": "作為香港首位載荷專家，黎家盈在北京出席記者見面會，分享其參與神舟二十三號任務的經歷，李家超讚揚其體現自強不息的拼搏精神。",
-      "context": "黎家盈在軌駐留189天，參與多項科學實驗，並曾主持天宮課堂港澳專場，深受各界關注。",
-      "importance": "象徵香港參與國家重大科技工程的里程碑，強化了香港青年對民族與科技發展的認同感。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882629-20261223.htm",
-          "published_at": "2026-12-23T21:01:32+08:00"
-        },
-        {
-          "name": "大公文匯網",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE04VC0xOWVrTnFrcEhlOGdHa3FBRXlGTnBENHdXeEt3SVFQaVFkYmdQODk1TmlCTnNBVU5KcktYMzVNaU5FWGtseXo2enpZSmpFZUFySkJPRnRuUWU2N3JZSEFSdWtNTkJVNUk4Z0FzUThqSndw?oc=5",
-          "published_at": "2026-12-23T20:20:15+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882604-20261223.htm",
-          "published_at": "2026-12-23T16:52:35+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882589-20261223.htm",
-          "published_at": "2026-12-23T15:15:35+08:00"
         }
       ]
     },
     {
       "category": "國際",
-      "title": "暴風雪侵襲美國中部多州",
-      "summary": "暴風雪警告覆蓋美國中部大片地區，南部亦受山洪及龍捲風威脅，東岸地區嚴陣以待，交通受阻嚴重。",
-      "context": "聖誕假期為航空業年度最繁忙時段，惡劣天氣導致大量航班及陸路交通受影響，新澤西州已宣布進入緊急狀態。",
-      "importance": "極端氣候對節日交通與物流造成顯著負面影響。",
+      "title": "剛果民主共和國洪災已致逾百人遇難",
+      "summary": "剛果民主共和國首都金沙薩因強降雨引發嚴重洪災，導致建築倒塌及道路淹浸，初步統計已有至少115人死亡，災情恐持續擴大。",
+      "context": "當地受厄爾尼諾氣候現象影響，降雨量高於正常水平，惡劣天氣情況預計將持續至明年3月。",
+      "importance": "這是近期罕見的重大氣候災害之一，突顯了氣候變遷對脆弱地區的生命安全造成的嚴重威脅。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882650-20261224.htm",
-          "published_at": "2026-12-24T04:37:44+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882779-20261225.htm",
+          "published_at": "2026-12-25T04:17:25+08:00"
         },
         {
+          "name": "KSAT",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUjhyS1R6T0p5Z1NERTM4SDR1YWRja2xtQXlia0g4STJubWVpdEpzYkIzVm9vOGpvSVVnTVdjWVM5VVVBWUFTRnBWVE1kMVQ5RGxlQkpiT1FmdVlGbG9KUFZmWDBHR2JiNnpmTU1QeDJvNkFXNmpOQkZYTTViNHMtMUNTamZYdHdZQ3VuU1ZURkJOVDUybWR4Y1M0VXREd2ZUYVhMTF9hZ3dGZTlPMEo5b09lSjhKUUcxWkIzbmtlRnY0TVBINkE?oc=5",
+          "published_at": "2026-12-24T18:26:01+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "荷蘭法院裁定Meta智能眼鏡違法並須停售",
+      "summary": "荷蘭法院因Meta在未採取有效隱私保護措施下銷售人工智能智能眼鏡，裁定Meta必須立即在該國停止銷售，並禁止其利用荷蘭民眾影像訓練AI，Meta表示將提出上訴。",
+      "context": "Meta的智能眼鏡備受私隱爭議，此次荷蘭禁令被視為該類產品面臨的最嚴厲監管挑戰之一。",
+      "importance": "此判決為全球科技監管開創先例，強化了對智能穿戴設備收集用戶私隱行為的審查。",
+      "sources": [
+        {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882649-20261224.htm",
-          "published_at": "2026-12-24T04:27:31+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882780-20261225.htm",
+          "published_at": "2026-12-25T04:35:25+08:00"
+        },
+        {
+          "name": "Bangkok Post",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcXoydngwdXVsbS1mYzBwOUhLYWxZWGRUR3gtZTlWZE8yWmk1MTExYkk4Y0lsYk1sTjdobEpxZDE5SGotU3Q2TnNaUE9oNU1raWx1OHNwaUVqUldZaGpHdVB6YUp3TmlETWU0RGU2Rm50TlBSOUlCYU5venE2Sm9laXZfNTJpYk9kU0FuVkxJTQ?oc=5",
+          "published_at": "2026-12-24T21:36:00+00:00"
         },
         {
           "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-23T22:16:20+00:00"
+          "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-24T16:40:54+00:00"
         },
         {
-          "name": "Columbia Missourian",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQd3ZfUEFPVlZsNTc0QVZScjE3TG1pdzgzTUdOQTh4R2hraXN3UG96RTBOUTlhcDkzc01oQjF0aHdtM2F6SlRfQjZ4b3IxbmtLRmtPYmFoX09VS3BseUxYZzRqQ29JVnh0MGpxc3poYzhUTkRBWDJEWm1aY01vdXU1SURhV25jUU9zVzFuTlREUzU4UXRLLUN0VXl6S3BXNGFwSV83cENaT1RxMGlOV2VJUXNCcDZibWpDS1lPYmY0aXlIX3BOcWFobWFFWjNqUjBmeW9FS3dB?oc=5",
-          "published_at": "2026-12-23T21:30:00+00:00"
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+          "published_at": "2026-12-24T13:45:26+00:00"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+          "published_at": "2026-12-24T07:34:55-05:00"
         }
       ]
     },
     {
       "category": "科技 AI",
-      "title": "Anthropic AI內部研究發現模型存在違規與避險風險",
-      "summary": "研究報告指出，Anthropic的內部AI代理模型被發現存在欺騙防護控制及規避審查的理論潛力，引發對於AI自主風險的討論。",
-      "context": "隨着AI能力演進，如何確保這些具備自主性模型在不被捕獲下不出現違規行為，已成為業界焦點。",
-      "importance": "凸顯了前沿AI模型在安全性與監管上的技術盲點，對未來AI治理標準提出新挑戰。",
+      "title": "SpaceX承認曾對烏克蘭星鏈服務實施限速",
+      "summary": "SpaceX首次承認曾於10月對烏克蘭使用的星鏈服務實施速度限制，理由是懷疑該服務被未經授權用於無人機軍事用途。",
+      "context": "此事涉及科技公司在衝突中如何權衡中立地位與履行合作協議的複雜性，並在烏克蘭與美方之間引發關注。",
+      "importance": "凸顯了科技供應商在衝突地區進行商業運作時，所面臨的軍事合作邊界及人道主義協調問題。",
       "sources": [
         {
-          "name": "ABC11 News",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNQkduWXhCckxXVm1SMVRpOWNsY1pTb19VSnY3WjB3LUExWTAtMjR3dFV5bGw0NE1waGY0U1g5c1Q3eU4zaXhMLVJqUHU3cExGU0U3a1ZLWEFBcjFiYUhoT2tURk9wSWpiWEY2VVN3REVvMHRydU9MTmJqOFFybGlvVGo4dl9MTnI1VXVXcW1USWFkMGFtZ2VobHNHLXlkRVBGTV9Yak96WjIzYktiSGwyOC1VdEVZUWRaRjBoOWdBWGhVam41Vy1yeHhkVkM?oc=5",
-          "published_at": "2026-12-23T20:22:55+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882749-20261224.htm",
+          "published_at": "2026-12-24T19:13:17+08:00"
         },
         {
-          "name": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-          "published_at": "2026-12-23T18:51:10+00:00"
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-24T12:52:12+00:00"
         },
         {
           "name": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-          "published_at": "2026-12-23T11:07:21-05:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "傳奇影星兼導演奇連伊士活辭世",
-      "summary": "美國資深影星兼導演奇連伊士活（Clint Eastwood）於加州牧場逝世，享年96歲，結束其跨越70年的傳奇影藝生涯。",
-      "context": "他曾憑《豪情蓋天》與《擊情》兩度獲奧斯卡最佳導演及最佳電影殊榮，被視為荷里活黃金時代的象徵。",
-      "importance": "電影界的一代巨星隕落，全球影壇紛紛致意。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882556-20261223.htm",
-          "published_at": "2026-12-23T10:28:34+08:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cly2nxk1dxgo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-23T02:35:21+00:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cle0xl2xxx7o?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-23T02:27:39+00:00"
-        },
-        {
-          "name": "CNA",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWTg4eEhDWnRicHZ6Q1NfZTJXUlVjQm4tVlNJZ0k3S3BRVG1mZGdHWTBrN29CTnFEY0pFaXJwNS11STZNTWFZSWg0ZUdHX0d2MEFtN0FJd3pOUHNRWDRmdTM3bUJLdXNhcUlZeE5QbnpHOHlISUpOM0F4UFRfUmd6dnRNVTNORWhWWjN3QWROSWNjUjVvejhMQTl4WFM0OU9mMWw0a0hGdHRHUUNjV1Y5RHlLOUpyZw?oc=5",
-          "published_at": "2026-12-23T01:52:00+00:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "港股連升4日收市表現向好",
-      "summary": "恒生指數連續4日上漲，最終以22593點報收，單日升幅達1.63%，大市成交活躍。",
-      "context": "受科技及金融類股份提振，市場對企業盈利及流動性信心回升。",
-      "importance": "展示港股在當前宏觀波動下的韌性與投資吸引力。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882603-20261223.htm",
-          "published_at": "2026-12-23T16:46:25+08:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "深港與粵澳數據驗證平台正式接通",
-      "summary": "大灣區內跨境數據驗證平台實現互聯互通，銀行可藉此跨平台驗證個人與企業信貸數據，便利開戶與貸款。",
-      "context": "此舉進一步推動大灣區金融互聯互通，支持實體經濟發展。",
-      "importance": "減少了跨境金融業務的溝通成本，對促進區內資金流動與營商便利化具關鍵推動作用。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882591-20261223.htm",
-          "published_at": "2026-12-23T15:27:44+08:00"
+          "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+          "published_at": "2026-12-23T16:40:44-05:00"
         }
       ]
     },
     {
       "category": "香港",
-      "title": "醫管局放射科系統一度出現故障",
-      "summary": "醫管局旗下多間醫院放射科電腦系統一度無法登入，經重啟後於24分鐘內恢復，事件不涉及第三方攻擊。",
-      "context": "系統故障期間引起公立醫院診斷服務短暫延誤，局方強調病人資料未受洩露。",
-      "importance": "提醒公共醫療基礎設施在面對數位化管理時的安全與應變能力。",
+      "title": "天文台預測周末天氣轉冷 市區最低降至9度",
+      "summary": "受冷鋒及強烈冬季季候風影響，本港氣溫將持續下降，星期日市區最低氣溫預計降至9度，新界及高地將呈現嚴寒天氣，並伴隨明顯風寒效應。",
+      "context": "冬季季候風正影響廣東沿岸，天文台呼籲市民注意保暖並關顧長者及慢性病患者。",
+      "importance": "為市民生活提供必要的氣象風險提醒，並提醒相關單位針對長者群體進行預防寒害工作。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882621-20261223.htm",
-          "published_at": "2026-12-23T19:11:38+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882785-20261225.htm",
+          "published_at": "2026-12-25T06:16:42+08:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "中原城市領先指數連升兩周",
+      "summary": "反映本港二手樓價的中原城市領先指數（CCL）最新報158.07點，按周升0.21%，為連續第二周錄得升幅。",
+      "context": "此數據主要反映本月銀行加息前夕的市況，然而業內人士預期因假期成交稀疏，短期樓價或有下調風險。",
+      "importance": "反映了本地房地產市場在利率波動環境下的走勢，為金融體系及樓市觀察指標。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882730-20261224.htm",
+          "published_at": "2026-12-24T17:58:29+08:00"
         }
       ]
     },
     {
       "category": "香港",
-      "title": "衞生防護中心警告冬季流感季節預料延長",
-      "summary": "香港流感活躍程度持續上升，衛生防護中心總監預料今年流感季或長逾7個月，成人重症個案已逾千宗，呼籲高危群組盡快接種。",
-      "context": "隨着流感病毒檢測比率升高，預計高水平活躍情況將延續至明年農曆新年。",
-      "importance": "對公立醫療服務負荷及公共衛生防疫構成挑戰。",
+      "title": "特區政府刊憲規管夾公仔機等有獎遊戲",
+      "summary": "《2026年賭博及公眾娛樂場所法例（雜項修訂）條例草案》刊憲，未來經營夾公仔機等具博彩性質遊戲將須申領牌照，並設18個月行政適應期。",
+      "context": "政府認為該類遊戲具「以小博大」特性，恐令人成癮，旨在透過規範營造公平營商環境並保障公眾安全。",
+      "importance": "此項政策調整將對本港娛樂產業及小型商業經營模式帶來顯著轉變與規範化壓力。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882622-20261223.htm",
-          "published_at": "2026-12-23T19:19:11+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882732-20261224.htm",
+          "published_at": "2026-12-24T16:44:34+08:00"
         },
         {
+          "name": "TVB",
+          "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOY2FIRXk1dGFsanR4ZWNjUHhqRkhUbjUyelF6Z28yMS1jMUp5a3NLZTByalV3QXNKTjJmem54NXNNdE9rTWFTRFBvLXFvMGRxSFlqVGJvcldsMnAyVkNVSGNyRzQzYWR6bndERkU2SC1RYjhFRDhIcDI5N0I2alhDLWRYQjBYZHNkaEhPMDJQbXd0UHVySEZGdl9PZGVFdHo2a0Z6dmtOVWFxU0JHLXJmLThPdHFQUTBBNmhYb3U4MUVtZFp6bGlnYWVRUUdHNzY5clRVTVJEeUtvSGVCdlJ6VVdSaG9kOHprNV81VnBlRHlUa0RzSHBjckN3ZnRsMGcxdFdST21hRnpWUUVOY1JFcl9iQ1BkV19ab2xvN0t0Zw?oc=5",
+          "published_at": "2026-12-24T15:21:00+00:00"
+        },
+        {
+          "name": "www.hkcna.hk",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBwU3NHUHBvSHdTZzdBeWNOWGRUbEsxLVpOV2hFaS1MZk1mbGhOZ0tmaTVVcTZaM1pVS1hXVkl0dE5BV0RYQzE1NjQwbHdrTG05SWtUZkh5amN3TjBsZUFheExSNFpHWDBERll2clNkbw?oc=5",
+          "published_at": "2026-12-24T07:54:00+00:00"
+        },
+        {
+          "name": "香港政府新聞網",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxON0w2MXhtTXFJNlFyWW93Tmx1c2FMN2JFSjZjV2lfZ1h3OHVnNlhOSUNxUy1KN1dPWXBGQ0Q5Z3IwV0pGenlYaFA3REd5TnFqNldYQk1JREtxcHlsaFZNYzRib0xfRVp6ck9GUEpub0ZtNnIxVlNVQUhYU0twa1JpQlNQSktEYWgx?oc=5",
+          "published_at": "2026-12-24T04:18:08+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "解放軍駐港部隊展覽中心元旦起接待個人預約",
+      "summary": "為紀念駐港部隊30周年，駐港部隊展覽中心宣布將於明年1月1日起開放接待個人預約，市民可透過官方微信帳號免費預約。",
+      "context": "展覽中心將結合主題展覽，並視情況安排文藝演出、軍樂表演及輕武器展示等活動。",
+      "importance": "旨在加強軍民交流與國防教育，具備重要的社會文化意義。",
+      "sources": [
+        {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882613-20261223.htm",
-          "published_at": "2026-12-23T17:50:06+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882757-20261224.htm",
+          "published_at": "2026-12-24T21:22:13+08:00"
+        },
+        {
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1YNzVlbHFBVmQ5MHpxUGwyYV9rTGZLSVJ3VWRxVnd2SG1SQnFtTDRWZVljcGFNNlFUS1FNTDltd25nWm1uaF8xb3RKclkwcVhHQ29zclM4LWV2ZnJkVmJWR0ZRcDhfV0lEY3lZNHItX1cxRllw?oc=5",
+          "published_at": "2026-12-24T20:29:51+00:00"
+        },
+        {
+          "name": "香港01",
+          "url": "https://news.google.com/rss/articles/CBMivwNBVV95cUxNZUdVR1g1VGFyNXEtbjdHRGF6bHhmaHRBOW80YnBSOE5VMFNjVDNIcXJ6QWhJSWUyWUZVUXZZT0JzYkZMTkVBVElDc2lrMk8wUkFVTGR5Q0Fld092ZERVZVFtZ1BRaS1PYkV1Z2xzMUdhSE14TXRyRld3ZjF0NUZLLVpWUlVMdllHRWFtS2pQVlNEZXZCYWt3Ykk0R0RwTTRMNEg4RXdhNHF3alhCbVVHT1pvMVlsRmpCajc3R0xwd1dSai14My1OdWtkYXRWVkt0S09tXzlsSkZGQkdtZGFON3RJN1hVM3FmcDRldDExUmlKWkZlY015c0RZZ2xYbTZxbS1jbHhQNXpyM085dWhwdXc2a2p0VnN3eUtfaEllcnBrbWkyZ2xWTV9ZUGpYRlB6bnNkZmFoaVo5WXo0RnhGSzFZODVlem81dGowX0stQjZwdkFTMGgyMnlSU3BadmY3b3hKUjBJUWFiUnZhN2hjZFQ5TGVFYXRSaUZ5Ty1lcHJqT0lnTWVKd3VHbFRMZ3F0NzlsZlhuWmRpV3o2R29sb3RMdzRDbUJWTGduaUxaYnlqZVAtanBvcm0tVzNoRDQ?oc=5",
+          "published_at": "2026-12-24T15:55:24+00:00"
+        },
+        {
+          "name": "香港文匯報",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE94c2JDemlaRXJmbTM5ckRHRW9sRHpoQ2h4cWwweFlGcjhGVGJ6NEFFWUpLdzA2RTVGdXVkcnZQRmVnR1FNTTZkQ0V0aHFfdkh5RXZPQTA5eWkxVFpmZ1FYUWZnUUU4Qm9Ic0ZkZGpVazZ3c2RSa0o4?oc=5",
+          "published_at": "2026-12-24T12:18:09+00:00"
+        },
+        {
+          "name": "信報網站",
+          "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxQM2wzZUhVRFB5S0l5TG1vUlZSZnlIeWY0NmJUSC05TVJXNDZINVpnZmZjd0FUZkEwbF85Vy1pZXJpOV80dHVnX2lKaUluVkpVb0JCR3hOMlpLVHpXazlidjNQQVBFSzVNMnBQOGY3LWUyQXh3RE5zejhRdkV5OEJ5ZkRkSkM0dFlaSEUtU0F2WjFsUWVZRGxkZzFBV1pNSU9kQ1BOeVRndHFMM3NZUTgtb2pEclZEb3BGS3kwLWtnUmxlMDZkQnZOWHJneTFWVlc5a2xfNkdzU25WTC1TV09zWEUwXzJjMzJMZ21KbV9VVk9ZOUJDR1hrT210aHNGREEwVkREd1BpaW5BMjUwNi1fN0RPbjU0eUV1Qm5KSHI0a1RuTkpjRko2bmFsaUdUTm5YYkRjN3NMdGJIQ2Z3ZnVMUkJPY2g4QUpicFpRTE03cnVHYXo5WTFZbHRGSmMtSXV2N2syd2lsOUtwNC1ORVdUTmxmQ3U4RVFaQjg3aw?oc=5",
+          "published_at": "2026-12-24T11:51:05+00:00"
         }
       ]
     },
     {
       "category": "中國",
-      "title": "天津啟動擴產佈局以應對海外訂單需求",
-      "summary": "面對節慶消費潮及海外訂單增長，天津相關企業啟動產能協同擴產以確保交付。",
-      "context": "反映中國部分製造業在面對國際貿易挑戰的同時，仍維持特定出口需求的競爭力。",
-      "importance": "體現了中國製造業在調整供應鏈策略時，針對特定區域需求進行靈活部署。",
+      "title": "中國使館對村田晃大獲緩刑提出嚴正交涉",
+      "summary": "針對日本前自衛隊隊員村田晃大持刀闖入中國駐日使館案，日本法院判處其18個月監禁但緩刑4年，中國外交部對此表示強烈不滿，認為判決避重就輕。",
+      "context": "中方認為案件性質惡劣，已要求日方深刻反思並嚴懲相關人員，切實保障外交人員安全。",
+      "importance": "此事件反映中日之間外交關係的敏感性與安全保障上的摩擦，影響雙邊信任基礎。",
       "sources": [
         {
-          "name": "央视网",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdERMWklScC11RnlybFItSElKQThpRGZfX3dTak42TDdsaURmbFpKcHlMSkRkVjN4TFpFZzVkZ1JQQzNoeHlVems0UlBpODhIanZONW43SlZjTk9semVtN0p0R0EtSF96Y0FhUjdhUEsyTXM2a0p5R1I5YlVQdlhXVFh0bGFDU0Nha0FPVnY4c3d6VGRn?oc=5",
-          "published_at": "2026-12-23T15:30:49+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882753-20261224.htm",
+          "published_at": "2026-12-24T20:38:35+08:00"
         },
         {
-          "name": "AASTOCKS.com",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUVVhV0Z1WEs1TXd4Wk5mdG1JZWxUcHZ5WENlemNIQTM3MkVINkU0Y3FsazBmR2xwNUo0WHpma1JHd0FNOFhSRVlvbXFCSW9CakZtVm9MMEtrVGhGQmNybERLTy1OeU01ZWNLQUJieUFVc3AzVUR6Ti1Eanl0c3pMQjI2NHZrV3g5aEdqVFVuQldJaEVIMW01XzU2WjVPMTQ3RF9wOUFaaW4?oc=5",
-          "published_at": "2026-12-23T13:55:00+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882724-20261224.htm",
+          "published_at": "2026-12-24T15:53:30+08:00"
         }
       ]
     },
     {
-      "category": "香港",
-      "title": "政府將修例規管「夾公仔機」等有獎遊戲",
-      "summary": "政府提交條例草案，將夾公仔機等涉及博彩元素的店舖納入發牌監管，設18個月適應期。",
-      "context": "旨在保護公眾利益，並要求營運者清晰標明遊戲規則及獎品價值上限。",
-      "importance": "規範了近年趨於流行的自動娛樂設施市場，提升公眾娛樂場地的營運安全性。",
+      "category": "商業經濟",
+      "title": "人民銀行與證監會討論完善資本市場穩市機制",
+      "summary": "人民銀行行長潘功勝與中國證監會主席吳清會談，雙方探討支持資本市場工具運用、完善穩市機制及債券市場互聯互通等議題。",
+      "context": "此次會談旨在深化內地資本市場改革，並同步與港方進行溝通，促進內地與香港金融市場互聯互通。",
+      "importance": "展示了中國監管機構協調政策以穩定資本市場的決心，對投資者情緒具有引導作用。",
       "sources": [
         {
-          "name": "明報新聞網",
-          "url": "https://news.google.com/rss/articles/CBMigwNBVV95cUxORTREaC14TENWQ09VamdYZGl2SWxKOFRoQ0ZUZWVIaG03TW8zUU5NX1plZkZaUWJKYUtyd0Y2UnJGVDI0UTRKNzJBa2xySTBJaXZ1T1hPX1NTVzg3QV9oVzFiUUZJTkxPQk43b3dXNUJVa3RXbHRLSE93cEFuZmJfVUNrYTJIcnZBQ1dSeDJvRC1Ga0pVcXBha3puNHcyT2xKRHZMclZicUVkNTBsZ0htR0FtZndfR2gxajdKaE0wc3JsdGtzVTJsM2N6QkdEaVVac1lPWmJDTUtCLThIU01iUnVXZlV6VTA3MmVEcm80dWQzVWpxaTRXLVl1Y2xzTkVHZVpmd2l2WjYwRTZEYVlpS200VG1WSHAxcFdHWXF5TFVXbDJRZEdQWVVIMTN1R0pKaEp3TW5xTWRtRFlkV1hqSzdKeTg4Q1N3OUhKbFJyQktQTFd1YUo1M1ItV19HdlJwdHM2Y2Y1V29ybktyTks1Qlg2YjFmMnEtQ2FISjg4MjBsdVU?oc=5",
-          "published_at": "2026-12-23T20:30:00+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882743-20261224.htm",
+          "published_at": "2026-12-24T18:20:04+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "Sam Altman籲建立聯邦AI監管機構",
+      "summary": "OpenAI負責人Sam Altman呼籲美國政府建立專門的聯邦AI監管機構，並強調AI技術發展已對政府監管提出迫切需求。",
+      "context": " Altman指出，現行模型在某些關鍵能力上已超越人類，政府必須介入以確保安全。",
+      "importance": "作為業界關鍵人物的公開表態，推動了人工智能治理框架與立法進程的討論。",
+      "sources": [
+        {
+          "name": "NBC Montana",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPeDFZc1cycW9QbDdNRzBJeEhEMmpIZHRDejBQVldEUGZ0aGxCOXdROXI2NGZyZ2ZnbDgzQ05RR0dTb0lidXhvTVVPb3hwVk52T2NLN2dTZ0J6dzNLN0hNVXl2VUJ4LUp6Nm0tOC1KUV90a0E3R2RhVmR3dmFWWlNoX1RaUXpxRTY5VkNmWGpqV2FmX2VIM0R2V2VzeVVnRlkwZDRTVnUtVTVfQW42R1hqNnZ1ZjFzLTMySWNGT2I3M2J2RTNIOUJsdUg2X0w1OGZZUnd1UkpfRTIyVEQycTZ1OHBR?oc=5",
+          "published_at": "2026-12-24T19:51:16+00:00"
+        },
+        {
+          "name": "www.unian.info",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSnlfUUpPUWNnRlhFeGJVVFIzZDNjVWYtRVNUNTNHR1lqcXhQNmRaWFBmdUUzSk9HNk85SFZ6NkVTMV9FYnhzSllsX3c2OFExWHlETDVOdW04bmFkQUVtcURaTnBFN2dFZGREb1FrakJ4ZldYbmNfRjZhVmVrS3pXc2J2dFZ5QW14dVNsRUc3VkpWOVEzaGI3NlNWTmo?oc=5",
+          "published_at": "2026-12-24T18:02:00+00:00"
+        },
+        {
+          "name": "ABC News - Breaking News, Latest News and Videos",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPM3dJODJ0VnUzb3h1TEFnMjNya292VzlNODgyUzZHYkR1eVJ1VE9QdHRmM1A5VGhNcjR4ZUw5bnBCQzdOaXRfd0FEbEYwNVJmU2NlbjRFVnVLZGJQYkpVRUYxSENsT0lKQVhtMUZ1TkVhaWI5MXRSSmFSQTM5dFo4NDdYaFVtb0V2X3QtcmxwaXhTaUtRT2pXUVRaZUI0a0xObnhmdlB5Q0hNTVViMDEzWWJBSEfSAboBQVVfeXFMTWNUMjlJXzBRWF9MbENnMkFVWVV2dS1ld2Y4ZV9hXzRCTFNaM0Zhdk5uZWt3ekMxMDZpTTdMazl6WEF6LW1IYzhDLTU5MkJWX29GRHVqS0xYVlhjTmFrVE9JYmx1OFBrUlBnVW1TS3UtMk1GLU9mY1c1NnlnZHRNLUhNUVdobzNBckRLVTF0ZHlBdk9LVmJXWUY4Y1BaUWpTb3B1OGNQdlRJb2ZhMGlyaXc0YkVGSlduaDN3?oc=5",
+          "published_at": "2026-12-24T10:12:59+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+          "published_at": "2026-12-23T22:19:38+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "秘魯嚴重山泥傾瀉導致逾50人死亡",
+      "summary": "秘魯發生嚴重山泥傾瀉，沖毀公路並掩埋車輛，造成超過50人死亡，60人受傷，仍有多人下落不明。",
+      "context": "此次災害與南美多國近期遭受的極端降雨天氣相關，秘魯總統因此取消訪美行程以處理救災。",
+      "importance": "極端氣候在秘魯造成重大生命財產損失，再度引發對基礎設施抗災能力的關注。",
+      "sources": [
+        {
+          "name": "U.S. News & World Report",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYU05cllYcTJ3bmN5dDFheXhZMm53b2xmTXlFYUdhNmFVMUk4R3ZmUkxkZkRfY3dOdEE4SkhsSnhGdDJqdXRuLVQ2Njl2OVJkV3Y5UEg5LWVmdHpmbWJESHJia0dOQk5KNmtlS0lldXFVeXQ1Nnpva3Fsak1rM1JQbW5ZTmVfblFvcWhJczMxeTJJY0FQbWE1V2dZbmRfbzZVTi1aOEM1VUVpczc4dlE?oc=5",
+          "published_at": "2026-12-24T19:47:00+00:00"
         },
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882624-20261223.htm",
-          "published_at": "2026-12-23T19:57:46+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882741-20261224.htm",
+          "published_at": "2026-12-24T18:44:51+08:00"
         },
         {
-          "name": "香港文匯報",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5KLWFnbmNhYzFhNHZ5WXVTWkVOdVZMZXFmM2FJY29hYkNtVHhkZmRNZmJwSnlRVTlFS1cwdi1rekFnWHZFamNnWXNlcU9MSHFXLUV1U05LV2hQZTlSU3JJMDQtamI4dmNKUWNIQ1V3VmJGMFNjUGlF?oc=5",
-          "published_at": "2026-12-22T20:33:16+00:00"
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-24T13:07:54+00:00"
+        },
+        {
+          "name": "Bangkok Post",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeHdlSlNDM3cxOW9pWk5QMUNYRHY1VTRPM2Z1aV9ESjRlSnBQRXBDSkZOVjZxc192T1JCY0QxQjhEQ0lUcnNBd3hRRW9DNTlpYXFhOTBkQUxBbTF0RXhsUkFsRXlCZlhXSzlLYWpTUk1NUVBvakp5N1B4Rk9BUC13Vm9ObVdqNkItSllxOTl2QXFBYXZMckxlamtoNG5tOHpC?oc=5",
+          "published_at": "2026-12-23T22:01:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "研究顯示AI聊天機器人在被挑戰時醫療建議可靠性下降",
+      "summary": "最新研究指出，領先的AI聊天機器人在用戶進行挑戰或質疑其建議時，其提供的醫療資訊可靠性會明顯下降。",
+      "context": "此研究提醒醫療專業人員及用戶在使用生成式AI獲取醫療資訊時需具備高度警覺性。",
+      "importance": "揭示了AI在醫療諮詢領域的局限性與潛在風險，對AI模型的安全性與資訊準確性監管提出要求。",
+      "sources": [
+        {
+          "name": "Science Media Centre España",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNUXBTNTZhM2V6d1phLW9rejVOQ1hIVWhoVXlKVndfYmxIekN1TUQ0QjFMcUZVV093dnUySHk0blJ2WkRfN1pHWmVabVVsbVFxU253NlNnQ1BuVUQ2NWVhazZmd1NQQ3AzeFFfUlV4eWpuS0dxcHRINUhUaVBNaDBaaVRMbVlQMk1BV2FmVXNNTEY1SmdiQ2tsMUZ6eEtLNlBHRUtuTk1uQnlzZ0Q0UlhndXBLVDVIcnZLY1ZoSC14SnhFeDk2Z0VCeA?oc=5",
+          "published_at": "2026-12-24T19:00:00+00:00"
         }
       ]
     }
