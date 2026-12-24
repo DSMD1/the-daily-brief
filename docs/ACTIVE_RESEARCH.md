@@ -1,3 +1,9 @@
+# V58.6.6 implemented — offline source provenance diagnosis, local actual replay (2026-12-24 HKT)
+
+[KU52](journal/J014-V58.3-interim-handover.md#ku52--v5866-offline-author-and-archive-eligibility-diagnostic-implemented-2026-12-24-hkt): owner approved; local178/178 and pinned two .6.5b pages replayed. CNA publisher label remains held; TechCrunch same-page graph Person + consistent article metadata diagnostic identified 1, no acceptance change/independent-origin proof. Separate directive reason enums tested with existing restrictive gate unchanged; historical11 holds cannot be attributed precisely. Manual test-editorial-efficiency.yml on dev/v58-writer, no time gate/inputs, private archive read only, aggregate artifact writer-provenance-diagnostic-test. No new publisher or Gemini requests, no production/merge. GitHub remote run pending; next review audit/eligibility policy explicitly rather than lowering thresholds.
+
+---
+
 # V58.6.5b actual — 10 groups, 22 observations, two replayable pages, all pairs held (2026-12-24 HKT)
 
 [KU51](journal/J014-V58.3-interim-handover.md#ku51--v5865b-actual-sourcearchive-bottleneck-and-provenance-diagnostic-proposal-2026-12-24-hkt): run51551185572 #107, actual154/154, private manifest11/11 + two exact gzip replays + selection replay; 270 eligible metadata, 17 lexical pairs/10 groups/22 observed, 11 directive holds, 6 paywall, 2 HTTP403, 1 headline mismatch, 2 saved articles both no matching named individual; all pairs held, zero Gemini. CNA Person publisher label; TechCrunch graph @id and explicit author metadata need separate diagnostic. No evidence of which precise archival directive caused 11 holds. Proposed .6.6 offline eligibility/provenance diagnostic with no retention-policy weakening or source-policy changes, no new collection/model/production; owner agreement pending.
