@@ -1,0 +1,80 @@
+{
+  "version": "58.7.1",
+  "scope": "original_fictional_research_only",
+  "publication_authorized": false,
+  "model_requests_authorized": false,
+  "cases": [
+    {
+      "event": "F71-01",
+      "title": "Fictional exercise: Alderfen's home insulation programme faces a disputed completion total",
+      "articles": [
+        {
+          "publisher": "Fictional Alderfen Ledger",
+          "title": "Insulation programme enters its second winter with district target in sight",
+          "published_at": "2026-12-01T09:00:00Z",
+          "url": "https://alderfen-ledger.invalid/fictional-insulation",
+          "paragraphs": [
+            "Alderfen Borough's home insulation programme entered its second winter on Tuesday, with officials defending its progress as councillors began a review of the next year's funding. The council launched the programme in September last year to reduce winter heating bills in older rented homes.",
+            "The housing department's November bulletin said 1,840 dwellings had completed installation and inspection by 30 November, against a target of 2,400 by the end of March. The bulletin did not provide a district-by-district breakdown.",
+            "Housing director Mira Tallen said the slowest part of the scheme was arranging access to occupied buildings. Contractors sometimes need to make two visits because residents are not available during the first appointment, she said. Tallen expects bookings to pick up after the council opens a Saturday service desk in January.",
+            "The scheme operates under a 6.2 million crown budget approved last year. Eligible tenants pay nothing for the installation; landlords agree not to recover the cost through a separate rent surcharge for two years. Older brick apartment blocks are given priority, although households outside those blocks can also apply.",
+            "In one building visited by this newspaper, residents described fewer cold draughts after seals and loft insulation were installed. The council has not yet published measured changes in energy use, and rising or falling fuel prices could complicate comparisons of bills.",
+            "The next funding round remains undecided. A committee paper due in February will examine staffing, contractor capacity and applications that are still waiting. The council said the current budget covers work already scheduled, but did not estimate how many extra homes any new funding would cover.",
+            "For residents without internet access, the housing office accepts telephone applications and holds drop-in sessions at two libraries. The council says there is no need for an applicant to pay a deposit to reserve a visit."
+          ]
+        },
+        {
+          "publisher": "Fictional Fenbridge Civic Review",
+          "title": "Auditors query claimed insulation progress as residents await winter work",
+          "published_at": "2026-12-01T11:30:00Z",
+          "url": "https://fenbridge-review.invalid/fictional-insulation",
+          "paragraphs": [
+            "An independent municipal audit released Tuesday has raised a question over how many Alderfen homes received insulation through the borough's subsidised programme. It cites a total of 1,690 dwellings with installation and inspection completed as of 30 November. Its stated cut-off and completion definition are the same as those given in the department's latest bulletin, which reports 1,840.",
+            "Audit chair Ren Voss said the team had not established the reason for the difference. The auditors asked the housing department for a reconciliation of contractor returns and inspection records. The department told the Review it was checking its files; it provided no revised total or explanation before publication.",
+            "The programme has a March completion target of 2,400 homes. The audit does not conclude that funding has been misused or that any individual project was falsely recorded. It recommends consolidating the records used by the borough and its contractors before the next budget decision.",
+            "Tenant advocate Elin Brask said some applicants waited weeks for an initial visit due to difficulty obtaining written consent from landlords. Brask urged the council to offer clearer guidance for residents of buildings with several owners. Housing director Mira Tallen separately attributed scheduling delays to the difficulty of arranging access to occupied properties.",
+            "The Review interviewed two households whose work is finished and a third that is awaiting an appointment. Their experiences varied. One tenant said the new window seals made the sitting room more comfortable, but could not say whether monthly fuel costs had changed.",
+            "Under the existing scheme the municipality pays for approved work, and the rent-surcharge restriction lasts two years. The auditors noted that some applications were still being processed and did not attempt to calculate how many would eventually qualify.",
+            "A February committee paper is expected to address the programme's continuation. The audit team requested a response on record reconciliation by 15 January. It has not announced whether a follow-up audit will be published."
+          ]
+        }
+      ]
+    },
+    {
+      "event": "F71-02",
+      "title": "Fictional exercise: Veyra library network starts limited evening-hours pilot",
+      "articles": [
+        {
+          "publisher": "Fictional Veyra Morning Register",
+          "title": "Three libraries to keep evening doors open in ten-week trial",
+          "published_at": "2026-12-02T08:00:00Z",
+          "url": "https://veyra-register.invalid/fictional-library-pilot",
+          "paragraphs": [
+            "Veyra's library network began a ten-week trial of later opening hours on Wednesday at three of its eleven branches. North Quay, Hill Steps and Reed Square will stay open until 9pm on Wednesdays and Thursdays, two hours later than usual. Their other opening hours are unchanged.",
+            "The library board authorised 74,000 crowns for the trial, including additional staffing, security and lighting. The branches were chosen because they already have separate reading rooms and are close to bus routes that run into the evening. No borrowing-fee changes are part of the trial.",
+            "Network director Sera Nolin said the aim was to help shift workers, students and adults attending training courses who find it hard to visit before the usual 7pm closing time. The board will compare evening visits, costs and feedback with regular opening periods.",
+            "Visitors will be able to borrow books, use computers and study during the extended hours, but the children's activity programme and specialist local-history desk will still finish at their ordinary times. The network has published a timetable that distinguishes the activities.",
+            "Nolin said a successful trial might persuade the board to extend late opening to other branches, subject to funding and staffing arrangements. No decision has been made about which branches, if any, would join a wider scheme.",
+            "Earlier this autumn, the network asked residents to comment on its opening hours. Respondents often mentioned difficulty finding quiet space after work, but the survey was voluntary and the board said it should not be treated as a representative estimate of demand across the city.",
+            "The pilot is scheduled to end on 4 February. An evaluation is expected in March, although the network has not announced a date for a board decision."
+          ]
+        },
+        {
+          "publisher": "Fictional Veyra Neighbourhood Journal",
+          "title": "Late library trial welcomed, but transport and staffing questions remain",
+          "published_at": "2026-12-02T18:00:00Z",
+          "url": "https://veyra-journal.invalid/fictional-library-pilot",
+          "paragraphs": [
+            "The first evening of Veyra's new library-hours trial drew a mixture of students and commuters to the North Quay branch. The ten-week project covers only North Quay, Hill Steps and Reed Square on Wednesday and Thursday evenings, rather than the entire network. The branches were due to close at 9pm.",
+            "By 6pm, before the extended period had begun, the North Quay counter had recorded 86 visits since opening that day. Library staff said this was a whole-day interim count, not an attendance figure for the late-hours trial. No trial-period usage figures were available when the Journal went to press.",
+            "Mara Kest, who works at a nearby bakery, said she hoped to finish a distance-learning course at the library rather than in a crowded flat. A student interviewed at the entrance said the quiet study desks were the main attraction for her.",
+            "The local library workers' association welcomed the trial but said its members wanted clear arrangements for travel home and cover for unexpected absences. It did not oppose extending hours in principle. The library board said temporary additional shifts were included in the approved trial budget.",
+            "A transport users' group pointed out that the last bus serving some outlying neighbourhoods leaves the participating branches before 9pm. It asked the city to consider evening transport connections as part of the evaluation. The library trial itself does not change bus timetables.",
+            "Residents can continue using the same free library card to borrow and use public computers. The specialist advice desks and organised children's activities are not included in the extended sessions, according to the library's published programme.",
+            "The trial is planned to run until 4 February, with an evaluation expected in March. The board has not committed to a permanent service or expansion. It will first consider usage during the extended periods alongside staffing costs and comments from visitors and staff."
+          ]
+        }
+      ]
+    }
+  ]
+}
