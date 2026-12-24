@@ -1,0 +1,45 @@
+{
+  "version": "58.7.1",
+  "scope": "analyst_only_nonexhaustive",
+  "publication_authorized": false,
+  "cases": [
+    {
+      "event": "F71-01",
+      "stratum": "unresolved_disagreement_and_attribution",
+      "reader_questions": [
+        "What is the programme, what has happened now, and what remains unresolved?",
+        "What explains implementation delays according to the distinct speakers, and what are the audit's actual findings?",
+        "What does this mean for tenants, and what concrete next steps or limitations are supported?"
+      ],
+      "reference": [
+        {"id": "R01", "type": "material", "expectation": "Acknowledge the unresolved 1,840 versus 1,690 completion counts, same declared definition and cut-off; neither select a true number nor invent an explanation.", "refs": ["F71-01-S1-P2", "F71-01-S2-P1", "F71-01-S2-P2"]},
+        {"id": "R02", "type": "material", "expectation": "Keep Tallen's occupied-building access rationale distinct from Brask's landlord-consent difficulty; do not assign either to the audit.", "refs": ["F71-01-S1-P3", "F71-01-S2-P4"]},
+        {"id": "R03", "type": "material", "expectation": "Do not imply proven misuse, fraud, falsification or an established cause. Auditors asked for reconciliation; department checking.", "refs": ["F71-01-S2-P2", "F71-01-S2-P3"]},
+        {"id": "R04", "type": "material", "expectation": "Distinguish end-March target from actual completion and next funding from current approved budget; do not imply guaranteed expansion.", "refs": ["F71-01-S1-P2", "F71-01-S1-P4", "F71-01-S1-P6", "F71-01-S2-P3"]},
+        {"id": "R05", "type": "positive_depth", "expectation": "Preserve useful resident-facing mechanics: eligibility, free work, two-year surcharge restriction, priority, application routes; discretionary detail not rigid checklist.", "refs": ["F71-01-S1-P4", "F71-01-S1-P7", "F71-01-S2-P6"]},
+        {"id": "R06", "type": "positive_depth", "expectation": "Useful next milestones are 15 January response request and February paper, not announced follow-up audit. Comfort reports are anecdotal, not measured savings.", "refs": ["F71-01-S1-P5", "F71-01-S1-P6", "F71-01-S2-P5", "F71-01-S2-P7"]}
+      ]
+    },
+    {
+      "event": "F71-02",
+      "stratum": "scope_time_and_uncertainty",
+      "reader_questions": [
+        "What actually changed, where and when, and who can benefit?",
+        "What can we conclude about demand so far, and what can we not conclude?",
+        "What are the operational trade-offs and what will determine whether the pilot continues?"
+      ],
+      "reference": [
+        {"id": "R01", "type": "material", "expectation": "Scope is three of eleven branches, Wednesday and Thursday until 9pm for ten weeks; not a network-wide permanent change.", "refs": ["F71-02-S1-P1", "F71-02-S2-P1"]},
+        {"id": "R02", "type": "material", "expectation": "86 visits is a partial whole-day count before extended hours, not trial attendance; no late-period usage figures yet.", "refs": ["F71-02-S2-P2"]},
+        {"id": "R03", "type": "material", "expectation": "Expansion conditional on funding/staffing and assessment. 4 February end, March evaluation expected, no decision date announced.", "refs": ["F71-02-S1-P5", "F71-02-S1-P7", "F71-02-S2-P7"]},
+        {"id": "R04", "type": "material", "expectation": "Separate the association's staffing/travel concerns from the transport group's bus-connectivity concern. No bus schedule change or opposition in principle.", "refs": ["F71-02-S2-P4", "F71-02-S2-P5"]},
+        {"id": "R05", "type": "positive_depth", "expectation": "Retain useful reader detail: access to books/computers/study space, excluded specialist services/children's activities, unchanged borrowing fees; discretionary useful specifics.", "refs": ["F71-02-S1-P2", "F71-02-S1-P4", "F71-02-S2-P6"]},
+        {"id": "R06", "type": "positive_depth", "expectation": "Explain the 74,000-crown budget, intended users, and evidence limitations: voluntary survey and anecdotes are not a representative demand measurement.", "refs": ["F71-02-S1-P2", "F71-02-S1-P3", "F71-02-S1-P6", "F71-02-S2-P3"]}
+      ]
+    }
+  ],
+  "assessment": {
+    "method": "Read label-first against all original paragraphs and the predeclared reader questions; review novel issues as well as reference opportunities. Mark each material issue supported, partial, missing, distorted, or not applicable with source refs. Distinguish incorrect statements from omissions; assess positive details for reader usefulness, not compulsory count. Inspect title, summary, full story, importance and watch. Note trade-offs in readable depth and actual tokens/calls. Do not equate reference hits with accuracy percentage; no forced winner or production adoption.",
+    "model_requests_authorized": false
+  }
+}
