@@ -1,4 +1,4 @@
-name: Test Source Permission and Evidence Contract (V58.6.8)
+name: Test Controlled Writer Benchmark Preparation (V58.7.1)
 on:
   workflow_dispatch:
 permissions:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Offline regression and synthetic permission contract
+      - name: Offline regression and fictional Writer benchmark preparation
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
@@ -35,11 +35,12 @@ jobs:
           python test_writer_integrated_provenance_acquisition.py --self-test
           python test_writer_provenance_diagnostic.py --self-test
           python test_writer_archive_directive_diagnostic.py --self-test
-          python test_writer_source_permission_contract.py --output "$RUNNER_TEMP/source-permission-contract-summary.json"
+          python test_writer_source_permission_contract.py
+          python test_writer_controlled_benchmark.py --output "$RUNNER_TEMP/controlled-writer-benchmark-summary.json"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: writer-source-permission-contract-test
-          path: ${{ runner.temp }}/source-permission-contract-summary.json
+          name: writer-controlled-benchmark-preparation-test
+          path: ${{ runner.temp }}/controlled-writer-benchmark-summary.json
           if-no-files-found: error
           retention-days: 7
