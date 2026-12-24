@@ -1,3 +1,9 @@
+# V58.6.7 verified — all11 bodies accessible in diagnostic, all11 retention flags; permission review proposed (2026-12-24 HKT)
+
+[KU55](journal/J014-V58.3-interim-handover.md#ku55--v5867-actual-directive-diagnosis-and-source-authorization-boundary-2026-12-24-hkt): run51563952619 #109 actual198/198, downloaded artifact SHA verified; 11/11 current article category, BBC6/Guardian3 header_noarchive, VnExpress2 header_no_store+meta_noarchive, 14 helper calls, 0 Gemini, no new content stored. Current-only diagnostic, not historical proof or permission. Official Guardian terms explicitly restrict automation/AI, BBC terms unavailable, VnExpress AI permission unverified; Gemini unpaid terms data-use concern, regional/account applicability unverified. Proposed .6.8 source permission inventory + offline synthetic/authorized evidence contract, separate production source audit, no new unverified publisher/model use, await agreement. No production change/merge.
+
+---
+
 # V58.6.7 implemented — retrospective source directive diagnosis; run pending (2026-12-24 HKT)
 
 [KU54](journal/J014-V58.3-interim-handover.md#ku54--v5867-retrospective-archive-directive-diagnosis-implemented-2026-12-24-hkt): owner approved; local198/198, exact 11 pinned prior holds validated, single guarded traversal/64 helper cap, diagnostic enums and body status only, no new raw source persistence or model. Current response not original historical reason, no retention or source authority. Manual existing test-editorial-efficiency.yml on dev/v58-writer once, no time gate/inputs, private read only, artifact writer-archive-directive-diagnostic-test; actual remote result pending. No production/merge, no policy change.
