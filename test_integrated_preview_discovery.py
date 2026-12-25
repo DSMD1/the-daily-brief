@@ -184,7 +184,7 @@ class Tests(unittest.TestCase):
         self.assertTrue(all(r["importance_rank"] is None and not r["writer_authorized"] for r in records))
         self.assertNotIn("MUST NOT RETAIN",json.dumps(records));self.assertIn("metadata_only",json.dumps(records))
     def test_old_path_excluded(self):
-        x=self.row();x["link"]=next(iter(excluded_paths()))
+        x=self.row();x["link"]=sorted(p for p in excluded_paths() if path_for(p)==p)[0]
         c,r=self.cat([x]);self.assertEqual(c["previous_source_path"],1);self.assertEqual(r,[])
     def test_exact_dedup(self):
         x=self.row();c,r=self.cat([x,{**x,"link":"https://www.gov.uk"+x["link"]}])
