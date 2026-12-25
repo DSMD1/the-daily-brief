@@ -1,26 +1,15 @@
-name: Test Canonical Lead Writer (V59.5.2)
+name: Test GDELT Discovery (V59.6.1b)
 on:
   workflow_dispatch:
-    inputs:
-      confirm_free_budget:
-        description: "Confirm free account and verified remaining allowance; authorize ONE matched Writer request"
-        required: true
-        default: false
-        type: boolean
-      available_neurons:
-        description: "Conservative remaining free Neurons (5000–10000)"
-        required: true
-        type: string
-        default: ""
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  canonical-lead-writer:
+  gdelt-discovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,33 +17,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate retained contracts
-        env:
-          CONFIRMED: ${{ inputs.confirm_free_budget }}
-          AVAILABLE: ${{ inputs.available_neurons }}
+      - name: Validate isolated discovery contract (offline)
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$CONFIRMED" = true
-          python -c 'import os; from test_fidelity_canonical_lead_live import validate_budget; validate_budget(os.environ["AVAILABLE"])'
-          python test_writer_single_event_contract.py
-          python test_writer_source_permission_contract.py
-          python test_writer_official_context_pair.py --self-test
-          python test_writer_cloudflare_context_pair.py --self-test
-          python test_writer_cloudflare_context_resume.py --self-test
-          python test_writer_real_event_batch_preparation.py --self-test
-          python test_writer_real_event_batch_recovery.py --self-test
-          python test_writer_real_event_batch_live.py --self-test
-          python test_writer_real_event_batch_resume.py --self-test
-          python test_writer_editorial_boundary.py --self-test
-          python test_writer_edition_catchup.py --self-test
-          python test_writer_accuracy_signal.py --self-test
-          python test_writer_accuracy_signal_resume.py --self-test
+          python test_gdelt_discovery_pilot.py --self-test
+          python test_source_channel_probe.py --self-test
           python test_integrated_preview_discovery.py --self-test
-          python test_integrated_preview_discovery.py --preflight
-          python test_integrated_preview_source_evidence.py --self-test
-      - name: Retrieve and replay immutable private source, preparation and Writer evidence
+      - name: Reserve one private discovery observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -62,221 +34,64 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual"
-          for f in run-id.txt manifest.json source-capture-private.json source-capture-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.2/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58135-source/$f"
-          done
-          for f in run-id.txt manifest.json fact-anchor-summary.json writer-packet-private.json critical-reference-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58135-prepared/$f"
-          done
-          python test_integrated_preview_fact_anchors.py --self-test --input "$RUNNER_TEMP/v58135-source"
-          python test_integrated_preview_live_writer.py --self-test --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared"
-          python test_integrated_preview_live_writer.py --preflight --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared"
-          for f in run-id.txt manifest.json writer-summary.json writer-review-private.json reader-drafts.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58135-actual/$f"
-          done
-          python test_integrated_preview_editorial_disposition.py --self-test --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual"
-          python test_integrated_preview_editorial_disposition.py --preflight --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual"
-      - name: Retrieve pinned contrasting Fosse and analyst recovery evidence
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          root="$RUNNER_TEMP/v591-input"
-          mkdir -p "$root"/{fosse-source,fosse-history,fosse-latest,accuracy}
-          ln -s "$RUNNER_TEMP/v58135-source" "$root/fish-source"
-          ln -s "$RUNNER_TEMP/v58135-prepared" "$root/fish-prepared"
-          ln -s "$RUNNER_TEMP/v58135-actual" "$root/fish-actual"
-          fetch() {
-            local ver="$1" dir="$2"; shift 2
-            for f in "$@"; do
-              gh api "repos/DSMD1/the-daily-brief-archive/contents/research/${ver}/${f}?ref=main" --jq .content | base64 -d > "$root/$dir/$f"
-            done
-          }
-          fetch v58.10.2/51626911301 fosse-source manifest.json source-batch-private.json summary.json
-          fetch v58.10.3 fosse-history run-id.txt manifest.json batch-review-private.json batch-summary.json reader-drafts.json
-          fetch v58.10.4 fosse-latest run-id.txt manifest.json batch-review-private.json batch-summary.json reader-drafts.json
-          fetch v58.12.2 accuracy manifest.json accuracy-review-private.json accuracy-summary.json
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.1-reference/adjudication.json?ref=main' --jq .content | base64 -d > "$root/adjudication.json"
-          python test_fidelity_risk_recovery.py --input "$root" --self-test
-          python test_fidelity_risk_recovery.py --input "$root"
-      - name: Replay verified V59.1 output and evaluate frozen risk indicators
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          root="$RUNNER_TEMP/v591-input"
-          mkdir "$root/prior-recovery"
-          for f in manifest.json recovery-private.json recovery-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.1/${f}?ref=main" --jq .content | base64 -d > "$root/prior-recovery/$f"
-          done
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.2-reference/triage-reference.json?ref=main' --jq .content | base64 -d > "$root/triage-reference.json"
-          python test_fidelity_risk_triage.py --input "$root" --self-test
-          python test_fidelity_risk_triage.py --input "$root"
-      - name: Validate fixed previously unselected discovery lead
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          mkdir "$RUNNER_TEMP/v5931-input"
-          for f in run-id.txt manifest.json discovery-private.json discovery-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5931-input/$f"
-          done
-          python test_fidelity_reader_critical_source.py --input "$RUNNER_TEMP/v5931-input" --self-test
-          python test_fidelity_reader_critical_source.py --input "$RUNNER_TEMP/v5931-input" --preflight
-      - name: Verify prior hold and validate fixed screening order
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          mkdir "$RUNNER_TEMP/v5931-actual"
-          for f in run-id.txt manifest.json source-private.json source-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.1/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5931-actual/$f"
-          done
-          python test_fidelity_reader_critical_screen.py --input "$RUNNER_TEMP/v5931-input" --old "$RUNNER_TEMP/v5931-actual" --self-test
-          python test_fidelity_reader_critical_screen.py --input "$RUNNER_TEMP/v5931-input" --old "$RUNNER_TEMP/v5931-actual" --preflight
-      - name: Retrieve frozen source and prospective reference; validate exact Writer binding
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          mkdir "$RUNNER_TEMP/v5932-actual" "$RUNNER_TEMP/v5933-reference"
-          for f in run-id.txt manifest.json source-private.json source-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.2/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5932-actual/$f"
-          done
-          for f in manifest.json writer-packet-private.json critical-reference-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.3-reference/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5933-reference/$f"
-          done
-          python test_fidelity_reader_critical_writer.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --self-test
-          python test_fidelity_reader_critical_writer.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --preflight
-      - name: Replay actual original Writer and predeclared focused question
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          mkdir "$RUNNER_TEMP/v5933-actual"
-          for f in run-id.txt manifest.json writer-review-private.json writer-summary.json reader-drafts.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5933-actual/$f"
-          done
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.3-assessment/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5933-actual/adjudication.json"
-          python test_fidelity_focused_verification.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --self-test
-          python test_fidelity_focused_verification.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --preflight
-
-      - name: Compare four frozen drafts without source or AI requests
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -p "$RUNNER_TEMP/v5934-actual"
-          for f in run-id.txt manifest.json verification-private.json verification-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5934-actual/$f"
-          done
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4-assessment/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5934-actual/adjudication.json"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.4-reference/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v594-reference.json"
-          python test_fidelity_shared_lead.py --input "$RUNNER_TEMP/v591-input" --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --verifier-actual "$RUNNER_TEMP/v5934-actual" --verifier-assessment "$RUNNER_TEMP/v5934-actual/adjudication.json" --reference "$RUNNER_TEMP/v594-reference.json" --self-test --output "$RUNNER_TEMP/v594-output"
-      - name: Validate canonical lead contract against verified comparison
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          mkdir -p "$RUNNER_TEMP/v594-actual"
-          for f in run-id.txt manifest.json lead-private.json lead-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v594-actual/$f"
-          done
-          python test_fidelity_canonical_lead.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --prior "$RUNNER_TEMP/v594-actual" --replay "$RUNNER_TEMP/v594-output" --self-test --output "$RUNNER_TEMP/v5951-output"
-      - name: Verify exact actual preparation and matched live contract
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -p "$RUNNER_TEMP/v5951-actual"
-          for f in run-id.txt manifest.json canonical-packet-private.json canonical-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.5.1/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5951-actual/$f"
-          done
-          python test_fidelity_canonical_lead_live.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --prior "$RUNNER_TEMP/v594-actual" --replay "$RUNNER_TEMP/v594-output" --canonical-actual "$RUNNER_TEMP/v5951-actual" --canonical-replay "$RUNNER_TEMP/v5951-output" --self-test
-          python test_fidelity_canonical_lead_live.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --prior "$RUNNER_TEMP/v594-actual" --replay "$RUNNER_TEMP/v594-output" --canonical-actual "$RUNNER_TEMP/v5951-actual" --canonical-replay "$RUNNER_TEMP/v5951-output" --preflight
-      - name: Reserve one private matched Writer request
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-          CONFIRMED: ${{ inputs.confirm_free_budget }}
-          AVAILABLE: ${{ inputs.available_neurons }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$CONFIRMED" = true
-          python -c 'import os; from test_fidelity_canonical_lead_live import validate_budget; validate_budget(os.environ["AVAILABLE"])'
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5952-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v5952-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5961b-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5961b-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5952-reservation.txt"
-          print(json.dumps({"message":"Reserve V59.5.2 single matched Writer request","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
-          PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.5.2/run-id.txt --input "$RUNNER_TEMP/v5952-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.5.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5952-reservation.txt")"
-      - name: Execute one frozen canonical lead Writer request
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CONFIRMED: ${{ inputs.confirm_free_budget }}
-          AVAILABLE: ${{ inputs.available_neurons }}
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961b-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.6.1b single GDELT discovery observation',
+                           'branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          PY
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1b/run-id.txt --input "$RUNNER_TEMP/v5961b-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1b/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961b-reservation.txt")"
+      - name: Observe GDELT GAL RSS once (no article or AI calls)
         run: |
           set -euo pipefail
           umask 077
-          test "$CONFIRMED" = true
-          python test_fidelity_canonical_lead_live.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --prior "$RUNNER_TEMP/v594-actual" --replay "$RUNNER_TEMP/v594-output" --canonical-actual "$RUNNER_TEMP/v5951-actual" --canonical-replay "$RUNNER_TEMP/v5951-output" --output "$RUNNER_TEMP/v5952-output" --reservation "$RUNNER_TEMP/v5952-reservation.txt" --confirmed --available-neurons "$AVAILABLE"
-      - name: Preserve Writer result and matched reader pair privately
+          python test_gdelt_discovery_pilot.py --output "$RUNNER_TEMP/v5961b-output" --reservation "$RUNNER_TEMP/v5961b-reservation.txt"
+      - name: Preserve minimal research snapshot privately and verify exact bytes
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5952-output" || exit 0
+          test -d "$RUNNER_TEMP/v5961b-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.5.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5952-reservation.txt")"
-          python - <<'PY2'
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1b/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961b-reservation.txt")"
+          python - <<'PY'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5952-output"
-          files=[p/n for n in ("canonical-live-private.json","canonical-live-summary.json","canonical-reader-pair.json")]
-          assert all(f.is_file() for f in files),"Incomplete canonical Writer evidence"
-          m={"version":"59.5.2","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"preparation_run":"51795909481","baseline_writer_run":"51772077407","publication_authorized":False,
-             "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
-          manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
-          for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.5.2/"+f.name
-              payload=json.dumps({"message":"Archive V59.5.2 private matched Writer evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
-              subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
-              remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
-              local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
-              assert remote==local,"Archive readback mismatch"
-          PY2
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961b-output'
+          manifest=p/'manifest.json'
+          m=json.loads(manifest.read_bytes())
+          assert m['version']=='59.6.1b' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
+          assert not m['publication_authorized']
+          names=('discovery-private.json','discovery-summary.json')
+          assert set(m['files'])==set(names)
+          for n in names:
+              raw=(p/n).read_bytes()
+              assert m['files'][n]=={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+          private=json.loads((p/names[0]).read_bytes())
+          summary=json.loads((p/names[1]).read_bytes())
+          assert private['model_calls']==private['publisher_page_requests']==0 and private['feed_requests_attempted']==1
+          assert not private['selection_performed'] and not private['publication_authorized']
+          assert 'leads' not in summary and len(private['leads'])<=180
+          for name in (*names,'manifest.json'):
+              f=p/name
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1b/'+name
+              payload=json.dumps({'message':'Archive V59.6.1b minimal discovery evidence: '+name,
+                                  'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
+              remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
+              local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
+              assert remote==local,'Archive readback mismatch'
+          PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && !cancelled() }}
         with:
-          name: canonical-writer-v59.5.2
-          path: ${{ runner.temp }}/v5952-output/canonical-live-summary.json
+          name: gdelt-discovery-v59.6.1b
+          path: ${{ runner.temp }}/v5961b-output/discovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5951-actual" "$RUNNER_TEMP/v5952-output" "$RUNNER_TEMP/v5952-reservation.txt" "$RUNNER_TEMP/v5952-reservation-request.json" "$RUNNER_TEMP/v594-actual" "$RUNNER_TEMP/v594-output" "$RUNNER_TEMP/v5934-actual" "$RUNNER_TEMP/v594-reference.json" "$RUNNER_TEMP/v5951-output" "$RUNNER_TEMP/v5933-actual" "$RUNNER_TEMP/v5932-actual" "$RUNNER_TEMP/v5933-reference" "$RUNNER_TEMP/v5931-actual" "$RUNNER_TEMP/v5931-input" "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual"
+        run: rm -rf "$RUNNER_TEMP/v5961b-output" "$RUNNER_TEMP/v5961b-reservation.txt" "$RUNNER_TEMP/v5961b-reservation-request.json"
