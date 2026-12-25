@@ -106,20 +106,37 @@ def robot_rules(raw,target,agent=AGENT):
     return max(hits,default=(0,True))[1]
 
 class ArticleHTML(HTMLParser):
-    def __init__(self):
+    def __init__(self, *, ips_layout=False):
         super().__init__(convert_charrefs=True)
+        self.ips_layout=ips_layout; self.ips_roots={}; self.ips_headings=set(); self.ips_features=set()
         self.stack=[]; self.zones={}; self.next_zone=0
         self.pars=defaultdict(list); self.links=defaultdict(set)
         self.h1=[]; self.meta=defaultdict(list); self.canonical=[]; self.ld=[]
         self.json_parts=None; self.par=None; self.directive=False; self.rel_author=False
     def handle_starttag(self,tag,attrs):
+        # WordPress templates may omit optional paragraph end tags. Match the
+        # observed direct-child semantics for IPS without changing generic mode.
+        if self.ips_layout and tag in ('p','div','section','article','ul','ol','h1','h2','h3','h4','blockquote','figure','table','hr') and any(x[0]=='p' for x in self.stack):
+            self.handle_endtag('p')
         a=dict(attrs)
         outer=self.stack[-1] if self.stack else ('',False,None,False)
         marker=((a.get('id') or '')+' '+(a.get('class') or '')).strip()
         hidden=outer[1] or tag in ('script','style','noscript','nav','footer','aside','header','figure','button','form') or a.get('aria-hidden')=='true' or 'hidden' in a or bool(HIDDEN_MARKERS.search(marker))
         z=outer[2]
         explicit=bool(set(marker.split())&BODY_MARKERS) or a.get('itemprop')=='articleBody'
-        if not hidden and (explicit or tag=='article'):
+        classes=set((a.get('class') or '').split())
+        # IPS observed layout: direct paragraphs in a single WordPress post root,
+        # not an arbitrary "entry" class elsewhere or the entire page.
+        if self.ips_layout:
+            if (not hidden and tag=='div' and re.fullmatch(r'post-\d+',a.get('id') or '')
+                    and {'entry','post','type-post','status-publish','hentry'}<=classes):
+                self.next_zone+=1;z=self.next_zone;self.zones[z]=3
+                self.ips_roots[z]=len(self.stack)+1
+                if 'articletype-feature' in classes:self.ips_features.add(z)
+            if (not hidden and tag=='h1' and 'entry_title' in classes and z in self.ips_roots
+                    and len(self.stack)==self.ips_roots[z]):
+                self.ips_headings.add(z)
+        elif not hidden and (explicit or tag=='article'):
             priority=2 if explicit else 1
             if z is None or self.zones[z]<priority:
                 self.next_zone+=1;z=self.next_zone;self.zones[z]=priority
@@ -136,14 +153,14 @@ class ArticleHTML(HTMLParser):
         if tag=='time' and a.get('itemprop')=='datePublished':
             self.meta['datepublished'].append(a.get('datetime') or '')
         if tag=='a' and 'author' in (a.get('rel') or '').lower().split(): self.rel_author=True
-        if tag=='a' and not hidden and z is not None:
+        if tag=='a' and not hidden and z is not None and (not self.ips_layout or (self.par and self.par[0]==z)):
             try:
                 u=urllib.parse.urlsplit(a.get('href') or '')
                 if u.scheme in ('http','https') and u.hostname:
                     self.links[z].add(u.hostname.lower())
             except ValueError: pass
         heading=outer[3] or tag=='h1'
-        if tag=='p' and not hidden and z is not None:
+        if tag=='p' and not hidden and z is not None and (not self.ips_layout or self.ips_roots.get(z)==len(self.stack)):
             self.flush_par();self.par=(z,[])
         if tag not in VOID: self.stack.append((tag,hidden,z,heading))
     def handle_endtag(self,tag):
@@ -202,12 +219,12 @@ def published_match(value,date):
         return v.astimezone(UTC).date()==dt.datetime.fromisoformat(date).date()
     except ValueError: return False
 
-def assess(spec,raw,headers):
+def assess(spec,raw,headers,*,ips_layout=False):
     if any(DIRECTIVE.search(v) for k,v in headers.items() if k.lower()=='x-robots-tag'):
         raise FeedError('header_directive')
     try: text=raw.decode('utf-8-sig')
     except UnicodeError as e: raise FeedError('encoding') from e
-    p=ArticleHTML()
+    p=ArticleHTML(ips_layout=ips_layout)
     try: p.feed(text);p.close()
     except (ValueError,RecursionError) as e: raise FeedError('html_parse_failure') from e
     if p.directive: raise FeedError('meta_directive')
@@ -232,6 +249,8 @@ def assess(spec,raw,headers):
         raise FeedError('published_date_missing_or_conflicting')
     title=bool(''.join(p.h1).strip() or any(p.meta['og:title']) or any(a.get('headline') for a in matched))
     if not title: raise FeedError('headline_missing')
+    if ips_layout and (ch!='ips_general' or len(p.ips_roots)!=1 or set(p.ips_roots)!=p.ips_headings):
+        raise FeedError('ips_exact_post_root_or_headline_unconfirmed')
     zones=[z for z,rows in p.pars.items() if rows]
     if not zones: raise FeedError('scoped_article_body_missing')
     priority=max(p.zones[z] for z in zones)
@@ -251,6 +270,8 @@ def assess(spec,raw,headers):
         genre='declared_opinion_or_commentary'
     elif 'AnalysisNewsArticle' in types or any(v=='analysis' for v in labels):
         genre='declared_analysis'
+    elif ips_layout and z in p.ips_features:
+        genre='declared_feature'
     elif types & {'NewsArticle','ReportageNewsArticle'}:
         genre='declared_news_type_only'
     else: genre='genre_unconfirmed'
@@ -259,7 +280,7 @@ def assess(spec,raw,headers):
     return dict(status='readable_identity_date_matched',headline_present=True,
                 canonical_identity_matched=True,declared_publication_day_matched=True,
                 byline_signal_present=author,declared_genre_signal=genre,
-                article_schema_types=sorted(types),body_scope='explicit_body' if priority==2 else 'article_element',
+                article_schema_types=sorted(types),body_scope='ips_direct_post_paragraphs' if priority==3 else 'explicit_body' if priority==2 else 'article_element',
                 paragraphs=len(rows),characters=n,external_link_host_count=external,
                 preparation_candidate=True,original_packet_ready=False,
                 semantic_review_pending=True,retained_body_scope='not_established',
