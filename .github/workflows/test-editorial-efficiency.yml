@@ -1,4 +1,4 @@
-name: Test Source Portfolio (V59.6.1e)
+name: Test Source Readiness (V59.6.1f)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  source-portfolio:
+  source-readiness:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -23,11 +23,12 @@ jobs:
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
+          python test_source_readiness_pilot.py --self-test
           python test_source_portfolio_pilot.py --self-test
           python test_gdelt_discovery_pilot.py --self-test
           python test_source_channel_probe.py --self-test
           python test_integrated_preview_discovery.py --self-test
-      - name: Reserve one private discovery observation
+      - name: Reserve one private readiness observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -35,20 +36,28 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5961e-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5961e-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5961f-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5961f-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961e-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.6.1e single source portfolio observation',
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961f-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.6.1f single source readiness observation',
                            'branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1e/run-id.txt --input "$RUNNER_TEMP/v5961e-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1e/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961e-reservation.txt")"
-      - name: Observe five fixed metadata endpoints once each (no article or AI calls)
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1f/run-id.txt --input "$RUNNER_TEMP/v5961f-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1f/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961f-reservation.txt")"
+      - name: Read exact frozen parent metadata privately
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          python test_source_portfolio_pilot.py --output "$RUNNER_TEMP/v5961e-output" --reservation "$RUNNER_TEMP/v5961e-reservation.txt"
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1e/discovery-private.json?ref=main' --jq .content | base64 --decode > "$RUNNER_TEMP/v5961f-input.json"
+          test "$(sha256sum "$RUNNER_TEMP/v5961f-input.json" | cut -d' ' -f1)" = 33727f44f0c324274a1c3a70e531e34950f03372625d26d50579b22ed8e198c5
+      - name: Probe three frozen official sources (no model or raw-body archive)
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_source_readiness_pilot.py --input "$RUNNER_TEMP/v5961f-input.json" --output "$RUNNER_TEMP/v5961f-output" --reservation "$RUNNER_TEMP/v5961f-reservation.txt"
       - name: Preserve minimal research snapshot privately and verify exact bytes
         if: ${{ always() && !cancelled() }}
         env:
@@ -56,35 +65,35 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5961e-output" || exit 0
+          test -d "$RUNNER_TEMP/v5961f-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1e/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961e-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1f/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961f-reservation.txt")"
           python - <<'PY'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961e-output'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961f-output'
           manifest=p/'manifest.json'
           m=json.loads(manifest.read_bytes())
-          assert m['version']=='59.6.1e' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
+          assert m['version']=='59.6.1f' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
           assert not m['publication_authorized']
-          names=('discovery-private.json','discovery-summary.json')
+          names=('readiness-private.json','readiness-summary.json')
           assert set(m['files'])==set(names)
           for n in names:
               raw=(p/n).read_bytes()
               assert m['files'][n]=={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
           private=json.loads((p/names[0]).read_bytes())
           summary=json.loads((p/names[1]).read_bytes())
-          assert private['model_calls']==private['publisher_page_requests']==0 and private['feed_requests_attempted']==5
-          assert not private['selection_performed'] and not private['publication_authorized']
-          assert 'leads' not in summary and len(private['leads'])<=150
-          assert private['source_ready_packets']==0 and summary['source_ready_packets']==0
-          assert summary=={k:v for k,v in private.items() if k!='leads'}
-          from collections import Counter
-          assert all(n<=30 for n in Counter(x['channel'] for x in private['leads']).values())
-          assert all(not x['original_text_ready'] and not x['publication_time_verified'] for x in private['leads'])
+          assert private['model_calls']==0 and private['requests_attempted']<=4
+          assert private['source_ready_packets']==summary['source_ready_packets']==0
+          assert private['selected']==len(private['cases'])==3
+          assert private['parent_run']=='51821916172'
+          assert all(not x['original_packet_ready'] for x in private['cases'])
+          assert set(summary)==set(private)
+          assert all(not any(k in x for k in ('link','date','position','text_sha256')) for x in summary['cases'])
+          assert not private['publication_authorized'] and not summary['publication_authorized']
           for name in (*names,'manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1e/'+name
-              payload=json.dumps({'message':'Archive V59.6.1e minimal discovery evidence: '+name,
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1f/'+name
+              payload=json.dumps({'message':'Archive V59.6.1f structural readiness evidence: '+name,
                                   'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
@@ -94,10 +103,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: source-portfolio-v59.6.1e
-          path: ${{ runner.temp }}/v5961e-output/discovery-summary.json
+          name: source-readiness-v59.6.1f
+          path: ${{ runner.temp }}/v5961f-output/readiness-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5961e-output" "$RUNNER_TEMP/v5961e-reservation.txt" "$RUNNER_TEMP/v5961e-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5961f-output" "$RUNNER_TEMP/v5961f-reservation.txt" "$RUNNER_TEMP/v5961f-reservation-request.json" "$RUNNER_TEMP/v5961f-input.json"
