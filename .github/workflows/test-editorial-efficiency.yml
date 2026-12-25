@@ -1,4 +1,4 @@
-name: Test Reader-Critical Source (V59.3.1)
+name: Test Reader-Critical Screen (V59.3.2)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  reader-critical-source:
+  reader-critical-screen:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -115,7 +115,19 @@ jobs:
           done
           python test_fidelity_reader_critical_source.py --input "$RUNNER_TEMP/v5931-input" --self-test
           python test_fidelity_reader_critical_source.py --input "$RUNNER_TEMP/v5931-input" --preflight
-      - name: Reserve one private source capture
+      - name: Verify prior hold and validate fixed screening order
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/v5931-actual"
+          for f in run-id.txt manifest.json source-private.json source-summary.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.1/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5931-actual/$f"
+          done
+          python test_fidelity_reader_critical_screen.py --input "$RUNNER_TEMP/v5931-input" --old "$RUNNER_TEMP/v5931-actual" --self-test
+          python test_fidelity_reader_critical_screen.py --input "$RUNNER_TEMP/v5931-input" --old "$RUNNER_TEMP/v5931-actual" --preflight
+      - name: Reserve one private bounded source screen
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -123,19 +135,19 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5931-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v5931-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5932-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v5932-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5931-reservation.txt"
-          print(json.dumps({"message":"Reserve V59.3.1 one source capture","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5932-reservation.txt"
+          print(json.dumps({"message":"Reserve V59.3.2 bounded source screen","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
           PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.1/run-id.txt --input "$RUNNER_TEMP/v5931-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5931-reservation.txt")"
-      - name: Capture one selected official source
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.2/run-id.txt --input "$RUNNER_TEMP/v5932-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5932-reservation.txt")"
+      - name: Screen fixed ordered official sources
         run: |
           set -euo pipefail
           umask 077
-          python test_fidelity_reader_critical_source.py --input "$RUNNER_TEMP/v5931-input" --reservation "$RUNNER_TEMP/v5931-reservation.txt" --output "$RUNNER_TEMP/v5931-output"
+          python test_fidelity_reader_critical_screen.py --input "$RUNNER_TEMP/v5931-input" --old "$RUNNER_TEMP/v5931-actual" --reservation "$RUNNER_TEMP/v5932-reservation.txt" --output "$RUNNER_TEMP/v5932-output"
       - name: Preserve private source and redacted summary
         if: ${{ always() && !cancelled() }}
         env:
@@ -143,20 +155,20 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5931-output" || exit 0
+          test -d "$RUNNER_TEMP/v5932-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5931-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5932-reservation.txt")"
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5931-output"
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5932-output"
           files=[p/n for n in ("source-private.json","source-summary.json") if (p/n).exists()]
           assert len(files)==2,"Incomplete source evidence"
-          m={"version":"59.3.1","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"metadata_run":"51734039885","publication_authorized":False,
+          m={"version":"59.3.2","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"metadata_run":"51734039885","prior_hold_run":"51758951873","publication_authorized":False,
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.1/"+f.name
-              payload=json.dumps({"message":"Archive V59.3.1 private source evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.2/"+f.name
+              payload=json.dumps({"message":"Archive V59.3.2 private source screen evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -165,10 +177,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reader-critical-source-v59.3.1
-          path: ${{ runner.temp }}/v5931-output/source-summary.json
+          name: reader-critical-screen-v59.3.2
+          path: ${{ runner.temp }}/v5932-output/source-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5931-input" "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual" "$RUNNER_TEMP/v5931-output" "$RUNNER_TEMP/v5931-reservation.txt" "$RUNNER_TEMP/v5931-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5931-actual" "$RUNNER_TEMP/v5931-input" "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual" "$RUNNER_TEMP/v5932-output" "$RUNNER_TEMP/v5932-reservation.txt" "$RUNNER_TEMP/v5932-reservation-request.json"
