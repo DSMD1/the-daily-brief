@@ -1,6 +1,16 @@
-name: Test Offline Edition and Catch-up (V58.11.2)
+name: Test Targeted Accuracy Signal (V58.12.1)
 on:
   workflow_dispatch:
+    inputs:
+      confirmed:
+        description: "Confirm Workers FREE (not paid), permitted use, available daily allowance and no concurrent AI use"
+        type: boolean
+        required: true
+        default: false
+      available_neurons:
+        description: "Conservative remaining daily free Neurons (4500-10000)"
+        type: string
+        required: true
 permissions:
   contents: read
 concurrency:
@@ -9,7 +19,7 @@ concurrency:
 jobs:
   comparison:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,10 +27,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate retained contracts and edition/catch-up shadow
+      - name: Validate retained contracts and one-request detection-only runner
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
+          test "$GITHUB_RUN_ATTEMPT" = 1
           python test_writer_single_event_contract.py
           python test_writer_source_permission_contract.py
           python test_writer_official_context_pair.py --self-test
@@ -32,34 +43,99 @@ jobs:
           python test_writer_real_event_batch_resume.py --self-test
           python test_writer_editorial_boundary.py --self-test
           python test_writer_edition_catchup.py --self-test
-      - name: Retrieve immutable private evidence and retrospective reference
+          python test_writer_accuracy_signal.py --self-test
+      - name: Confirm eligible free account and conservative allowance before reservation
+        env:
+          CONFIRMED: ${{ inputs.confirmed }}
+          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRMED" = true
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]
+          python - <<'PY2'
+          import os
+          from test_writer_real_event_batch_live import validate_budget
+          validate_budget(os.environ["AVAILABLE_NEURONS"])
+          PY2
+      - name: Retrieve private immutable input and separately pinned assessment reference
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          mkdir "$RUNNER_TEMP/v58112-source" "$RUNNER_TEMP/v58112-history" "$RUNNER_TEMP/v58112-latest" "$RUNNER_TEMP/v58112-reference"
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          mkdir "$RUNNER_TEMP/v58121-source" "$RUNNER_TEMP/v58121-history" "$RUNNER_TEMP/v58121-latest" "$RUNNER_TEMP/v58121-reference"
           for f in manifest.json summary.json source-batch-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/51626911301/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58112-source/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/51626911301/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58121-source/$f"
           done
           for f in run-id.txt manifest.json batch-summary.json batch-review-private.json reader-drafts.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58112-history/$f"
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58112-latest/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58121-history/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58121-latest/$f"
           done
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.11.1-plan/editorial-boundary-reference.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v58112-reference/editorial-boundary-reference.json"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.11.1/51633034083/editorial-boundary-summary.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v58112-reference/editorial-boundary-summary.json"
-      - name: Replay exact originals and test shadow edition and catch-up decisions
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.1-plan/accuracy-reference.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v58121-reference/accuracy-reference.json"
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.11.2/51654949867/edition-catchup-summary.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v58121-reference/edition-catchup-summary.json"
+          python test_writer_accuracy_signal.py --preflight --source "$RUNNER_TEMP/v58121-source" --history "$RUNNER_TEMP/v58121-history" --latest "$RUNNER_TEMP/v58121-latest" --reference "$RUNNER_TEMP/v58121-reference/accuracy-reference.json" --previous "$RUNNER_TEMP/v58121-reference/edition-catchup-summary.json"
+      - name: Reserve one private Accuracy Signal attempt
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          python test_writer_edition_catchup.py --source "$RUNNER_TEMP/v58112-source" --history "$RUNNER_TEMP/v58112-history" --latest "$RUNNER_TEMP/v58112-latest" --reference "$RUNNER_TEMP/v58112-reference/editorial-boundary-reference.json" --previous "$RUNNER_TEMP/v58112-reference/editorial-boundary-summary.json" --output "$RUNNER_TEMP/v58112-output/edition-catchup-summary.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58121-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v58121-reservation-request.json"
+          import base64,json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58121-reservation.txt"
+          print(json.dumps({"message":"Reserve V58.12.1 one Accuracy Signal attempt","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          PY2
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.1/run-id.txt --input "$RUNNER_TEMP/v58121-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58121-reservation.txt")"
+      - name: Execute only one source-bound detection request; no edits
+        env:
+          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_writer_accuracy_signal.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --source "$RUNNER_TEMP/v58121-source" --history "$RUNNER_TEMP/v58121-history" --latest "$RUNNER_TEMP/v58121-latest" --reference "$RUNNER_TEMP/v58121-reference/accuracy-reference.json" --previous "$RUNNER_TEMP/v58121-reference/edition-catchup-summary.json" --reservation "$RUNNER_TEMP/v58121-reservation.txt" --output "$RUNNER_TEMP/v58121-output"
+      - name: Preserve private raw response and all available evidence
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -d "$RUNNER_TEMP/v58121-output" || exit 0
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58121-reservation.txt")"
+          python - <<'PY2'
+          import base64,hashlib,json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58121-output"
+          files=[p/n for n in ("accuracy-review-private.json","accuracy-summary.json") if (p/n).exists()]
+          assert files,"No evidence to preserve"
+          m={"version":"58.12.1","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],
+             "source_run":"51626911301","writer_run":"51631084488","publication_authorized":False,
+             "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
+          manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
+          for f in files+[manifest]:
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.1/"+f.name
+              payload=json.dumps({"message":"Archive V58.12.1 Accuracy Signal evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
+              remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
+              local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
+              assert remote==local,"Archive readback mismatch"
+          PY2
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: edition-catchup-v58.11.2
-          path: ${{ runner.temp }}/v58112-output/edition-catchup-summary.json
-          if-no-files-found: error
+          name: targeted-accuracy-signal-v58.12.1
+          path: ${{ runner.temp }}/v58121-output/accuracy-summary.json
+          if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58112-source" "$RUNNER_TEMP/v58112-history" "$RUNNER_TEMP/v58112-latest" "$RUNNER_TEMP/v58112-reference" "$RUNNER_TEMP/v58112-output"
+        run: rm -rf "$RUNNER_TEMP/v58121-source" "$RUNNER_TEMP/v58121-history" "$RUNNER_TEMP/v58121-latest" "$RUNNER_TEMP/v58121-reference" "$RUNNER_TEMP/v58121-output" "$RUNNER_TEMP/v58121-reservation.txt" "$RUNNER_TEMP/v58121-reservation-request.json"
