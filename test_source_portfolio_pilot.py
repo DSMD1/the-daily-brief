@@ -147,7 +147,7 @@ def meta_scope(channel, markers):
         return 'unconfirmed_marker_link_only'
     return 'official_channel_title'
 
-def collect_rows(raw, channel, observed):
+def collect_rows(raw, channel, observed, *, scope_fn=meta_scope):
     rows, total = parse_rows(raw, channel)
     counts = dict.fromkeys(COUNTS, 0)
     dates = dict.fromkeys(DATE_STATES, 0)
@@ -170,7 +170,7 @@ def collect_rows(raw, channel, observed):
         counts['unique_scoped_link'] += 1
         declared, status = declared_time(date, observed)
         dates[status] += 1
-        scope = meta_scope(channel, markers)
+        scope = scope_fn(channel, markers)
         scopes[scope] += 1
         if status != 'within_36h_declared_only':
             counts['outside_window'] += 1
@@ -248,11 +248,11 @@ def observe(fetch, now, run_id, head_sha):
     assert len(reports)==5 and len(leads)<=150
     return {**common,'leads':leads}, common
 
-def write_outputs(output, private, summary):
+def write_outputs(output, private, summary, *, version=VERSION):
     output.mkdir(mode=0o700, parents=False, exist_ok=False)
     files = {name:json_bytes(data) for name,data in (
         ('discovery-private.json', private), ('discovery-summary.json', summary))}
-    manifest = dict(version=VERSION, run_id=private['run_id'], head_sha=private['head_sha'],
+    manifest = dict(version=version, run_id=private['run_id'], head_sha=private['head_sha'],
                     files={name:dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
                            for name,raw in files.items()}, publication_authorized=False)
     files['manifest.json'] = json_bytes(manifest)
