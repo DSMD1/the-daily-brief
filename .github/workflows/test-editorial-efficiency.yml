@@ -1,4 +1,4 @@
-name: Test Integrated Preview Editorial Disposition (V58.13.5)
+name: Test Risk-based Fidelity Recovery (V59.1)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  disposition:
+  fidelity:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -61,7 +61,7 @@ jobs:
           done
           python test_integrated_preview_editorial_disposition.py --self-test --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual"
           python test_integrated_preview_editorial_disposition.py --preflight --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual"
-      - name: Reserve one private offline preview
+      - name: Retrieve pinned contrasting Fosse and analyst recovery evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -69,40 +69,66 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58135-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v58135-reservation-request.json"
-          import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58135-reservation.txt"
-          print(json.dumps({"message":"Reserve V58.13.5 offline limited edition disposition","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
-          PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/run-id.txt --input "$RUNNER_TEMP/v58135-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58135-reservation.txt")"
-      - name: Build separate limited shadow reader preview
+          root="$RUNNER_TEMP/v591-input"
+          mkdir -p "$root"/{fosse-source,fosse-history,fosse-latest,accuracy}
+          ln -s "$RUNNER_TEMP/v58135-source" "$root/fish-source"
+          ln -s "$RUNNER_TEMP/v58135-prepared" "$root/fish-prepared"
+          ln -s "$RUNNER_TEMP/v58135-actual" "$root/fish-actual"
+          fetch() {
+            local ver="$1" dir="$2"; shift 2
+            for f in "$@"; do
+              gh api "repos/DSMD1/the-daily-brief-archive/contents/research/${ver}/${f}?ref=main" --jq .content | base64 -d > "$root/$dir/$f"
+            done
+          }
+          fetch v58.10.2/51626911301 fosse-source manifest.json source-batch-private.json summary.json
+          fetch v58.10.3 fosse-history run-id.txt manifest.json batch-review-private.json batch-summary.json reader-drafts.json
+          fetch v58.10.4 fosse-latest run-id.txt manifest.json batch-review-private.json batch-summary.json reader-drafts.json
+          fetch v58.12.2 accuracy manifest.json accuracy-review-private.json accuracy-summary.json
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.1-reference/adjudication.json?ref=main' --jq .content | base64 -d > "$root/adjudication.json"
+          python test_fidelity_risk_recovery.py --input "$root" --self-test
+          python test_fidelity_risk_recovery.py --input "$root"
+      - name: Reserve one private offline fidelity experiment
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          python test_integrated_preview_editorial_disposition.py --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual" --reservation "$RUNNER_TEMP/v58135-reservation.txt" --output "$RUNNER_TEMP/v58135-output"
-      - name: Preserve private preview and original disposition, redacted summary
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v591-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v591-reservation-request.json"
+          import base64,json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v591-reservation.txt"
+          print(json.dumps({"message":"Reserve V59.1 offline risk-based fidelity recovery","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          PY2
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.1/run-id.txt --input "$RUNNER_TEMP/v591-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v591-reservation.txt")"
+      - name: Build risk-based recovery candidates
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_fidelity_risk_recovery.py --input "$RUNNER_TEMP/v591-input" --reservation "$RUNNER_TEMP/v591-reservation.txt" --output "$RUNNER_TEMP/v591-output"
+      - name: Preserve private recovery and redacted summary
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v58135-output" || exit 0
+          test -d "$RUNNER_TEMP/v591-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58135-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v591-reservation.txt")"
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58135-output"
-          files=[p/n for n in ("limited-edition-private.json","editorial-disposition-private.json","limited-preview-private.html","disposition-summary.json") if (p/n).exists()]
-          assert len(files)==4,"Incomplete preview evidence"
-          m={"version":"58.13.5","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"source_run":"51737318467","preparation_run":"51740169928","writer_run":"51747396132","publication_authorized":False,
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v591-output"
+          files=[p/n for n in ("recovery-private.json","recovery-summary.json") if (p/n).exists()]
+          assert len(files)==2,"Incomplete recovery evidence"
+          m={"version":"59.1","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"writer_runs":["51631084488","51747396132"],"accuracy_run":"51732217653","publication_authorized":False,
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/"+f.name
-              payload=json.dumps({"message":"Archive V58.13.5 limited shadow evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.1/"+f.name
+              payload=json.dumps({"message":"Archive V59.1 private recovery evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -111,10 +137,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: integrated-preview-editorial-disposition-v58.13.5
-          path: ${{ runner.temp }}/v58135-output/disposition-summary.json
+          name: risk-based-fidelity-recovery-v59.1
+          path: ${{ runner.temp }}/v591-output/recovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual" "$RUNNER_TEMP/v58135-output" "$RUNNER_TEMP/v58135-reservation.txt" "$RUNNER_TEMP/v58135-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual" "$RUNNER_TEMP/v591-output" "$RUNNER_TEMP/v591-reservation.txt" "$RUNNER_TEMP/v591-reservation-request.json"
