@@ -216,3 +216,21 @@ Run51063015798 #98,55/55, archive7/7 rehashed, four named bylines/body hashes pa
 
 ## V58.5.3 partial live result (KU37)
 Run51066220287 #99 failure M06 transport;95/95 fixtures,2 attempts, archive6/6 rehashed, M04 response/patch and all bindings/summary replay. M04 one supported context addition,0/5 known material/mixed issue opportunities resolved, offline authority held; 4666+4290=8956 (+91.9%); M06 no response/usage unknown, not semantic failure. Incomplete study, no pooled accuracy or additional budget. See KU37.
+
+
+## V59 verified fidelity checkpoint (2026-12-25 HKT)
+Actual remote pass counts are engineering/replay tests, not number of news articles or accuracy percentages. Private raw/manifest hashes and exact replay in J016 KU95–112; scope and holds in [V59.6 review](V59.6-FIDELITY-BOUNDARY-REVIEW.md).
+
+| Stage | actual run | tests | substantive result / limit |
+|---|---|---:|---|
+| V59.1 | 51753642024 | 275 | manual exact repairs only; unresolved issues, no semantic clearance |
+| V59.2 | 51756210690 | 289 | broad lexical routing 58/85 spans, 74.6% chars; not error detection, closed |
+| V59.3.1 | 51758951873 | 300 | source time-window mismatch held; zero AI |
+| V59.3.2 | 51769009147 | 316 | first eligible source selected, 1 attempt; zero AI |
+| V59.3.3 | 51772077407 | 332 | actual baseline, material scope error, held |
+| V59.3.4 | 51793437767 | 348 | actual narrow verifier false reassurance, no patch |
+| V59.4 | 51794908261 | 356 | literal lead comparison 4 cases, 3 lose supported context/critical element |
+| V59.5.1 | 51795909481 | 380 | canonical contract/prep, no live output |
+| V59.5.2 | 51797920991 | 399 | actual matched candidate retains material scope error, shared identity, held |
+| V59.6 | no run | no new tests | offline evidence/architecture review, no code or publisher/model calls; prospective fresh mini-edition proposal pending |
+
