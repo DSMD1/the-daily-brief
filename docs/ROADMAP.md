@@ -13,8 +13,8 @@ Product V1 live historically; V2 in development. Internal engineering version �
 | V57.7 Bounded Editorial Feedback Loop | scoped shadow feasibility verified; semantic adoption, actual rank and writer consumption pending |
 | V57.7 Source Resource Allocation & Background Research | scoped research concluded: 11/12 validity, 0/3 recovery, context selection 4/4; new external context research, actual usefulness and integrated scheduling pending |
 | V57.8 Lightweight Passive Tracking | scoped retrieval, semantic and advisory-sidecar tests complete; true cross-day V2 ledger, adaptive scheduling and consumption pending |
-| V58 Article Writing & Context Presentation | V58.1 scoped handoff passed; V58.2 next; see ACTIVE_RESEARCH and J014 |
-| V59 Fidelity & Accuracy | pending formal development |
+| V58 Article Writing & Context Presentation | V58.1–13 scoped research; partial source-to-shadow path verified; generalization/adoption pending |
+| V59 Fidelity & Accuracy | V59.1 risk-based offline design next after documentation checkpoint |
 | Source Collection & Category Architecture Review | pending |
 | Image & Website Integration (including About pages) | pending |
 | API Optimization & Dynamic Capacity | pending |
@@ -46,3 +46,16 @@ V58.1 Evidence Package & Writer Handoff (tested scoped offline); V58.2 Article S
 
 ## Recovered launch-scope clarification — 2026-12-15
 Earlier owner preference for a usable V2 baseline was followed by explicit clarification that launch need not be rushed. Foundational defects and systemic reader-quality issues merit prelaunch investigation; isolated cases need evidence of generality before another architecture change; uncertain/richer features may await real use or V3. Do not treat the earlier wish for progress as a deadline, nor treat no deadline as permission for endless tuning. See RESEARCH_COMPASS, private Conversation 001 P23918–P23935 and P24969–P24984. Preserve previously discussed final User Handbook review across actual behavior, policies, evidence, limitations and unresolved features (Conversation 002 P06590–P06592).
+
+## V58 consolidation and V59 transition (2026-12-25 HKT)
+See [J014 consolidation](journal/J014-V58-consolidation.md), [KU93](journal/J014-V58.3-interim-handover.md#ku93--v58135-actual-disposition-verified-proposed-next-research-phase-2026-12-25-hkt). V58.13 scoped partial-path experiment complete, not general acceptance; V59.1 agreed offline research next. Phased merge: reviewed docs only first; curated engineering after V59 verification; V2 launch separately authorized. Fresh multi-event generalization, actual browser and all remaining integration milestones retained. Prior dated roadmap remains historical, not a current next action.
+
+## Historical V58 roadmap amendments from development branch
+
+
+## V58 interim amendment (2026-12-18)
+See ACTIVE_RESEARCH and J014 interim. .6 experimental Writer comparison next, .4 fresh integrated acceptance, V59 fidelity, then remaining V2 integration/collection/frontend/API/multi-day/User Handbook. A_context automatic background expansion deferred; Selective Reading deferred, no immediate separate research. No release or merge approval.
+
+
+## V58.3 closure amendment (2026-12-18)
+.6 actual run finished; A_context deferred, no further same-case background tuning. V58.4 fresh direct-source writing comparison preparation next, not production adoption; establish explicit A-proxy/D* scope and full resource cost before owner-approved live pilot. V59 fidelity and all subsequent integration/recovery/User Handbook/V2 acceptance milestones unchanged. See ACTIVE_RESEARCH and J014 KU10.
