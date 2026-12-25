@@ -1,25 +1,15 @@
-name: Test Integrated Preview Live Writer (V58.13.4)
+name: Test Integrated Preview Editorial Disposition (V58.13.5)
 on:
   workflow_dispatch:
-    inputs:
-      confirmed:
-        description: "Confirm Workers AI FREE (not paid), permitted use, remaining daily allowance and no concurrent AI requests"
-        type: boolean
-        required: true
-        default: false
-      available_neurons:
-        description: "Conservative remaining free Neurons (5000-10000)"
-        type: string
-        required: true
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  live_writer:
+  disposition:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +38,7 @@ jobs:
           python test_integrated_preview_discovery.py --self-test
           python test_integrated_preview_discovery.py --preflight
           python test_integrated_preview_source_evidence.py --self-test
-      - name: Retrieve and replay both immutable private source and preparation
+      - name: Retrieve and replay immutable private source, preparation and Writer evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -56,34 +46,22 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir "$RUNNER_TEMP/v58134-source" "$RUNNER_TEMP/v58134-prepared"
+          mkdir "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual"
           for f in run-id.txt manifest.json source-capture-private.json source-capture-summary.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.2/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58134-source/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.2/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58135-source/$f"
           done
           for f in run-id.txt manifest.json fact-anchor-summary.json writer-packet-private.json critical-reference-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58134-prepared/$f"
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58135-prepared/$f"
           done
-          python test_integrated_preview_fact_anchors.py --self-test --input "$RUNNER_TEMP/v58134-source"
-          python test_integrated_preview_live_writer.py --self-test --source "$RUNNER_TEMP/v58134-source" --prepared "$RUNNER_TEMP/v58134-prepared"
-          python test_integrated_preview_live_writer.py --preflight --source "$RUNNER_TEMP/v58134-source" --prepared "$RUNNER_TEMP/v58134-prepared"
-      - name: Confirm free account, credentials and separate planning reserve
-        env:
-          CONFIRMED: ${{ inputs.confirmed }}
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          test "$CONFIRMED" = true
-          test -n "$CLOUDFLARE_API_TOKEN"
-          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]
-          python - <<'PY2'
-          import os
-          from test_integrated_preview_live_writer import validate_budget
-          validate_budget(os.environ["AVAILABLE_NEURONS"])
-          PY2
-
-      - name: Reserve one private Writer attempt
+          python test_integrated_preview_fact_anchors.py --self-test --input "$RUNNER_TEMP/v58135-source"
+          python test_integrated_preview_live_writer.py --self-test --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared"
+          python test_integrated_preview_live_writer.py --preflight --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared"
+          for f in run-id.txt manifest.json writer-summary.json writer-review-private.json reader-drafts.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58135-actual/$f"
+          done
+          python test_integrated_preview_editorial_disposition.py --self-test --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual"
+          python test_integrated_preview_editorial_disposition.py --preflight --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual"
+      - name: Reserve one private offline preview
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -91,44 +69,40 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58134-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v58134-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58135-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v58135-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58134-reservation.txt"
-          print(json.dumps({"message":"Reserve V58.13.4 one unchanged live Writer request","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58135-reservation.txt"
+          print(json.dumps({"message":"Reserve V58.13.5 offline limited edition disposition","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
           PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.4/run-id.txt --input "$RUNNER_TEMP/v58134-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58134-reservation.txt")"
-      - name: Execute one unchanged live Writer request; no retry
-        env:
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/run-id.txt --input "$RUNNER_TEMP/v58135-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58135-reservation.txt")"
+      - name: Build separate limited shadow reader preview
         run: |
           set -euo pipefail
           umask 077
-          python test_integrated_preview_live_writer.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --source "$RUNNER_TEMP/v58134-source" --prepared "$RUNNER_TEMP/v58134-prepared" --reservation "$RUNNER_TEMP/v58134-reservation.txt" --output "$RUNNER_TEMP/v58134-output"
-      - name: Preserve all available private Writer evidence and redacted summary
+          python test_integrated_preview_editorial_disposition.py --source "$RUNNER_TEMP/v58135-source" --prepared "$RUNNER_TEMP/v58135-prepared" --actual "$RUNNER_TEMP/v58135-actual" --reservation "$RUNNER_TEMP/v58135-reservation.txt" --output "$RUNNER_TEMP/v58135-output"
+      - name: Preserve private preview and original disposition, redacted summary
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v58134-output" || exit 0
+          test -d "$RUNNER_TEMP/v58135-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58134-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58135-reservation.txt")"
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58134-output"
-          files=[p/n for n in ("reader-drafts.json","writer-review-private.json","writer-summary.json") if (p/n).exists()]
-          assert files,"No evidence to preserve"
-          m={"version":"58.13.4","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"source_run":"51737318467","preparation_run":"51740169928","publication_authorized":False,
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58135-output"
+          files=[p/n for n in ("limited-edition-private.json","editorial-disposition-private.json","limited-preview-private.html","disposition-summary.json") if (p/n).exists()]
+          assert len(files)==4,"Incomplete preview evidence"
+          m={"version":"58.13.5","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"source_run":"51737318467","preparation_run":"51740169928","writer_run":"51747396132","publication_authorized":False,
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.4/"+f.name
-              payload=json.dumps({"message":"Archive V58.13.4 Writer evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.5/"+f.name
+              payload=json.dumps({"message":"Archive V58.13.5 limited shadow evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -137,10 +111,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: integrated-preview-live-writer-v58.13.4
-          path: ${{ runner.temp }}/v58134-output/writer-summary.json
+          name: integrated-preview-editorial-disposition-v58.13.5
+          path: ${{ runner.temp }}/v58135-output/disposition-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58134-source" "$RUNNER_TEMP/v58134-prepared" "$RUNNER_TEMP/v58134-output" "$RUNNER_TEMP/v58134-reservation.txt" "$RUNNER_TEMP/v58134-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual" "$RUNNER_TEMP/v58135-output" "$RUNNER_TEMP/v58135-reservation.txt" "$RUNNER_TEMP/v58135-reservation-request.json"
