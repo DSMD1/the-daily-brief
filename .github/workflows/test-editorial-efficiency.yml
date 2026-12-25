@@ -1,4 +1,4 @@
-name: Test Shared Lead (V59.4)
+name: Test Canonical Lead Contract (V59.5.1)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  shared-lead:
+  canonical-lead:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -171,7 +171,19 @@ jobs:
           gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4-assessment/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5934-actual/adjudication.json"
           gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.4-reference/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v594-reference.json"
           python test_fidelity_shared_lead.py --input "$RUNNER_TEMP/v591-input" --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --verifier-actual "$RUNNER_TEMP/v5934-actual" --verifier-assessment "$RUNNER_TEMP/v5934-actual/adjudication.json" --reference "$RUNNER_TEMP/v594-reference.json" --self-test --output "$RUNNER_TEMP/v594-output"
-      - name: Preserve comparison privately
+      - name: Validate canonical lead contract against verified comparison
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          mkdir -p "$RUNNER_TEMP/v594-actual"
+          for f in run-id.txt manifest.json lead-private.json lead-summary.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v594-actual/$f"
+          done
+          python test_fidelity_canonical_lead.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --prior "$RUNNER_TEMP/v594-actual" --replay "$RUNNER_TEMP/v594-output" --self-test --output "$RUNNER_TEMP/v5951-output"
+      - name: Preserve prepared canonical lead packet privately
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -181,16 +193,16 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v594-output"
-          files=[p/n for n in ("lead-private.json","lead-summary.json")]
-          assert all(f.is_file() for f in files),"Incomplete evidence"
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5951-output"
+          files=[p/n for n in ("canonical-packet-private.json","canonical-summary.json")]
+          assert all(f.is_file() for f in files),"Incomplete canonical packet"
           run=p/"run-id.txt";run.write_text(os.environ["GITHUB_RUN_ID"]+"\n")
-          m={"version":"59.4","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
+          m={"version":"59.5.1","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in [run]+files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.4/"+f.name
-              payload=json.dumps({"message":"Archive V59.4 private shared-lead evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.5.1/"+f.name
+              payload=json.dumps({"message":"Archive V59.5.1 private canonical lead preparation: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -199,10 +211,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shared-lead-v59.4
-          path: ${{ runner.temp }}/v594-output/lead-summary.json
+          name: canonical-lead-v59.5.1
+          path: ${{ runner.temp }}/v5951-output/canonical-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5934-actual" "$RUNNER_TEMP/v594-reference.json" "$RUNNER_TEMP/v594-output" "$RUNNER_TEMP/v5933-actual" "$RUNNER_TEMP/v5932-actual" "$RUNNER_TEMP/v5933-reference" "$RUNNER_TEMP/v5931-actual" "$RUNNER_TEMP/v5931-input" "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual"
+        run: rm -rf "$RUNNER_TEMP/v594-actual" "$RUNNER_TEMP/v594-output" "$RUNNER_TEMP/v5934-actual" "$RUNNER_TEMP/v594-reference.json" "$RUNNER_TEMP/v5951-output" "$RUNNER_TEMP/v5933-actual" "$RUNNER_TEMP/v5932-actual" "$RUNNER_TEMP/v5933-reference" "$RUNNER_TEMP/v5931-actual" "$RUNNER_TEMP/v5931-input" "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual"
