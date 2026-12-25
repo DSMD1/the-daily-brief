@@ -1,4 +1,4 @@
-name: Test Independent Source Expansion (V59.6.1g)
+name: Test Dual Window Discovery (V59.6.1h)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  independent-source-expansion:
+  dual-window-discovery:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -23,6 +23,7 @@ jobs:
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
+          python test_dual_window_discovery.py --self-test
           python test_independent_source_expansion.py --self-test
           python test_source_readiness_pilot.py --self-test
           python test_source_portfolio_pilot.py --self-test
@@ -37,20 +38,20 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5961g-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5961g-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5961h-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5961h-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961g-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.6.1g single independent discovery observation',
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961h-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.6.1h single dual-window discovery observation',
                            'branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1g/run-id.txt --input "$RUNNER_TEMP/v5961g-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1g/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961g-reservation.txt")"
-      - name: Observe two verified feed routes only (no article or model calls)
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1h/run-id.txt --input "$RUNNER_TEMP/v5961h-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1h/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961h-reservation.txt")"
+      - name: Observe two scoped feed routes in dual windows (no article or model calls)
         run: |
           set -euo pipefail
           umask 077
-          python test_independent_source_expansion.py --output "$RUNNER_TEMP/v5961g-output" --reservation "$RUNNER_TEMP/v5961g-reservation.txt"
+          python test_dual_window_discovery.py --output "$RUNNER_TEMP/v5961h-output" --reservation "$RUNNER_TEMP/v5961h-reservation.txt"
       - name: Preserve minimal research snapshot privately and verify exact bytes
         if: ${{ always() && !cancelled() }}
         env:
@@ -58,15 +59,15 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5961g-output" || exit 0
+          test -d "$RUNNER_TEMP/v5961h-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1g/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961g-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1h/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961h-reservation.txt")"
           python - <<'PY'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961g-output'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961h-output'
           manifest=p/'manifest.json'
           m=json.loads(manifest.read_bytes())
-          assert m['version']=='59.6.1g' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
+          assert m['version']=='59.6.1h' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
           assert not m['publication_authorized']
           names=('discovery-private.json','discovery-summary.json')
           assert set(m['files'])==set(names)
@@ -82,22 +83,41 @@ jobs:
           assert private['retained']==len(private['leads'])<=60
           assert {k:v for k,v in private.items() if k!='leads'}==summary
           assert not private['selection_performed'] and not private['publication_authorized']
-          assert [x['channel'] for x in private['channels']]==['ips_headlines','row_latest','mongabay_all']
-          assert private['channels'][0]['requests_attempted']==0
-          assert private['channels'][0]['status']=='held_unconfirmed_exact_headlines_feed'
-          assert all(x['requests_attempted']==1 for x in private['channels'][1:])
+          assert [x['channel'] for x in private['channels']]==['row_latest','ips_general','mongabay_all']
+          assert private['channels'][2]['requests_attempted']==0
+          assert private['channels'][2]['status']=='held_unconfirmed_canonical_redirect_target'
+          assert all(x['requests_attempted']==1 for x in private['channels'][:2])
           lead_fields={'channel','family','position','language_hint','coverage_hint','role',
-                       'link','declared_date_utc','scope','publication_time_verified','original_text_ready'}
+                       'link','declared_date_utc','age_bucket','scope','publication_time_verified','original_text_ready'}
           assert all(set(x)==lead_fields and x['scope']=='publisher_feed_link_only'
                      and not x['original_text_ready'] and not x['publication_time_verified']
                      for x in private['leads'])
           assert all(sum(x['channel']==ch for x in private['leads'])<=30
-                     for ch in ('row_latest','mongabay_all'))
-          assert all(x['channel'] in ('row_latest','mongabay_all') for x in private['leads'])
+                     for ch in ('row_latest','ips_general'))
+          assert all(x['channel'] in ('row_latest','ips_general') for x in private['leads'])
+          fresh='within_36h_declared_only'
+          context='over_36h_within_7d_declared_only'
+          assert all(x['age_bucket'] in (fresh,context) for x in private['leads'])
+          assert private['fresh_retained']==sum(x['age_bucket']==fresh for x in private['leads'])
+          assert private['context_retained']==sum(x['age_bucket']==context for x in private['leads'])
+          assert private['retained']==private['fresh_retained']+private['context_retained']
+          assert private['limits']['fresh_window_hours']==36 and private['limits']['context_ceiling_hours']==168
+          for ch in private['channels'][:2]:
+              selected=[x for x in private['leads'] if x['channel']==ch['channel']]
+              if 'counts' in ch:
+                  c=ch['counts']
+                  assert c['retained']==len(selected)
+                  assert c['fresh_retained']==sum(x['age_bucket']==fresh for x in selected)
+                  assert c['context_retained']==sum(x['age_bucket']==context for x in selected)
+                  assert c['fresh_eligible']==c['fresh_retained']+c['fresh_cap_excluded']
+                  assert c['context_eligible']==c['context_retained']+c['context_cap_excluded']
+              else:
+                  assert not selected
+
           for name in (*names,'manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1g/'+name
-              payload=json.dumps({'message':'Archive V59.6.1g independent discovery evidence: '+name,
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1h/'+name
+              payload=json.dumps({'message':'Archive V59.6.1h dual-window discovery evidence: '+name,
                                   'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
@@ -107,10 +127,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: independent-source-expansion-v59.6.1g
-          path: ${{ runner.temp }}/v5961g-output/discovery-summary.json
+          name: dual-window-discovery-v59.6.1h
+          path: ${{ runner.temp }}/v5961h-output/discovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5961g-output" "$RUNNER_TEMP/v5961g-reservation.txt" "$RUNNER_TEMP/v5961g-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5961h-output" "$RUNNER_TEMP/v5961h-reservation.txt" "$RUNNER_TEMP/v5961h-reservation-request.json"
