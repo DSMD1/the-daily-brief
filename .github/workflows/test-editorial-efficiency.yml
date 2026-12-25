@@ -1,25 +1,15 @@
-name: Test Accuracy Signal Continuation (V58.12.2)
+name: Test Integrated Preview Discovery (V58.13.1)
 on:
   workflow_dispatch:
-    inputs:
-      confirmed:
-        description: "Confirm Workers FREE (not paid), permitted use, available daily allowance and no concurrent AI use"
-        type: boolean
-        required: true
-        default: false
-      available_neurons:
-        description: "Conservative remaining daily free Neurons (4500-10000)"
-        type: string
-        required: true
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  comparison:
+  discovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate retained contracts and one-request detection-only runner
+      - name: Validate retained contracts and bounded discovery handoff
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
@@ -45,23 +35,9 @@ jobs:
           python test_writer_edition_catchup.py --self-test
           python test_writer_accuracy_signal.py --self-test
           python test_writer_accuracy_signal_resume.py --self-test
-      - name: Confirm eligible free account and conservative allowance before reservation
-        env:
-          CONFIRMED: ${{ inputs.confirmed }}
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          test "$CONFIRMED" = true
-          test -n "$CLOUDFLARE_API_TOKEN"
-          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]
-          python - <<'PY2'
-          import os
-          from test_writer_real_event_batch_live import validate_budget
-          validate_budget(os.environ["AVAILABLE_NEURONS"])
-          PY2
-      - name: Retrieve private immutable input and separately pinned assessment reference
+          python test_integrated_preview_discovery.py --self-test
+          python test_integrated_preview_discovery.py --preflight
+      - name: Reserve one private discovery attempt
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -69,66 +45,40 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir "$RUNNER_TEMP/v58122-source" "$RUNNER_TEMP/v58122-history" "$RUNNER_TEMP/v58122-latest" "$RUNNER_TEMP/v58122-reference"
-          for f in manifest.json summary.json source-batch-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.2/51626911301/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58122-source/$f"
-          done
-          for f in run-id.txt manifest.json batch-summary.json batch-review-private.json reader-drafts.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.3/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58122-history/$f"
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.10.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58122-latest/$f"
-          done
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.1-plan/accuracy-reference.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v58122-reference/accuracy-reference.json"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.11.2/51654949867/edition-catchup-summary.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v58122-reference/edition-catchup-summary.json"
-          mkdir "$RUNNER_TEMP/v58122-failed"
-          for f in run-id.txt manifest.json accuracy-summary.json accuracy-review-private.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.1/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58122-failed/$f"
-          done
-          python test_writer_accuracy_signal_resume.py --preflight --source "$RUNNER_TEMP/v58122-source" --history "$RUNNER_TEMP/v58122-history" --latest "$RUNNER_TEMP/v58122-latest" --reference "$RUNNER_TEMP/v58122-reference/accuracy-reference.json" --previous "$RUNNER_TEMP/v58122-reference/edition-catchup-summary.json" --failed "$RUNNER_TEMP/v58122-failed"
-      - name: Reserve one separate continuation attempt
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58122-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v58122-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58131-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v58131-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58122-reservation.txt"
-          print(json.dumps({"message":"Reserve V58.12.2 one separate Accuracy Signal continuation","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58131-reservation.txt"
+          print(json.dumps({"message":"Reserve V58.13.1 one metadata discovery request","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
           PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.2/run-id.txt --input "$RUNNER_TEMP/v58122-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58122-reservation.txt")"
-      - name: Execute unchanged one-request detection continuation; no edits
-        env:
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/run-id.txt --input "$RUNNER_TEMP/v58131-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58131-reservation.txt")"
+      - name: Discover fresh metadata and materialize actual source registry
         run: |
           set -euo pipefail
           umask 077
-          python test_writer_accuracy_signal_resume.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --source "$RUNNER_TEMP/v58122-source" --history "$RUNNER_TEMP/v58122-history" --latest "$RUNNER_TEMP/v58122-latest" --reference "$RUNNER_TEMP/v58122-reference/accuracy-reference.json" --previous "$RUNNER_TEMP/v58122-reference/edition-catchup-summary.json" --failed "$RUNNER_TEMP/v58122-failed" --reservation "$RUNNER_TEMP/v58122-reservation.txt" --output "$RUNNER_TEMP/v58122-output"
-      - name: Preserve private raw response and all available evidence
+          python test_integrated_preview_discovery.py --reservation "$RUNNER_TEMP/v58131-reservation.txt" --output "$RUNNER_TEMP/v58131-output"
+      - name: Preserve private metadata and discovery ledger
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v58122-output" || exit 0
+          test -d "$RUNNER_TEMP/v58131-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58122-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58131-reservation.txt")"
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58122-output"
-          files=[p/n for n in ("accuracy-review-private.json","accuracy-summary.json") if (p/n).exists()]
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58131-output"
+          files=[p/n for n in ("discovery-private.json","discovery-summary.json") if (p/n).exists()]
           assert files,"No evidence to preserve"
-          m={"version":"58.12.2","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],
-             "source_run":"51626911301","writer_run":"51631084488","previous_run":"51730780320","publication_authorized":False,
+          m={"version":"58.13.1","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.12.2/"+f.name
-              payload=json.dumps({"message":"Archive V58.12.2 Accuracy Signal evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/"+f.name
+              payload=json.dumps({"message":"Archive V58.13.1 discovery evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -137,10 +87,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: accuracy-signal-continuation-v58.12.2
-          path: ${{ runner.temp }}/v58122-output/accuracy-summary.json
+          name: integrated-preview-discovery-v58.13.1
+          path: ${{ runner.temp }}/v58131-output/discovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58122-source" "$RUNNER_TEMP/v58122-failed" "$RUNNER_TEMP/v58122-history" "$RUNNER_TEMP/v58122-latest" "$RUNNER_TEMP/v58122-reference" "$RUNNER_TEMP/v58122-output" "$RUNNER_TEMP/v58122-reservation.txt" "$RUNNER_TEMP/v58122-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v58131-output" "$RUNNER_TEMP/v58131-reservation.txt" "$RUNNER_TEMP/v58131-reservation-request.json"
