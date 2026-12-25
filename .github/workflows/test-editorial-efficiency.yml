@@ -1,24 +1,13 @@
-name: Test Focused Verification (V59.3.4)
+name: Test Shared Lead (V59.4)
 on:
   workflow_dispatch:
-    inputs:
-      confirm_free_budget:
-        description: "Confirm free account and remaining allowance checked; authorize ONE focused verifier request"
-        required: true
-        default: false
-        type: boolean
-      available_neurons:
-        description: "Conservative remaining free Neurons (5000–10000)"
-        required: true
-        type: string
-        default: ""
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  focused-verification:
+  shared-lead:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,15 +18,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate retained contracts
-        env:
-          CONFIRMED: ${{ inputs.confirm_free_budget }}
-          AVAILABLE: ${{ inputs.available_neurons }}
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$CONFIRMED" = true
-          python -c 'import os; from test_fidelity_focused_verification import validate_budget; validate_budget(os.environ["AVAILABLE"])'
           python test_writer_single_event_contract.py
           python test_writer_source_permission_contract.py
           python test_writer_official_context_pair.py --self-test
@@ -171,58 +155,42 @@ jobs:
           gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.3-assessment/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5933-actual/adjudication.json"
           python test_fidelity_focused_verification.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --self-test
           python test_fidelity_focused_verification.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --preflight
-      - name: Reserve one private focused verifier request
+
+      - name: Compare four frozen drafts without source or AI requests
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-          CONFIRMED: ${{ inputs.confirm_free_budget }}
-          AVAILABLE: ${{ inputs.available_neurons }}
         run: |
           set -euo pipefail
           umask 077
-          test "$CONFIRMED" = true
-          python -c 'import os; from test_fidelity_focused_verification import validate_budget; validate_budget(os.environ["AVAILABLE"])'
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5934-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v5934-reservation-request.json"
-          import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5934-reservation.txt"
-          print(json.dumps({"message":"Reserve V59.3.4 single focused verifier request","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
-          PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4/run-id.txt --input "$RUNNER_TEMP/v5934-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5934-reservation.txt")"
-      - name: Execute one frozen focused verifier request
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CONFIRMED: ${{ inputs.confirm_free_budget }}
-          AVAILABLE: ${{ inputs.available_neurons }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$CONFIRMED" = true
-          python test_fidelity_focused_verification.py --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --reservation "$RUNNER_TEMP/v5934-reservation.txt" --output "$RUNNER_TEMP/v5934-output" --confirmed --available-neurons "$AVAILABLE"
-      - name: Preserve proposed verification privately and redacted summary
-        if: ${{ always() && !cancelled() }}
+          mkdir -p "$RUNNER_TEMP/v5934-actual"
+          for f in run-id.txt manifest.json verification-private.json verification-summary.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5934-actual/$f"
+          done
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4-assessment/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5934-actual/adjudication.json"
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.4-reference/adjudication.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v594-reference.json"
+          python test_fidelity_shared_lead.py --input "$RUNNER_TEMP/v591-input" --source "$RUNNER_TEMP/v5932-actual" --prepared "$RUNNER_TEMP/v5933-reference" --actual "$RUNNER_TEMP/v5933-actual" --assessment "$RUNNER_TEMP/v5933-actual/adjudication.json" --verifier-actual "$RUNNER_TEMP/v5934-actual" --verifier-assessment "$RUNNER_TEMP/v5934-actual/adjudication.json" --reference "$RUNNER_TEMP/v594-reference.json" --self-test --output "$RUNNER_TEMP/v594-output"
+      - name: Preserve comparison privately
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5934-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5934-reservation.txt")"
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v5934-output"
-          files=[p/n for n in ("verification-private.json","verification-summary.json") if (p/n).exists()]
-          assert len(files)==2,"Incomplete verifier evidence"
-          m={"version":"59.3.4","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"source_run":"51769009147","writer_run":"51772077407","assessment_sha256":"c8ee319b3cb0531f681a0cb85905270b5c97a4a1a1d961277823c49804227773","publication_authorized":False,
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v594-output"
+          files=[p/n for n in ("lead-private.json","lead-summary.json")]
+          assert all(f.is_file() for f in files),"Incomplete evidence"
+          run=p/"run-id.txt";run.write_text(os.environ["GITHUB_RUN_ID"]+"\n")
+          m={"version":"59.4","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
-          for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.3.4/"+f.name
-              payload=json.dumps({"message":"Archive V59.3.4 private verifier evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+          for f in [run]+files+[manifest]:
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.4/"+f.name
+              payload=json.dumps({"message":"Archive V59.4 private shared-lead evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -231,10 +199,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: focused-verification-v59.3.4
-          path: ${{ runner.temp }}/v5934-output/verification-summary.json
+          name: shared-lead-v59.4
+          path: ${{ runner.temp }}/v594-output/lead-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5933-actual" "$RUNNER_TEMP/v5934-output" "$RUNNER_TEMP/v5934-reservation.txt" "$RUNNER_TEMP/v5934-reservation-request.json" "$RUNNER_TEMP/v5932-actual" "$RUNNER_TEMP/v5933-reference" "$RUNNER_TEMP/v5931-actual" "$RUNNER_TEMP/v5931-input" "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual"
+        run: rm -rf "$RUNNER_TEMP/v5934-actual" "$RUNNER_TEMP/v594-reference.json" "$RUNNER_TEMP/v594-output" "$RUNNER_TEMP/v5933-actual" "$RUNNER_TEMP/v5932-actual" "$RUNNER_TEMP/v5933-reference" "$RUNNER_TEMP/v5931-actual" "$RUNNER_TEMP/v5931-input" "$RUNNER_TEMP/v591-input" "$RUNNER_TEMP/v58135-source" "$RUNNER_TEMP/v58135-prepared" "$RUNNER_TEMP/v58135-actual"
