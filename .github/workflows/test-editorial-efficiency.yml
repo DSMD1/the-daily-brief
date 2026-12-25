@@ -1,4 +1,4 @@
-name: Test Integrated Preview Discovery (V58.13.1)
+name: Test Integrated Preview Source Evidence (V58.13.2)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  discovery:
+  source_evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate retained contracts and bounded discovery handoff
+      - name: Validate retained contracts and source capture
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
@@ -37,7 +37,8 @@ jobs:
           python test_writer_accuracy_signal_resume.py --self-test
           python test_integrated_preview_discovery.py --self-test
           python test_integrated_preview_discovery.py --preflight
-      - name: Reserve one private discovery attempt
+          python test_integrated_preview_source_evidence.py --self-test
+      - name: Retrieve and validate frozen private discovery input
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -45,40 +46,53 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58131-reservation.txt"
-          python - <<'PY2' > "$RUNNER_TEMP/v58131-reservation-request.json"
-          import base64,json,os,pathlib
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58131-reservation.txt"
-          print(json.dumps({"message":"Reserve V58.13.1 one metadata discovery request","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
-          PY2
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/run-id.txt --input "$RUNNER_TEMP/v58131-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58131-reservation.txt")"
-      - name: Discover fresh metadata and materialize actual source registry
+          mkdir "$RUNNER_TEMP/v58132-input"
+          for f in run-id.txt manifest.json discovery-private.json discovery-summary.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/${f}?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v58132-input/$f"
+          done
+          python test_integrated_preview_source_evidence.py --preflight --input "$RUNNER_TEMP/v58132-input"
+      - name: Reserve one private source-capture attempt
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          python test_integrated_preview_discovery.py --reservation "$RUNNER_TEMP/v58131-reservation.txt" --output "$RUNNER_TEMP/v58131-output"
-      - name: Preserve private metadata and discovery ledger
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v58132-reservation.txt"
+          python - <<'PY2' > "$RUNNER_TEMP/v58132-reservation-request.json"
+          import base64,json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58132-reservation.txt"
+          print(json.dumps({"message":"Reserve V58.13.2 two selected source captures","branch":"main","content":base64.b64encode(p.read_bytes()).decode()}))
+          PY2
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.2/run-id.txt --input "$RUNNER_TEMP/v58132-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58132-reservation.txt")"
+      - name: Capture exactly two selected original sources independently
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_integrated_preview_source_evidence.py --input "$RUNNER_TEMP/v58132-input" --reservation "$RUNNER_TEMP/v58132-reservation.txt" --output "$RUNNER_TEMP/v58132-output"
+      - name: Preserve private source capture and redacted summary
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v58131-output" || exit 0
+          test -d "$RUNNER_TEMP/v58132-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58131-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v58132-reservation.txt")"
           python - <<'PY2'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58131-output"
-          files=[p/n for n in ("discovery-private.json","discovery-summary.json") if (p/n).exists()]
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"v58132-output"
+          files=[p/n for n in ("source-capture-private.json","source-capture-summary.json") if (p/n).exists()]
           assert files,"No evidence to preserve"
-          m={"version":"58.13.1","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"publication_authorized":False,
+          m={"version":"58.13.2","run_id":os.environ["GITHUB_RUN_ID"],"head_sha":os.environ["GITHUB_SHA"],"source_run":"51734039885","publication_authorized":False,
              "files":{f.name:{"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size} for f in files}}
           manifest=p/"manifest.json";manifest.write_text(json.dumps(m,indent=2)+"\n")
           for f in files+[manifest]:
-              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.1/"+f.name
-              payload=json.dumps({"message":"Archive V58.13.1 discovery evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v58.13.2/"+f.name
+              payload=json.dumps({"message":"Archive V58.13.2 source evidence: "+f.name,"branch":"main","content":base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(["gh","api","--method","PUT",endpoint,"--input","-","--silent"],input=payload,check=True)
               remote=subprocess.check_output(["gh","api",endpoint+"?ref=main","--jq",".sha"],text=True).strip()
               local=subprocess.check_output(["git","hash-object",str(f)],text=True).strip()
@@ -87,10 +101,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: integrated-preview-discovery-v58.13.1
-          path: ${{ runner.temp }}/v58131-output/discovery-summary.json
+          name: integrated-preview-source-evidence-v58.13.2
+          path: ${{ runner.temp }}/v58132-output/source-capture-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v58131-output" "$RUNNER_TEMP/v58131-reservation.txt" "$RUNNER_TEMP/v58131-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v58132-input" "$RUNNER_TEMP/v58132-output" "$RUNNER_TEMP/v58132-reservation.txt" "$RUNNER_TEMP/v58132-reservation-request.json"
