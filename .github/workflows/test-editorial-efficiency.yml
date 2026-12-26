@@ -1,15 +1,26 @@
-name: Test IPS Layout Recovery (V59.6.1j)
+name: Test Editorial Intelligence Writer (V59.6.2)
 on:
   workflow_dispatch:
+    inputs:
+      confirmed:
+        description: 'Confirm Workers Free (not Paid), sufficient free allowance, one U1 original-source Qwen request'
+        type: boolean
+        required: true
+        default: false
+      available_neurons:
+        description: 'Confirmed remaining free Neurons (5000–10000)'
+        type: string
+        required: true
+        default: ''
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  ips-layout-recovery:
+  editorial-intelligence-writer:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,22 +28,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate isolated discovery contract (offline)
+      - name: Validate approved branch, allowance and offline contract
+        env:
+          CONFIRMED: ${{ inputs.confirmed }}
+          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          python test_ips_layout_recovery.py --self-test
-          python test_newsroom_source_preparation.py --self-test
-          python test_dual_window_discovery.py --self-test
-          python test_independent_source_expansion.py --self-test
+          test "$CONFIRMED" = true
+          python -c 'import os; from test_integrated_preview_live_writer import validate_budget; validate_budget(os.environ["AVAILABLE_NEURONS"])'
+          python test_editorial_intelligence_writer.py --self-test
+          python test_editorial_evidence_bridge.py --self-test
           python test_source_readiness_pilot.py --self-test
-          python test_source_portfolio_pilot.py --self-test
-          python test_gdelt_discovery_pilot.py --self-test
-          python test_source_channel_probe.py --self-test
-          python test_integrated_preview_discovery.py --self-test
-      - name: Reserve one private preparation observation
+          python -m unittest test_writer_single_event_contract
+      - name: Verify private reference and reserve one run (create only)
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -40,80 +51,57 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5961j-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5961j-reservation-request.json"
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1k/editorial-evidence-reference.json?ref=main' --jq .content | base64 --decode > "$RUNNER_TEMP/v5962-reference.json"
+          test "$(sha256sum "$RUNNER_TEMP/v5962-reference.json" | cut -d' ' -f1)" = f234543b49be571d54efedb682c52438979660ba0bb8a1b63f0e1b8c18cab300
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5962-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5962-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961j-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.6.1j single IPS layout recovery observation',
-                           'branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5962-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.6.2 single U1 Writer experiment','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1j/run-id.txt --input "$RUNNER_TEMP/v5961j-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1j/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961j-reservation.txt")"
-      - name: Read exact frozen newsroom preparation parent privately
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.2/run-id.txt --input "$RUNNER_TEMP/v5962-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5962-reservation.txt")"
+      - name: One exact source GET and at most one unchanged D/Qwen request
         env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
         run: |
           set -euo pipefail
           umask 077
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1i/discovery-private.json?ref=main' --jq .content | base64 --decode > "$RUNNER_TEMP/v5961j-input.json"
-          test "$(sha256sum "$RUNNER_TEMP/v5961j-input.json" | cut -d' ' -f1)" = 8945559278f4a75f1ce1e9133ed23495409c9487e50bcf2a85a70691943bbf96
-      - name: Re-evaluate two fixed IPS original pages (no model or prose archive)
-        run: |
-          set -euo pipefail
-          umask 077
-          python test_ips_layout_recovery.py --input "$RUNNER_TEMP/v5961j-input.json" --output "$RUNNER_TEMP/v5961j-output" --reservation "$RUNNER_TEMP/v5961j-reservation.txt"
-      - name: Preserve minimal research snapshot privately and verify exact bytes
+          python test_editorial_intelligence_writer.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reference "$RUNNER_TEMP/v5962-reference.json" --reservation "$RUNNER_TEMP/v5962-reservation.txt" --output "$RUNNER_TEMP/v5962-output"
+      - name: Archive held result and verify bytes (private repository only)
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5961j-output" || exit 0
+          test -d "$RUNNER_TEMP/v5962-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1j/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5961j-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.2/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5962-reservation.txt")"
           python - <<'PY'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5961j-output'
-          manifest=p/'manifest.json'
-          m=json.loads(manifest.read_bytes())
-          assert m['version']=='59.6.1j' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5962-output'
+          m=json.loads((p/'manifest.json').read_bytes())
+          assert m['version']=='59.6.2' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
           assert not m['publication_authorized']
-          names=('discovery-private.json','discovery-summary.json')
+          names=('writer-summary.json','writer-private.json')
           assert set(m['files'])==set(names)
           for n in names:
               raw=(p/n).read_bytes()
               assert m['files'][n]=={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
-          private=json.loads((p/names[0]).read_bytes())
-          summary=json.loads((p/names[1]).read_bytes())
-          assert private['model_calls']==private['source_ready_packets']==0
-          assert private['requests_attempted']<=3 and private['source_requests_attempted']<=2
-          assert private['requests_attempted']==1+private['source_requests_attempted']
-          assert private['selected']==len(private['cases'])==2
-          assert private['parent_run']=='51829003348'
-          assert private['parent_sha256']=='8945559278f4a75f1ce1e9133ed23495409c9487e50bcf2a85a70691943bbf96'
-          assert [(x['id'],x['channel'],x['position']) for x in private['cases']]==[('I3','ips_general',3),('I7','ips_general',7)]
-          assert private['source_requests_attempted']==sum(x['attempted'] for x in private['cases'])
-          assert private['preparation_candidates']==sum(x['preparation_candidate'] for x in private['cases'])
-          assert all(not x['original_packet_ready'] for x in private['cases'])
-          assert not private['publication_authorized']
-          allowed={'id','channel','position','family','topic_hint','link','date','original_packet_ready',
-                   'preparation_candidate','attempted','status','reason','response_bytes','http_status',
-                   'error_type','headline_present','canonical_identity_matched',
-                   'declared_publication_day_matched','byline_signal_present','declared_genre_signal',
-                   'article_schema_types','body_scope','paragraphs','characters','external_link_host_count',
-                   'semantic_review_pending','retained_body_scope','model_transfer_scope'}
-          assert all(set(x)<=allowed for x in private['cases'])
-          expected={k:v for k,v in private.items() if k!='cases'}
-          expected['cases']=[{k:v for k,v in x.items() if k not in ('link','date','position')} for x in private['cases']]
-          assert summary==expected
-          assert all(x['status']=='readable_identity_date_matched' and x['semantic_review_pending'] and x['body_scope']=='ips_direct_post_paragraphs'
-                     for x in private['cases'] if x['preparation_candidate'])
+          s=json.loads((p/names[0]).read_bytes())
+          private=json.loads((p/names[1]).read_bytes())
+          assert private['summary']==s and s['source_requests']==1 and s['model_attempts_reserved'] in (0,1)
+          assert s['event']=='U1' and not s['publication_authorized'] and not s['semantic_evaluation_complete'] and not s['raw_source_archived']
+          assert s['reviewer_requests']==0 and not s['production_changed']
+          if s['row']:
+              assert not set(s['row']) & {'raw_response_base64','raw_response_sha256','draft','decoded','inner_json_sha256'}
           for name in (*names,'manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.1j/'+name
-              payload=json.dumps({'message':'Archive V59.6.1j IPS layout recovery evidence: '+name,
-                                  'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.2/'+name
+              payload=json.dumps({'message':'Archive V59.6.2 held Writer evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
               local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
@@ -122,10 +110,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: ips-layout-recovery-v59.6.1j
-          path: ${{ runner.temp }}/v5961j-output/discovery-summary.json
+          name: editorial-intelligence-writer-v59.6.2
+          path: ${{ runner.temp }}/v5962-output/writer-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5961j-output" "$RUNNER_TEMP/v5961j-reservation.txt" "$RUNNER_TEMP/v5961j-reservation-request.json" "$RUNNER_TEMP/v5961j-input.json"
+        run: rm -rf "$RUNNER_TEMP/v5962-output" "$RUNNER_TEMP/v5962-reference.json" "$RUNNER_TEMP/v5962-reservation.txt" "$RUNNER_TEMP/v5962-reservation-request.json"
