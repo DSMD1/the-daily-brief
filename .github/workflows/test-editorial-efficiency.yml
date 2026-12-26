@@ -1,4 +1,4 @@
-name: Test News Sitemap Discovery (V59.6.6)
+name: Test Sitemap Source Readiness (V59.6.8)
 on:
   workflow_dispatch:
 permissions:
@@ -7,7 +7,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  news-sitemap-discovery:
+  sitemap-source-readiness:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -17,24 +17,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify offline sitemap and discovery contracts
+      - name: Verify offline source readiness and identity contracts
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          python test_news_sitemap_discovery.py --self-test
-          python -m unittest test_newsroom_source_preparation_cases test_source_readiness_pilot_cases test_source_portfolio_pilot_cases test_gdelt_discovery_pilot_cases test_dual_window_discovery_cases
-      - name: Retrieve and verify frozen V59.6.4 evidence
+          python test_sitemap_source_readiness.py --self-test
+          python -m unittest test_original_source_resolution.Tests test_candidate_intelligence.Tests test_newsroom_source_preparation_cases test_source_readiness_pilot_cases test_editorial_identity_context
+      - name: Retrieve and verify frozen V59.6.7 evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          mkdir "$RUNNER_TEMP/v5966-input"
-          gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.4/discovery-private.json?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5966-input/discovery-private.json"
-          python -c 'import sys,pathlib,test_news_sitemap_discovery as t;t.freeze(pathlib.Path(sys.argv[1]).read_bytes())' "$RUNNER_TEMP/v5966-input/discovery-private.json"
+          mkdir "$RUNNER_TEMP/v5968-input"
+          for f in candidate-private.json prospective-selection.json; do
+            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.7/$f?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5968-input/$f"
+          done
+          python -c 'import sys,pathlib,test_sitemap_source_readiness as t;t.freeze(pathlib.Path(sys.argv[1]))' "$RUNNER_TEMP/v5968-input"
       - name: Reserve one private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -43,19 +45,19 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5966-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5966-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5968-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5968-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5966-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.6.6 one bounded sitemap observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5968-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.6.8 one bounded three-case source observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.6/run-id.txt --input "$RUNNER_TEMP/v5966-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.6/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5966-reservation.txt")"
-      - name: Observe three fixed news sitemap routes (no model)
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.8/run-id.txt --input "$RUNNER_TEMP/v5968-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.8/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5968-reservation.txt")"
+      - name: Observe three fixed article pages (no model)
         run: |
           set -euo pipefail
           umask 077
-          python test_news_sitemap_discovery.py --input "$RUNNER_TEMP/v5966-input/discovery-private.json" --reservation "$RUNNER_TEMP/v5966-reservation.txt" --output "$RUNNER_TEMP/v5966-output"
+          python test_sitemap_source_readiness.py --input "$RUNNER_TEMP/v5968-input" --reservation "$RUNNER_TEMP/v5968-reservation.txt" --output "$RUNNER_TEMP/v5968-output"
       - name: Archive and verify exact research evidence privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -63,14 +65,14 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5966-output" || exit 0
+          test -d "$RUNNER_TEMP/v5968-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.6/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5966-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.8/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5968-reservation.txt")"
           python - <<'PY'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5966-output'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5968-output'
           m=json.loads((p/'manifest.json').read_bytes())
-          assert m['version']=='59.6.6' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
+          assert m['version']=='59.6.8' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
           assert not m['publication_authorized']
           names=('discovery-private.json','discovery-summary.json')
           assert set(m['files'])==set(names)
@@ -79,22 +81,19 @@ jobs:
               assert m['files'][name]=={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
           private=json.loads((p/names[0]).read_bytes())
           summary=json.loads((p/names[1]).read_bytes())
-          from test_news_sitemap_discovery import ROUTES,MAX_RETAINED
-          assert summary=={k:v for k,v in private.items() if k!='leads'}
-          assert tuple(x['channel'] for x in summary['channels'])==tuple(r[0] for r in ROUTES)
-          assert summary['robots_requests']==3 and 0<=summary['sitemap_requests']<=3
-          assert all(x['robots_requests']==1 and x['sitemap_requests'] in (0,1) for x in summary['channels'])
-          assert summary['model_calls']==summary['publisher_page_requests']==summary['source_ready_packets']==0
-          assert not summary['publication_authorized'] and not summary['raw_xml_archived'] and not summary['selection_performed'] and not summary['independent_origins_verified']
-          assert len(private['leads'])==summary['retained']==sum(x['retained'] for x in summary['channels'])<=len(ROUTES)*MAX_RETAINED
-          assert len({x['link'] for x in private['leads']})==summary['distinct_urls']
-          assert 0<=summary['overlap_prior_retained_urls']<=summary['distinct_urls']
-          fields={'channel','position','link','declared_date_utc','date_basis','publication_time_verified','original_text_ready'}
-          assert all(set(x)==fields and not x['publication_time_verified'] and not x['original_text_ready'] for x in private['leads'])
+          from test_sitemap_source_readiness import CASE_IDS
+          assert summary=={**private,'cases':[{k:v for k,v in r.items() if k not in ('target','structure_hints')} for r in private['cases']]}
+          assert tuple(x['id'] for x in summary['cases'])==tuple(r[0] for r in CASE_IDS)
+          assert summary['robots_requests']==3 and 0<=summary['page_requests']<=3
+          assert all(x['robots_requests']==1 and x['page_requests'] in (0,1) for x in summary['cases'])
+          assert summary['page_requests']==sum(x['page_requests'] for x in summary['cases'])
+          assert summary['model_calls']==summary['source_ready_packets']==0 and not summary['publication_authorized'] and not summary['raw_body_archived'] and not summary['independent_origins_verified']
+          assert all(not r['original_source_ready'] and not r['writer_authorized'] for r in summary['cases'])
+          assert summary['technical_candidates']==sum(x['status']=='technical_candidate_pending_editorial_review' for x in summary['cases'])
           for name in (*names,'manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.6/'+name
-              payload=json.dumps({'message':'Archive V59.6.6 discovery evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.6.8/'+name
+              payload=json.dumps({'message':'Archive V59.6.8 discovery evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
               local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
@@ -103,10 +102,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: news-sitemap-discovery-v59.6.6
-          path: ${{ runner.temp }}/v5966-output/discovery-summary.json
+          name: sitemap-source-readiness-v59.6.8
+          path: ${{ runner.temp }}/v5968-output/discovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5966-output" "$RUNNER_TEMP/v5966-input" "$RUNNER_TEMP/v5966-reservation.txt" "$RUNNER_TEMP/v5966-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5968-output" "$RUNNER_TEMP/v5968-input" "$RUNNER_TEMP/v5968-reservation.txt" "$RUNNER_TEMP/v5968-reservation-request.json"
