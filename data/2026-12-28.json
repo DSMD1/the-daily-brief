@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-28",
+  "stories": [
+    {
+      "category": "國際",
+      "title": "塞爾維亞總統選舉公民團體宣布薩伊契奇勝出",
+      "summary": "塞爾維亞總統選舉，「學生再次獲勝」公民團體宣布其推舉的貝爾格萊德大學教授薩伊契奇獲得勝出。",
+      "context": "本次選舉共有3名候選人，包含現任與在野勢力代表，初步計票顯示薩伊契奇獲得顯著支持。",
+      "importance": "該結果象徵塞爾維亞政治版圖可能的變動，受到國際社會高度關注。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883032-20261228.htm",
+          "published_at": "2026-12-28T06:12:48+08:00"
+        },
+        {
+          "name": "U.S. News & World Report",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVjU4SWoxbmhhNFBxdlluOVQxSi1SUnQ4aWY5WjRWMVFYNkxqdUNOSjA1ZXlQMkI1X29QanpLT0dZR1dKMEg4dFk4ZVJ2cTluUVA1SUF3TnZ4Wm4waU5nZHpwakdYZEZ4bXU2MEtvcEgwSjJXRkxWdlRxMURIVUtvb0oxejc1czJMUzk1MENnMGRaTVJrT2Q1N3hBUVI1dFNqOTlWMFBYQ1QxQQ?oc=5",
+          "published_at": "2026-12-27T21:17:59+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T21:08:48+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882984-20261227.htm",
+          "published_at": "2026-12-27T15:24:38+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "以色列空襲擊斃真主黨高級軍事指揮官伊薩",
+      "summary": "以色列軍方對黎巴嫩發動空襲，真主黨證實其資深軍事指揮官伊薩身亡，此舉導致黎巴嫩境內局勢顯著升級。",
+      "context": "真主黨在貝魯特南郊為伊薩舉行喪禮，黎巴嫩總統奧恩強烈譴責以色列侵犯主權。",
+      "importance": "此事件為近期以色列與真主黨之間最嚴重的軍事對抗，地區緊張情勢進一步惡化。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883011-20261227.htm",
+          "published_at": "2026-12-27T22:40:34+08:00"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSlRZd0cwTm9lRFNKVUI2cDY4ZnYtQ3EtLXFDR09YdnFYRy1kSjdHUHRYVG1kYW5qdWNmVXMwSUFMNnBsUC1BT2g0TF81RHBEdGVHa2dBYjNzaDljdXhiX19UYk0xS1NLUHNfSldwanM3ak9rTnp4M0lhMld1SjIwaGRoNVZCOVBkWFJ3YUxSUGtDaDdMR0FWd1RBd21BTVQyX3JrdWlaSXMtTEMzT29xQ2tDSGJUcnRsemllUThRY1AzUQ?oc=5",
+          "published_at": "2026-12-27T20:50:00+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T17:51:10+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T16:40:24+00:00"
+        },
+        {
+          "name": "upi",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWUttZXZFYlFZLVl3OEZHSVRCV0tTcEtQcFRVVWFDZ3NyNGhjcTRyN21PUDB1SFdwMkgzZE80ZUhUTGV6R1Zwdlo2Z215T0luWUM3V1luTlUzenA0dm8wYncwVDhUc3pYdlhpZGh5aVZIWEg4WTJKd3pkWERWdlJrb2VaT29qLS1OMU1LQkZrUkV1Z1VPTVJNYnFCT3lrQ0RTMzFsSmdfSlbSAa4BQVVfeXFMTkRpWkJLU000REx2eWlNSlhjWDQtcVdZRk9kMUZJQXhIMDZvZm1ERVpWandsOFJabFF1VnRSZTJWajRoMDhyMnd4MjZSWm1DWHpHZmJ5VG00ZTVUVWVteFNQMFE4ZkVZNWRyQTduaVhfbnpHUUtMWEloczluUHRzcl96SFNDdktnS2UxYVlfZGFCMmtnMFBMOVgzNDhuVDNKOUExXzQtQ3g2clZnRmxn?oc=5",
+          "published_at": "2026-12-27T15:58:17+00:00"
+        },
+        {
+          "name": "The Jakarta Post",
+          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPd2dGQmJYUVpBQmI4UjFBVmZpbHBKSFREMjRma2Jaa1Zna2pmckZPYXExblN4V2VEYXBSM3FkSHVNSlVSdi1XSlE5Q0JQZWlfWWx3aFRVQnR4aGoxQnYxaWJCMjcwMW0zVS13c3F5bGhRRl9MbHVNc2VwZGkxUHhmZG9qTzgta2Z0bHFfRFRfVUF0OGdfMGptNnBpZW9yd2Z6MUdFV2RSR1J5V0NxYUxDbnM2UXJwWkpxLUJIeUJ5RlFGbW9FQ2xwR2xIaWtrZ3g4Y1F5Tk5LMzVqc3Z1OEdTTVNjS2NOV216S2t2ZmRIZFlxQnp1VUFN?oc=5",
+          "published_at": "2026-12-27T11:19:12+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "多項研究警告 AI 攻擊威脅全球關鍵基礎設施",
+      "summary": "多份報告指出，駭客正大規模利用 AI 工具攻擊中國支付系統與全球金融設施，且現有防護機制難以因應。",
+      "context": "專家警告 AI 發展速度已超越網絡安全防禦能力，相關攻擊案件頻發，包含攻擊金融機關及數據中心。",
+      "importance": "AI 輔助攻擊已成為威脅國家安全與經濟穩定的關鍵因素，迫切需要更嚴格的監管與防護措施。",
+      "sources": [
+        {
+          "name": "SiliconANGLE",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa2dEcFZHbXdtREp6bVZfQmhNRWxsZDZTUnVMODFVb1JYRE1QeWJIU2E5cV9UTFBYbGpiTXBYOGo5ODd5c1IxX3BwVFBSYnNsemF0MnFuOXVxdTZCS2RuZkVmS2lGckFlb3hTTWlVeVM4S2VuT0w3ekdQcE1LRTBLQjkyZ3dXWGUtMERLLXdtQUEzT1EwaHBlZmFzMHA1UFgwS2lUWE9wTnRudw?oc=5",
+          "published_at": "2026-12-27T23:02:00+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+          "published_at": "2026-12-27T17:00:00+00:00"
+        },
+        {
+          "name": "Tech Business News",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObGYzb1M5bTVRUlM5WXNtRVNpSEdUcm1IdVNYSjVTT19KVENpUmZqNTBTN29lNGtfOW56ZUFxWTA2Z1ZWREhWNDl6WExzUUFBVzNpcGlrOVpGZklRZFJSNE45WkRmdWxqMjdwSjlyWlV3b1d3SmcwLVVOS255S0h6cExFRWo0aVc5UWFMbElzOXFHNmYyaFNxMl95TWctaXFHbnNIbG5kQVEzcG5QTHZEb0o1OVdsMUl4U25LNVR6UQ?oc=5",
+          "published_at": "2026-12-27T15:02:23+00:00"
+        },
+        {
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOU1OX0VLR09Dcm5MODBnVTRCeEZIVkFuUWJrbk85ejJMOS0zZk03YlNfVzhtbV9CSkg1NkpqSlVPM1N1M1lZV3czRlVQRGdOS1JDM1o4RTk4cHpKZm9weUZXRTl2WUhwOUZESGlPM2ZSeEhrWm1YYjJxWUpIUzByUEVVaXUyZzNuZnF4Skd1dXVZcWFIT1VVY3JVUE1oNTljWnVuaENOY1Q?oc=5",
+          "published_at": "2026-12-27T13:01:00+00:00"
+        },
+        {
+          "name": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxNZnZMWjBjc0JlS0RRN01LSVE3aHRBNmV0MHh1S19Zcm9GYTEtRVMzMWhrODB6T3FvemUya3cyRF8ycDF2VGtaSWRxUUIwbFYtY0RYZ280cjFFRFd4MWpQY3RGcmI0MGFTMjVZTFFWSC1Yc2dVSVZKR09adFRDTHczRWpnTzhzLWU4NUZOdGprSDdNSzVvRWVmMmFzX3NqelJQWHJCUXQ5VV9pMDYzaFhlSGlDaF9QX3dkUXpWYW5SVmMtUEEzYXZMUk9mUVRVQWM5OU0xWWx1Sy1oNmVlS0ZyQWpJOWh3YlhzYngwY2RFbVdiXzZyRlFyVEVvN2treVZpYkltYzV1SjdoNEp4WGZjdFNtVlB1NnpFbUZoTEozNmVGb3JmMHlnTksyOHhhUGF1TFVJM2llcWc0dDZpMGpDb05PS3pnRDR3STU1WUhQMnpGRGJlX1lkd3JDSHBfaDg0dll1MlZUM0ZyX1lObFNUM0Vab1JoRV8zQWZmbHZja3Y3cW42VzFnczlhTUVtSGJGRHfSAZcDQVVfeXFMTmotSjZGcEFrem9BUTFPS25YdXVrMGtmTUtaZTAyVi1TTnZyOXN5UHFBQV82SzdWb3p3dnBPT2tZbW5jQXplREQyZjl0cG1HRVlwTnpVb3ZXRVJBY1k5UUZJOEdQaDB6R213Z1dkREx1ODYweHlfMERidE9VTlc3Z3V3d3o3dG9sNXNYeElTcTNjb3c5VzdfY2pQbmNaSjg1dlRVQmFYNFZtOU1YRGc0TnVEb1N5UW84cFJjeTkyVHRPWkQ4MUZlRUxKSm9vTlBEamtZSkoxV05zU2FZWnljUnJldnRVQi1xVG1Fb21CMENjVFhibzNXZFFsWjJXSUtIWUJTaThYN2xmVW5qWk12TUc1VTdsbUc3b3RuU1hFQ0Rsemlmek1KWnBtVlJwX192Sk44TkdvWkZZZjVGVEZpaWc0Zml0aDNacVRfNHhwWkFzblRSeld6dWswRHl3RFJQc0R0TkhGaEQ0TmRXZHZJNVlXcGFzNXNoTVZyMElrblZVdzE5d01TMEdOUTRvd0l5ejBTNTlraVU?oc=5",
+          "published_at": "2026-12-27T11:29:00+00:00"
+        },
+        {
+          "name": "CNA",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcDh3RVh4UFBFSWlmaHBxS2g4SEh5M3lVZGw1YkVQd0MyMTdfWHNyM3B1ZnBsX0JVdXdOdXJIaHJEVDluakFGWE1OZWRLSjRZSWI2VmdDeEgtc0hJelpISmdLT1BKekwxSzZFQklPR2hwV3pmUl82bVVGM0dHa0xuM21wTVZMeDJfNFE?oc=5",
+          "published_at": "2026-12-27T08:06:00+00:00"
+        },
+        {
+          "name": "guampdn.com",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPR2hWSUpXVmpob2pNWHh0TlhxZVlmNFU2SnVRc2M1Zjg1bXFxb0ZFeVV0aS1fOWJOZU9XV0E5VG1fVmRhZWdhUmR0RExqWWZ5QUxvQXRRb2E5WEQwczJ1clBmTzROaHVvcWYwQmo1YU84TmtFTjFGWi1uQjBuM200aEluOXN1OXdkZngzUVR2OVoyVmV2SjdYRU1ScUZaRnRmeUdSaVlkS2xkaGZBLVRJdG9QUWhDQ2I4YW1JSWdRYTBtQzlOTzlPUVdnMTZjZ0lwQkt3aWlZazdNWGhmcmg2NHhqaHpyd01YcHFTaW8tRnhzSVplak1xVGtLRQ?oc=5",
+          "published_at": "2026-12-27T00:00:00+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "published_at": "2026-12-26T21:30:32+00:00"
+        },
+        {
+          "name": "CNA",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQXzBNdURKUjdEdXdQWkx3Mjd4VXpZczV1RHhfR3VSRW5nOGt1RzVRRkx5eS1WOUlKSEdOUW1HUlVWRU9HY3lQdHA5NjRNNTNVUVlISHZSNTBYMFROMDRtZlNMU0NhUHhIUG81ZmdrZFFxTXFadm1ULWdHM1llR0VtMG9YWVZlcmhfYTNiVVJtMF90VHd0ckZIUU5vajVIVEZtQk1qeHU1Y3NTVDRIQzR2WQ?oc=5",
+          "published_at": "2026-12-26T14:39:22+00:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "美國晶片出口法案爭議持續 特朗普拒簽但不阻法案生效",
+      "summary": "儘管特朗普警告該法案恐導致對台攻擊「不可避免」，但他表示不會否決該法案，法案在不經其簽署下仍將成為法律。",
+      "context": "美國國會通過晶片出口限制法案，市場擔心中方將採取反制，且地緣政治風險上升。",
+      "importance": "法案對美中科技貿易關係及台灣地緣安全具有深遠影響，市場密切關注後續貿易戰風險。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883030-20261228.htm",
+          "published_at": "2026-12-28T05:48:54+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T22:57:46+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+          "published_at": "2026-12-27T22:15:00+00:00"
+        },
+        {
+          "name": "New York Post",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPc1JXWDVXcURHTVNSWXhGcllwQ2tjZnlaR2JuT2RVYkR5RGVoR3dQZ1RIbm15OVpIcXN3RTg3OUlLZXFzWEp3amtYTlkxYUQ4Zlh5a1Q4RmNSMWhNbktRbE1fbXNBQnpCRFJ5V2JEaFhLcVRfVENNMVhfRmktak1xeVk0OFowa3Z5VkNHajltcWxDSFZZN0xXMVBYZDAwUFBKSUxMTlUzaVVnX3VEWXh5eEV6ZVo?oc=5",
+          "published_at": "2026-12-27T22:02:32+00:00"
+        },
+        {
+          "name": "WRAL",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMzE1UEkwcThwVG0yemxLVV8tbzBVRnppMWVTYTlfLXExRnd3MmYyTkpHZDFtTlVYVWluckRnWHhkckw5bW14QjloMUhEYS0wN0VtTUxUQ3lLOU1rb1BjODd3bTJpNVd1UzFKVGFhSzI0c1VtX2xDREdWeVhBcmlqclE5NThpMU1pYUIyNHVyU3M1Y1hxX2tYZ1VvbnpCNFBEQkhrRFBxRUxFZHVON2NwdFhWQ3ZwMWlLa2pJQg?oc=5",
+          "published_at": "2026-12-27T22:01:51+00:00"
+        },
+        {
+          "name": "WSJ",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOREJRNHRtRFUtZlJPOUI0YUxTTzFaU1RuRkgxQTMzVUhQRlI3MjJZXzAxY2xQVDNtOUFWalZWOWdVR2NrQm5zbmhWeW5fNjZGLThHYWpUd29CVWFMUFNsS21hSUVhNmQ3cW1SNUE4S01ValcyZzhNWUdqZWxTamZYUnJtWGFQMUtRblFCOXJWcXJuV1ZZNlZ4cFdXVEwwV2NsTTRqSGVyOEZYTU1ZWk1VZ2x4UloyOVJ4MFU4dVpqVQ?oc=5",
+          "published_at": "2026-12-27T21:53:00+00:00"
+        },
+        {
+          "name": "BeInCrypto",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE96VmhRVHZTNXRmbjdhYkw2T3phQ1kzM3RuM1ZFaHJVeU1KR0ZrLUZyWTZtR1VXZDNoLWJmSHFuWTZ0QWh0Uk5NNmQwbXowMWZhSmo2WXpqSTJ5MVNSWGxUNnRzZm5YQQ?oc=5",
+          "published_at": "2026-12-27T21:45:00+00:00"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQcm15SjNjNWhBWGJpRXdKWFE2Z0NVTi1fRlk0Rld4cUNPbFJOcGhPcVBHdEZPX0tzdVFhd3FLR2JnSm1CZFE1REZYZ1gwRTNybWY3dk02SE9IOTdFSGVGMTNqbk1UdTZxM043UlE5ckhZcWYyM3Bic3ZYd1VtanRJM3ZSODJDanpJS2hpS19NUDJQT0FsRl80Z3RiV2hZbVgwU013eU93em1qQmp4OEpYRDlBRlptWmV3VWp0N0cwRDVPQXlnVFlUQmJ3cU9zZ1hxRlpsdFB4TWsyUzBtaC1sZTViYkRmMEpTUTNsS0p6MEtsaHhFVWl5Q09US2xBM0xWbjJTb2hIZ9IBjAJBVV95cUxQLXFCUHFjczRQZWJ2ekZwM1l5TkpVSzhwTlR3M09mWUhYQ09YYVhhenJBbGV6UDktMTdsNEZvQXhFRE5PeFFyT0RTWHJWNDN3RGpkY3ZQWE9IendBWVFJTmFkeFVxQ01kMFdkNm5yOHZwREJtemdkSzMxNjFZbkdMZGc4Z0RlTG9mVWJPcmk0SWtHd2kxcGxsM2FiOXdZZTgyTlc1Q3VGdTZLMG5rRmVGY01JQXEzSHdaeGVkYm50RTFOdUFfQ2s2WkFwQXNvTW9sZ1hEREdNMzhNWmxzazBCMFoxX3RzYWFHX0FncDljUEw4aTc4d1J6cjJ4b2JkcE1pcEhPUHJLRnFlN09v?oc=5",
+          "published_at": "2026-12-27T21:12:52+00:00"
+        },
+        {
+          "name": "Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQUYtLW8xZU11WkpnNDZrejk2NUpSVnNwaElRaWJRZFVWTUROdkNwYTZadS03MDI3WU5QRkQtQ2xELVRfZHliWXd1QnBSbmtBUlJERnJ2eHBEX2xsMWVBTzdUX0FaT1RGWkItUmppTm1ZV01WcTZDYWVFRDdvRm81a3hTWVp6TWNqaXAyTXZlOGlyVVREWTBNUzZnc1FkZUwxOW5kOA?oc=5",
+          "published_at": "2026-12-27T20:26:50+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "加勒比共同體願介入美古緊張局勢",
+      "summary": "加勒比共同體發表聲明，願作為美國與古巴間的溝通橋樑，旨在紓緩雙方緊張關係，避免軍事衝突。",
+      "context": "近期美古關係因潛在軍事對抗傳聞而惡化，古巴強調捍衛國家主權，不懼怕衝突。",
+      "importance": "區域組織的介入反映了美古潛在軍事摩擦對地區穩定造成的廣泛擔憂。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883028-20261228.htm",
+          "published_at": "2026-12-28T04:31:54+08:00"
+        },
+        {
+          "name": "Audacy",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ0hxM3lRSVRWQ3VuMWxrX1dDT2Y5WEtobDJuNFZpQVNRMjdlZG8zUFVrcldnUkZYUm5fNl9DdkZzTmZtVHpZdVQzVEFNcnJwZk5NYmE5ZDNjemVKQkxHaXBYbWh1c0NXcjlLcTNrRTJNSjJIV3MzZnhSRGcyNUVtTXZJWUhMT3lld0JGQ0MyUGZhYnh1b0FKVWxSZk9odVV4UFNkbjRkVzVISUZYUlNFQTVCbDdpQQ?oc=5",
+          "published_at": "2026-12-27T20:05:00+00:00"
+        },
+        {
+          "name": "U.S. News & World Report",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQazBNYW0wdGl5XzB4OHVlV0ZISjdtTVhweHViMGl3cVA3WjR4ZGd6MHZxSUFqLU9SY20xVlpTalBteGlBZXd1WExvRTNsNVJxV3NOZ2gwcFZFcjFCVnE0Z3lkNlZoUDI2MlBzb1dSd0dkT18zX2N6WHRfTFVtMWlydXVibUJIdDEwUkJKcDdvVTFYeXozWlc1OEVxNFpOelF3NzRZSzZjWjhpTkFud1RfRmlQRmNPOW1k?oc=5",
+          "published_at": "2026-12-27T19:04:00+00:00"
+        },
+        {
+          "name": "PBS",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdW92QThpV1VtRHFWbFZsZzdrQlQ3VjJRaVBNb2d0cnhGM1JrSU5Dd09aNVZFUzFGWmk1WEh1ZHQzbGZPRHFPSU1mNUExVloyZG9jcmpEUHFFRi1LemdYdXJrMks4dGl2NW9sVllha3lOR3VFaVltN3RwQlduZDZEUFZUeFFQM0lhdDNITzFsOEk5UWhVMk93NEhLd1FNdVJmdlV0T3hxM0xCVDhKTEtER01qd1dnYXRwMkFKQk5TWVBBc1U?oc=5",
+          "published_at": "2026-12-27T17:19:05+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882970-20261227.htm",
+          "published_at": "2026-12-27T10:34:34+08:00"
+        },
+        {
+          "name": "NBC News",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUVlqQ2hpRkVJbkVxYnNUS0xuRjNHWXV4UExJMlN4V21LeEd4RXRFLWRVZGl3U3d5TzBmdXltd1RVbWRHVVItNklsWExxTVNoQTgtM3ZuekhrSDVqSWIxTTZRbjlPVmZ1MFc3SUFTckFCazQwUDRZRHVMVEtpWkc5NE5teEdGNEN5dXVVd1lMcV9OSnRDeVZtVjNLUXVtZ0FFU3h3ZDVCYVVleF9VMnBZ?oc=5",
+          "published_at": "2026-12-27T10:23:45+00:00"
+        },
+        {
+          "name": "Bangkok Post",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZF8yQ0ZWZ3o0eVh3QjR0c3JpX2pFWFp1X3NOT0Y0M3NWakxXVGtPY3NvLVVqaVczeGpZc1F2Y0ZIRDZwbE5tYjQtZVlSYmdyTzZEMmYycXBKYkxfWEFGX2VHTFJ2MmI4UWZGSHVDdDlzN1BmQUZkQi1pb1paZmpyQk4zUW1MOHpBbGJjQThyUXJSZXIwYUFaSFRNTEFpTThpZThVVWtyRzc?oc=5",
+          "published_at": "2026-12-26T23:45:00+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-26T17:10:46+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "寒冷天氣警告生效 本港創入冬以來最低氣溫",
+      "summary": "香港天文台錄得入冬以來最低氣溫8.8度，並發出霜凍警告，提醒市民注意保暖。",
+      "context": "政府已開放臨時避寒中心供有需要市民使用，預料明早新界內陸氣溫依然顯著偏低。",
+      "importance": "氣候變遷影響下，極端天氣對城市運作及市民健康構成挑戰。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883006-20261227.htm",
+          "published_at": "2026-12-27T19:25:34+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882998-20261227.htm",
+          "published_at": "2026-12-27T17:57:36+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882991-20261227.htm",
+          "published_at": "2026-12-27T16:44:50+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港訪港人次有望突破5500萬 跨年活動造勢",
+      "summary": "港府官員表示，隨著各項盛事與IP活動推動，有信心全年訪港人次將超過5500萬。",
+      "context": "啟德體育園等地舉行大型氣球巡遊等活動，吸引大量旅客，商界預期跨年消費動力增強。",
+      "importance": "盛事經濟是香港經濟疫後復甦的重要引擎，對旅遊與零售業影響巨大。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882989-20261227.htm",
+          "published_at": "2026-12-27T16:06:32+08:00"
+        },
+        {
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jMmtVOTZISzVBbHNNdXIwbWE1R2FRN3JwbmNhYS05SjhiVVNCRUNHdWdjbWR1VXpndHZIQmlBdkRVb0lnWFhMSVRoNHFGYkE2SlMtcTR5a21SSER4MzFGbzlnLUVibDlTelpyQ3FFTDg?oc=5",
+          "published_at": "2026-12-27T09:43:56+00:00"
+        },
+        {
+          "name": "堅料網",
+          "url": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxQVkJDaUFaTXNkb2w3cENic1lYZUI3bmFSWmctZXZ3VzMtdXhCVmlNamEzYWIydlZ2dWhzSU9IV3ZMY3N5b1AtU01pLWRUMUhLMnp5T3Jub252R3d5WVNSYTNYblFaUy1sUVF3MUZmMVpXMEtvQzFDLVl6dEJwTzE4cFZSVXNRazgzcEVDTlNmYmNUZkN6S0hxbTNHNmMyMnRrNFdYc2pEVjZma1NaT0NScDlsanZXOVY4ZU9qZk83YTVqa3h0SjZHQUFwb3BXRG1NdVNxU2VkbDQxa1BDTWNUaGtieTJiSllpbUpBRU9fM2ZRZlhlcGZ1eFlxbVlsbllYaEZkUHNxeFF6Mk9mbTNLcGRmTi1PeGVzeDBwSHo3OG82M25FRDJSd1NoWG0xNVIzejlOY3hJcXR2bFhqZEJiYTBDZ3ZtTjJQTWF4SExEbDg3aTNodzE1ek1aVy1VeXlKczB5bzVQVmVaUDlDWXRFUnR3d0dRenVEUFBuM1ZHaC1qel9TcmpYVkhFd1JPMWxwd0IwLWVoWTdzM25LQkVQbjBRNWU0dG8xMEhr?oc=5",
+          "published_at": "2026-12-27T07:10:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "國泰航空航班因技術問題轉飛成都",
+      "summary": "國泰航空一班飛往倫敦的航班因技術問題轉飛成都，所有乘客與機組人員安全。",
+      "context": "涉事空中巴士A350客機正接受工程團隊檢查，國泰已安排受影響乘客。",
+      "importance": "航空安全事件直接影響旅客信心及航空營運效率。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883015-20261227.htm",
+          "published_at": "2026-12-27T21:28:16+08:00"
+        },
+        {
+          "name": "TVB",
+          "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxOVDZLNEFWaFpYTmZnU3RWNk1JZ3Jrb3RFUUx6bTFXa3dpYmRRZTN5dUVsT2NzRXVJa2Y1MktKWERTVDZ0SjdlN2FJN1BNT2tEOUFkdURYeFo1Q3o5SXdLalhRSVltdlZZeXJ3SmNQdGNSTXEtYjVTYUk4Yy1HYkttaGctNnNxbkxramRYMTFPak1BNHdtOTg2ZTZLc20ycmk2UEFtRTFoaUNYVTkxUU42QlJGYm4tM0N6d19jakJHTGtURko2N0dNZ3l0STdxUEZwVmRWeHhCX0x0RG50MmU5X1NfOHVhVmZXVTBpUk9pYzFJdmk5SVRnZVZXZ3hmUXFxTThmbHMyNDBSNmlkUXRuNHF3VTlyMm1ZV3EyRVI2MWFqZUEwS3JMN0d2djVNZm1mYVRMdjFUY2p5aUQxR29CNkZYLTFlT2JvWnhGWW4tMnQ2R2ZHNm1RMzNLQ2JzSHdVVjJvaXRYWXVlT3dTMTQ0ZnhjWVF6RTkxOHhqZnhHZk5LcXVHOUU4cXdxMXJHelhKRlZuU2tjYzBKQS1Gb0NqbzNVRmlaYlIzXzFyWmxGY2dIaHJVNlBhU1Fqbw?oc=5",
+          "published_at": "2026-12-27T12:16:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "日本將 AI 應用於自殺防治與推動產業發展",
+      "summary": "日本政府將人工智慧技術導入自殺防治，同時相關產業如電動車控制技術持續在國際市場競爭。",
+      "context": "科技應用多樣化，包含對抗惡劣天氣與推動新型工業化方案。",
+      "importance": "顯示 AI 在解決複雜社會問題方面的應用潛力。",
+      "sources": [
+        {
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUVdMZWhVNl9xVnhndGFCVzFScUVmaE9FT3hHUmE5MkJDVjNaUHNhMnJXcUMteXo0clJ2Nk9qZnZ6YTBaUGh5cFJCZUtBY3lpbWxzbFhFZ3V0SE4zRTAwRjdlcWpYUUFHdWExNGwzLTU0S0RFNVRZaklwbGQwZUZNT3hqaG9yRXB5WHNjSDRnd0d4N1o2RnNBRkJ4aFRFaVoxOGRfb21DYTlOV00?oc=5",
+          "published_at": "2026-12-27T22:44:00+00:00"
+        },
+        {
+          "name": "Qazinform",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNM2Fra2FKYzByb0JUeE9yb1FZX0lLWFVjbVJaUVBTc05BNXNjeGRaMGhLQllncXdqYlh0cTdRNzVPdFVxZkVpVmdNb0R2Ml9mc2pFeFNBTWNGQjlkX3ZYX0N1R3U0dUppdWpDVUNoVkZmNXZpTFhNdXNLNjZYN19VTUdSQkZlWmpJOWlxSmp2UlltNk14bWJpVkRnOFZzS2dna082MdIBpAFBVV95cUxQeEN4T2JacjV2RDVqOTBLMmd3T3l3RjE4bEZCQWplcFdWdXEyb2h4MFlXemtrWEF4cmVTZGh2aUx0REtQU2wxLU9IUmdsSzRyMUtXeFc3TjU1WE80OFFaTWgzaVhvSl92dEhncXpOd3pKa0VCeTFydVdpRUl5MV9MZXhPUWxIQlZKVGtjQVlVWnJqVW9IbEFibEctT3J3aXpQaExsYw?oc=5",
+          "published_at": "2026-12-27T21:16:49+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882988-20261227.htm",
+          "published_at": "2026-12-27T15:55:22+08:00"
+        },
+        {
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQT2ZrOF82eXBQZ2d6MUVnWGd6MHNkcUlqNEF0TlQwMGRycjY0eUVJOUJCTTE1RDBXOC1mcDBDMUlrV2pkci1wMmV2am11dTNYLWVPS1BHc2hMQ2FRTTJ6YXNudDhTOU5zRUo2dEZLQ0RWdmdnU25XOGVESjl0UmpWZ0pOOVR0bXpvZGhVOW1HVWpxNkt6bXJxVkotbENXLXhZZGJYRlp4eXk?oc=5",
+          "published_at": "2026-12-27T11:54:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "俄烏衝突：烏克蘭稱首用國產彈道導彈打擊俄境內目標",
+      "summary": "澤連斯基稱烏克蘭成功運用國產彈道導彈打擊俄境內軍工設施，俄軍則持續襲擊烏國能源與軍事設施。",
+      "context": "衝突雙方透過無人機與長程導彈持續互相攻擊，波蘭亦發現疑似俄軍無人機墜毀境內。",
+      "importance": "衝突升級加劇了地區動盪，導彈技術的實戰運用改變了戰爭態勢。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883025-20261228.htm",
+          "published_at": "2026-12-28T01:27:07+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883024-20261228.htm",
+          "published_at": "2026-12-28T01:20:17+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882967-20261227.htm",
+          "published_at": "2026-12-27T09:32:05+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "商務部將公布針對美國貿易壁壘調查結果",
+      "summary": "商務部宣布針對美國破壞全球產供鏈及阻礙綠色產品貿易的兩項貿易壁壘調查已完成，將適時公布結論。",
+      "context": "中方此舉為對美方 301 調查的對等回應。",
+      "importance": "此調查結果將進一步釐清中美在貿易壁壘與產供鏈上的交鋒姿態。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883002-20261227.htm",
+          "published_at": "2026-12-27T19:52:15+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "喀麥隆演唱會前發生人踩人造成 21 人死亡",
+      "summary": "喀麥隆雅溫得一場演唱會開始前發生嚴重踩踏事件，導致 21 人死亡、多人受傷。",
+      "context": "總理府已召開跨部門會議，調查事件並確保未來同類大型活動的公眾安全。",
+      "importance": "該悲劇凸顯大型活動人流管控缺失帶來的潛在公共風險。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883021-20261228.htm",
+          "published_at": "2026-12-28T00:35:26+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T21:55:31+00:00"
+        },
+        {
+          "name": "upi",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYi13dWIxTEs4b091NGJMNDlEVHAwZ0d2Tjl6eXItbmpyZ1NrRGpjQ2plb09lRVBBc2RveExYbXBsMFpmSFQ5SmIwS0lXVDB6UnNuRkJ0YlFWOWdNY0Z1OFp2QUJwTTJiU2JSTnhabWV3M25DVlZoU1JuNnZZSThQQnBOMUNQTVEtSHBJeC1SZ0ltQdIBlwFBVV95cUxQa1ZmTWNxdnJzd0Y3amZwcmMwRmxpdjAta3k4bk1vMHVzWDkxaVk1MDI0ZkpVUFcyaU5qWDIwXzhUSDEtajlJVjVKOEUzVzh5a2UxcHpETmlTUTlzajRubmVtc1lQd1FUc0xHZUFHRk9sQjV4MFJ0LVcyZmEzZWxCN0JxX2dwVHlOSTZCY2N1VFlzSXNxaVQw?oc=5",
+          "published_at": "2026-12-27T18:40:55+00:00"
+        }
+      ]
+    },
+    {
+      "category": "熱門趨勢",
+      "title": "迪士尼全球票房年度領先",
+      "summary": "迪士尼公司於2026年全球票房率先突破60億美元大關。",
+      "context": "年度電影市場競爭激烈，此成績反映迪士尼在全球流行文化產業的強大號召力。",
+      "importance": "票房數據反映影視產業復甦趨勢及全球大眾娛樂市場動向。",
+      "sources": [
+        {
+          "name": "metrohk.com.hk",
+          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOenlHQ1VtVWRpR3hjSXpKblh4Uk40RkNKWHh0d1VEUnJtZmRSSW5pcmFjak9KMmFqMlVVNm1xckZsa3dZZkNhd0o5cS1YalNBRkRsYy15MkRYX3NSbzBONVk5ZG1DdjdoXzhEd1Q3NzJyZ1I2VUtNV1pfQkU2cm40LXlxNlYxTG93aVJ6T215OGpwa29fQzU3Wno5dzBCY3lXSGdNRjMxUEVFMWxXQWkzRUdhcHpRWmdQMWpISF9TeDc4Y2RGWkFIUF95NnVoeWk3bW9lWWREZXZ5SDI0YWNycjdLY2ZaVTJ5dk1kSnVJWG1xYXVxdHlJcVhxSUZLQkFwQmVYRHZIZ1c?oc=5",
+          "published_at": "2026-12-27T20:42:23+00:00"
+        }
+      ]
+    }
+  ]
+}

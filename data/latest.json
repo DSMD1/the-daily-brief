@@ -1,423 +1,400 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "stories": [
     {
-      "category": "香港",
-      "title": "天文台錄得9度氣溫創入冬最低記錄，多區嚴寒",
-      "summary": "香港天文台於今日清晨錄得最低氣溫9度，為入冬以來最低紀錄，新界部分地區嚴寒且高地氣溫接近冰點。",
-      "context": "受強烈冬季季候風影響，香港正經歷寒冷天氣，當局已發出相關警告並提醒市民保暖。",
-      "importance": "影響全港市民日常生活及公共衛生，特別是長者與弱勢社群的健康風險。",
+      "category": "國際",
+      "title": "塞爾維亞總統選舉公民團體宣布薩伊契奇勝出",
+      "summary": "塞爾維亞總統選舉，「學生再次獲勝」公民團體宣布其推舉的貝爾格萊德大學教授薩伊契奇獲得勝出。",
+      "context": "本次選舉共有3名候選人，包含現任與在野勢力代表，初步計票顯示薩伊契奇獲得顯著支持。",
+      "importance": "該結果象徵塞爾維亞政治版圖可能的變動，受到國際社會高度關注。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882959-20261227.htm",
-          "published_at": "2026-12-27T06:55:18+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883032-20261228.htm",
+          "published_at": "2026-12-28T06:12:48+08:00"
+        },
+        {
+          "name": "U.S. News & World Report",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVjU4SWoxbmhhNFBxdlluOVQxSi1SUnQ4aWY5WjRWMVFYNkxqdUNOSjA1ZXlQMkI1X29QanpLT0dZR1dKMEg4dFk4ZVJ2cTluUVA1SUF3TnZ4Wm4waU5nZHpwakdYZEZ4bXU2MEtvcEgwSjJXRkxWdlRxMURIVUtvb0oxejc1czJMUzk1MENnMGRaTVJrT2Q1N3hBUVI1dFNqOTlWMFBYQ1QxQQ?oc=5",
+          "published_at": "2026-12-27T21:17:59+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T21:08:48+00:00"
         },
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882958-20261227.htm",
-          "published_at": "2026-12-27T06:20:01+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882948-20261227.htm",
-          "published_at": "2026-12-27T00:25:10+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882938-20261226.htm",
-          "published_at": "2026-12-26T21:18:38+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882925-20261226.htm",
-          "published_at": "2026-12-26T17:51:15+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882913-20261226.htm",
-          "published_at": "2026-12-26T16:32:18+08:00"
-        },
-        {
-          "name": "hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBDbTE5a0MzeS1YSnZwQUEycThCQkVHX0c0MUNhaUtDMzV3UU1GeC1XaHAzWUl1dnFSUjlJS2ZkQmZ6b3kweE9GNElwS3R5WGhVcThMdFdPY055blh4Wm9mc3Qya2JMY05sUFFudlNTUQ?oc=5",
-          "published_at": "2026-12-26T14:06:00+00:00"
-        },
-        {
-          "name": "www.hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5mX3JsSVAtdXlEcnFfdHN4U3FfZEpRNEl2blJvNlEwcm4td1ZtLURqcDFRbFkwNm9lMk9XN2Z0alF0bjM2TUV0NUZCQ3p5aWJlU0h2SktIYzA0dWZXTzM5YVRpa0FFZlF1QU9DNVBwYw?oc=5",
-          "published_at": "2026-12-26T10:56:00+00:00"
-        },
-        {
-          "name": "hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5MX0ViT1pKdmM0dG1kdm1iYlN2VDZydTJyT3RaZS1EUUpHUFZLaE8zazFTR2pCWkU3ZW1ic1V0SDUzSnBkR1ItRlFwcmZrWmFORUl1SDVRbThsNVh0VmtvQzctZjdaQmU1UjdaZFpnaw?oc=5",
-          "published_at": "2026-12-26T09:47:00+00:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882984-20261227.htm",
+          "published_at": "2026-12-27T15:24:38+08:00"
         }
       ]
     },
     {
       "category": "國際",
-      "title": "烏克蘭遭俄羅斯空襲，基礎設施損毀至少11人傷",
-      "summary": "在首階段節日停火結束後，俄羅斯隨即向烏克蘭首都基輔發動彈道導彈攻擊，擊中一處熱電廠導致大規模停水。",
-      "context": "俄烏衝突持續，雙方短暫停火後恢復軍事交火，能源基礎設施成為重點攻擊目標。",
-      "importance": "標誌區域衝突再度升級，且對平民生活與城市運作造成嚴重影響。",
+      "title": "以色列空襲擊斃真主黨高級軍事指揮官伊薩",
+      "summary": "以色列軍方對黎巴嫩發動空襲，真主黨證實其資深軍事指揮官伊薩身亡，此舉導致黎巴嫩境內局勢顯著升級。",
+      "context": "真主黨在貝魯特南郊為伊薩舉行喪禮，黎巴嫩總統奧恩強烈譴責以色列侵犯主權。",
+      "importance": "此事件為近期以色列與真主黨之間最嚴重的軍事對抗，地區緊張情勢進一步惡化。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882905-20261226.htm",
-          "published_at": "2026-12-26T15:04:57+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883011-20261227.htm",
+          "published_at": "2026-12-27T22:40:34+08:00"
         },
         {
-          "name": "CNN",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRnFvSDVSZklyWUNJR3drbFowTWljWlZmX0dLYkpCVGhLd1NsQ2hlZXJMQ3dwZXpmaHE5eXU1YzkxU285YnRGMDRFMGFzdnhqQkJ5a0pRRGdiM1RvWlNVbkswMnE4SENoWXY4V3FjQ0FGNDRsbk56U3cwWFVSUlNhNVhJTnlQRW02Rk1nTjRkendrUDh2U2RPSTJWQ2FwRGMwUmczaVQ3a1pvOHc?oc=5",
-          "published_at": "2026-12-26T14:24:00+00:00"
+          "name": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSlRZd0cwTm9lRFNKVUI2cDY4ZnYtQ3EtLXFDR09YdnFYRy1kSjdHUHRYVG1kYW5qdWNmVXMwSUFMNnBsUC1BT2g0TF81RHBEdGVHa2dBYjNzaDljdXhiX19UYk0xS1NLUHNfSldwanM3ak9rTnp4M0lhMld1SjIwaGRoNVZCOVBkWFJ3YUxSUGtDaDdMR0FWd1RBd21BTVQyX3JrdWlaSXMtTEMzT29xQ2tDSGJUcnRsemllUThRY1AzUQ?oc=5",
+          "published_at": "2026-12-27T20:50:00+00:00"
         },
         {
           "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-26T13:05:14+00:00"
-        },
-        {
-          "name": "The Jakarta Post",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV2FDSTgxZGp5RTUzaHZBNkgySy1nNk1GMTlHQXg5dWhaZFpQMGF5Wm1tZTJGa1pNcHNMeEYtM0Y5SC00OV9lOGIwUTRTS1NjX3pGOG91U3dxdVY0V3pwT1htcW5PSEZKcnpoTzJNQVdsWkd0cWFfTEVPUEtjWHpfSk55OFlsc3g0OEVNckQxOE5mZFVoZFI1Qkg0Z1gyNXVpSTg3ZVUyR0x2aHlCQ0tBc3FaQ2I?oc=5",
-          "published_at": "2026-12-26T02:26:19+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "美國軍艦現身古巴近海，引發軍事行動猜測",
-      "summary": "美軍遠征移動基地艦「赫謝爾·伍迪·威廉姆斯」號被目擊出現在古巴近海，媒體報導美國政府正加緊策劃對古巴採取行動。",
-      "context": "近幾日有大量美軍軍機抵達佛羅里達州，美國對古巴的立場趨於強硬，引發國際地緣政治關注。",
-      "importance": "涉及大國地緣博弈，局勢不穩定可能引發加勒比海地區動盪。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882952-20261227.htm",
-          "published_at": "2026-12-27T03:28:54+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882944-20261226.htm",
-          "published_at": "2026-12-26T22:30:54+08:00"
+          "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T17:51:10+00:00"
         },
         {
           "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-26T21:21:45+00:00"
-        },
-        {
-          "name": "CNN",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5hNFdKUEpUTEUwQmpCY3R2TldvdkFqTTJwd1ZWek9oUFBUS2QwWk5TZm9sdWNqWndWR2JBdmM3Q1lxYUJKajVyV0ZqM0hJVmZJWWptSkJqVElpc3NFc3kzZkNaUUVVYkE?oc=5",
-          "published_at": "2026-12-26T20:50:01+00:00"
-        },
-        {
-          "name": "KMVU FOX 26 Medford",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNExHUlYwZURIUmlKeVNaVllsMC1TR1dzM2NNZnd6Q2hRT0RhX1ZfTHhrX3JTZ2NhQm5oN3haODBzYml6dXVybDhPSTcwa3lnd281T25VZTZKeUp2SEM2amdEay1qM29jQnU1Sk9tTk5kN1ZBVl9hNXRnUVFTOHRZa2habFhZUVhzQU5KcDl4eW01ZkdjRjIwY2pYcmIwWXBlZkJJRXdhOU9POWNrLXZWYTltdm45VlNERVU2WmNPWmJTX0lDWWJGWkl5N1YydDd2VXA5VXQ2NHpPUm1HaDhyQkt1SjB0OVk?oc=5",
-          "published_at": "2026-12-26T19:06:55+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882921-20261226.htm",
-          "published_at": "2026-12-26T17:20:24+08:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-26T17:10:46+00:00"
-        },
-        {
-          "name": "Tasnim",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONTlmVlg0aDdPb2NZU0pXQTVLQmZiQ1pHUkp1Yy01Vjc4NzJFOE11ZDZuNGxtNktNcEh5ZnhkS003NXVPZkxDVzhFUVZzSUdpY1BRUVhNYmppdlVlVFFKUmI5VXNvSDBRT004aEtJYjhPd1hVcERHZi0wV2RXNUhSQ3hmUE5sdkk2OXd3dnY5Z1d1VWd0b2RpNk5BZGFCMC1SeGhpcEl3MWMtVXB2U1HSAbMBQVVfeXFMUDBRclZhLWxsbXpkZ1dEQ3lYTG9keldaeHZRUGtrMVkwdHZwS0djTm9aS0xIZW1CRjNic19HX2tDa0hqNmVHTVB0RG5lSmJPdWZVX2NVVlFFSDFlUklHNVJRLUZtWHJPRUw1Q1lBTGpWeW9xckVQM1ZoQ3RnZ0RGNUVQRmRiMGFaVklibmUzVktMaEtVd0VBZ2pkVVpQaTFldml5X0ZZbjI4N1ZudUhhMDdPaE0?oc=5",
-          "published_at": "2026-12-26T12:15:45+00:00"
-        },
-        {
-          "name": "Al Jazeera",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWVpGbHd6VS02REhOd2x5Mm54cGxQNGRLTzdSSlYyazRyRmZod3ZWUjN0eVBQRnpuQlp4ZDFiQjd2MUNkd1d4ZUZjcG9NOGlrMDZPbF8waUZoV1pueGhpeHdXbGcxR3NOUjB3aVdoR3ZBb3plVGNFbmhTOVllZU9TN3J3WDVleF9mMFVjem52NEHSAZYBQVVfeXFMTS1jTzVKZTc4Mnhob2Y2MHV2OWZMSHpTLXN4UG9wVGppWTctb1NlaGVDTk1ydDVfUTFLb3l4TW1FbFhYUERwNHNpYkdpUnNkcHlpRXptM0tFZUZhWUViZWFTZi1QcmQ4NzM5OGhLRlktdWgyWHdaWFdPa1d5TFlyTXMya0laSzlZQVhoVk9TYmJENWNVTzhR?oc=5",
-          "published_at": "2026-12-26T10:28:41+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "也門胡塞武裝襲擊沙特利雅得，造成平民傷亡",
-      "summary": "胡塞武裝導彈碎片墜落沙特首都利雅得，導致2名平民死亡及逾20人受傷，雙方空襲行動持續升級。",
-      "context": "中東地區衝突頻繁，涉及跨境導彈襲擊與軍事報復，安全風險急劇增加。",
-      "importance": "重大跨國武裝襲擊事件，影響中東安全局勢與油價穩定性。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882946-20261226.htm",
-          "published_at": "2026-12-26T22:43:11+08:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "聖誕假期出入境人潮踴躍，羅湖口岸最繁忙",
-      "summary": "聖誕長周末期間，香港出入境人次持續上升，昨日截至晚上9時錄得逾110萬人次出入境，羅湖口岸為主要人流集散地。",
-      "context": "長假期導致跨境交通需求激增，港鐵與運輸署已加強服務應對高峰。",
-      "importance": "反映本地假期消費與旅遊復甦狀況，以及跨境交通負荷能力。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882945-20261226.htm",
-          "published_at": "2026-12-26T22:34:34+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882926-20261226.htm",
-          "published_at": "2026-12-26T18:08:29+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882911-20261226.htm",
-          "published_at": "2026-12-26T16:09:56+08:00"
-        },
-        {
-          "name": "hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5kd2lILUhIeS1tc1RRQklaOVFIR3pBa1hlZXJnNzJndG5KenJqTERzOENwTk45QkJyUzZNOGZFRm9DbExMQkRwTy04TG1pclBrTXVBaXRnRzdUVFVseHZWWDVOTE1fbkJ0U2FBLTZNMA?oc=5",
-          "published_at": "2026-12-26T12:17:00+00:00"
-        },
-        {
-          "name": "www.hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0zWWZnX0RhVmI3YXhtcDFHRjhhWHYxYWRNWUdmY09aRDNHb3ZqRm9hRUVudnJ5REtBMjBJRHdfMUd3MUR3SzlEcmQzcU55N0xPaUl6TUJQd2s3MTZYRUZ3SFdGYTZxWUs1aUQ4MUlnYw?oc=5",
-          "published_at": "2026-12-26T09:27:00+00:00"
-        },
-        {
-          "name": "www.hkcna.hk",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5RanY2YlM3SDZGal9INzR4ck9rYTdTNVVodkJMX1ZWcGpJQnpNbVFJM3ppRTQ2ZUNUMkFFRFY4XzV2eWp4REtkbzZaRWkwMDBSNFBaVEJmWGF1X2FHdEp5RERTQjBmTmRwSXpRQnBGTQ?oc=5",
-          "published_at": "2026-12-26T06:11:00+00:00"
-        },
-        {
-          "name": "大公文匯網",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RUXB6N0xPQU1VVHVaS2hCR1M3b3BvY1NUMjhXMWdJQmRkLVFUc2dCTllMU0FsZS13dzZTemNhaURsUmJUYi1tSlJhUFI3TTVOZmtDRUZOamZTa1lHYmd1MjRGSUxiZVNpbmRjSDdfbVI?oc=5",
-          "published_at": "2026-12-26T00:02:12+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "尼日利亞連續發生人踩人事件，釀成近40人死亡",
-      "summary": "尼日利亞兩地在聖誕慈善活動與食品發放過程中接連發生人踩人慘劇，導致累計至少39人不幸身亡。",
-      "context": "人道主義援助物資分發過程中的人群管理與安全基礎設施嚴重不足。",
-      "importance": "重大災難事故，突顯資源貧乏地區的人道救援安全問題。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882949-20261227.htm",
-          "published_at": "2026-12-27T01:37:20+08:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-26T20:45:16+00:00"
+          "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T16:40:24+00:00"
         },
         {
           "name": "upi",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQV0JUeU5YdHd6LWliRlFvZVdOQ1UtZVQzNUxtZTBQZzJjZ1p1dFlqVkVlNkZ1NUpsazN2WVNWbUw1dXM1akhXOFlVTFN4dlVlNTZYT2czMEpoQkloM3dEMUxYcmdreDNKbmJYUEZrb3RNQXVmOHZwYXJDV0U4U0FBVjRMdndiT3VwMXI0TmFXVlByMVl5SklvQdIBngFBVV95cUxPWHVJbXJESkttcjZpVG10LXRUVGtjR0RDU2NxUjd6cldwMnFZTE14V3RfRER2d3RXSWlUcU1zREVuVHpFMGRpTG9sTUFTX0tGVlRwaWJBb1JGcDlodTd5VVRjYUJ6ZjF2ZFNoRHFoTGQ0M3BIcDZkVGdrM194Qm1PSTZnQmJQSFp2NGtrTlV2UmZEblg4OUFjYUt1Znl3QQ?oc=5",
-          "published_at": "2026-12-26T17:44:35+00:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "中共中央政治局召開民主生活會，聚焦明年二十一大",
-      "summary": "中共中央政治局召開民主生活會，總書記習近平強調明年召開的中共二十一大是黨和國家的政治大事，要求全力做好籌備工作。",
-      "context": "中國內部政治議程的年度重要會議，針對明年全國性重要會議進行部署。",
-      "importance": "影響中國未來數年的政策方向與國家政治走向。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882920-20261226.htm",
-          "published_at": "2026-12-26T19:17:02+08:00"
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWUttZXZFYlFZLVl3OEZHSVRCV0tTcEtQcFRVVWFDZ3NyNGhjcTRyN21PUDB1SFdwMkgzZE80ZUhUTGV6R1Zwdlo2Z215T0luWUM3V1luTlUzenA0dm8wYncwVDhUc3pYdlhpZGh5aVZIWEg4WTJKd3pkWERWdlJrb2VaT29qLS1OMU1LQkZrUkV1Z1VPTVJNYnFCT3lrQ0RTMzFsSmdfSlbSAa4BQVVfeXFMTkRpWkJLU000REx2eWlNSlhjWDQtcVdZRk9kMUZJQXhIMDZvZm1ERVpWandsOFJabFF1VnRSZTJWajRoMDhyMnd4MjZSWm1DWHpHZmJ5VG00ZTVUVWVteFNQMFE4ZkVZNWRyQTduaVhfbnpHUUtMWEloczluUHRzcl96SFNDdktnS2UxYVlfZGFCMmtnMFBMOVgzNDhuVDNKOUExXzQtQ3g2clZnRmxn?oc=5",
+          "published_at": "2026-12-27T15:58:17+00:00"
         },
         {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882855-20261225.htm",
-          "published_at": "2026-12-25T19:24:21+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "緬甸總統敏昂萊明日起訪華三日",
-      "summary": "緬甸總統敏昂萊將訪問中國桂林，出席瀾湄合作第五次領導人會議，並預計與李家超等代表會晤。",
-      "context": "緬甸國內局勢緊張，此次外交訪問涉及區域合作及雙邊關係發展。",
-      "importance": "區域外交動向，涉及東南亞及中緬關係重要變數。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882924-20261226.htm",
-          "published_at": "2026-12-26T17:49:06+08:00"
-        },
-        {
-          "name": "UkrMedia News",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9SWnV2cWNvbVVxTDYyWUVoRHhJSjZaUDR2cDVabDhsU0lXSmVFQVZjY3hFaFNMZndkVG1nMS1zQnpYU2dsWFE0WHlKaThkNER2ZHFNQmptUEppNENKbTVEOXR4QjNucXpsYkE?oc=5",
-          "published_at": "2026-12-26T16:12:21+00:00"
-        },
-        {
-          "name": "Arise News",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRV9HcjFfSkxld0E0VnJZTzI0aFZTVWZ6ODRsaFlYR0g4eHo3QnVxX2xtMnZITHVKaFV0eXQxRTNEa0ZJYXROYV9HMmctM1dIeXFrNlNEUEJRcXdhZkh5SVl1T2hUbF9paWtGeWowNWdXYWhhU0MzSE82UGhiV3RMQlVycFpHS21wLUI1YjBIbW80TW8zc3B3aEhzTG1hSngwUzFuN1dWZ1JJMV9B?oc=5",
-          "published_at": "2026-12-26T09:08:15+00:00"
-        },
-        {
-          "name": "New Age BD",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYmxQbVVsOTNUN3J1N3BMX3BoZl9waHpaek1DWlFaemFITE5SS0VnZUhDRExHV1lOVVJUeDZXZU5QZTR2N0tNNUUyVUNkWFFvSjR0LVJDS0hoa1R5X1MtTkNobmxjMXNQeXIwWi1xT2MtWUhKSDRhSDYycGdNa2FBbWF1MG1zVHVBUDNxYTFWdG5GeUlIekppRWI4Vll5SU9qZmFGVUp2ZUN2NDJ1Rm56R3VEX3FsdXB3azdtMA?oc=5",
-          "published_at": "2026-12-26T06:18:00+00:00"
-        },
-        {
-          "name": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNEI0VHI1VEJ1YzBoRXJYdDVyUTQ3MXh5NTVyQ2tTM1FjdmtXdHFUSU94V2N5bkdGeUhxX082VEh3NFp0YzdjUEl0WGRsMVdIMkkyN3d5bkF1WTFUcWJkQXJRSVc0RnFtaEpaY0RaVTVKV0xHcmI5c0RuY3FnOGktX193S0Vad044Y2tiem9MSV9Oc3A5WU9RbnNfZ1hjanhmOG1BTU45bFdtRXd0MXZrSTFHakg?oc=5",
-          "published_at": "2026-12-26T02:04:58+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "剛果民主共和國伊波拉疫情惡化，死亡人數逾7000",
-      "summary": "剛果民主共和國爆發嚴重伊波拉疫情，政府數據顯示確診個案已破萬，累計死亡人數超過7000人。",
-      "context": "公共衛生危機，死亡率持續攀升至五成以上。",
-      "importance": "嚴重的非洲區域衛生健康危機，受全球關注。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882930-20261226.htm",
-          "published_at": "2026-12-26T19:16:22+08:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "商務部：必將反制美國出口管制法案",
-      "summary": "中國商務部對美國擬簽署出口管制現代化法案表示堅決反對，強調將採取堅決反制措施，維護國家安全與發展利益。",
-      "context": "美中兩國在科技與貿易領域衝突升級，涉及晶片限制等關鍵產業。",
-      "importance": "影響全球科技產業供應鏈及貿易關係，是兩國經濟競爭的核心戰場。",
-      "sources": [
-        {
-          "name": "信報網站",
-          "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPWFJiR010eVRTcE5CaVRmeTk2Mk0zQkhpVHEycHFFMU1Db3dzTDRzYklnSlFlMVU4ZXlxa3BZQnlGdVV5RXgtVVY3VldYMGJPdE9FOWFGR1JWX2hueW9Jd0R5OWF0ZHYxeEFtNE5MZUpaOFFhakVCNVNwRUNFSm5VZVV2WE9BQnFLY3BhQzZnMjgyN1NOb1pOV2lxY0J1dXpEbWJtY1NObVRjUllSNkNubVQwenl6MkE5SV9XUVRDaG9GTVZNVGZ1dTNwdHhFNmxkMHVOa2diYnAtSnJ0WWFGTDh3RXprZEVRank2TDNPRjE3NjJ0UmpzWVVDRTF4N0JaTWRBbHNPeTFqS01ramtBMGtQSHczTjAwN21saVVSZGV1dlMxdDNMaDBUdlN0UUFfWF81YmN0Q0xvS0ZnOV9pZ1FB?oc=5",
-          "published_at": "2026-12-26T02:48:10+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882859-20261225.htm",
-          "published_at": "2026-12-25T20:47:59+08:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-25T14:01:20+00:00"
+          "name": "The Jakarta Post",
+          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPd2dGQmJYUVpBQmI4UjFBVmZpbHBKSFREMjRma2Jaa1Zna2pmckZPYXExblN4V2VEYXBSM3FkSHVNSlVSdi1XSlE5Q0JQZWlfWWx3aFRVQnR4aGoxQnYxaWJCMjcwMW0zVS13c3F5bGhRRl9MbHVNc2VwZGkxUHhmZG9qTzgta2Z0bHFfRFRfVUF0OGdfMGptNnBpZW9yd2Z6MUdFV2RSR1J5V0NxYUxDbnM2UXJwWkpxLUJIeUJ5RlFGbW9FQ2xwR2xIaWtrZ3g4Y1F5Tk5LMzVqc3Z1OEdTTVNjS2NOV216S2t2ZmRIZFlxQnp1VUFN?oc=5",
+          "published_at": "2026-12-27T11:19:12+00:00"
         }
       ]
     },
     {
       "category": "科技 AI",
-      "title": "美國國會傳出推動AI監管立法，引發產業關注",
-      "summary": "多項關於AI技術發展與監管的提案在美國及各地引發討論，教宗及多位領袖亦提醒AI發展風險。",
-      "context": "AI科技快速演進，社會各界對其潛在風險（如假訊息、監管真空）的擔憂日益增加。",
-      "importance": "預示2027年全球科技政策法規將進入密集監管期。",
+      "title": "多項研究警告 AI 攻擊威脅全球關鍵基礎設施",
+      "summary": "多份報告指出，駭客正大規模利用 AI 工具攻擊中國支付系統與全球金融設施，且現有防護機制難以因應。",
+      "context": "專家警告 AI 發展速度已超越網絡安全防禦能力，相關攻擊案件頻發，包含攻擊金融機關及數據中心。",
+      "importance": "AI 輔助攻擊已成為威脅國家安全與經濟穩定的關鍵因素，迫切需要更嚴格的監管與防護措施。",
       "sources": [
         {
-          "name": "Fox News",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9TdTlad19EdFhLY0pHYno4RWRvaEIzWS1MX0x3aWxOcXk2SlRDXzhqWlFfSnhSSTdVYjNpMnJiMWw4U29aUVlPMGoyQ21jOE1rc0xTTzVR?oc=5",
-          "published_at": "2026-12-26T21:16:07+00:00"
+          "name": "SiliconANGLE",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa2dEcFZHbXdtREp6bVZfQmhNRWxsZDZTUnVMODFVb1JYRE1QeWJIU2E5cV9UTFBYbGpiTXBYOGo5ODd5c1IxX3BwVFBSYnNsemF0MnFuOXVxdTZCS2RuZkVmS2lGckFlb3hTTWlVeVM4S2VuT0w3ekdQcE1LRTBLQjkyZ3dXWGUtMERLLXdtQUEzT1EwaHBlZmFzMHA1UFgwS2lUWE9wTnRudw?oc=5",
+          "published_at": "2026-12-27T23:02:00+00:00"
         },
         {
-          "name": "Gothamist",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ2Jwdk5lLTEtRnNxSlZLUzZVVy00Z2M2dGZxQk9sdDlKTTFlNlRzUjZpQTYzc25MTVFrT29LYjZrTXZodUUxcU1FSHFMcXVNa3h3eGs4TlQtM1dMWXJHVkU1N1NkY0tVdXFBYnphNEdpTHVtOEljRmczMmp1RmZlT05xeEdjeFpsVnFILUdkU2YyYXlwaUE?oc=5",
-          "published_at": "2026-12-26T18:09:00+00:00"
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+          "published_at": "2026-12-27T17:00:00+00:00"
         },
         {
-          "name": "Legal 500",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQOEEtejlUbHJIYnVhbDZ3dm82dFBYSmlwWTdYbFRINjlTa2IxdFRvaHBnVFVjS0ZiT0ZMeFpZNWYyV0tnM0t5ZU5RaGNyRWVWZUxpV3dDc2E0eGFrNHUzWUNTb2M4RW9NMlFfVUk5N1NnR2lucUZZTldNYjVHWFUza2lPWmpLU18wdTRVM0JWSXFjWjJHd1JRcEZzQkJyZzBhcmRHYjdQT2tQOWUwRkpwcERLblVTNnNVT2UxRkIwYXBRcjhsZ0xmTi1ueGJ4QXFK?oc=5",
-          "published_at": "2026-12-26T10:39:29+00:00"
+          "name": "Tech Business News",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObGYzb1M5bTVRUlM5WXNtRVNpSEdUcm1IdVNYSjVTT19KVENpUmZqNTBTN29lNGtfOW56ZUFxWTA2Z1ZWREhWNDl6WExzUUFBVzNpcGlrOVpGZklRZFJSNE45WkRmdWxqMjdwSjlyWlV3b1d3SmcwLVVOS255S0h6cExFRWo0aVc5UWFMbElzOXFHNmYyaFNxMl95TWctaXFHbnNIbG5kQVEzcG5QTHZEb0o1OVdsMUl4U25LNVR6UQ?oc=5",
+          "published_at": "2026-12-27T15:02:23+00:00"
         },
         {
-          "name": "11Alive.com",
-          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOVmh3SGxyNWtvVG1kY1J1R0h2Yzd0Tm4tWlZrOVRhWHRMSmNNZWFMa2FHMEFTS1hUN1JtYTloWXRzVDBTY2xPSDZSTU0ySTZUTWVOaEJUNVZZRmM0ZHlzT0N2VUNPMkxXMTQyZm05eEQ1dkJXMzZsQWt6dnk4SE5MeEptSUV1Tll0MG9YOWJuUTlWVWNDdzZ2VjRuTnBBdW5qVmtnMFhWNkpoWEZUN1hDaHAxcnowR1dDbUsxUVA5bC1jNHhUVVRSSkRDV3h6RU1kbkNCcHhjOVV5TzZKdWZDYzBOejFzQzE4VzZBMjBCck81b1BNLU1iUjlYSQ?oc=5",
-          "published_at": "2026-12-26T09:20:00+00:00"
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOU1OX0VLR09Dcm5MODBnVTRCeEZIVkFuUWJrbk85ejJMOS0zZk03YlNfVzhtbV9CSkg1NkpqSlVPM1N1M1lZV3czRlVQRGdOS1JDM1o4RTk4cHpKZm9weUZXRTl2WUhwOUZESGlPM2ZSeEhrWm1YYjJxWUpIUzByUEVVaXUyZzNuZnF4Skd1dXVZcWFIT1VVY3JVUE1oNTljWnVuaENOY1Q?oc=5",
+          "published_at": "2026-12-27T13:01:00+00:00"
         },
         {
-          "name": "WUSA9",
-          "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPX2R2MUNvYWU1X3BsSENfQ0ZLNnZfQ0U1NXhjcFJQSzlPZU9jLUdJd0pBUlhoV0FMMkFGeEpMdk8zejJwYWJERWF4LWF2UGJ2Y3dsbnVaWUpENVhVMlBha1JWZTA5M2toamlOWV9CVUdOOVE3QzU3WFJMTzM4UUFOek8wODFOZlpyRUdxdVJ4R0Z0d1RmNzNzQ0l6N3YteVhuNE9pMEsyNW5FNVFXekJnNG5hMWVqU2MzdWlxNHJ0Q3pKS0gweGRFT1VWN1l5NWd4NkJDRy1Fc2ZoMDZDeGxNNHdhZ3VtcDhYVVZPUmxHZnJhZE5RbXp4RHJYSF92SEpPUE1ZcjJ4TGxRVFJaUVZvV2drMWpTdGNGQTlFczhHcFpEYjRpUDBUVXVn?oc=5",
-          "published_at": "2026-12-26T04:20:00+00:00"
+          "name": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxNZnZMWjBjc0JlS0RRN01LSVE3aHRBNmV0MHh1S19Zcm9GYTEtRVMzMWhrODB6T3FvemUya3cyRF8ycDF2VGtaSWRxUUIwbFYtY0RYZ280cjFFRFd4MWpQY3RGcmI0MGFTMjVZTFFWSC1Yc2dVSVZKR09adFRDTHczRWpnTzhzLWU4NUZOdGprSDdNSzVvRWVmMmFzX3NqelJQWHJCUXQ5VV9pMDYzaFhlSGlDaF9QX3dkUXpWYW5SVmMtUEEzYXZMUk9mUVRVQWM5OU0xWWx1Sy1oNmVlS0ZyQWpJOWh3YlhzYngwY2RFbVdiXzZyRlFyVEVvN2treVZpYkltYzV1SjdoNEp4WGZjdFNtVlB1NnpFbUZoTEozNmVGb3JmMHlnTksyOHhhUGF1TFVJM2llcWc0dDZpMGpDb05PS3pnRDR3STU1WUhQMnpGRGJlX1lkd3JDSHBfaDg0dll1MlZUM0ZyX1lObFNUM0Vab1JoRV8zQWZmbHZja3Y3cW42VzFnczlhTUVtSGJGRHfSAZcDQVVfeXFMTmotSjZGcEFrem9BUTFPS25YdXVrMGtmTUtaZTAyVi1TTnZyOXN5UHFBQV82SzdWb3p3dnBPT2tZbW5jQXplREQyZjl0cG1HRVlwTnpVb3ZXRVJBY1k5UUZJOEdQaDB6R213Z1dkREx1ODYweHlfMERidE9VTlc3Z3V3d3o3dG9sNXNYeElTcTNjb3c5VzdfY2pQbmNaSjg1dlRVQmFYNFZtOU1YRGc0TnVEb1N5UW84cFJjeTkyVHRPWkQ4MUZlRUxKSm9vTlBEamtZSkoxV05zU2FZWnljUnJldnRVQi1xVG1Fb21CMENjVFhibzNXZFFsWjJXSUtIWUJTaThYN2xmVW5qWk12TUc1VTdsbUc3b3RuU1hFQ0Rsemlmek1KWnBtVlJwX192Sk44TkdvWkZZZjVGVEZpaWc0Zml0aDNacVRfNHhwWkFzblRSeld6dWswRHl3RFJQc0R0TkhGaEQ0TmRXZHZJNVlXcGFzNXNoTVZyMElrblZVdzE5d01TMEdOUTRvd0l5ejBTNTlraVU?oc=5",
+          "published_at": "2026-12-27T11:29:00+00:00"
         },
         {
-          "name": "CBS News",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOVzE2NDNWLU94aVRVcXIyQWhhUUxCbVUtS3ItRlQzTG1pZ2VWaXBHQm5PYVNGNC02SG9ma1M2TjJKRlcxSHhKUWM2dFVwUS02NEtCcnZ5cXpVMGd2ZEp0UTh4emJTaUdlaDltODBmbHcxX2FudUc3ZjBjUnBhd2RvUE1fcXEtQmtwT01SSkRoeUx5Mm94UXQ2XzUwc0hjT1Z2UVh0VXRPeTlNTTFQVFlZUUIzQXI2WE9zRlptd1lfLTUxQnhuUHc?oc=5",
-          "published_at": "2026-12-26T04:11:00+00:00"
+          "name": "CNA",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcDh3RVh4UFBFSWlmaHBxS2g4SEh5M3lVZGw1YkVQd0MyMTdfWHNyM3B1ZnBsX0JVdXdOdXJIaHJEVDluakFGWE1OZWRLSjRZSWI2VmdDeEgtc0hJelpISmdLT1BKekwxSzZFQklPR2hwV3pmUl82bVVGM0dHa0xuM21wTVZMeDJfNFE?oc=5",
+          "published_at": "2026-12-27T08:06:00+00:00"
         },
         {
-          "name": "AP News",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPLVNsSC02RkM4TllnaDBlRjBqRGhfN3NKamt1NEVEZDVReVNuNm5NOEdXR1hkbFByMklhTkJIRlBkWGRSYVN3UVN1bEZKR0hqNmc2WHVvM2Z6eXFVMVhRZlpnY3M5ZUlkR2NicUZPYUNiTjdDMjFHZG5ZVkl5bDBabTlIUzlZQ3Y5NjFFQm96WmJmX2NXMXllN2JFLVQ1TEk?oc=5",
-          "published_at": "2026-12-26T03:29:00+00:00"
+          "name": "guampdn.com",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPR2hWSUpXVmpob2pNWHh0TlhxZVlmNFU2SnVRc2M1Zjg1bXFxb0ZFeVV0aS1fOWJOZU9XV0E5VG1fVmRhZWdhUmR0RExqWWZ5QUxvQXRRb2E5WEQwczJ1clBmTzROaHVvcWYwQmo1YU84TmtFTjFGWi1uQjBuM200aEluOXN1OXdkZngzUVR2OVoyVmV2SjdYRU1ScUZaRnRmeUdSaVlkS2xkaGZBLVRJdG9QUWhDQ2I4YW1JSWdRYTBtQzlOTzlPUVdnMTZjZ0lwQkt3aWlZazdNWGhmcmg2NHhqaHpyd01YcHFTaW8tRnhzSVplak1xVGtLRQ?oc=5",
+          "published_at": "2026-12-27T00:00:00+00:00"
         },
         {
-          "name": "BBC",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40RmptUXhFWUE2dmdyb05NSVlEbV9DRmMzVkNWazRzNWhmdngxdmtMQmh0bkhEZWI0WnZwZmZOLS1KQzdPUEdyeG5EMnlaVFRRa08zTTM2ZURiZ3c?oc=5",
-          "published_at": "2026-12-25T15:33:54+00:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "芬蘭稱領空遭疑似俄羅斯導彈入侵",
-      "summary": "芬蘭國防部表示，其領空發生疑似領土主權被侵害事件，並指早前擊落物體極可能為俄羅斯導彈。",
-      "context": "東歐與北歐地緣政治緊張，俄羅斯軍事行動波及鄰國邊界。",
-      "importance": "北約周邊安全環境不穩定，歐洲國家防禦戒備升級。",
-      "sources": [
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-26T16:48:08+00:00"
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "published_at": "2026-12-26T21:30:32+00:00"
         },
         {
-          "name": "PBS",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOGtLaFpDMlBEWEpPUTFBYmdkVU1zYXl5WmFTZE4xSnZmbFE5bVVXMlBfNEFmS09VNng0eVotX3g0b1diQmp1dzNkcXpNVFNWblpYWXJlY3JHRkp5RmxuX1pFUUd6SzJ0bVRJSm5QRmRvRnFkVFJPNTFqX21hOWpoYnR6YlNEV0VDWE1NN3JSVzNyYnpROFdOMUpJMmlPdjJ1ejh1cDZJTFpYNmVoY3VIaG9tb1FpcVhtSFE?oc=5",
-          "published_at": "2026-12-25T23:00:45+00:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "多城市明令禁止跨年大型慶祝活動",
-      "summary": "內地包括廣州、西安及泉州等多個城市，宣布因防範人踩人風險，取消今年底所有官方組織的大型跨年慶祝活動。",
-      "context": "嚴格的群體聚集活動管理政策。",
-      "importance": "反映當局對公共安全與大型人群集會的高度戒備。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882912-20261226.htm",
-          "published_at": "2026-12-26T16:26:38+08:00"
+          "name": "CNA",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQXzBNdURKUjdEdXdQWkx3Mjd4VXpZczV1RHhfR3VSRW5nOGt1RzVRRkx5eS1WOUlKSEdOUW1HUlVWRU9HY3lQdHA5NjRNNTNVUVlISHZSNTBYMFROMDRtZlNMU0NhUHhIUG81ZmdrZFFxTXFadm1ULWdHM1llR0VtMG9YWVZlcmhfYTNiVVJtMF90VHd0ckZIUU5vajVIVEZtQk1qeHU1Y3NTVDRIQzR2WQ?oc=5",
+          "published_at": "2026-12-26T14:39:22+00:00"
         }
       ]
     },
     {
       "category": "商業經濟",
-      "title": "中證監與多部門探討穩定資本市場機制",
-      "summary": "中證監負責人與人行、國資委及金融監管總局會談，商討完善資本市場穩市機制及中長期資金入市策略。",
-      "context": "中國政府致力於穩定低迷的資本市場，透過多項金融工具強化市場韌性。",
-      "importance": "關乎中國金融穩定，對投資者與上市公司具有直接影響。",
+      "title": "美國晶片出口法案爭議持續 特朗普拒簽但不阻法案生效",
+      "summary": "儘管特朗普警告該法案恐導致對台攻擊「不可避免」，但他表示不會否決該法案，法案在不經其簽署下仍將成為法律。",
+      "context": "美國國會通過晶片出口限制法案，市場擔心中方將採取反制，且地緣政治風險上升。",
+      "importance": "法案對美中科技貿易關係及台灣地緣安全具有深遠影響，市場密切關注後續貿易戰風險。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882874-20261226.htm",
-          "published_at": "2026-12-26T06:05:01+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883030-20261228.htm",
+          "published_at": "2026-12-28T05:48:54+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T22:57:46+00:00"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+          "published_at": "2026-12-27T22:15:00+00:00"
+        },
+        {
+          "name": "New York Post",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPc1JXWDVXcURHTVNSWXhGcllwQ2tjZnlaR2JuT2RVYkR5RGVoR3dQZ1RIbm15OVpIcXN3RTg3OUlLZXFzWEp3amtYTlkxYUQ4Zlh5a1Q4RmNSMWhNbktRbE1fbXNBQnpCRFJ5V2JEaFhLcVRfVENNMVhfRmktak1xeVk0OFowa3Z5VkNHajltcWxDSFZZN0xXMVBYZDAwUFBKSUxMTlUzaVVnX3VEWXh5eEV6ZVo?oc=5",
+          "published_at": "2026-12-27T22:02:32+00:00"
+        },
+        {
+          "name": "WRAL",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMzE1UEkwcThwVG0yemxLVV8tbzBVRnppMWVTYTlfLXExRnd3MmYyTkpHZDFtTlVYVWluckRnWHhkckw5bW14QjloMUhEYS0wN0VtTUxUQ3lLOU1rb1BjODd3bTJpNVd1UzFKVGFhSzI0c1VtX2xDREdWeVhBcmlqclE5NThpMU1pYUIyNHVyU3M1Y1hxX2tYZ1VvbnpCNFBEQkhrRFBxRUxFZHVON2NwdFhWQ3ZwMWlLa2pJQg?oc=5",
+          "published_at": "2026-12-27T22:01:51+00:00"
+        },
+        {
+          "name": "WSJ",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOREJRNHRtRFUtZlJPOUI0YUxTTzFaU1RuRkgxQTMzVUhQRlI3MjJZXzAxY2xQVDNtOUFWalZWOWdVR2NrQm5zbmhWeW5fNjZGLThHYWpUd29CVWFMUFNsS21hSUVhNmQ3cW1SNUE4S01ValcyZzhNWUdqZWxTamZYUnJtWGFQMUtRblFCOXJWcXJuV1ZZNlZ4cFdXVEwwV2NsTTRqSGVyOEZYTU1ZWk1VZ2x4UloyOVJ4MFU4dVpqVQ?oc=5",
+          "published_at": "2026-12-27T21:53:00+00:00"
+        },
+        {
+          "name": "BeInCrypto",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE96VmhRVHZTNXRmbjdhYkw2T3phQ1kzM3RuM1ZFaHJVeU1KR0ZrLUZyWTZtR1VXZDNoLWJmSHFuWTZ0QWh0Uk5NNmQwbXowMWZhSmo2WXpqSTJ5MVNSWGxUNnRzZm5YQQ?oc=5",
+          "published_at": "2026-12-27T21:45:00+00:00"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQcm15SjNjNWhBWGJpRXdKWFE2Z0NVTi1fRlk0Rld4cUNPbFJOcGhPcVBHdEZPX0tzdVFhd3FLR2JnSm1CZFE1REZYZ1gwRTNybWY3dk02SE9IOTdFSGVGMTNqbk1UdTZxM043UlE5ckhZcWYyM3Bic3ZYd1VtanRJM3ZSODJDanpJS2hpS19NUDJQT0FsRl80Z3RiV2hZbVgwU013eU93em1qQmp4OEpYRDlBRlptWmV3VWp0N0cwRDVPQXlnVFlUQmJ3cU9zZ1hxRlpsdFB4TWsyUzBtaC1sZTViYkRmMEpTUTNsS0p6MEtsaHhFVWl5Q09US2xBM0xWbjJTb2hIZ9IBjAJBVV95cUxQLXFCUHFjczRQZWJ2ekZwM1l5TkpVSzhwTlR3M09mWUhYQ09YYVhhenJBbGV6UDktMTdsNEZvQXhFRE5PeFFyT0RTWHJWNDN3RGpkY3ZQWE9IendBWVFJTmFkeFVxQ01kMFdkNm5yOHZwREJtemdkSzMxNjFZbkdMZGc4Z0RlTG9mVWJPcmk0SWtHd2kxcGxsM2FiOXdZZTgyTlc1Q3VGdTZLMG5rRmVGY01JQXEzSHdaeGVkYm50RTFOdUFfQ2s2WkFwQXNvTW9sZ1hEREdNMzhNWmxzazBCMFoxX3RzYWFHX0FncDljUEw4aTc4d1J6cjJ4b2JkcE1pcEhPUHJLRnFlN09v?oc=5",
+          "published_at": "2026-12-27T21:12:52+00:00"
+        },
+        {
+          "name": "Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQUYtLW8xZU11WkpnNDZrejk2NUpSVnNwaElRaWJRZFVWTUROdkNwYTZadS03MDI3WU5QRkQtQ2xELVRfZHliWXd1QnBSbmtBUlJERnJ2eHBEX2xsMWVBTzdUX0FaT1RGWkItUmppTm1ZV01WcTZDYWVFRDdvRm81a3hTWVp6TWNqaXAyTXZlOGlyVVREWTBNUzZnc1FkZUwxOW5kOA?oc=5",
+          "published_at": "2026-12-27T20:26:50+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "加勒比共同體願介入美古緊張局勢",
+      "summary": "加勒比共同體發表聲明，願作為美國與古巴間的溝通橋樑，旨在紓緩雙方緊張關係，避免軍事衝突。",
+      "context": "近期美古關係因潛在軍事對抗傳聞而惡化，古巴強調捍衛國家主權，不懼怕衝突。",
+      "importance": "區域組織的介入反映了美古潛在軍事摩擦對地區穩定造成的廣泛擔憂。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883028-20261228.htm",
+          "published_at": "2026-12-28T04:31:54+08:00"
+        },
+        {
+          "name": "Audacy",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ0hxM3lRSVRWQ3VuMWxrX1dDT2Y5WEtobDJuNFZpQVNRMjdlZG8zUFVrcldnUkZYUm5fNl9DdkZzTmZtVHpZdVQzVEFNcnJwZk5NYmE5ZDNjemVKQkxHaXBYbWh1c0NXcjlLcTNrRTJNSjJIV3MzZnhSRGcyNUVtTXZJWUhMT3lld0JGQ0MyUGZhYnh1b0FKVWxSZk9odVV4UFNkbjRkVzVISUZYUlNFQTVCbDdpQQ?oc=5",
+          "published_at": "2026-12-27T20:05:00+00:00"
+        },
+        {
+          "name": "U.S. News & World Report",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQazBNYW0wdGl5XzB4OHVlV0ZISjdtTVhweHViMGl3cVA3WjR4ZGd6MHZxSUFqLU9SY20xVlpTalBteGlBZXd1WExvRTNsNVJxV3NOZ2gwcFZFcjFCVnE0Z3lkNlZoUDI2MlBzb1dSd0dkT18zX2N6WHRfTFVtMWlydXVibUJIdDEwUkJKcDdvVTFYeXozWlc1OEVxNFpOelF3NzRZSzZjWjhpTkFud1RfRmlQRmNPOW1k?oc=5",
+          "published_at": "2026-12-27T19:04:00+00:00"
+        },
+        {
+          "name": "PBS",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdW92QThpV1VtRHFWbFZsZzdrQlQ3VjJRaVBNb2d0cnhGM1JrSU5Dd09aNVZFUzFGWmk1WEh1ZHQzbGZPRHFPSU1mNUExVloyZG9jcmpEUHFFRi1LemdYdXJrMks4dGl2NW9sVllha3lOR3VFaVltN3RwQlduZDZEUFZUeFFQM0lhdDNITzFsOEk5UWhVMk93NEhLd1FNdVJmdlV0T3hxM0xCVDhKTEtER01qd1dnYXRwMkFKQk5TWVBBc1U?oc=5",
+          "published_at": "2026-12-27T17:19:05+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882970-20261227.htm",
+          "published_at": "2026-12-27T10:34:34+08:00"
+        },
+        {
+          "name": "NBC News",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUVlqQ2hpRkVJbkVxYnNUS0xuRjNHWXV4UExJMlN4V21LeEd4RXRFLWRVZGl3U3d5TzBmdXltd1RVbWRHVVItNklsWExxTVNoQTgtM3ZuekhrSDVqSWIxTTZRbjlPVmZ1MFc3SUFTckFCazQwUDRZRHVMVEtpWkc5NE5teEdGNEN5dXVVd1lMcV9OSnRDeVZtVjNLUXVtZ0FFU3h3ZDVCYVVleF9VMnBZ?oc=5",
+          "published_at": "2026-12-27T10:23:45+00:00"
+        },
+        {
+          "name": "Bangkok Post",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZF8yQ0ZWZ3o0eVh3QjR0c3JpX2pFWFp1X3NOT0Y0M3NWakxXVGtPY3NvLVVqaVczeGpZc1F2Y0ZIRDZwbE5tYjQtZVlSYmdyTzZEMmYycXBKYkxfWEFGX2VHTFJ2MmI4UWZGSHVDdDlzN1BmQUZkQi1pb1paZmpyQk4zUW1MOHpBbGJjQThyUXJSZXIwYUFaSFRNTEFpTThpZThVVWtyRzc?oc=5",
+          "published_at": "2026-12-26T23:45:00+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-26T17:10:46+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "寒冷天氣警告生效 本港創入冬以來最低氣溫",
+      "summary": "香港天文台錄得入冬以來最低氣溫8.8度，並發出霜凍警告，提醒市民注意保暖。",
+      "context": "政府已開放臨時避寒中心供有需要市民使用，預料明早新界內陸氣溫依然顯著偏低。",
+      "importance": "氣候變遷影響下，極端天氣對城市運作及市民健康構成挑戰。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883006-20261227.htm",
+          "published_at": "2026-12-27T19:25:34+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882998-20261227.htm",
+          "published_at": "2026-12-27T17:57:36+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882991-20261227.htm",
+          "published_at": "2026-12-27T16:44:50+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港訪港人次有望突破5500萬 跨年活動造勢",
+      "summary": "港府官員表示，隨著各項盛事與IP活動推動，有信心全年訪港人次將超過5500萬。",
+      "context": "啟德體育園等地舉行大型氣球巡遊等活動，吸引大量旅客，商界預期跨年消費動力增強。",
+      "importance": "盛事經濟是香港經濟疫後復甦的重要引擎，對旅遊與零售業影響巨大。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882989-20261227.htm",
+          "published_at": "2026-12-27T16:06:32+08:00"
+        },
+        {
+          "name": "大公文匯網",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jMmtVOTZISzVBbHNNdXIwbWE1R2FRN3JwbmNhYS05SjhiVVNCRUNHdWdjbWR1VXpndHZIQmlBdkRVb0lnWFhMSVRoNHFGYkE2SlMtcTR5a21SSER4MzFGbzlnLUVibDlTelpyQ3FFTDg?oc=5",
+          "published_at": "2026-12-27T09:43:56+00:00"
+        },
+        {
+          "name": "堅料網",
+          "url": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxQVkJDaUFaTXNkb2w3cENic1lYZUI3bmFSWmctZXZ3VzMtdXhCVmlNamEzYWIydlZ2dWhzSU9IV3ZMY3N5b1AtU01pLWRUMUhLMnp5T3Jub252R3d5WVNSYTNYblFaUy1sUVF3MUZmMVpXMEtvQzFDLVl6dEJwTzE4cFZSVXNRazgzcEVDTlNmYmNUZkN6S0hxbTNHNmMyMnRrNFdYc2pEVjZma1NaT0NScDlsanZXOVY4ZU9qZk83YTVqa3h0SjZHQUFwb3BXRG1NdVNxU2VkbDQxa1BDTWNUaGtieTJiSllpbUpBRU9fM2ZRZlhlcGZ1eFlxbVlsbllYaEZkUHNxeFF6Mk9mbTNLcGRmTi1PeGVzeDBwSHo3OG82M25FRDJSd1NoWG0xNVIzejlOY3hJcXR2bFhqZEJiYTBDZ3ZtTjJQTWF4SExEbDg3aTNodzE1ek1aVy1VeXlKczB5bzVQVmVaUDlDWXRFUnR3d0dRenVEUFBuM1ZHaC1qel9TcmpYVkhFd1JPMWxwd0IwLWVoWTdzM25LQkVQbjBRNWU0dG8xMEhr?oc=5",
+          "published_at": "2026-12-27T07:10:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "國泰航空航班因技術問題轉飛成都",
+      "summary": "國泰航空一班飛往倫敦的航班因技術問題轉飛成都，所有乘客與機組人員安全。",
+      "context": "涉事空中巴士A350客機正接受工程團隊檢查，國泰已安排受影響乘客。",
+      "importance": "航空安全事件直接影響旅客信心及航空營運效率。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883015-20261227.htm",
+          "published_at": "2026-12-27T21:28:16+08:00"
+        },
+        {
+          "name": "TVB",
+          "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxOVDZLNEFWaFpYTmZnU3RWNk1JZ3Jrb3RFUUx6bTFXa3dpYmRRZTN5dUVsT2NzRXVJa2Y1MktKWERTVDZ0SjdlN2FJN1BNT2tEOUFkdURYeFo1Q3o5SXdLalhRSVltdlZZeXJ3SmNQdGNSTXEtYjVTYUk4Yy1HYkttaGctNnNxbkxramRYMTFPak1BNHdtOTg2ZTZLc20ycmk2UEFtRTFoaUNYVTkxUU42QlJGYm4tM0N6d19jakJHTGtURko2N0dNZ3l0STdxUEZwVmRWeHhCX0x0RG50MmU5X1NfOHVhVmZXVTBpUk9pYzFJdmk5SVRnZVZXZ3hmUXFxTThmbHMyNDBSNmlkUXRuNHF3VTlyMm1ZV3EyRVI2MWFqZUEwS3JMN0d2djVNZm1mYVRMdjFUY2p5aUQxR29CNkZYLTFlT2JvWnhGWW4tMnQ2R2ZHNm1RMzNLQ2JzSHdVVjJvaXRYWXVlT3dTMTQ0ZnhjWVF6RTkxOHhqZnhHZk5LcXVHOUU4cXdxMXJHelhKRlZuU2tjYzBKQS1Gb0NqbzNVRmlaYlIzXzFyWmxGY2dIaHJVNlBhU1Fqbw?oc=5",
+          "published_at": "2026-12-27T12:16:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "日本將 AI 應用於自殺防治與推動產業發展",
+      "summary": "日本政府將人工智慧技術導入自殺防治，同時相關產業如電動車控制技術持續在國際市場競爭。",
+      "context": "科技應用多樣化，包含對抗惡劣天氣與推動新型工業化方案。",
+      "importance": "顯示 AI 在解決複雜社會問題方面的應用潛力。",
+      "sources": [
+        {
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUVdMZWhVNl9xVnhndGFCVzFScUVmaE9FT3hHUmE5MkJDVjNaUHNhMnJXcUMteXo0clJ2Nk9qZnZ6YTBaUGh5cFJCZUtBY3lpbWxzbFhFZ3V0SE4zRTAwRjdlcWpYUUFHdWExNGwzLTU0S0RFNVRZaklwbGQwZUZNT3hqaG9yRXB5WHNjSDRnd0d4N1o2RnNBRkJ4aFRFaVoxOGRfb21DYTlOV00?oc=5",
+          "published_at": "2026-12-27T22:44:00+00:00"
+        },
+        {
+          "name": "Qazinform",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNM2Fra2FKYzByb0JUeE9yb1FZX0lLWFVjbVJaUVBTc05BNXNjeGRaMGhLQllncXdqYlh0cTdRNzVPdFVxZkVpVmdNb0R2Ml9mc2pFeFNBTWNGQjlkX3ZYX0N1R3U0dUppdWpDVUNoVkZmNXZpTFhNdXNLNjZYN19VTUdSQkZlWmpJOWlxSmp2UlltNk14bWJpVkRnOFZzS2dna082MdIBpAFBVV95cUxQeEN4T2JacjV2RDVqOTBLMmd3T3l3RjE4bEZCQWplcFdWdXEyb2h4MFlXemtrWEF4cmVTZGh2aUx0REtQU2wxLU9IUmdsSzRyMUtXeFc3TjU1WE80OFFaTWgzaVhvSl92dEhncXpOd3pKa0VCeTFydVdpRUl5MV9MZXhPUWxIQlZKVGtjQVlVWnJqVW9IbEFibEctT3J3aXpQaExsYw?oc=5",
+          "published_at": "2026-12-27T21:16:49+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882988-20261227.htm",
+          "published_at": "2026-12-27T15:55:22+08:00"
+        },
+        {
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQT2ZrOF82eXBQZ2d6MUVnWGd6MHNkcUlqNEF0TlQwMGRycjY0eUVJOUJCTTE1RDBXOC1mcDBDMUlrV2pkci1wMmV2am11dTNYLWVPS1BHc2hMQ2FRTTJ6YXNudDhTOU5zRUo2dEZLQ0RWdmdnU25XOGVESjl0UmpWZ0pOOVR0bXpvZGhVOW1HVWpxNkt6bXJxVkotbENXLXhZZGJYRlp4eXk?oc=5",
+          "published_at": "2026-12-27T11:54:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "俄烏衝突：烏克蘭稱首用國產彈道導彈打擊俄境內目標",
+      "summary": "澤連斯基稱烏克蘭成功運用國產彈道導彈打擊俄境內軍工設施，俄軍則持續襲擊烏國能源與軍事設施。",
+      "context": "衝突雙方透過無人機與長程導彈持續互相攻擊，波蘭亦發現疑似俄軍無人機墜毀境內。",
+      "importance": "衝突升級加劇了地區動盪，導彈技術的實戰運用改變了戰爭態勢。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883025-20261228.htm",
+          "published_at": "2026-12-28T01:27:07+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883024-20261228.htm",
+          "published_at": "2026-12-28T01:20:17+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882967-20261227.htm",
+          "published_at": "2026-12-27T09:32:05+08:00"
         }
       ]
     },
     {
       "category": "中國",
-      "title": "安徽銅陵一企業火災，造成4人死亡",
-      "summary": "安徽省銅陵市一鋼鐵公司發生火警，初步證實造成4人喪生，當局已展開調查。",
-      "context": "工礦業生產事故，強調工業生產安全的重要性。",
-      "importance": "重大工業安全事故，對當地的生產秩序與公共利益造成影響。",
+      "title": "商務部將公布針對美國貿易壁壘調查結果",
+      "summary": "商務部宣布針對美國破壞全球產供鏈及阻礙綠色產品貿易的兩項貿易壁壘調查已完成，將適時公布結論。",
+      "context": "中方此舉為對美方 301 調查的對等回應。",
+      "importance": "此調查結果將進一步釐清中美在貿易壁壘與產供鏈上的交鋒姿態。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882904-20261226.htm",
-          "published_at": "2026-12-26T14:08:50+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883002-20261227.htm",
+          "published_at": "2026-12-27T19:52:15+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "喀麥隆演唱會前發生人踩人造成 21 人死亡",
+      "summary": "喀麥隆雅溫得一場演唱會開始前發生嚴重踩踏事件，導致 21 人死亡、多人受傷。",
+      "context": "總理府已召開跨部門會議，調查事件並確保未來同類大型活動的公眾安全。",
+      "importance": "該悲劇凸顯大型活動人流管控缺失帶來的潛在公共風險。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883021-20261228.htm",
+          "published_at": "2026-12-28T00:35:26+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-27T21:55:31+00:00"
+        },
+        {
+          "name": "upi",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYi13dWIxTEs4b091NGJMNDlEVHAwZ0d2Tjl6eXItbmpyZ1NrRGpjQ2plb09lRVBBc2RveExYbXBsMFpmSFQ5SmIwS0lXVDB6UnNuRkJ0YlFWOWdNY0Z1OFp2QUJwTTJiU2JSTnhabWV3M25DVlZoU1JuNnZZSThQQnBOMUNQTVEtSHBJeC1SZ0ltQdIBlwFBVV95cUxQa1ZmTWNxdnJzd0Y3amZwcmMwRmxpdjAta3k4bk1vMHVzWDkxaVk1MDI0ZkpVUFcyaU5qWDIwXzhUSDEtajlJVjVKOEUzVzh5a2UxcHpETmlTUTlzajRubmVtc1lQd1FUc0xHZUFHRk9sQjV4MFJ0LVcyZmEzZWxCN0JxX2dwVHlOSTZCY2N1VFlzSXNxaVQw?oc=5",
+          "published_at": "2026-12-27T18:40:55+00:00"
+        }
+      ]
+    },
+    {
+      "category": "熱門趨勢",
+      "title": "迪士尼全球票房年度領先",
+      "summary": "迪士尼公司於2026年全球票房率先突破60億美元大關。",
+      "context": "年度電影市場競爭激烈，此成績反映迪士尼在全球流行文化產業的強大號召力。",
+      "importance": "票房數據反映影視產業復甦趨勢及全球大眾娛樂市場動向。",
+      "sources": [
+        {
+          "name": "metrohk.com.hk",
+          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOenlHQ1VtVWRpR3hjSXpKblh4Uk40RkNKWHh0d1VEUnJtZmRSSW5pcmFjak9KMmFqMlVVNm1xckZsa3dZZkNhd0o5cS1YalNBRkRsYy15MkRYX3NSbzBONVk5ZG1DdjdoXzhEd1Q3NzJyZ1I2VUtNV1pfQkU2cm40LXlxNlYxTG93aVJ6T215OGpwa29fQzU3Wno5dzBCY3lXSGdNRjMxUEVFMWxXQWkzRUdhcHpRWmdQMWpISF9TeDc4Y2RGWkFIUF95NnVoeWk3bW9lWWREZXZ5SDI0YWNycjdLY2ZaVTJ5dk1kSnVJWG1xYXVxdHlJcVhxSUZLQkFwQmVYRHZIZ1c?oc=5",
+          "published_at": "2026-12-27T20:42:23+00:00"
         }
       ]
     }
