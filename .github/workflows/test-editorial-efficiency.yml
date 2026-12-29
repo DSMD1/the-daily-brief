@@ -1,4 +1,4 @@
-name: Test Editorial Depth Contrast Sources (V59.7.6c)
+name: Test Editorial Depth H7 Diagnostic (V59.7.6d)
 on:
   workflow_dispatch:
 permissions:
@@ -23,20 +23,20 @@ jobs:
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$(git hash-object test_editorial_depth_contrast_source_live.py)" = 9428ec803e0d5747eb719f2386b2ce527868e602
-          python -m unittest test_editorial_depth_contrast_source_live test_editorial_depth_h9_source test_editorial_depth_h7_source test_editorial_depth_contrast test_editorial_incremental_live test_editorial_incremental_value test_autonomous_editorial_pair test_autonomous_editorial_contract test_source_editorial_writer test_source_editorial_bridge test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
-      - name: Verify both exact source views (zero model calls)
+          test "$(git hash-object test_editorial_depth_h7_diagnostic.py)" = 3d6f83f6568518207d13785bfaf26455b796683c
+          python -m unittest test_editorial_depth_h7_diagnostic test_editorial_depth_contrast_source_live test_editorial_depth_h9_source test_editorial_depth_h7_source test_editorial_depth_contrast test_editorial_incremental_live test_editorial_incremental_value test_autonomous_editorial_pair test_autonomous_editorial_contract test_source_editorial_writer test_source_editorial_bridge test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
+      - name: Diagnose H7 exact source only (zero model calls)
         run: |
           set -euo pipefail
           umask 077
-          python test_editorial_depth_contrast_source_live.py --output "$RUNNER_TEMP/v5976c-source"
+          python test_editorial_depth_h7_diagnostic.py --output "$RUNNER_TEMP/v5976d-source"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: editorial-depth-contrast-v59.7.6c-source
-          path: ${{ runner.temp }}/v5976c-source/source-summary.json
+          name: editorial-depth-h7-v59.7.6d-source
+          path: ${{ runner.temp }}/v5976d-source/source-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5976c-source"
+        run: rm -rf "$RUNNER_TEMP/v5976d-source"
