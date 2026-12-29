@@ -1,0 +1,18 @@
+{
+  "version": "59.7.4c",
+  "case": "H1",
+  "lane": "original_narrative",
+  "kind": "historical_held_out_official_control_not_fresh_news",
+  "title": "Energy reforms to restore public control to bring down bills",
+  "url": "https://www.gov.uk/government/news/energy-reforms-to-restore-public-control-to-bring-down-bills",
+  "declared_date": "2026-12-18",
+  "discovery": "Prior V58.13.2 unselected metadata lead #43, rediscovered in bounded desktop search; exact slug not found in reviewed V58/V59 journals or later local source/writer evidence.",
+  "selection_reason": "Previously untested policy announcement on established GOV.UK narrative route; allows testing informative detail and support for implications without assuming every field is necessary. Not selected by model output, not used as fresh coverage.",
+  "order": [
+    "baseline",
+    "candidate"
+  ],
+  "full_article_reviewed": false,
+  "model_calls": 0,
+  "publication_authorized": false
+}
