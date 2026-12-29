@@ -18,9 +18,15 @@ PROMPT=iv.REVISED_PROMPT.replace(OLD_SCHEMA,NEW_SCHEMA)
 OBS_FIELDS={"subject_id","role","source_id","unit_id","span","date_literal"}
 FLAGS={"semantic_evaluation_complete":False,"publication_authorized":False,"rank_authorized":False,"relevance_authorized":False}
 
-def prepare(view,metadata_ids,view_pin):
+def prepare(view,metadata_ids,view_pin,*,completion_cap=None):
     _,a=iv.prepare(view,metadata_ids,view_pin)
     cfg,data=iv.payload_parts(a,iv.REVISED_PROMPT)
+    if completion_cap is not None:
+        need(completion_cap==10000 and cfg["max_completion_tokens"]==12000,"Unsupported experimental cap")
+        cfg["max_completion_tokens"]=completion_cap
+        control=canonical({**cfg,"messages":[{"role":"user","content":iv.REVISED_PROMPT+iv.DELIMITER+data}]})
+        d=sha(control)
+        a=replace(a,payload=control,payload_sha256=d,binding_id=current.identity(a.event,a.lane,d))
     payload=canonical({**cfg,"messages":[{"role":"user","content":PROMPT+iv.DELIMITER+data}]})
     need(len(payload)<=12000,"Temporal prompt payload bound")
     digest=sha(payload)
@@ -57,11 +63,11 @@ def sidecar(view,items,draft,edition_day,view_pin):
     result=temporal.project(view,observations,edition_day,view_pin)
     return {"target_links":mapping,"projection":result}
 
-def assess(view,metadata_ids,view_pin,edition_day,b,expected_payload_sha,response,observed_binding_id):
+def assess(view,metadata_ids,view_pin,edition_day,b,expected_payload_sha,response,observed_binding_id,*,completion_cap=None):
     # Bad request correlation / core schema invalidates the response.
     # Bad optional declarations leave the reader draft for review, not approval.
     try:
-        _,expected=prepare(view,metadata_ids,view_pin)
+        _,expected=prepare(view,metadata_ids,view_pin,completion_cap=completion_cap)
         need(expected==b and b.payload_sha256==expected_payload_sha and b.binding_id==observed_binding_id,"Frozen request drift")
         need(response.get("model")==current.MODEL,"Returned model mismatch")
         choices=response["choices"];need(isinstance(choices,list) and len(choices)==1,"Wrong candidate count")
