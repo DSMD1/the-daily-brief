@@ -16,7 +16,17 @@ compat=candidate.compat
 need,sha,canonical=candidate.need,candidate.sha,candidate.canonical
 VERSION="59.7.4b"
 ORDER=("baseline","candidate")
-RESERVE=5000
+# 12k max completion tokens and 12k payload bytes: rate-derived planning
+# ceiling ~4082 including 100 buffer, not an exact tokenizer/billing bound.
+RESERVE=4100
+MIN_BUDGET=2*RESERVE
+MAX_BUDGET=10000
+
+def validate_budget(value):
+    need(isinstance(value,str) and value.isascii() and value.isdecimal() and len(value) in (4,5),"Enter actual remaining free neurons")
+    n=int(value)
+    need(MIN_BUDGET<=n<=MAX_BUDGET,"Need 8200–10000 confirmed free neurons")
+    return n
 
 def prepare(view,metadata_ids,expected_view_sha):
     # Expected digest must come from prior independent source review, not live discovery.
@@ -41,12 +51,12 @@ def prepare(view,metadata_ids,expected_view_sha):
 
 def execute(view,metadata_ids,expected_view_sha,expected_payload_sha,confirmed,budget,request,save):
     # Both arms are built and verified BEFORE the first attempt is reserved.
-    need(confirmed is True and type(budget) is int and budget==2*RESERVE,"Actual free allowance confirmation required")
+    need(confirmed is True and type(budget) is int and MIN_BUDGET<=budget<=MAX_BUDGET,"Actual free allowance confirmation required")
     pair=prepare(view,metadata_ids,expected_view_sha)
     need(tuple(b.payload_sha256 for b in pair)==tuple(expected_payload_sha),"Frozen payload pair drift")
     state={"version":VERSION,"event":view["id"],"source_view_sha256":expected_view_sha,
            "order":list(ORDER),"model":adapter.MODEL,"status":"not_started","attempts_reserved":0,"rows":[],
-           "remaining_planning_estimate":budget,"billing_verified":False,"semantic_evaluation_complete":False,
+           "initial_confirmed_planning_budget":budget,"reserve_neurons":RESERVE,"remaining_planning_estimate":budget,"billing_verified":False,"semantic_evaluation_complete":False,
            "publication_authorized":False,"rank_authorized":False,"production_changed":False}
     def persist():save(copy.deepcopy(state))
     persist()
@@ -146,10 +156,21 @@ class Tests(unittest.TestCase):
         s,c,_=self.simulate([self.response("baseline",neurons=None)])
         self.assertEqual((len(c),s["status"]),(1,"usage_unverified"))
     def test_above_reserve_stops(self):
-        s,c,_=self.simulate([self.response("baseline",neurons=5000)])
+        s,c,_=self.simulate([self.response("baseline",neurons=4100)])
         self.assertEqual((len(c),s["status"]),(1,"usage_above_reserve"))
     def test_low_budget(self):
-        with self.assertRaises(ValueError):self.simulate([],budget=9999)
+        with self.assertRaises(ValueError):self.simulate([],budget=8199)
+    def test_budget_8300(self):
+        s,c,_=self.simulate([self.response("baseline"),self.response("candidate")],budget=8300)
+        self.assertEqual((len(c),s["status"],s["initial_confirmed_planning_budget"]),(2,"pair_held_for_semantic_review",8300))
+    def test_budget_boundary(self):
+        self.assertEqual(validate_budget("8200"),8200)
+        self.assertEqual(validate_budget("10000"),10000)
+        for v in ("8199","10001","8300.0","",8300):
+            with self.assertRaises(ValueError):validate_budget(v)
+    def test_first_at_reserve(self):
+        s,c,_=self.simulate([self.response("baseline",neurons=4000),self.response("candidate")],budget=8200)
+        self.assertEqual((len(c),s["status"]),(2,"pair_held_for_semantic_review"))
     def test_no_confirmation(self):
         with self.assertRaises(ValueError):self.simulate([],confirmed=False)
     def test_frozen_view_drift(self):
