@@ -1,0 +1,14 @@
+{
+  "version": "59.7.5a",
+  "event": "H3",
+  "publisher": "Wikinews",
+  "title": "Caloundra wins first game in Australian soccer's Football Queensland Premier League 2 competition",
+  "declared_date": "2026-03-03",
+  "discovery_page": "https://en.wikinews.org/wiki/Caloundra_win_round_3_game_in_Australian_soccer%27s_Football_Queensland_Premier_League_2_competition",
+  "discovery_locator": "Related news: exact title and 3 March 2026",
+  "selection_basis": "A single local sports result is a naturally bounded editorial-depth control, different genre and publisher from H1/H2; historical rather than fresh and not representative of preferred product coverage. No target article body seen, no target model responses, link destination and exact scope/license/eligibility still to verify. The round-3 discovery page is not the selected event and its inconsistent score statements disqualify it as a clean control. Recent candidate Mongabay license adds restrictions and exact route not verified; no transfer. Selection must be held if eligibility fails; no silent substitution.",
+  "article_body_reviewed": false,
+  "source_transfer_authorized": false,
+  "writer_authorized": false,
+  "publication_authorized": false
+}
