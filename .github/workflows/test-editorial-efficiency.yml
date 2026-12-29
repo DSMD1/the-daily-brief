@@ -1,4 +1,4 @@
-name: Test Source Department Narrative Scope Binding (V59.7.2c)
+name: Test Source Department Narrative Scope Holdout (V59.7.2d)
 on:
   workflow_dispatch:
 permissions:
@@ -17,26 +17,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify targeted scope diagnostics and regressions
+      - name: Verify held-out structural adapter and regressions
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          python test_source_scope_binding.py --self-test
-          python -m unittest test_source_department_handoff test_mixed_source_phase_b test_newsroom_source_preparation_cases test_source_readiness_pilot_cases test_sitemap_source_readiness
-      - name: Retrieve exact prior selection and observed blockers
+          python test_source_scope_holdout.py --self-test
+          python -m unittest test_source_scope_binding test_source_department_handoff test_mixed_source_phase_b test_newsroom_source_preparation_cases test_source_readiness_pilot_cases test_sitemap_source_readiness
+      - name: Retrieve exact prospective holdout and prior scope evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          mkdir "$RUNNER_TEMP/v5972c-input"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2a/discovery-private.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5972c-input/discovery-private.json"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2b/prospective-selection.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5972c-input/prospective-selection.json"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2b/discovery-private.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5972c-input/handoff-private.json"
-          python test_source_scope_binding.py --input "$RUNNER_TEMP/v5972c-input"
+          mkdir "$RUNNER_TEMP/v5972d-input"
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2a/discovery-private.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5972d-input/discovery-private.json"
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2d/prospective-selection.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5972d-input/prospective-selection.json"
+          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2c/discovery-private.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5972d-input/scope-private.json"
+          python test_source_scope_holdout.py --input "$RUNNER_TEMP/v5972d-input"
       - name: Reserve one private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -45,19 +45,19 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5972c-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5972c-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5972d-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5972d-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5972c-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.7.2c one two-case narrative scope diagnostic','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5972d-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.7.2d one two-case structural holdout validation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2c/run-id.txt --input "$RUNNER_TEMP/v5972c-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2c/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5972c-reservation.txt")"
-      - name: Compare two fixed narrative scopes against desk fingerprints (no model)
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2d/run-id.txt --input "$RUNNER_TEMP/v5972d-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2d/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5972d-reservation.txt")"
+      - name: Select unseen article narrative structurally, then compare desk fingerprints (no model)
         run: |
           set -euo pipefail
           umask 077
-          python test_source_scope_binding.py --input "$RUNNER_TEMP/v5972c-input" --reservation "$RUNNER_TEMP/v5972c-reservation.txt" --output "$RUNNER_TEMP/v5972c-output"
+          python test_source_scope_holdout.py --input "$RUNNER_TEMP/v5972d-input" --reservation "$RUNNER_TEMP/v5972d-reservation.txt" --output "$RUNNER_TEMP/v5972d-output"
       - name: Archive and verify exact research evidence privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -65,14 +65,14 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5972c-output" || exit 0
+          test -d "$RUNNER_TEMP/v5972d-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2c/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5972c-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2d/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5972d-reservation.txt")"
           python - <<'PY'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5972c-output'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5972d-output'
           m=json.loads((p/'manifest.json').read_bytes())
-          assert m['version']=='59.7.2c' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
+          assert m['version']=='59.7.2d' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
           assert not m['publication_authorized']
           names=('discovery-private.json','discovery-summary.json')
           assert set(m['files'])==set(names)
@@ -81,15 +81,15 @@ jobs:
               assert m['files'][name]=={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
           private=json.loads((p/names[0]).read_bytes())
           summary=json.loads((p/names[1]).read_bytes())
-          from test_source_scope_binding import verify_outputs
+          from test_source_scope_holdout import verify_outputs
           assert verify_outputs(p)==(private,summary)
           assert summary['robots_requests']==2 and summary['page_requests']<=2
           assert summary['model_calls']==summary['source_ready_packets']==0
           assert not summary['publication_authorized'] and not summary['rank_authorized']
           for name in (*names,'manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2c/'+name
-              payload=json.dumps({'message':'Archive V59.7.2c discovery evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2d/'+name
+              payload=json.dumps({'message':'Archive V59.7.2d discovery evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
               local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
@@ -98,10 +98,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: source-department-narrative-scope-v59.7.2c
-          path: ${{ runner.temp }}/v5972c-output/discovery-summary.json
+          name: source-department-narrative-holdout-v59.7.2d
+          path: ${{ runner.temp }}/v5972d-output/discovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5972c-input" "$RUNNER_TEMP/v5972c-output" "$RUNNER_TEMP/v5972c-reservation.txt" "$RUNNER_TEMP/v5972c-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5972d-input" "$RUNNER_TEMP/v5972d-output" "$RUNNER_TEMP/v5972d-reservation.txt" "$RUNNER_TEMP/v5972d-reservation-request.json"
