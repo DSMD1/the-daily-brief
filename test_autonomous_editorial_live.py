@@ -85,7 +85,7 @@ def blob(raw):
 # Generated from the exact prospectively reviewed selected narrative, not model output.
 VIEW_PIN="6d0a124243d2f48b9bd474467cf3417ccf7015ba39653f7005d387aeabb732c7"
 PAYLOAD_PINS=("742a5000610b10555d8b31df7af4eb3a3d12cb555de88c4c0fda94bb0cec95a9","c084322706f48a48edd985e37ce5bb6cb9db12b279d4f14219106502c935c3cc")
-CODE_PINS={"test_autonomous_editorial_pair.py":"487b4329a2a9ab6f61e7a281b31d1d73424d9d68",
+CODE_PINS={"test_autonomous_editorial_pair.py":"37f4bf8171511e25aa49c5fa473c73998c1677e8",
            "test_autonomous_editorial_contract.py":"104a8cf25a678617871d049e9c4ae6bfb2f8e81d"}
 def pin_code(root):
     prior.pin_code(root)
@@ -111,7 +111,8 @@ def main():
     a=argparse.ArgumentParser();a.add_argument("--self-test",action="store_true");a.add_argument("--confirmed",action="store_true");a.add_argument("--available-neurons");a.add_argument("--reservation",type=Path);a.add_argument("--output",type=Path);a.add_argument("--verify",type=Path);x=a.parse_args()
     if x.self_test:unittest.main(argv=[__file__]);return
     if x.verify:verify_outputs(x.verify);return
-    need(x.confirmed and x.available_neurons=="10000","Free allowance confirmation required")
+    need(x.confirmed,"Free plan confirmation required")
+    budget=pair.validate_budget(x.available_neurons)
     pin_code(Path(__file__).resolve().parent)
     rid,head=prior.source.check_dispatch(os.environ,x.reservation.read_text())
     account,token=os.getenv("CLOUDFLARE_ACCOUNT_ID",""),os.getenv("CLOUDFLARE_API_TOKEN","")
@@ -135,7 +136,7 @@ def main():
         need(tuple(b.payload_sha256 for b in bound)==PAYLOAD_PINS,"Frozen payload pair drift")
     except (ValueError,KeyError,TypeError,UnicodeError,OSError,URLError,prior.source.FeedError):
         held["status"]="held_source";save(held);verify_outputs(x.output);raise SystemExit(1)
-    end=pair.execute(v,ids,VIEW_PIN,PAYLOAD_PINS,True,10000,lambda b:native_request(b,account,token),save)
+    end=pair.execute(v,ids,VIEW_PIN,PAYLOAD_PINS,True,budget,lambda b:native_request(b,account,token),save)
     verify_outputs(x.output)
     print("Matched attempts reserved:",end["attempts_reserved"],"status:",end["status"])
     if end["status"]!="pair_held_for_semantic_review":raise SystemExit(1)
