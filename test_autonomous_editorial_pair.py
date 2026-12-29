@@ -20,12 +20,15 @@ ORDER=("baseline","candidate")
 # ceiling ~4082 including 100 buffer, not an exact tokenizer/billing bound.
 RESERVE=4100
 MIN_BUDGET=2*RESERVE
+# H2 adaptive start gate: retain full per-call reserve; reassess after A.
+ADAPTIVE_MIN_BUDGET=6000
 MAX_BUDGET=10000
 
-def validate_budget(value):
+def validate_budget(value,min_budget=MIN_BUDGET):
+    need(min_budget in (MIN_BUDGET,ADAPTIVE_MIN_BUDGET),"Unknown admission policy")
     need(isinstance(value,str) and value.isascii() and value.isdecimal() and len(value) in (4,5),"Enter actual remaining free neurons")
     n=int(value)
-    need(MIN_BUDGET<=n<=MAX_BUDGET,"Need 8200–10000 confirmed free neurons")
+    need(min_budget<=n<=MAX_BUDGET,f"Need {min_budget}–10000 confirmed free neurons")
     return n
 
 def prepare(view,metadata_ids,expected_view_sha):
@@ -49,14 +52,15 @@ def prepare(view,metadata_ids,expected_view_sha):
           if u["candidate_roles"] or u["qualifications"]],"Qualification drift")
     return pair
 
-def execute(view,metadata_ids,expected_view_sha,expected_payload_sha,confirmed,budget,request,save):
+def execute(view,metadata_ids,expected_view_sha,expected_payload_sha,confirmed,budget,request,save,*,min_budget=MIN_BUDGET):
     # Both arms are built and verified BEFORE the first attempt is reserved.
-    need(confirmed is True and type(budget) is int and MIN_BUDGET<=budget<=MAX_BUDGET,"Actual free allowance confirmation required")
+    need(min_budget in (MIN_BUDGET,ADAPTIVE_MIN_BUDGET),"Unknown admission policy")
+    need(confirmed is True and type(budget) is int and min_budget<=budget<=MAX_BUDGET,"Actual free allowance confirmation required")
     pair=prepare(view,metadata_ids,expected_view_sha)
     need(tuple(b.payload_sha256 for b in pair)==tuple(expected_payload_sha),"Frozen payload pair drift")
     state={"version":VERSION,"event":view["id"],"source_view_sha256":expected_view_sha,
            "order":list(ORDER),"model":adapter.MODEL,"status":"not_started","attempts_reserved":0,"rows":[],
-           "initial_confirmed_planning_budget":budget,"reserve_neurons":RESERVE,"remaining_planning_estimate":budget,"billing_verified":False,"semantic_evaluation_complete":False,
+           "initial_confirmed_planning_budget":budget,"minimum_admission_neurons":min_budget,"reserve_neurons":RESERVE,"remaining_planning_estimate":budget,"billing_verified":False,"semantic_evaluation_complete":False,
            "publication_authorized":False,"rank_authorized":False,"production_changed":False}
     def persist():save(copy.deepcopy(state))
     persist()
@@ -117,7 +121,7 @@ class Tests(unittest.TestCase):
         raw=candidate.Tests().response(d)
         if neurons is not None:raw["usage"]={"neurons":neurons}
         return json.dumps(raw).encode()
-    def simulate(self,responses,budget=10000,confirmed=True,change=None):
+    def simulate(self,responses,budget=10000,confirmed=True,change=None,*,min_budget=MIN_BUDGET):
         v,ids,digest,pins=self.fixture()
         if change=="view":v["evidence"][0]["text"]+=" drift"
         if change=="pin":pins=("0"*64,pins[1])
@@ -129,7 +133,7 @@ class Tests(unittest.TestCase):
             r=responses[len(calls)-1]
             if isinstance(r,Exception):raise r
             return r
-        s=execute(v,ids,digest,pins,confirmed,budget,req,snapshots.append)
+        s=execute(v,ids,digest,pins,confirmed,budget,req,snapshots.append,min_budget=min_budget)
         return s,calls,snapshots
     def test_paired_exact(self):
         s,c,ss=self.simulate([self.response("baseline"),self.response("candidate")])
@@ -171,6 +175,22 @@ class Tests(unittest.TestCase):
     def test_first_at_reserve(self):
         s,c,_=self.simulate([self.response("baseline",neurons=4000),self.response("candidate")],budget=8200)
         self.assertEqual((len(c),s["status"]),(2,"pair_held_for_semantic_review"))
+    def test_adaptive_admission(self):
+        self.assertEqual(validate_budget("6000",ADAPTIVE_MIN_BUDGET),6000)
+        with self.assertRaises(ValueError):validate_budget("5999",ADAPTIVE_MIN_BUDGET)
+        with self.assertRaises(ValueError):validate_budget("6800")
+        with self.assertRaises(ValueError):self.simulate([],budget=5999,min_budget=ADAPTIVE_MIN_BUDGET)
+        s,c,_=self.simulate([self.response("baseline",639.77),self.response("candidate",851.65)],budget=6800,min_budget=ADAPTIVE_MIN_BUDGET)
+        self.assertEqual((len(c),s["status"],s["minimum_admission_neurons"],s["remaining_planning_estimate"]),(2,"pair_held_for_semantic_review",6000,5108))
+    def test_adaptive_second_reserve_boundary(self):
+        s,c,_=self.simulate([self.response("baseline",2600),self.response("candidate")],budget=6800,min_budget=ADAPTIVE_MIN_BUDGET)
+        self.assertEqual((len(c),s["status"]),(2,"pair_held_for_semantic_review"))
+        s,c,_=self.simulate([self.response("baseline",2601)],budget=6800,min_budget=ADAPTIVE_MIN_BUDGET)
+        self.assertEqual((len(c),s["status"],s["remaining_planning_estimate"]),(1,"budget_hold",4099))
+    def test_adaptive_unknown_usage_and_failure_stop(self):
+        for response,outcome in ((self.response("baseline",neurons=None),"usage_unverified"),(URLError("down"),"transport_failure"),(self.response("baseline",4100),"usage_above_reserve")):
+            s,c,_=self.simulate([response],budget=6800,min_budget=ADAPTIVE_MIN_BUDGET)
+            self.assertEqual((len(c),s["status"]),(1,outcome))
     def test_no_confirmation(self):
         with self.assertRaises(ValueError):self.simulate([],confirmed=False)
     def test_frozen_view_drift(self):
