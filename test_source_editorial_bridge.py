@@ -45,13 +45,18 @@ def view(case,rows):
       "sources":[{"source_id":sid,"publisher":case["family_hint"],"title":case["title"],"published_at":case["declared_date_utc"][:10],"url":case["link"]}],
       "units":[{"source_id":sid,"unit_id":f"{sid}-P{i}","text":row} for i,row in enumerate(rows,1)]})
 
-def bind_payload(v):
+def make_candidate(v):
     b=u2.adapter.from_original("baseline",u2.adapter.contract.build(v["id"],"D_star",v))
     need(b==u2.adapter.from_original(b.arm,b.original) and len(b.payload)<=12000,"Payload bound")
+    return b
+
+def bind_payload(v, candidate_sink=None):
+    b=make_candidate(v)
+    if candidate_sink is not None: candidate_sink(b)
     return {"payload_sha256":b.payload_sha256,"payload_bytes":len(b.payload),"binding_id":b.binding_id,
             "evidence_units":len(v["evidence"]),"source_units":sum("source_candidate" in x["candidate_roles"] for x in v["evidence"])}
 
-def original(case,ref,raw,headers):
+def original(case,ref,raw,headers,candidate_sink=None):
     u2.source.assess({"channel":"uk_press","title":case["title"],"date":ref["date"],"link":case["link"]},raw,headers)
     doc=u2.adapter.contract.strict_json(raw.decode("utf-8-sig"))
     p=u2.Narrative();p.feed(doc["details"]["body"]);p.close()
@@ -67,9 +72,9 @@ def original(case,ref,raw,headers):
     need(report["source_records"][0]["issuer_status"]=="explicit_description" and report["source_records"][0]["genre_status"]=="official_release_label","Identity unresolved")
     return dict(status="original_payload_prepared",reviewed_narrative_sha256=ref["body_sha256"],
                 transferred_narrative_sha256=sha("\n".join(selected).encode()),attribution=ref["attribution"],
-                identity_units=2,**bind_payload(v))
+                identity_units=2,**bind_payload(v,candidate_sink))
 
-def factual(case,ref):
+def factual(case,ref,candidate_sink=None):
     notes=ref["notes"]
     v=view(case,[x["text"] for x in notes])
     need(len(notes)==5 and all(n["locator"].startswith("pressrelease paragraph") for n in notes),"Desk reference drift")
@@ -78,7 +83,7 @@ def factual(case,ref):
         e["candidate_roles"]=[n["role"]]
         e["qualifications"]=["獨立撰寫的原文事實筆記，非原文引文；官方公告所述；不可視為獨立核實。"]
     v["editorial_cautions"] += ["本路徑只有已審閱的事實筆記，不是原文閱讀。不要補充未提供的原文內容、病情判斷或成效；區別即日措施與未來計劃。"]
-    result=bind_payload(v)
+    result=bind_payload(v,candidate_sink)
     need(result["source_units"]==0,"Factual route mislabeled original")
     return dict(status="factual_reference_payload_prepared",note_count=len(notes),reference_sha256=sha(u2.adapter.contract.canonical(notes)),
                 live_page_revalidated=False,desk_reviewed_exact_page=True,**result)
