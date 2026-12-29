@@ -1,4 +1,4 @@
-name: Test H9 Temporal Regression (V59.7.7f)
+name: Test H9 Edition Awareness (V59.7.7h)
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  temporal-regression:
+  edition-awareness:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -44,9 +44,12 @@ jobs:
           test "$(git hash-object test_temporal_context_writer.py)" = 3e4e21e71f8c38c622d40f5f719c4a0b0ef24d9f
           test "$(git hash-object test_temporal_context_h9_live.py)" = f5ce41eceb39867162403b0c5b1da2d4c77fba2a
           test "$(git hash-object test_temporal_context_contract.py)" = f89f26b54e7fcce6914f0657cbbdadfe04604113
-          python -m unittest test_temporal_context_h9_live test_temporal_context_source test_temporal_context_writer test_temporal_context_contract test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
+          test "$(git hash-object test_edition_awareness.py)" = e4dfe4c6c517459fda0968651e6216a659869796
+          test "$(git hash-object test_edition_awareness_h9_live.py)" = a0a5f62b204ca772a765c254942b3e984a9635c3
+          test "$(git hash-object test_temporal_context_partial.py)" = 7dc437ce2e7efd6c8deff37066be03d86533082f
+          python -m unittest test_edition_awareness_h9_live test_edition_awareness test_temporal_context_partial test_temporal_context_h9_live test_temporal_context_source test_temporal_context_writer test_temporal_context_contract test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
           python -c 'from pathlib import Path;from test_editorial_depth_h9_budget_live import pin_code;pin_code(Path("."))'
-      - name: Verify preserved control and reserve temporal candidate once
+      - name: Verify preserved observations and reserve edition candidate once
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -59,15 +62,18 @@ jobs:
           test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/writer-private.json?ref=main' --jq .sha)" = 36f328aea9b884d071ddee9eeb6705821d3afb15
           test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/writer-summary.json?ref=main' --jq .sha)" = 238966f0ab6a0659da1d29d41492f9ebb76be6ea
           test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/manifest.json?ref=main' --jq .sha)" = 66016158e219983540cd9f67daa26e22fd7ab3de
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5977f-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5977f-reservation-request.json"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/H9/writer-private.json?ref=main' --jq .sha)" = c8441700a83add61b69eff681178ca6a5ee46d62
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/H9/writer-summary.json?ref=main' --jq .sha)" = 89874bb58e2ca05175eb537edd10a37940a3c0a3
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/H9/manifest.json?ref=main' --jq .sha)" = a76a96aea3f974f10510dfcc080ff6b9cdf43884
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5977h-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5977h-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977f-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.7.7f '+os.environ['CASE_ID']+' one Writer observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977h-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.7.7h '+os.environ['CASE_ID']+' one Writer observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/$CASE_ID/run-id.txt"
-          gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/v5977f-reservation-request.json" --silent
-          test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977f-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7h/$CASE_ID/run-id.txt"
+          gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/v5977h-reservation-request.json" --silent
+          test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977h-reservation.txt")"
       - name: Execute one bounded observation (no retries)
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -75,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python test_temporal_context_h9_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v5977f-reservation.txt" --output "$RUNNER_TEMP/v5977f-output"
+          python test_edition_awareness_h9_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v5977h-reservation.txt" --output "$RUNNER_TEMP/v5977h-output"
       - name: Archive and verify exact held evidence privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -83,20 +89,20 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5977f-output" || exit 0
+          test -d "$RUNNER_TEMP/v5977h-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/$CASE_ID"
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977f-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7h/$CASE_ID"
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977h-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_temporal_context_h9_live import verify_outputs
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977f-output'
+          from test_edition_awareness_h9_live import verify_outputs
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977h-output'
           summary,private=verify_outputs(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA'] and summary['event']==os.environ['CASE_ID']
           for name in ('writer-summary.json','writer-private.json','manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/'+os.environ['CASE_ID']+'/'+name
-              data=json.dumps({'message':'Archive V59.7.7f held evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7h/'+os.environ['CASE_ID']+'/'+name
+              data=json.dumps({'message':'Archive V59.7.7h held evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=data,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
               local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
@@ -105,10 +111,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: temporal-regression-v59.7.7f-H9
-          path: ${{ runner.temp }}/v5977f-output/writer-summary.json
+          name: edition-awareness-v59.7.7h-H9
+          path: ${{ runner.temp }}/v5977h-output/writer-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5977f-output" "$RUNNER_TEMP/v5977f-reservation.txt" "$RUNNER_TEMP/v5977f-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5977h-output" "$RUNNER_TEMP/v5977h-reservation.txt" "$RUNNER_TEMP/v5977h-reservation-request.json"
