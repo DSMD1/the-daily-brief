@@ -3,15 +3,15 @@ on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'I confirm Workers AI Free (not Paid) and at least 8200 Neurons actually remaining today'
+        description: 'I confirm Workers AI Free (not Paid) and at least 6000 Neurons actually remaining today'
         type: boolean
         required: true
         default: false
       available_neurons:
-        description: 'Conservative actual remaining free Neurons (8200–10000)'
+        description: 'Conservative actual remaining free Neurons (6000–10000)'
         type: string
         required: true
-        default: '8300'
+        default: '6800'
 permissions:
   contents: read
 concurrency:
@@ -37,8 +37,8 @@ jobs:
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
-          python -c 'import os; from test_autonomous_editorial_pair import validate_budget; validate_budget(os.environ["AVAILABLE_NEURONS"])'
-          test "$(git hash-object test_autonomous_editorial_simple_live.py)" = 39904f8309b6a1e97678a59ce6c5d7d3521c3688
+          python -c 'import os; from test_autonomous_editorial_simple_live import validate_budget; validate_budget(os.environ["AVAILABLE_NEURONS"])'
+          test "$(git hash-object test_autonomous_editorial_simple_live.py)" = 7de747ae146afec3cd523adf0f0c045763851f6d
           python test_autonomous_editorial_simple_live.py --self-test
           python -m unittest test_autonomous_editorial_pair test_autonomous_editorial_contract test_source_editorial_writer test_source_editorial_bridge test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
       - name: Verify independent reference exists (not retrieved into Writer)
