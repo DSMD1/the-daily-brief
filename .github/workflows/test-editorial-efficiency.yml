@@ -1,31 +1,15 @@
-name: Test Incremental Editorial Value (V59.7.5b)
+name: Test Editorial Depth Contrast Sources (V59.7.6c)
 on:
   workflow_dispatch:
-    inputs:
-      source_only:
-        description: 'Check exact NASA source only (zero model calls; no live reservation)'
-        type: boolean
-        required: true
-        default: true
-      confirmed:
-        description: 'I confirm Workers AI Free (not Paid) and at least 5200 Neurons actually remaining today'
-        type: boolean
-        required: true
-        default: false
-      available_neurons:
-        description: 'Conservative actual remaining free Neurons (5200–10000)'
-        type: string
-        required: true
-        default: '5300'
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  autonomous-editorial-judgment:
+  source-verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,113 +17,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify writer gate and regressions
-        env:
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
+      - name: Verify frozen source contracts and regressions
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          if test "${{ inputs.source_only }}" = false; then
-            test "${{ inputs.confirmed }}" = true
-            python -c 'import os; from test_editorial_incremental_live import validate_budget; validate_budget(os.environ["AVAILABLE_NEURONS"])'
-          fi
-          test "$(git hash-object test_editorial_incremental_live.py)" = 013e785e29230230635cd676ff52ea9cfd60b6b0
-          python test_editorial_incremental_live.py --self-test
-          python -m unittest test_editorial_incremental_value test_autonomous_editorial_pair test_autonomous_editorial_contract test_source_editorial_writer test_source_editorial_bridge test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
-      - name: Validate source only (no model credentials or live reservation)
-        if: ${{ inputs.source_only }}
+          test "$(git hash-object test_editorial_depth_contrast_source_live.py)" = 9428ec803e0d5747eb719f2386b2ce527868e602
+          python -m unittest test_editorial_depth_contrast_source_live test_editorial_depth_h9_source test_editorial_depth_h7_source test_editorial_depth_contrast test_editorial_incremental_live test_editorial_incremental_value test_autonomous_editorial_pair test_autonomous_editorial_contract test_source_editorial_writer test_source_editorial_bridge test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
+      - name: Verify both exact source views (zero model calls)
         run: |
           set -euo pipefail
           umask 077
-          python test_editorial_incremental_live.py --source-only --output "$RUNNER_TEMP/v5975b-source"
+          python test_editorial_depth_contrast_source_live.py --output "$RUNNER_TEMP/v5976c-source"
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && inputs.source_only }}
+        if: ${{ always() && !cancelled() }}
         with:
-          name: incremental-editorial-value-v59.7.5b-source
-          path: ${{ runner.temp }}/v5975b-source/source-summary.json
-          if-no-files-found: warn
-          retention-days: 7
-      - name: Verify independent reference exists (not retrieved into Writer)
-        if: ${{ !inputs.source_only }}
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.5b/semantic-review.json?ref=main' --jq .sha)" = e8eaa488f2f20d197bc94d23d2438076f94071ba
-      - name: Reserve one private observation
-        if: ${{ !inputs.source_only }}
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5975b-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5975b-reservation-request.json"
-          import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5975b-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.7.5b one matched Writer trial','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
-          PY
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.5b/run-id.txt --input "$RUNNER_TEMP/v5975b-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.5b/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5975b-reservation.txt")"
-      - name: Execute bounded Writer trial in order (no retries)
-        if: ${{ !inputs.source_only }}
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
-        run: |
-          set -euo pipefail
-          umask 077
-          python test_editorial_incremental_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v5975b-reservation.txt" --output "$RUNNER_TEMP/v5975b-output"
-      - name: Archive and verify exact research evidence privately
-        if: ${{ always() && !cancelled() && !inputs.source_only }}
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test -d "$RUNNER_TEMP/v5975b-output" || exit 0
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.5b/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5975b-reservation.txt")"
-          python - <<'PY'
-          import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5975b-output'
-          m=json.loads((p/'manifest.json').read_bytes())
-          assert m['version']=='59.7.5b' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
-          assert not m['publication_authorized']
-          names=('writer-summary.json','writer-private.json')
-          assert set(m['files'])==set(names)
-          for name in names:
-              raw=(p/name).read_bytes()
-              assert m['files'][name]=={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
-          summary=json.loads((p/names[0]).read_bytes())
-          private=json.loads((p/names[1]).read_bytes())
-          from test_editorial_incremental_live import verify_outputs
-          assert verify_outputs(p)==(summary,private)
-          assert summary['source_requests']<=2 and summary['attempts_reserved']<=2
-          assert not summary['semantic_evaluation_complete'] and not summary['billing_verified']
-          assert not summary['publication_authorized'] and not summary['rank_authorized']
-          for name in (*names,'manifest.json'):
-              f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.5b/'+name
-              payload=json.dumps({'message':'Archive V59.7.5b held Writer evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
-              subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
-              remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
-              local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
-              assert remote==local,'Archive readback mismatch'
-          PY
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && !cancelled() && !inputs.source_only }}
-        with:
-          name: incremental-editorial-value-v59.7.5b
-          path: ${{ runner.temp }}/v5975b-output/writer-summary.json
+          name: editorial-depth-contrast-v59.7.6c-source
+          path: ${{ runner.temp }}/v5976c-source/source-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5975b-source" "$RUNNER_TEMP/v5975b-output" "$RUNNER_TEMP/v5975b-reservation.txt" "$RUNNER_TEMP/v5975b-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5976c-source"
