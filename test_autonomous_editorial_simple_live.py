@@ -87,7 +87,7 @@ def blob(raw):
 # Generated from the exact prospectively reviewed selected narrative, not model output.
 VIEW_PIN="bc117f6f7fe701d25df8d1f21ca161c2b669b8a2b606ab3a36176316c6cb1f60"
 PAYLOAD_PINS=("1f8df6a6a0d9a9a6cfd417f33edfb662b5339dc8e06d732fb91d1bd1f51b1dad","9120c655ed14c8b2d932eb3e7788beabd4534d6256a30218cd9ccbed300d1437")
-CODE_PINS={"test_autonomous_editorial_pair.py":"37f4bf8171511e25aa49c5fa473c73998c1677e8",
+CODE_PINS={"test_autonomous_editorial_pair.py":"33734d743bc73feef29d349dfcbeae9b7a33294e",
            "test_autonomous_editorial_contract.py":"104a8cf25a678617871d049e9c4ae6bfb2f8e81d"}
 def pin_code(root):
     prior.pin_code(root)
@@ -109,12 +109,15 @@ def verify_outputs(folder):
             need(len(b)<=adapter.MAX_RESPONSE and sha(b)==r["raw_response_sha256"],"Response digest")
     return s,p
 
+def validate_budget(value):
+    return pair.validate_budget(value,pair.ADAPTIVE_MIN_BUDGET)
+
 def main():
     a=argparse.ArgumentParser();a.add_argument("--self-test",action="store_true");a.add_argument("--confirmed",action="store_true");a.add_argument("--available-neurons");a.add_argument("--reservation",type=Path);a.add_argument("--output",type=Path);a.add_argument("--verify",type=Path);x=a.parse_args()
     if x.self_test:unittest.main(argv=[__file__]);return
     if x.verify:verify_outputs(x.verify);return
     need(x.confirmed,"Free plan confirmation required")
-    budget=pair.validate_budget(x.available_neurons)
+    budget=validate_budget(x.available_neurons)
     pin_code(Path(__file__).resolve().parent)
     rid,head=prior.source.check_dispatch(os.environ,x.reservation.read_text())
     account,token=os.getenv("CLOUDFLARE_ACCOUNT_ID",""),os.getenv("CLOUDFLARE_API_TOKEN","")
@@ -138,12 +141,15 @@ def main():
         need(tuple(b.payload_sha256 for b in bound)==PAYLOAD_PINS,"Frozen payload pair drift")
     except (ValueError,KeyError,TypeError,UnicodeError,OSError,URLError,prior.source.FeedError):
         held["status"]="held_source";save(held);verify_outputs(x.output);raise SystemExit(1)
-    end=pair.execute(v,ids,VIEW_PIN,PAYLOAD_PINS,True,budget,lambda b:native_request(b,account,token),save)
+    end=pair.execute(v,ids,VIEW_PIN,PAYLOAD_PINS,True,budget,lambda b:native_request(b,account,token),save,min_budget=pair.ADAPTIVE_MIN_BUDGET)
     verify_outputs(x.output)
     print("Matched attempts reserved:",end["attempts_reserved"],"status:",end["status"])
     if end["status"]!="pair_held_for_semantic_review":raise SystemExit(1)
 
 class Tests(unittest.TestCase):
+    def test_admission(self):
+        self.assertEqual(validate_budget("6800"),6800)
+        with self.assertRaises(ValueError):validate_budget("5999")
     def test_rows(self):
         self.assertEqual(rows("<p>one <br> two</p><blockquote><p>excluded</p></blockquote><ul><li><p><strong>three</strong> &amp; four</p></li></ul><h2>lead</h2>"),["one two","three & four","lead"])
     def test_scope_drift(self):
