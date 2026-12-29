@@ -1,0 +1,17 @@
+{
+  "version": "59.7.4d",
+  "case": "H2",
+  "lane": "original_narrative",
+  "kind": "historical_held_out_official_bounded_cultural_event_not_fresh_news",
+  "title": "Bronze masterpiece with deep ties to British history at risk of leaving the UK",
+  "url": "https://www.gov.uk/government/news/bronze-masterpiece-with-deep-ties-to-british-history-at-risk-of-leaving-the-uk",
+  "declared_date": "2026-12-21",
+  "selection_reason": "Bounded cultural event, temporary export restraint with practical qualification; supports reader-relevant background and time conditions without requiring speculative broad public policy impact. Exact slug not found in V59 journal or later tested local evidence; earlier discovery metadata may include lead. Chosen before full source review and any model output.",
+  "order": [
+    "baseline",
+    "candidate"
+  ],
+  "full_article_reviewed": false,
+  "model_calls": 0,
+  "publication_authorized": false
+}
