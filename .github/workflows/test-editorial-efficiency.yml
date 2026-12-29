@@ -1,4 +1,4 @@
-name: Test Source to Editorial Writer (V59.7.3b)
+name: Test Autonomous Editorial Judgment (V59.7.4c)
 on:
   workflow_dispatch:
     inputs:
@@ -8,7 +8,7 @@ on:
         required: true
         default: false
       available_neurons:
-        description: 'Actual remaining free Neurons (10000 required for both lanes)'
+        description: 'Actual remaining free Neurons (10000 required for both arms)'
         type: string
         required: true
         default: '10000'
@@ -18,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  mixed-source-mini-edition:
+  autonomous-editorial-judgment:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -36,25 +36,16 @@ jobs:
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
           test "${{ inputs.available_neurons == '10000' }}" = true
-          python test_source_editorial_writer.py --self-test
-          python -m unittest test_source_editorial_bridge test_editorial_intelligence_u2 test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
-      - name: Retrieve verified preflight and frozen independent review
+          test "$(git hash-object test_autonomous_editorial_live.py)" = 9f19e13ea977d8f15e62670fe4cc3f333cbb0201
+          python test_autonomous_editorial_live.py --self-test
+          python -m unittest test_autonomous_editorial_pair test_autonomous_editorial_contract test_source_editorial_writer test_source_editorial_bridge test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
+      - name: Verify independent reference exists (not retrieved into Writer)
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
-          umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          mkdir "$RUNNER_TEMP/v5973b-input"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2a/discovery-private.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5973b-input/discovery-private.json"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3a/prospective-selection.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5973b-input/prospective-selection.json"
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3a/editorial-reference.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5973b-input/editorial-reference.json"
-          mkdir "$RUNNER_TEMP/v5973b-input/parent"
-          for f in discovery-private.json discovery-summary.json manifest.json; do
-            gh api "repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3a/$f?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/v5973b-input/parent/$f"
-          done
-          gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3b/semantic-review.json?ref=main' --jq .content | base64 -d > "$RUNNER_TEMP/v5973b-input/semantic-review.json"
-          python test_source_editorial_writer.py --input "$RUNNER_TEMP/v5973b-input"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.4c/semantic-review.json?ref=main' --jq .sha)" = 961920b1be69b75b705874e96224bb7f0304dc5d
       - name: Reserve one private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -63,14 +54,14 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5973b-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5973b-reservation-request.json"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5974c-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5974c-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5973b-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.7.3b one dual-lane Writer trial','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5974c-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.7.4c one matched Writer trial','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3b/run-id.txt --input "$RUNNER_TEMP/v5973b-reservation-request.json" --silent
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3b/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5973b-reservation.txt")"
+          gh api --method PUT repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.4c/run-id.txt --input "$RUNNER_TEMP/v5974c-reservation-request.json" --silent
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.4c/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5974c-reservation.txt")"
       - name: Execute bounded Writer trial in order (no retries)
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -79,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python test_source_editorial_writer.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --input "$RUNNER_TEMP/v5973b-input" --reservation "$RUNNER_TEMP/v5973b-reservation.txt" --output "$RUNNER_TEMP/v5973b-output"
+          python test_autonomous_editorial_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v5974c-reservation.txt" --output "$RUNNER_TEMP/v5974c-output"
       - name: Archive and verify exact research evidence privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -87,14 +78,14 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5973b-output" || exit 0
+          test -d "$RUNNER_TEMP/v5974c-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3b/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5973b-reservation.txt")"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.4c/run-id.txt?ref=main' --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5974c-reservation.txt")"
           python - <<'PY'
           import base64,hashlib,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5973b-output'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5974c-output'
           m=json.loads((p/'manifest.json').read_bytes())
-          assert m['version']=='59.7.3b' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
+          assert m['version']=='59.7.4c' and m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
           assert not m['publication_authorized']
           names=('writer-summary.json','writer-private.json')
           assert set(m['files'])==set(names)
@@ -103,15 +94,15 @@ jobs:
               assert m['files'][name]=={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
           summary=json.loads((p/names[0]).read_bytes())
           private=json.loads((p/names[1]).read_bytes())
-          from test_source_editorial_writer import verify_outputs
+          from test_autonomous_editorial_live import verify_outputs
           assert verify_outputs(p)==(summary,private)
-          assert summary['source_requests']<=1 and summary['model_attempts_reserved']<=2
+          assert summary['source_requests']<=1 and summary['attempts_reserved']<=2
           assert not summary['semantic_evaluation_complete'] and not summary['billing_verified']
           assert not summary['publication_authorized'] and not summary['rank_authorized']
           for name in (*names,'manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.3b/'+name
-              payload=json.dumps({'message':'Archive V59.7.3b held Writer evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.4c/'+name
+              payload=json.dumps({'message':'Archive V59.7.4c held Writer evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
               local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
@@ -120,10 +111,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: source-to-editorial-writer-v59.7.3b
-          path: ${{ runner.temp }}/v5973b-output/writer-summary.json
+          name: autonomous-editorial-judgment-v59.7.4c
+          path: ${{ runner.temp }}/v5974c-output/writer-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5973b-input" "$RUNNER_TEMP/v5973b-output" "$RUNNER_TEMP/v5973b-reservation.txt" "$RUNNER_TEMP/v5973b-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5974c-output" "$RUNNER_TEMP/v5974c-reservation.txt" "$RUNNER_TEMP/v5974c-reservation-request.json"
