@@ -1,15 +1,29 @@
-name: Test H10 Temporal Source (V59.7.7e)
+name: Test H9 Temporal Regression (V59.7.7f)
 on:
   workflow_dispatch:
+    inputs:
+      confirmed:
+        description: 'I confirm Workers AI Free (not Paid) and actual remaining allowance at least 3500 Neurons'
+        type: boolean
+        required: true
+        default: false
+      available_neurons:
+        description: 'Conservative actual remaining Free Neurons (3500–10000)'
+        type: string
+        required: true
+        default: '3600'
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  source-only:
+  temporal-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      CASE_ID: H9
+      AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,18 +31,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify source-only experiment
+      - name: Verify frozen experiment and admission
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$(git hash-object test_temporal_context_source.py)" = 18e4101123bc3a90ab2b804ed8db0de56ca48d3e
-          test "$(git hash-object test_temporal_context_writer.py)" = 4a141a776c892a8f21f7ec28f6ec944fda39d765
+          test "${{ inputs.confirmed }}" = true
+          test "$CASE_ID" = H9
+          python -c 'import os; from test_editorial_depth_h9_budget_live import budget; budget(os.environ["AVAILABLE_NEURONS"])'
+          test "$(git hash-object test_editorial_depth_h9_budget_live.py)" = 8a578c7dbeb8d0df47ca4bde83ae9f480c816794
+          test "$(git hash-object test_temporal_context_writer.py)" = 3e4e21e71f8c38c622d40f5f719c4a0b0ef24d9f
+          test "$(git hash-object test_temporal_context_h9_live.py)" = f5ce41eceb39867162403b0c5b1da2d4c77fba2a
           test "$(git hash-object test_temporal_context_contract.py)" = f89f26b54e7fcce6914f0657cbbdadfe04604113
-          python -c 'from pathlib import Path;from test_editorial_depth_contrast_source_live import pin_code;pin_code(Path("."))'
-          python -m unittest test_temporal_context_source test_temporal_context_writer test_temporal_context_contract test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
-      - name: Verify private pre-model reference and reserve one source-only run
+          python -m unittest test_temporal_context_h9_live test_temporal_context_source test_temporal_context_writer test_temporal_context_contract test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
+          python -c 'from pathlib import Path;from test_editorial_depth_h9_budget_live import pin_code;pin_code(Path("."))'
+      - name: Verify preserved control and reserve temporal candidate once
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -36,51 +54,61 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7e/semantic-review-h10.json?ref=main' --jq .sha)" = 74ae7547c7d97834b7ff3f04ea4a21eb04308b96
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5977e-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5977e-reservation-request.json"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6c/semantic-review-h9.json?ref=main' --jq .sha)" = 67d3df1170b99b9eeb09753091bb04a263b3390a
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/budget-amendment.json?ref=main' --jq .sha)" = e8ae00e8b4f5b0407a03dba126e71f3c80dd1977
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/writer-private.json?ref=main' --jq .sha)" = 36f328aea9b884d071ddee9eeb6705821d3afb15
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/writer-summary.json?ref=main' --jq .sha)" = 238966f0ab6a0659da1d29d41492f9ebb76be6ea
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/manifest.json?ref=main' --jq .sha)" = 66016158e219983540cd9f67daa26e22fd7ab3de
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5977f-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5977f-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977e-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.7.7e H10 source-only observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977f-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.7.7f '+os.environ['CASE_ID']+' one Writer observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7e/source-run-id.txt"
-          gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/v5977e-reservation-request.json" --silent
-          test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977e-reservation.txt")"
-      - name: Inspect exact LTA source (no AI credentials or requests)
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/$CASE_ID/run-id.txt"
+          gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/v5977f-reservation-request.json" --silent
+          test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977f-reservation.txt")"
+      - name: Execute one bounded observation (no retries)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -euo pipefail
-          python test_temporal_context_source.py --output "$RUNNER_TEMP/v5977e-output"
-      - name: Archive private metadata-only report and verify digest
+          umask 077
+          python test_temporal_context_h9_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v5977f-reservation.txt" --output "$RUNNER_TEMP/v5977f-output"
+      - name: Archive and verify exact held evidence privately
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
-          test -f "$RUNNER_TEMP/v5977e-output/source-summary.json" || exit 0
+          umask 077
+          test -d "$RUNNER_TEMP/v5977f-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7e"
-          test "$(gh api "$endpoint/source-run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977e-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/$CASE_ID"
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977f-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977e-output/source-summary.json'
-          data=json.loads(p.read_bytes())
-          assert data['run_id']==os.environ['GITHUB_RUN_ID'] and data['head_sha']==os.environ['GITHUB_SHA']
-          assert data['event']=='H10' and data['model_requests']==0 and not data['writer_authorized'] and not data['publication_authorized']
-          assert 0<=data['robots_requests']<=1 and 0<=data['article_requests']<=1
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7e/source-summary.json'
-          payload=json.dumps({'message':'Archive V59.7.7e H10 source metadata','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
-          subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=payload,check=True)
-          remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
-          local=subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
-          assert remote==local,'Archive readback mismatch'
+          from test_temporal_context_h9_live import verify_outputs
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977f-output'
+          summary,private=verify_outputs(p)
+          assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA'] and summary['event']==os.environ['CASE_ID']
+          for name in ('writer-summary.json','writer-private.json','manifest.json'):
+              f=p/name
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/'+os.environ['CASE_ID']+'/'+name
+              data=json.dumps({'message':'Archive V59.7.7f held evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=data,check=True)
+              remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
+              local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
+              assert remote==local,'Archive readback mismatch'
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: temporal-source-v59.7.7e-H10
-          path: ${{ runner.temp }}/v5977e-output/source-summary.json
+          name: temporal-regression-v59.7.7f-H9
+          path: ${{ runner.temp }}/v5977f-output/writer-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5977e-output" "$RUNNER_TEMP/v5977e-reservation.txt" "$RUNNER_TEMP/v5977e-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5977f-output" "$RUNNER_TEMP/v5977f-reservation.txt" "$RUNNER_TEMP/v5977f-reservation-request.json"
