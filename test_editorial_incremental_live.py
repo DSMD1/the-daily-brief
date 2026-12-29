@@ -13,6 +13,7 @@ import test_autonomous_editorial_simple_live as transport
 
 VERSION="59.7.5b"
 EVENT="H4"
+H4_MIN_BUDGET=5200
 URL="https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/"
 ROBOTS="https://www.nasa.gov/robots.txt"
 TITLE="Astronauts Complete Second Spacewalk for Pump Module Replacement"
@@ -113,14 +114,18 @@ def pin_code(root):
     transport.pin_code(root)
     for p,h in CODE_PINS.items():need(transport.blob((root/p).read_bytes())==h,"Reviewed dependency drift: "+p)
 
-def validate_budget(value):return pair.validate_budget(value,pair.ADAPTIVE_MIN_BUDGET)
+def validate_budget(value):
+    need(isinstance(value,str) and value.isascii() and value.isdecimal() and len(value) in (4,5),"Enter actual remaining free neurons")
+    n=int(value)
+    need(H4_MIN_BUDGET<=n<=pair.MAX_BUDGET,f"Need {H4_MIN_BUDGET}–10000 confirmed free neurons")
+    return n
 
 def execute(bound,pins,budget,request,save):
     info=iv.verify(bound)
-    need(type(budget) is int and pair.ADAPTIVE_MIN_BUDGET<=budget<=pair.MAX_BUDGET,"Budget gate")
+    need(type(budget) is int and H4_MIN_BUDGET<=budget<=pair.MAX_BUDGET,"Budget gate")
     need(tuple(info["payload_sha256"])==tuple(pins),"Frozen payload pair drift")
     state={**info,"status":"not_started","attempts_reserved":0,"rows":[],"initial_confirmed_planning_budget":budget,
-           "minimum_admission_neurons":pair.ADAPTIVE_MIN_BUDGET,"reserve_neurons":pair.RESERVE,"remaining_planning_estimate":budget,
+           "minimum_admission_neurons":H4_MIN_BUDGET,"reserve_neurons":pair.RESERVE,"remaining_planning_estimate":budget,
            "billing_verified":False,"rank_authorized":False,"production_changed":False}
     def persist():save(copy.deepcopy(state))
     persist()
@@ -265,6 +270,13 @@ class Tests(unittest.TestCase):
     def test_adaptive_boundary(self):
         s,c=self.simulate([2600,100]);self.assertEqual((len(c),s["status"]),(2,"pair_held_for_semantic_review"))
         s,c=self.simulate([2601]);self.assertEqual((len(c),s["status"]),(1,"budget_hold"))
+    def test_h4_admission_and_adaptive_boundary(self):
+        s,c=self.simulate([851.65,555.20],budget=5300)
+        self.assertEqual((len(c),s["status"]),(2,"pair_held_for_semantic_review"))
+        s,c=self.simulate([1100,100],budget=5300)
+        self.assertEqual((len(c),s["status"]),(2,"pair_held_for_semantic_review"))
+        s,c=self.simulate([1101],budget=5300)
+        self.assertEqual((len(c),s["status"],s["remaining_planning_estimate"]),(1,"budget_hold",4099))
     def test_stops(self):
         for n,outcome in ((None,"usage_unverified"),(4100,"usage_above_reserve"),(URLError("down"),"transport_failure")):
             s,c=self.simulate([n]);self.assertEqual((len(c),s["status"]),(1,outcome))
@@ -301,6 +313,9 @@ class Tests(unittest.TestCase):
             self.assertEqual((r["status"],r["source_requests"],r["model_requests"],calls),("source_bound",2,0,[ROBOTS,URL]))
             self.assertFalse(r["writer_authorized"])
     def test_budget(self):
-        self.assertEqual(validate_budget("6000"),6000)
-        with self.assertRaises(ValueError):validate_budget("5999")
+        self.assertEqual(validate_budget("5200"),5200)
+        self.assertEqual(validate_budget("5300"),5300)
+        self.assertEqual(validate_budget("10000"),10000)
+        for value in ("5199","10001","5.3k","５３００",5300):
+            with self.assertRaises(ValueError):validate_budget(value)
 if __name__=="__main__":main()
