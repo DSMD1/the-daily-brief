@@ -1,17 +1,17 @@
-name: Test H9 Edition Awareness (V59.7.7h)
+name: Test H11 Edition Awareness (V59.7.7i)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'I confirm Workers AI Free (not Paid) and actual remaining allowance at least 3500 Neurons'
+        description: 'I confirm Workers AI Free (not Paid) and actual remaining allowance at least 3300 Neurons'
         type: boolean
         required: true
         default: false
       available_neurons:
-        description: 'Conservative actual remaining Free Neurons (3500–10000)'
+        description: 'Conservative actual remaining Free Neurons (3300–10000)'
         type: string
         required: true
-        default: '3600'
+        default: '3400'
 permissions:
   contents: read
 concurrency:
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      CASE_ID: H9
+      CASE_ID: H11
       AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
     steps:
       - uses: actions/checkout@v4
@@ -38,8 +38,8 @@ jobs:
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
-          test "$CASE_ID" = H9
-          python -c 'import os; from test_editorial_depth_h9_budget_live import budget; budget(os.environ["AVAILABLE_NEURONS"])'
+          test "$CASE_ID" = H11
+          python -c 'import os; from test_edition_awareness_h11_live import budget; budget(os.environ["AVAILABLE_NEURONS"])'
           test "$(git hash-object test_editorial_depth_h9_budget_live.py)" = 8a578c7dbeb8d0df47ca4bde83ae9f480c816794
           test "$(git hash-object test_temporal_context_writer.py)" = 3e4e21e71f8c38c622d40f5f719c4a0b0ef24d9f
           test "$(git hash-object test_temporal_context_h9_live.py)" = f5ce41eceb39867162403b0c5b1da2d4c77fba2a
@@ -47,9 +47,11 @@ jobs:
           test "$(git hash-object test_edition_awareness.py)" = e4dfe4c6c517459fda0968651e6216a659869796
           test "$(git hash-object test_edition_awareness_h9_live.py)" = a0a5f62b204ca772a765c254942b3e984a9635c3
           test "$(git hash-object test_temporal_context_partial.py)" = 7dc437ce2e7efd6c8deff37066be03d86533082f
-          python -m unittest test_edition_awareness_h9_live test_edition_awareness test_temporal_context_partial test_temporal_context_h9_live test_temporal_context_source test_temporal_context_writer test_temporal_context_contract test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
+          test "$(git hash-object test_edition_awareness_h11_source.py)" = dc6efa416606fc9f0a96c85a1c3c5da9ea877f42
+          test "$(git hash-object test_edition_awareness_h11_live.py)" = 9701f08c4adb6df3339ab921836f62df2c26d56e
+          python -m unittest test_edition_awareness_h11_source test_edition_awareness_h11_live test_edition_awareness_h9_live test_edition_awareness test_temporal_context_partial test_temporal_context_h9_live test_temporal_context_source test_temporal_context_writer test_temporal_context_contract test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
           python -c 'from pathlib import Path;from test_editorial_depth_h9_budget_live import pin_code;pin_code(Path("."))'
-      - name: Verify preserved observations and reserve edition candidate once
+      - name: Verify frozen H11 independent reference and reserve candidate once
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -57,23 +59,16 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6c/semantic-review-h9.json?ref=main' --jq .sha)" = 67d3df1170b99b9eeb09753091bb04a263b3390a
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/budget-amendment.json?ref=main' --jq .sha)" = e8ae00e8b4f5b0407a03dba126e71f3c80dd1977
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/writer-private.json?ref=main' --jq .sha)" = 36f328aea9b884d071ddee9eeb6705821d3afb15
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/writer-summary.json?ref=main' --jq .sha)" = 238966f0ab6a0659da1d29d41492f9ebb76be6ea
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.6e/H9/manifest.json?ref=main' --jq .sha)" = 66016158e219983540cd9f67daa26e22fd7ab3de
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/H9/writer-private.json?ref=main' --jq .sha)" = c8441700a83add61b69eff681178ca6a5ee46d62
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/H9/writer-summary.json?ref=main' --jq .sha)" = 89874bb58e2ca05175eb537edd10a37940a3c0a3
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7f/H9/manifest.json?ref=main' --jq .sha)" = a76a96aea3f974f10510dfcc080ff6b9cdf43884
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5977h-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v5977h-reservation-request.json"
+          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7i/semantic-review-h11.json?ref=main' --jq .sha)" = 2af64413f994ddfcc50fefc6c4d5b5b0ec0e9087
+          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v5977i-reservation.txt"
+          python - <<'PY' > "$RUNNER_TEMP/v5977i-reservation-request.json"
           import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977h-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.7.7h '+os.environ['CASE_ID']+' one Writer observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977i-reservation.txt'
+          print(json.dumps({'message':'Reserve V59.7.7i '+os.environ['CASE_ID']+' one Writer observation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
           PY
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7h/$CASE_ID/run-id.txt"
-          gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/v5977h-reservation-request.json" --silent
-          test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977h-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7i/$CASE_ID/run-id.txt"
+          gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/v5977i-reservation-request.json" --silent
+          test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977i-reservation.txt")"
       - name: Execute one bounded observation (no retries)
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -81,7 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python test_edition_awareness_h9_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v5977h-reservation.txt" --output "$RUNNER_TEMP/v5977h-output"
+          python test_edition_awareness_h11_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v5977i-reservation.txt" --output "$RUNNER_TEMP/v5977i-output"
       - name: Archive and verify exact held evidence privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -89,20 +84,20 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5977h-output" || exit 0
+          test -d "$RUNNER_TEMP/v5977i-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7h/$CASE_ID"
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977h-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7i/$CASE_ID"
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5977i-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_edition_awareness_h9_live import verify_outputs
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977h-output'
+          from test_edition_awareness_h11_live import verify_outputs
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5977i-output'
           summary,private=verify_outputs(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA'] and summary['event']==os.environ['CASE_ID']
           for name in ('writer-summary.json','writer-private.json','manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7h/'+os.environ['CASE_ID']+'/'+name
-              data=json.dumps({'message':'Archive V59.7.7h held evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.7i/'+os.environ['CASE_ID']+'/'+name
+              data=json.dumps({'message':'Archive V59.7.7i held evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=data,check=True)
               remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
               local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
@@ -111,10 +106,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: edition-awareness-v59.7.7h-H9
-          path: ${{ runner.temp }}/v5977h-output/writer-summary.json
+          name: edition-awareness-v59.7.7i-H11
+          path: ${{ runner.temp }}/v5977i-output/writer-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5977h-output" "$RUNNER_TEMP/v5977h-reservation.txt" "$RUNNER_TEMP/v5977h-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5977i-output" "$RUNNER_TEMP/v5977i-reservation.txt" "$RUNNER_TEMP/v5977i-reservation-request.json"
