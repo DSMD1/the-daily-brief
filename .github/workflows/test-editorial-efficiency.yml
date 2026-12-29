@@ -8,15 +8,15 @@ on:
         required: true
         default: true
       confirmed:
-        description: 'I confirm Workers AI Free (not Paid) and at least 6000 Neurons actually remaining today'
+        description: 'I confirm Workers AI Free (not Paid) and at least 5200 Neurons actually remaining today'
         type: boolean
         required: true
         default: false
       available_neurons:
-        description: 'Conservative actual remaining free Neurons (6000–10000)'
+        description: 'Conservative actual remaining free Neurons (5200–10000)'
         type: string
         required: true
-        default: '6800'
+        default: '5300'
 permissions:
   contents: read
 concurrency:
@@ -45,7 +45,7 @@ jobs:
             test "${{ inputs.confirmed }}" = true
             python -c 'import os; from test_editorial_incremental_live import validate_budget; validate_budget(os.environ["AVAILABLE_NEURONS"])'
           fi
-          test "$(git hash-object test_editorial_incremental_live.py)" = 90f188a2d836f4e99dc040e541bfa9b1b4fa22a3
+          test "$(git hash-object test_editorial_incremental_live.py)" = 013e785e29230230635cd676ff52ea9cfd60b6b0
           python test_editorial_incremental_live.py --self-test
           python -m unittest test_editorial_incremental_value test_autonomous_editorial_pair test_autonomous_editorial_contract test_source_editorial_writer test_source_editorial_bridge test_editorial_identity_context test_writer_single_event_contract test_source_readiness_pilot_cases
       - name: Validate source only (no model credentials or live reservation)
