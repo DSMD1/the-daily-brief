@@ -1,0 +1,15 @@
+{
+  "version": "59.7.5b",
+  "event": "H4",
+  "prior_event": "H3",
+  "prior_selection": "4464cca565f657e407ed6678d7a63b6356799398",
+  "prior_status": "held; direct 429 previous turn; access approval denied this turn; no workaround or further requests",
+  "publisher": "NASA",
+  "title": "Astronauts Complete Second Spacewalk for Pump Module Replacement",
+  "declared_date": "2026-12-27",
+  "discovery_page": "https://www.nasa.gov/blogs/",
+  "selection_basis": "Freshly listed completed single operation, narrower than policy reform, new US science/mission update channel, though official primary source not an independent newsroom. Potential useful context and concrete future actions must not be suppressed. Selected from listing title and limited snippet before full article review, no Writer outputs; no source body/payload or transfer authorization yet. Exact URL and scope to verify. Do not revisit H3 or silently substitute again.",
+  "article_body_reviewed": false,
+  "writer_authorized": false,
+  "publication_authorized": false
+}
