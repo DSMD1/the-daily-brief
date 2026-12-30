@@ -1,9 +1,9 @@
-name: Test Editorial Judgment Evaluation (V60.21b)
+name: Test Editorial Evidence Action (V60.24)
 on:
   workflow_dispatch:
     inputs:
-      free_tier_confirmed:
-        description: Confirm Gemini free tier, billing disabled and at least one available request
+      confirmed:
+        description: 'Confirm up to 4 robots and 4 fixed original-page requests; no AI or media'
         type: boolean
         required: true
         default: false
@@ -13,9 +13,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  editorial-judgment:
+  editorial-evidence-action:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,17 +23,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify isolated test and authorization
+      - name: Verify isolated scope
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "${{ inputs.free_tier_confirmed }}" = true
-          test "$(git hash-object test_editorial_judgment_evaluation.py)" = 20e961d728005df4b128606d9cfe7660de3919e9
-          test "$(git hash-object test_editorial_judgment_evaluation_cases.py)" = dc9279832d49bc0fb7545a3c1ef57f4e438f2afb
-          python -m unittest test_editorial_judgment_evaluation_cases -q
-      - name: Verify private parent and sealed reference
+          test "${{ inputs.confirmed }}" = true
+          test "$(git hash-object collect_news_v2.py)" = 572be00f0e55004c73c7ebb7f548098a74271e47
+          test "$(git hash-object test_collection_baseline_audit.py)" = b464021739d9bf286817fa4fe9b1609f7634619b
+          test "$(git hash-object test_complementary_collection.py)" = 9dfa97f218ed9b11e881937087298c3178bdb46c
+          test "$(git hash-object test_complementary_editorial_review.py)" = 13ce80b2d2f30abf6cae050f4f9f6cb8da49db3f
+          test "$(git hash-object test_discovery_precision_lanes.py)" = 6a5f0385b8f7a75212ba4026554edf3787790855
+          test "$(git hash-object test_dual_window_discovery.py)" = c6649ac2a679b7dbff2f317251546157c340fe27
+          test "$(git hash-object test_fashion_portfolio.py)" = 9fedb374c890b966248663262b97c0cf72e69df9
+          test "$(git hash-object test_gdelt_discovery_pilot.py)" = 65f6ce0e1d9acede440e054557670125bc6c4f9b
+          test "$(git hash-object test_hypebeast_layout.py)" = 172f92b6c42df4c2dd9048945e8afe48ff16529f
+          test "$(git hash-object test_independent_source_expansion.py)" = 9a9d23f47eb9bac6ef1270b782726c818bbf7c6e
+          test "$(git hash-object test_news_sitemap_discovery.py)" = c6d137692e4c12bb440401950ce683ee4299848c
+          test "$(git hash-object test_newsroom_source_preparation.py)" = d168a54cc033338524e67ad805c762322a1ea1b4
+          test "$(git hash-object test_source_editorial_utility.py)" = 9d8f14be7cb2ee8e9e17a45f105725ed88c839ff
+          test "$(git hash-object test_source_portfolio_pilot.py)" = 918bbc7c924980c4962b18196461ef39e4a239ad
+          test "$(git hash-object test_source_readiness_pilot.py)" = 0e9a9efd01da1e4fdbbb992e472fa52c5b01bb1e
+          test "$(git hash-object test_specialist_date_feeds.py)" = d5754ae45b6f3328bb00795b0c41144111113b4c
+          test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
+          test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
+          test "$(git hash-object test_headline_identity_refinement.py)" = a8e111621c33871ab3384b33fcd5a0502e63df95
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6017-reservation.txt")"
+          test "$(git hash-object test_editorial_evidence_action.py)" = d41dfc383ae5c7e3859da029a218365f80bf8e61
+          test "$(git hash-object test_editorial_evidence_action_cases.py)" = dbbbbd390ac33d36ff65a0e0a5bc632db4ea561a
+      - name: Obtain sealed private plan and verify
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -41,91 +60,70 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/editorial-reference.json?ref=main --jq .sha)" = 6f3643700bb4e18ab21d69383daecb946347cbdb
-          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/review.json?ref=main --jq .sha)" = 83e298d63c64aace924062c038f29bad23fa629a
-          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/manifest.json?ref=main --jq .sha)" = 66e55dea6d0fc3ba307b3e6e2807f252b5520917
-          mkdir -m 700 "$RUNNER_TEMP/v6021b-input"
-          python - <<'PY'
-          import base64,json,os,pathlib,subprocess
-          from test_editorial_judgment_evaluation import PINS,prepare,payload,sha
-          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6021b-input'
-          for n,pin in PINS.items():
-              e='repos/DSMD1/the-daily-brief-archive/contents/research/v58.4.2/'+n+'?ref=main'
-              d=json.loads(subprocess.check_output(['gh','api',e]))
+          mkdir -m 700 .v6024-input
+          python - <<'PY2'
+          import base64,json,pathlib,subprocess
+          from test_editorial_evidence_action import PLAN_PIN,ROUTING_PIN
+          for version,name,pin in (('60.24','evidence-plan.json',PLAN_PIN),('60.23','offline-routing.json',ROUTING_PIN)):
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
+              d=json.loads(subprocess.check_output(['gh','api',ep]))
               assert d['sha']==pin and d['encoding']=='base64'
-              (dest/n).write_bytes(base64.b64decode(d['content']))
-          assert sha(payload(prepare(dest)))=='ddbeb0726c2e92af07a91b2062f164c6f28db18f32c218e98c638dfe9ac164a8'
-          PY
-      - name: Verify model credential presence
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: test -n "$GEMINI_API_KEY"
-      - name: Reserve one attempt
+              f=pathlib.Path('.v6024-input')/name
+              f.write_bytes(base64.b64decode(d['content']))
+              assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
+          PY2
+          python test_editorial_evidence_action.py --plan .v6024-input/evidence-plan.json --routing .v6024-input/offline-routing.json --preflight
+          python -m unittest test_editorial_evidence_action_cases -v
+      - name: Reserve one observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          python - <<'PY'
+          python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6021b-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6024-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.21b/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.21b matched Gemini recheck','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.24/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.24 once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
-          PY
-      - name: Single frozen judgment request
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PY2
+      - name: Observe fixed pages
         run: |
           set -euo pipefail
           umask 077
-          python test_editorial_judgment_evaluation.py --input "$RUNNER_TEMP/v6021b-input" --output "$RUNNER_TEMP/v6021b-output" --reservation "$RUNNER_TEMP/v6021b-reservation.txt"
-      - name: Verify and archive private response
+          python test_editorial_evidence_action.py --plan .v6024-input/evidence-plan.json --routing .v6024-input/offline-routing.json --reservation "$RUNNER_TEMP/v6024-reservation.txt" --output "$RUNNER_TEMP/v6024-output"
+      - name: Verify and archive private diagnostics
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21b/run-id.txt?ref=main --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6021b-reservation.txt")"
-          python - <<'PY'
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.24'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6024-reservation.txt")"
+          python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_editorial_judgment_evaluation import sha,prepare,payload,decode,summary
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          p=root/'v6021b-output'
-          m=json.loads((p/'manifest.json').read_bytes())
-          assert m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
-          assert set(m['files'])=={'review.json','summary.json'}
-          for n,attrs in m['files'].items():
-              b=(p/n).read_bytes()
-              assert attrs=={'bytes':len(b),'sha256':sha(b)}
-          r=json.loads((p/'review.json').read_bytes())
-          rows=prepare(root/'v6021b-input')
-          assert r['run_id']==m['run_id'] and r['head_sha']==m['head_sha'] and r['attempts_reserved']==1
-          assert r['payload_sha256']==sha(payload(rows)) and all(r[k] is False for k in ('writer_authorized','rank_authorized','publication_authorized'))
-          if r['raw_response_b64'] is not None:
-              raw=base64.b64decode(r['raw_response_b64'])
-              assert sha(raw)==r['raw_response_sha256']
-              if r['status']=='structural_candidate':
-                  assert decode(raw,rows)[0]==r['reviews']
-          assert json.loads((p/'summary.json').read_bytes())==summary(r)|{'run_id':r['run_id'],'head_sha':r['head_sha']}
+          from test_editorial_evidence_action import load_plan,verify
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6024-output'
+          s=verify(root,load_plan(pathlib.Path('.v6024-input/evidence-plan.json'),pathlib.Path('.v6024-input/offline-routing.json')))
+          assert s['run_id']==os.environ['GITHUB_RUN_ID'] and s['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','review.json','manifest.json'):
-              f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.21b/'+name
-              data=json.dumps({'message':'Archive V60.21b '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              f=root/name
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.24/'+name
+              data=json.dumps({'message':'Archive V60.24 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
-          PY
+          PY2
       - uses: actions/upload-artifact@v4
         with:
-          name: editorial-judgment-v60.21b
+          name: editorial-evidence-action-v60.24
           path: |
-            ${{ runner.temp }}/v6021b-output/summary.json
-            ${{ runner.temp }}/v6021b-output/manifest.json
+            ${{ runner.temp }}/v6024-output/summary.json
+            ${{ runner.temp }}/v6024-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6021b-input" "$RUNNER_TEMP/v6021b-output" "$RUNNER_TEMP/v6021b-reservation.txt"
+        run: rm -rf .v6024-input "$RUNNER_TEMP/v6024-output" "$RUNNER_TEMP/v6024-reservation.txt"
