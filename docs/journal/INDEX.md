@@ -27,3 +27,7 @@ Use [TEMPLATE](TEMPLATE.md) for future checkpoints; add meaningful attempts to t
 
 ## V58 active interim record
 [J014 V58.3 handover](J014-V58.3-interim-handover.md) — unfinished, includes V58.2 closure links, seven knowledge units, .6 pending test and evidence risks.
+
+## V59 and V60 active research
+[J016 V59 Fidelity & Accuracy](J016-V59-fidelity.md) — KU94–215; scoped fidelity and offline recovery findings, actual provider unresolved, full integration pending.
+[J017 V60 Source Collection & Category Architecture Review](J017-V60-collection-architecture.md) — KU216 onward; baseline audit completed, source architecture candidate design next.
