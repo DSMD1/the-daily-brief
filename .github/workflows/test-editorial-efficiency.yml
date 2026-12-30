@@ -1,28 +1,21 @@
-name: Test Provider Availability Recheck (V59.7.9l)
+name: Test Specialist Source Discovery (V60.4)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'I confirm Workers AI Free and actual remaining allowance at least 500 Neurons'
+        description: 'Confirm one metadata-only observation of seven candidate sources; no AI'
         type: boolean
         required: true
         default: false
-      available_neurons:
-        description: 'Conservative remaining allowance (500–10000); 500 is enough for this probe'
-        type: string
-        required: true
-        default: '500'
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  provider-availability:
+  specialist-discovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,10 +30,12 @@ jobs:
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
-          test "$(git hash-object test_provider_availability.py)" = 7feba9a5022247d2bd70149dcbd2fe68f8c6b197
-          python -c 'import os; import test_provider_availability as p; p.budget(os.environ["AVAILABLE_NEURONS"]); assert p.binding().payload_sha256=="d5393768133edbdea9e873df69cd67366fd42289803a1cf5bbb47620f8190551"'
-          python -m unittest test_provider_availability test_integrated_fidelity_recovery test_integrated_fidelity_writer test_integrated_fidelity_cohort test_edition_awareness test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
-      - name: Verify previous stop and reserve probe once
+          test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
+          test "$(git hash-object test_specialist_discovery_cases.py)" = 35f25afc86e479150fff1b5e9607444d909acfc6
+          test "$(git hash-object docs/V60.3-SPECIALIST-SOURCE-PORTFOLIO.md)" = 5e8d417f91e8eaa1866b8bc9810aea3f32a39b65
+          test "$(git hash-object test_source_lineage.py)" = 8d20577e2ee62fd958b574527a2e16043877f5c2
+          python -m unittest test_specialist_discovery_cases test_source_lineage -q
+      - name: Reserve single private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -50,56 +45,51 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          root='repos/DSMD1/the-daily-brief-archive/contents/research/'
-          pins={'v59.7.9b/writer-summary.json':'5c11f38c268a07e163016456697e9e2a0ec4babb','v59.7.9c/writer-summary.json':'c40b72a206c39cedec11531564b5c76d32e769cd','v59.7.9c/offline-disposition-audit.json':'2a8792939d33eb74fabda1a0dc4043a58567ac37','v59.7.9d/probe-summary.json':'a34c930f32ce60835abba219290f1236e192d2a3','v59.7.9d/manifest.json':'e2d19c7018d12a78c8302b3ee272a384bd87e1b5','v59.7.9d/run-id.txt':'28d074aa5b338a6d82aa2fb25549079a1facef1e','v59.7.9h/summary.json':'f357407f36d51721c22912e8532f77da30397f79','v59.7.9i/probe-summary.json':'ff1934b9cc0f7495c52dfcbbe3790a3e38ac5a5b','v59.7.9i/manifest.json':'b1103633d0303afc2832e205cd3d3533ada45c2e','v59.7.9i/run-id.txt':'acfd9fa2ee506d37c2a769f02b2c7f2ab54c3067'}
-          for name,pin in pins.items():
-              assert subprocess.check_output(['gh','api',root+name+'?ref=main','--jq','.sha'],text=True).strip()==pin
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979l-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v604-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep=root+'v59.7.9l/run-id.txt'
-          data=json.dumps({'message':'Reserve V59.7.9l matched provider availability recheck','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.4/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.4 specialist discovery once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
-      - name: One byte-identical synthetic request (no retries)
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Observe seven candidate channels
         run: |
           set -euo pipefail
           umask 077
-          python test_provider_availability.py --reservation "$RUNNER_TEMP/v5979l-reservation.txt" --output "$RUNNER_TEMP/v5979l-output" --confirmed --available-neurons "$AVAILABLE_NEURONS"
-      - name: Archive bounded observation
+          python test_specialist_discovery.py --reservation "$RUNNER_TEMP/v604-reservation.txt" --output "$RUNNER_TEMP/v604-output"
+      - name: Archive bounded observation privately
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5979l-output" || exit 0
+          test -d "$RUNNER_TEMP/v604-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9l"
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5979l-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.4'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v604-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_provider_availability import verify
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979l-output'
+          from test_specialist_discovery import verify
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v604-output'
           summary=verify(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA']
-          for name in ('probe-summary.json','manifest.json'):
+          for name in ('summary.json','private-leads.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9l/'+name
-              data=json.dumps({'message':'Archive V59.7.9l '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.4/'+name
+              data=json.dumps({'message':'Archive V60.4 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: provider-availability-recheck-v59.7.9l
-          path: ${{ runner.temp }}/v5979l-output/probe-summary.json
+          name: specialist-source-discovery-v60.4
+          path: |
+            ${{ runner.temp }}/v604-output/summary.json
+            ${{ runner.temp }}/v604-output/manifest.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5979l-output" "$RUNNER_TEMP/v5979l-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v604-output" "$RUNNER_TEMP/v604-reservation.txt"
