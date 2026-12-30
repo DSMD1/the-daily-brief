@@ -920,6 +920,7 @@
       "declared_date_utc": "2026-12-30T11:46:27+00:00",
       "display_timestamp_utc": null,
       "lane": "fresh_declared",
+      "reuse_prior": false,
       "route_id": "euronews",
       "url_hash": "0d0aa179a296f04c0441bb9ab3d0963783aa0b470affad13854278a832ef3b41"
     },
@@ -929,6 +930,7 @@
       "declared_date_utc": "2026-12-29T15:21:31+00:00",
       "display_timestamp_utc": null,
       "lane": "fresh_declared",
+      "reuse_prior": false,
       "route_id": "kyiv_independent",
       "url_hash": "1486ab6b5cd90bf44c92d4fc21f7f0189f23ee61005f39d92ca9d7a1da702c7c"
     },
@@ -938,6 +940,7 @@
       "declared_date_utc": "2026-12-30T11:00:00+00:00",
       "display_timestamp_utc": null,
       "lane": "fresh_declared",
+      "reuse_prior": false,
       "route_id": "row_latest",
       "url_hash": "441626325afc549fe578f4dc6f2e5a79946030e14c30a6442834f45490c33dfc"
     },
@@ -947,6 +950,7 @@
       "declared_date_utc": "2026-12-28T11:00:06+00:00",
       "display_timestamp_utc": null,
       "lane": "contextual",
+      "reuse_prior": true,
       "route_id": "row_latest",
       "url_hash": "6163736b2a9ff9ed310671dcc19166d30cf43f872142b8a4832583e74d953f56"
     },
@@ -956,6 +960,7 @@
       "declared_date_utc": null,
       "display_timestamp_utc": null,
       "lane": "contextual",
+      "reuse_prior": false,
       "route_id": "thekmeal_hiphop",
       "url_hash": "373f47f5cb19a885fddb753e8ebb4ce71abc44248b08432105e3eaeb8e0c5809"
     },
@@ -965,6 +970,7 @@
       "declared_date_utc": null,
       "display_timestamp_utc": null,
       "lane": "contextual",
+      "reuse_prior": false,
       "route_id": "stereogum_all",
       "url_hash": "13f50ee915156922c02945c397c02bfcc35df6a2a716d66f851bb13363531ec8"
     },
@@ -974,6 +980,7 @@
       "declared_date_utc": null,
       "display_timestamp_utc": null,
       "lane": "contextual",
+      "reuse_prior": false,
       "route_id": "hypebeast_fashion",
       "url_hash": "9630dd64d66f4a93e33d99418d3b717076c8e639acbb2e5bcf3fc18bf6e49c45"
     },
@@ -983,6 +990,7 @@
       "declared_date_utc": null,
       "display_timestamp_utc": "2026-12-29T15:47:30+00:00",
       "lane": "unconfirmed",
+      "reuse_prior": false,
       "route_id": "hypebeast_fashion",
       "url_hash": "1953f8c1c7885576ee33a20de101ce67c01d5718650ba44c329f88059ac0a54b"
     }
