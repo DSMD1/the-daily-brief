@@ -1,0 +1,1575 @@
+{
+  "model_calls": 0,
+  "ordinary": {
+    "direct_observations": 1025,
+    "failure_labels": [
+      {
+        "collection_label": "中國",
+        "observations": 1,
+        "publisher": "Google News"
+      },
+      {
+        "collection_label": "東南亞",
+        "observations": 1,
+        "publisher": "Google News"
+      },
+      {
+        "collection_label": "東南亞",
+        "observations": 1,
+        "publisher": "Rappler"
+      },
+      {
+        "collection_label": "熱門趨勢",
+        "observations": 4,
+        "publisher": "ESPN"
+      }
+    ],
+    "first_collection_labels": {
+      "中國": {
+        "google": 120,
+        "non_google": 66,
+        "rows": 186
+      },
+      "商業經濟": {
+        "google": 150,
+        "non_google": 145,
+        "rows": 295
+      },
+      "國際": {
+        "google": 300,
+        "non_google": 216,
+        "rows": 516
+      },
+      "東南亞": {
+        "google": 1012,
+        "non_google": 265,
+        "rows": 1277
+      },
+      "熱門趨勢": {
+        "google": 592,
+        "non_google": 71,
+        "rows": 663
+      },
+      "科技 AI": {
+        "google": 300,
+        "non_google": 121,
+        "rows": 421
+      },
+      "美國": {
+        "google": 150,
+        "non_google": 41,
+        "rows": 191
+      },
+      "香港": {
+        "google": 150,
+        "non_google": 100,
+        "rows": 250
+      }
+    },
+    "google_observations": 2774,
+    "publishers": {
+      "BBC": {
+        "retained_observations": 276,
+        "runs_with_retained": 5
+      },
+      "CNA": {
+        "retained_observations": 125,
+        "runs_with_retained": 5
+      },
+      "ESPN": {
+        "retained_observations": 30,
+        "runs_with_retained": 1
+      },
+      "Inquirer": {
+        "retained_observations": 100,
+        "runs_with_retained": 5
+      },
+      "Rappler": {
+        "retained_observations": 40,
+        "runs_with_retained": 4
+      },
+      "TechCrunch": {
+        "retained_observations": 62,
+        "runs_with_retained": 5
+      },
+      "The Verge": {
+        "retained_observations": 50,
+        "runs_with_retained": 5
+      },
+      "香港電台": {
+        "retained_observations": 342,
+        "runs_with_retained": 5
+      }
+    },
+    "retained_observations": 3799,
+    "runs": 5,
+    "scope": "publisher labels, not exact acquisition routes; legacy collector filters, not verified dates"
+  },
+  "publication_authorized": false,
+  "rank_authorized": false,
+  "registry_adopted": false,
+  "scope": "separate evidence populations; no addition of article counts across cohorts; no source ranking or adoption",
+  "source_requests": 0,
+  "v58_expansion": {
+    "added_direct": 112,
+    "baseline_direct": 214,
+    "expanded_direct": 326,
+    "new_group_signatures": 8,
+    "publication_authorized": false,
+    "run_id": "50442304207",
+    "scope": "historical matched metadata sidecar; body outcomes selected sample separate from endpoints",
+    "selected_body_statuses": {
+      "BBC": {
+        "article": 5
+      },
+      "CNA": {
+        "article": 1
+      },
+      "Inquirer": {
+        "http_403": 2
+      },
+      "Rappler": {
+        "article": 1,
+        "insufficient_visible_body": 1
+      },
+      "South China Morning Post": {
+        "paywall_declared": 6
+      },
+      "The Guardian": {
+        "article": 4
+      },
+      "VnExpress": {
+        "article": 1
+      }
+    },
+    "sidecar_feeds": [
+      {
+        "accepted": 30,
+        "feed": "https://www.theguardian.com/world/rss",
+        "publisher": "The Guardian",
+        "status": "ok"
+      },
+      {
+        "accepted": 5,
+        "feed": "https://www.theguardian.com/business/rss",
+        "publisher": "The Guardian",
+        "status": "ok"
+      },
+      {
+        "accepted": 17,
+        "feed": "https://www.scmp.com/rss/2/feed",
+        "publisher": "South China Morning Post",
+        "status": "ok"
+      },
+      {
+        "accepted": 25,
+        "feed": "https://www.scmp.com/rss/4/feed",
+        "publisher": "South China Morning Post",
+        "status": "ok"
+      },
+      {
+        "accepted": 22,
+        "feed": "https://www.scmp.com/rss/5/feed",
+        "publisher": "South China Morning Post",
+        "status": "ok"
+      },
+      {
+        "accepted": 12,
+        "feed": "https://e.vnexpress.net/rss/news.rss",
+        "publisher": "VnExpress",
+        "status": "ok"
+      },
+      {
+        "accepted": 4,
+        "feed": "https://e.vnexpress.net/rss/world.rss",
+        "publisher": "VnExpress",
+        "status": "ok"
+      },
+      {
+        "feed": "https://en.antaranews.com/rss/latest-news.xml",
+        "http_status": 404,
+        "publisher": "ANTARA",
+        "status": "failed"
+      }
+    ]
+  },
+  "v59_portfolio": {
+    "channels": [
+      {
+        "access": "historical_transport_context_only",
+        "channel": "voa_east_asia",
+        "collection": "parsed_empty",
+        "coverage_hints": [
+          "east_asia",
+          "international"
+        ],
+        "dates": {
+          "context_candidate": 0,
+          "fresh_candidate": 0,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "VOA",
+        "research_disposition": "monitor_only",
+        "retained": 0,
+        "role_hint": "newsroom",
+        "source_ready": false
+      },
+      {
+        "access": "historical_transport_context_only",
+        "channel": "voa_technology",
+        "collection": "parsed_empty",
+        "coverage_hints": [
+          "technology",
+          "science"
+        ],
+        "dates": {
+          "context_candidate": 0,
+          "fresh_candidate": 0,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "VOA",
+        "research_disposition": "monitor_only",
+        "retained": 0,
+        "role_hint": "newsroom",
+        "source_ready": false
+      },
+      {
+        "access": "historical_transport_context_only",
+        "channel": "euronews",
+        "collection": "parsed_nonempty",
+        "coverage_hints": [
+          "international",
+          "europe"
+        ],
+        "dates": {
+          "context_candidate": 0,
+          "fresh_candidate": 30,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "Euronews",
+        "research_disposition": "candidate_editorial_review",
+        "retained": 30,
+        "role_hint": "newsroom",
+        "source_ready": false
+      },
+      {
+        "access": "historical_transport_context_only",
+        "channel": "kyiv_independent",
+        "collection": "parsed_nonempty",
+        "coverage_hints": [
+          "ukraine",
+          "regional_reporting"
+        ],
+        "dates": {
+          "context_candidate": 0,
+          "fresh_candidate": 28,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "Kyiv Independent",
+        "research_disposition": "candidate_editorial_review",
+        "retained": 28,
+        "role_hint": "newsroom",
+        "source_ready": false
+      },
+      {
+        "access": "historical_transport_context_only",
+        "channel": "hk_isd_zh",
+        "collection": "parsed_nonempty",
+        "coverage_hints": [
+          "hong_kong",
+          "local_policy",
+          "public_data"
+        ],
+        "dates": {
+          "context_candidate": 0,
+          "fresh_candidate": 30,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "HK ISD",
+        "research_disposition": "candidate_editorial_review",
+        "retained": 30,
+        "role_hint": "official",
+        "source_ready": false
+      },
+      {
+        "access": "historical_transport_context_only",
+        "channel": "uk_press",
+        "collection": "parsed_nonempty",
+        "coverage_hints": [
+          "united_kingdom",
+          "policy"
+        ],
+        "dates": {
+          "context_candidate": 0,
+          "fresh_candidate": 1,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "GOV.UK",
+        "research_disposition": "candidate_editorial_review",
+        "retained": 1,
+        "role_hint": "official",
+        "source_ready": false
+      },
+      {
+        "access": "historical_transport_context_only",
+        "channel": "eu_trade",
+        "collection": "parsed_empty",
+        "coverage_hints": [
+          "trade",
+          "economics",
+          "europe"
+        ],
+        "dates": {
+          "context_candidate": 0,
+          "fresh_candidate": 0,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "EU Commission",
+        "research_disposition": "monitor_only",
+        "retained": 0,
+        "role_hint": "official",
+        "source_ready": false
+      },
+      {
+        "access": "historical_transport_context_only",
+        "channel": "row_latest",
+        "collection": "parsed_nonempty",
+        "coverage_hints": [
+          "technology",
+          "cross_regional"
+        ],
+        "dates": {
+          "context_candidate": 1,
+          "fresh_candidate": 1,
+          "outside_window": 0,
+          "unknown": 0
+        },
+        "editorial_value": "not_assessed_by_this_census",
+        "enabled": false,
+        "family_hint": "Rest of World",
+        "research_disposition": "candidate_editorial_review",
+        "retained": 2,
+        "role_hint": "newsroom",
+        "source_ready": false
+      }
+    ],
+    "retained": 91,
+    "run_id": "52476573127",
+    "scope": "historical channel IDs; exact endpoint not reconstructed"
+  },
+  "v60_specialist": {
+    "date_observation_counts": {
+      "context_candidate": 16,
+      "fresh_candidate": 0,
+      "outside_window": 12,
+      "unknown": 123
+    },
+    "dossiers": [
+      {
+        "enabled": false,
+        "endpoint": "https://fashionista.com/news-sitemap.xml",
+        "historically_parsed": false,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "held",
+          "coverage_hint": "fashion_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": 403,
+          "phase": "listing",
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "fashion_reporting",
+          "route_id": "fashionista",
+          "run_id": "52712565924",
+          "source_ready": false,
+          "status": "http_error",
+          "version": "60.4"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "held",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": 403,
+            "phase": "listing",
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "fashion_reporting",
+            "route_id": "fashionista",
+            "run_id": "52712565924",
+            "source_ready": false,
+            "status": "http_error",
+            "version": "60.4"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://fashionunited.com/news",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "fashion_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "robots_pattern_unconfirmed",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "fashion_trade_reporting",
+          "route_id": "fashionunited",
+          "run_id": "52712565924",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.4"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "robots_pattern_unconfirmed",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "fashion_trade_reporting",
+            "route_id": "fashionunited",
+            "run_id": "52712565924",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.4"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://feed.koreatimes.co.kr/k/entertainment.xml",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "korean_music_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "unexpected_response",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "general_entertainment_reporting",
+          "route_id": "koreatimes_entertainment_rss",
+          "run_id": "52716765306",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.5"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "korean_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "unexpected_response",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "general_entertainment_reporting",
+            "route_id": "koreatimes_entertainment_rss",
+            "run_id": "52716765306",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.5"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://hiphople.com/news_kr",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "korean_music_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": 403,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "hiphop_rnb_reporting",
+          "route_id": "hiphople",
+          "run_id": "52712565924",
+          "source_ready": false,
+          "status": "http_error",
+          "version": "60.4"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "korean_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": 403,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "hiphop_rnb_reporting",
+            "route_id": "hiphople",
+            "run_id": "52712565924",
+            "source_ready": false,
+            "status": "http_error",
+            "version": "60.4"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://hypebeast.com/fashion",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "fashion_candidate",
+          "dates": {
+            "context_candidate": 1,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 10
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_editorial_review",
+          "retained": 11,
+          "role_hint": "streetwear_design_editorial",
+          "route_id": "hypebeast_fashion",
+          "run_id": "52730972317",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.11"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "held",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "listing",
+            "publication_time_verified": false,
+            "reason": "layout_unconfirmed",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "streetwear_design_editorial",
+            "route_id": "hypebeast_fashion",
+            "run_id": "52724708891",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.8"
+          },
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 1,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 10
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_editorial_review",
+            "retained": 11,
+            "role_hint": "streetwear_design_editorial",
+            "route_id": "hypebeast_fashion",
+            "run_id": "52730972317",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.11"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://pitchfork.com/feed/google-latest-news/sitemap-google-news",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "us_music_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "robots_pattern_unconfirmed",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "music_reporting",
+          "route_id": "pitchfork",
+          "run_id": "52712565924",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.4"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "us_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "robots_pattern_unconfirmed",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "music_reporting",
+            "route_id": "pitchfork",
+            "run_id": "52712565924",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.4"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://poclanos.com/archive/",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "korean_music_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 12
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_metadata_only",
+          "retained": 12,
+          "role_hint": "distributor_first_party",
+          "route_id": "poclanos",
+          "run_id": "52712565924",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.4"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "korean_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 12
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_metadata_only",
+            "retained": 12,
+            "role_hint": "distributor_first_party",
+            "route_id": "poclanos",
+            "run_id": "52712565924",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.4"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://ratedrnb.com/news/",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "us_music_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 6
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_metadata_only",
+          "retained": 6,
+          "role_hint": "rnb_reporting",
+          "route_id": "ratedrnb_news",
+          "run_id": "52716765306",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.5"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "us_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 6
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_metadata_only",
+            "retained": 6,
+            "role_hint": "rnb_reporting",
+            "route_id": "ratedrnb_news",
+            "run_id": "52716765306",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.5"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://stereogum.com/all",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "us_music_candidate",
+          "dates": {
+            "context_candidate": 12,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_editorial_review",
+          "retained": 12,
+          "role_hint": "music_reporting",
+          "route_id": "stereogum_all",
+          "run_id": "52719413016",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.6"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "us_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 12
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_metadata_only",
+            "retained": 12,
+            "role_hint": "music_reporting",
+            "route_id": "stereogum_all",
+            "run_id": "52716765306",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.5"
+          },
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "us_music_candidate",
+            "dates": {
+              "context_candidate": 12,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_editorial_review",
+            "retained": 12,
+            "role_hint": "music_reporting",
+            "route_id": "stereogum_all",
+            "run_id": "52719413016",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.6"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://stereogum.com/category/music",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "us_music_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 12
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_metadata_only",
+          "retained": 12,
+          "role_hint": "music_reporting",
+          "route_id": "stereogum",
+          "run_id": "52712565924",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.4"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "us_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 12
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_metadata_only",
+            "retained": 12,
+            "role_hint": "music_reporting",
+            "route_id": "stereogum",
+            "run_id": "52712565924",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.4"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://thekmeal.com/category/k-hip-hop/",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "korean_music_candidate",
+          "dates": {
+            "context_candidate": 3,
+            "fresh_candidate": 0,
+            "outside_window": 12,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_editorial_review",
+          "retained": 15,
+          "role_hint": "hiphop_rnb_roundups",
+          "route_id": "thekmeal_hiphop",
+          "run_id": "52719413016",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.6"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "korean_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 17
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_metadata_only",
+            "retained": 17,
+            "role_hint": "hiphop_rnb_roundups",
+            "route_id": "thekmeal_hiphop",
+            "run_id": "52716765306",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.5"
+          },
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "korean_music_candidate",
+            "dates": {
+              "context_candidate": 3,
+              "fresh_candidate": 0,
+              "outside_window": 12,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_editorial_review",
+            "retained": 15,
+            "role_hint": "hiphop_rnb_roundups",
+            "route_id": "thekmeal_hiphop",
+            "run_id": "52719413016",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.6"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://vietnamnews.vn/rss/society.rss",
+        "historically_parsed": false,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "held",
+          "coverage_hint": "Vietnam",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "feed",
+          "publication_time_verified": false,
+          "reason": "decode_or_parse_error",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "national_news_agency_publication",
+          "route_id": "vietnamnews_society",
+          "run_id": "52733260976",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.12"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "held",
+            "coverage_hint": "Vietnam",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "feed",
+            "publication_time_verified": false,
+            "reason": "decode_or_parse_error",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "national_news_agency_publication",
+            "route_id": "vietnamnews_society",
+            "run_id": "52733260976",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.12"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://www.koreanindie.com/",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "korean_music_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 24
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_metadata_only",
+          "retained": 24,
+          "role_hint": "independent_music_reporting",
+          "route_id": "korean_indie",
+          "run_id": "52712565924",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.4"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "korean_music_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 24
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_metadata_only",
+            "retained": 24,
+            "role_hint": "independent_music_reporting",
+            "route_id": "korean_indie",
+            "run_id": "52712565924",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.4"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://www.lemonde.fr/en/fashion/rss_full.xml",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "fashion_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "robots_pattern_unconfirmed",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "fashion_reporting",
+          "route_id": "lemonde_fashion_rss",
+          "run_id": "52716765306",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.5"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "robots_pattern_unconfirmed",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "fashion_reporting",
+            "route_id": "lemonde_fashion_rss",
+            "run_id": "52716765306",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.5"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://www.malaymail.com/feed/rss/malaysia",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "Malaysia",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "robots_pattern_unconfirmed",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "local_newsroom",
+          "route_id": "malaymail_malaysia",
+          "run_id": "52733260976",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.12"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "Malaysia",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "robots_pattern_unconfirmed",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "local_newsroom",
+            "route_id": "malaymail_malaysia",
+            "run_id": "52733260976",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.12"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://www.sfa.gov.sg/rss/newsroom",
+        "historically_parsed": true,
+        "latest": {
+          "access": "allowed_at_observation",
+          "collection": "parsed_nonempty",
+          "coverage_hint": "Singapore",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 30
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": null,
+          "publication_time_verified": false,
+          "reason": null,
+          "research_disposition": "candidate_metadata_only",
+          "retained": 30,
+          "role_hint": "official_agency_first_party",
+          "route_id": "sfa_newsroom",
+          "run_id": "52733260976",
+          "source_ready": false,
+          "status": "parsed",
+          "version": "60.12"
+        },
+        "observations": [
+          {
+            "access": "allowed_at_observation",
+            "collection": "parsed_nonempty",
+            "coverage_hint": "Singapore",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 30
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": null,
+            "publication_time_verified": false,
+            "reason": null,
+            "research_disposition": "candidate_metadata_only",
+            "retained": 30,
+            "role_hint": "official_agency_first_party",
+            "route_id": "sfa_newsroom",
+            "run_id": "52733260976",
+            "source_ready": false,
+            "status": "parsed",
+            "version": "60.12"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://www.thefashionlaw.com/retail/fashion-and-luxury/",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "fashion_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "robots_pattern_unconfirmed",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "fashion_business_legal_editorial",
+          "route_id": "fashionlaw_fashion",
+          "run_id": "52724708891",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.8"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "robots_pattern_unconfirmed",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "fashion_business_legal_editorial",
+            "route_id": "fashionlaw_fashion",
+            "run_id": "52724708891",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.8"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://www.theguardian.com/fashion/rss",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "fashion_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "header_directive",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "fashion_reporting",
+          "route_id": "guardian_fashion_rss",
+          "run_id": "52716765306",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.5"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "header_directive",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "fashion_reporting",
+            "route_id": "guardian_fashion_rss",
+            "run_id": "52716765306",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.5"
+          }
+        ]
+      },
+      {
+        "enabled": false,
+        "endpoint": "https://www.vogue.com/fashion",
+        "historically_parsed": false,
+        "latest": {
+          "access": "not_admitted",
+          "collection": "held",
+          "coverage_hint": "fashion_candidate",
+          "dates": {
+            "context_candidate": 0,
+            "fresh_candidate": 0,
+            "outside_window": 0,
+            "unknown": 0
+          },
+          "editorial_value": "not_assessed",
+          "http_status": null,
+          "phase": "robots",
+          "publication_time_verified": false,
+          "reason": "robots_pattern_unconfirmed",
+          "research_disposition": "park_until_new_evidence",
+          "retained": 0,
+          "role_hint": "fashion_creative_culture_editorial",
+          "route_id": "vogue_fashion",
+          "run_id": "52724708891",
+          "source_ready": false,
+          "status": "held",
+          "version": "60.8"
+        },
+        "observations": [
+          {
+            "access": "not_admitted",
+            "collection": "held",
+            "coverage_hint": "fashion_candidate",
+            "dates": {
+              "context_candidate": 0,
+              "fresh_candidate": 0,
+              "outside_window": 0,
+              "unknown": 0
+            },
+            "editorial_value": "not_assessed",
+            "http_status": null,
+            "phase": "robots",
+            "publication_time_verified": false,
+            "reason": "robots_pattern_unconfirmed",
+            "research_disposition": "park_until_new_evidence",
+            "retained": 0,
+            "role_hint": "fashion_creative_culture_editorial",
+            "route_id": "vogue_fashion",
+            "run_id": "52724708891",
+            "source_ready": false,
+            "status": "held",
+            "version": "60.8"
+          }
+        ]
+      }
+    ],
+    "endpoint_count": 19,
+    "historically_parsed_endpoints": 8,
+    "latest_dispositions": {
+      "candidate_editorial_review": 3,
+      "candidate_metadata_only": 5,
+      "park_until_new_evidence": 11
+    },
+    "retained_observations": 151,
+    "route_observations": 22,
+    "runs": [
+      {
+        "manifest_blob": "d346607cc7d69597fdf9254565bfbc145f77b596",
+        "requests": 11,
+        "retained": 48,
+        "route_observations": 7,
+        "run_id": "52712565924",
+        "summary_blob": "60f7fdfbc235a106b725855b108dcea8c75e6971",
+        "version": "60.4"
+      },
+      {
+        "manifest_blob": "9f027e28c82f9b7f7229a8c6814c46bd37a59aae",
+        "requests": 9,
+        "retained": 35,
+        "route_observations": 6,
+        "run_id": "52716765306",
+        "summary_blob": "b920049e8f88a093d093209381c99b24c388f28b",
+        "version": "60.5"
+      },
+      {
+        "manifest_blob": "ac1b6fcb7b7d7d0ac4972bae2046fc77dc45fb88",
+        "requests": 4,
+        "retained": 27,
+        "route_observations": 2,
+        "run_id": "52719413016",
+        "summary_blob": "2cf538011719724a8ee11ff064fc41a9b528429b",
+        "version": "60.6"
+      },
+      {
+        "manifest_blob": "24072d2b982ec68d0f6b074f58ff3c52df6ea359",
+        "requests": 4,
+        "retained": 0,
+        "route_observations": 3,
+        "run_id": "52724708891",
+        "summary_blob": "62762c6d5dd68a86a359f77cd10395ae37c8dfbc",
+        "version": "60.8"
+      },
+      {
+        "manifest_blob": "8c19e9c11937a64fbde3037093ee75357a778657",
+        "requests": 2,
+        "retained": 11,
+        "route_observations": 1,
+        "run_id": "52730972317",
+        "summary_blob": "f48574d4651f65004be5594265d7c701224b1357",
+        "version": "60.11"
+      },
+      {
+        "manifest_blob": "ad80aff89561fb003a6bd955c26fdc9a56d3d43a",
+        "requests": 5,
+        "retained": 30,
+        "route_observations": 3,
+        "run_id": "52733260976",
+        "summary_blob": "912f9b955582845af6d7559baff7051af432ee25",
+        "version": "60.12"
+      }
+    ]
+  },
+  "version": "60.13",
+  "writer_authorized": false
+}
