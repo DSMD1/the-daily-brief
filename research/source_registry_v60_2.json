@@ -1,0 +1,1000 @@
+{
+  "version": "60.2",
+  "collector_blob": "572be00f0e55004c73c7ebb7f548098a74271e47",
+  "pilot_blob": "02998180d947f266157522a2dddb16be97c59864",
+  "routes": [
+    {
+      "id": "legacy:916479b7196a18d0aecd6fc6dfaf64e64cba340d4315a61fa7e09c4c6e28dda2",
+      "status": "legacy_configured",
+      "endpoint": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "CNA",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:e4fa1af0349839996b234f4afacd32d5dbd40fe1ad2b1cd33e255334f486029a",
+      "status": "legacy_configured",
+      "endpoint": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "CNA",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:038d92dc8a2f5d2a3fe50037cdb0762a92fdce56395afd8097c73156ad1fe46a",
+      "status": "legacy_configured",
+      "endpoint": "https://www.rappler.com/philippines/feed/",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "Rappler",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:23fa3cb207a449352c19c547e6941e3e54b7ddaa91d6e666dae0b6b8a28cda27",
+      "status": "legacy_configured",
+      "endpoint": "https://www.inquirer.net/fullfeed",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "Inquirer",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:d3862fcd32c4b3ded5836a80f27082653d902a80d32130dabfef18c8d7a15c81",
+      "status": "legacy_configured",
+      "endpoint": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "香港電台",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "香港"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:659f9026a2ec9312054b03d6128d800d4f3f5821e939d9f163a0c6f77670bd77",
+      "status": "legacy_configured",
+      "endpoint": "https://rthk.hk/rthk/news/rss/c_expressnews_greaterchina.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "香港電台",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "中國"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:5795674d45eb187bf6da13c478dd77bd527ae4e3b48cf96d7c0d9aa6d89f60a2",
+      "status": "legacy_configured",
+      "endpoint": "https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "香港電台",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "國際"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:4608828b4bef209a6989097b4bac355d916bc5e7d68c37fe5f4561341f62910c",
+      "status": "legacy_configured",
+      "endpoint": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "香港電台",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "商業經濟"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:1796df62c4a287ccaef670b248b7f98c53c459052b150f85ca9c3a5f12e46d0d",
+      "status": "legacy_configured",
+      "endpoint": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "BBC",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "國際"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:94537534d0ee5d247dde4fcd2e80b68dcc475c4fe059c925d11da66e03e66eaf",
+      "status": "legacy_configured",
+      "endpoint": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "BBC",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "商業經濟"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:8fb86334c28d493c031a836192a2f2942721e7f205e91c8f6dc6d4454ca1f26f",
+      "status": "legacy_configured",
+      "endpoint": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "BBC",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "科技 AI"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:53c48ae9a4744dfbca2012a8efba3a293b3f629468803e0e3a5255ac67f24713",
+      "status": "legacy_configured",
+      "endpoint": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "BBC",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "美國"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:71272efb1480a0bead9ac3800f7011a1e5cb634da954f3ea18403e0fefb7f2e9",
+      "status": "legacy_configured",
+      "endpoint": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "BBC",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "熱門趨勢"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:8bc0466da15a816621f777e304c508598cc9c0df90346760e078b561bae5e4d0",
+      "status": "legacy_configured",
+      "endpoint": "https://www.espn.com/espn/rss/news",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "ESPN",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "熱門趨勢"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:f411b800bb5b75e048a90de1550886a20e2833c214985e7bd2dab6796caddecb",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+%E6%96%B0%E8%81%9E+when%3A2d&gl=HK&hl=zh-HK&ceid=HK%3Azh-Hant",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "zh-HK",
+      "coverage_hints": [
+        "香港"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:ca67bb4253eb97e60280ed5f037af3c9368b6332391b25a2d28d3002d057fbdc",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9C%8B+%E6%96%B0%E8%81%9E+when%3A2d&gl=HK&hl=zh-HK&ceid=HK%3Azh-Hant",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "zh-HK",
+      "coverage_hints": [
+        "中國"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:faea73d4c8c4c0fabdaa0444ad1531a3b3dd8ae524d0849e7db6cc678c18cb35",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=world+news+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "國際"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:abd08dbf3ac6030f87ed630889cb3b309d176b4911b64dbefe9aa9038fe5a61e",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=Japan+OR+Korea+OR+Taiwan+OR+India+news+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "國際"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:4d416ae16f7966f3f287ffa5a9920862a3d00908c671360cacc19942d87ae730",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=United+States+politics+OR+society+OR+economy+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "美國"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:4a0498f5ebc3376080aab64c50a3817c6e68fe3575ae03c0d430775ba83a74df",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=global+business+OR+markets+OR+economy+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "商業經濟"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:5679cbb3c66893cc0cb68ec3f5ba810c54c1736b482aa804f5c59244c959419e",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=artificial+intelligence+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "科技 AI"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:d48864c63e9ba952df73738d097079a4fbc8bbf30cf8745a8272986b3a5f9172",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=technology+news+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "科技 AI"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:8c3d9d5d77bb3a8307bb80e9c74bc27f4aac9347d5d99b92c5079c6cf9e588e7",
+      "status": "legacy_configured",
+      "endpoint": "https://www.theverge.com/rss/index.xml",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "The Verge",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "科技 AI"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:f84187f7c52ef9b346198263cd46c96b18aca5195c5b403c3e9a155ab3a4d314",
+      "status": "legacy_configured",
+      "endpoint": "https://techcrunch.com/feed/",
+      "discovery_method": "publisher_rss",
+      "publisher_hint": "TechCrunch",
+      "reporting_family_verified": false,
+      "role_hint": "publisher_feed",
+      "language_hint": null,
+      "coverage_hints": [
+        "科技 AI"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:e27766c0e3c1027b2f4fbeabc2ca399e7a7c8bff991dec9aa54faf39133fcb94",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=entertainment+OR+film+OR+music+OR+celebrity+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "熱門趨勢"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:7c7c1cbb6548f6a473b83190c33c86831fc08fa94ae24220ad69b5a9d1f02b38",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=sports+OR+football+OR+tennis+OR+basketball+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "熱門趨勢"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:f3c1d55476034c33850f047312efe1031bfe447f5743947c7f1d8656b13d4f2b",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=viral+OR+pop+culture+OR+lifestyle+trends+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "熱門趨勢"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:549c29ea2b51779960c546894eaec2aa7a44d05ee6a08e802f97154e0180c5d0",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=%E5%A8%9B%E6%A8%82+OR+%E9%AB%94%E8%82%B2+OR+%E7%86%B1%E9%96%80%E8%A9%B1%E9%A1%8C+when%3A2d&gl=HK&hl=zh-HK&ceid=HK%3Azh-Hant",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "zh-HK",
+      "coverage_hints": [
+        "熱門趨勢"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:7b837ccca5beccd11d391494e41de1663e5009953621dc98df86073c10e0f4b0",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=site%3Achannelnewsasia.com+Singapore+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:7239c659966720dbb9d4de9d38836896eba937fe98ba8c7db6101c7872484fcd",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=site%3Athestar.com.my+Malaysia+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:3017f340e8e57c40c3479d5f2049e8294b5331bbc72c138600f8a990a722bb13",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=site%3Ainquirer.net+Philippines+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:90af30ae2bc01ac2d9cd0bfb3dceca346b905d60a93225aec4d7ce8f85a6bd65",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=site%3Abangkokpost.com+Thailand+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:d39c21486afd5eb40d1af4f49c984e3c1e1679eb1e06305ee51dc65261d12790",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=site%3Ae.vnexpress.net+Vietnam+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:18cf15bdb5a0c18dd319c9e4ccecb5d6d4741128dce3bdd650872febf32986a7",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=site%3Athejakartapost.com+Indonesia+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "legacy:87cb7c29d2365a07a2c5aef0d52582cff12bfd0477e68656ae4f42c27d8aa93c",
+      "status": "legacy_configured",
+      "endpoint": "https://news.google.com/rss/search?q=ASEAN+OR+Cambodia+OR+Laos+OR+Myanmar+OR+Brunei+OR+Timor-Leste+when%3A2d&gl=US&hl=en-US&ceid=US%3Aen",
+      "discovery_method": "google_news_rss",
+      "publisher_hint": null,
+      "reporting_family_verified": false,
+      "role_hint": "aggregator",
+      "language_hint": "en-US",
+      "coverage_hints": [
+        "東南亞"
+      ],
+      "hint_basis": "legacy_collection_label_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false
+    },
+    {
+      "id": "pilot:voa_east_asia",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "rss",
+      "publisher_hint": "VOA",
+      "reporting_family_verified": false,
+      "role_hint": "newsroom",
+      "language_hint": "en",
+      "coverage_hints": [
+        "east_asia",
+        "international"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed_empty",
+        "retained": 0
+      }
+    },
+    {
+      "id": "pilot:voa_technology",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "rss",
+      "publisher_hint": "VOA",
+      "reporting_family_verified": false,
+      "role_hint": "newsroom",
+      "language_hint": "en",
+      "coverage_hints": [
+        "technology",
+        "science"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed_empty",
+        "retained": 0
+      }
+    },
+    {
+      "id": "pilot:euronews",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "news_sitemap",
+      "publisher_hint": "Euronews",
+      "reporting_family_verified": false,
+      "role_hint": "newsroom",
+      "language_hint": "unverified",
+      "coverage_hints": [
+        "international",
+        "europe"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed",
+        "retained": 30
+      }
+    },
+    {
+      "id": "pilot:kyiv_independent",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "news_sitemap",
+      "publisher_hint": "Kyiv Independent",
+      "reporting_family_verified": false,
+      "role_hint": "newsroom",
+      "language_hint": "unverified",
+      "coverage_hints": [
+        "ukraine",
+        "regional_reporting"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed",
+        "retained": 28
+      }
+    },
+    {
+      "id": "pilot:hk_isd_zh",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "rss",
+      "publisher_hint": "HK ISD",
+      "reporting_family_verified": false,
+      "role_hint": "official",
+      "language_hint": "zh-Hant",
+      "coverage_hints": [
+        "hong_kong",
+        "local_policy",
+        "public_data"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed",
+        "retained": 30
+      }
+    },
+    {
+      "id": "pilot:uk_press",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "uk",
+      "publisher_hint": "GOV.UK",
+      "reporting_family_verified": false,
+      "role_hint": "official",
+      "language_hint": "en",
+      "coverage_hints": [
+        "united_kingdom",
+        "policy"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed",
+        "retained": 1
+      }
+    },
+    {
+      "id": "pilot:eu_trade",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "rss",
+      "publisher_hint": "EU Commission",
+      "reporting_family_verified": false,
+      "role_hint": "official",
+      "language_hint": "en",
+      "coverage_hints": [
+        "trade",
+        "economics",
+        "europe"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed_empty",
+        "retained": 0
+      }
+    },
+    {
+      "id": "pilot:row_latest",
+      "status": "historical_metadata_observed",
+      "endpoint": null,
+      "discovery_method": "rss",
+      "publisher_hint": "Rest of World",
+      "reporting_family_verified": false,
+      "role_hint": "newsroom",
+      "language_hint": "en",
+      "coverage_hints": [
+        "technology",
+        "cross_regional"
+      ],
+      "hint_basis": "prior_pilot_declared_capability_not_story_classification",
+      "source_ready": false,
+      "enabled_by_registry": false,
+      "prior_observation": {
+        "run_id": "52476573127",
+        "status": "parsed",
+        "retained": 2
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "international",
+      "label": "國際",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "international"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hong_kong",
+      "label": "香港",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "hong_kong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "china",
+      "label": "中國",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "china"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "united_states",
+      "label": "美國",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "united_states"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "southeast_asia",
+      "label": "東南亞",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "southeast_asia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taiwan",
+      "label": "台灣",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "taiwan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "japan_korea",
+      "label": "日本及韓國",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "japan",
+            "south_korea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "label": "歐洲",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "europe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middle_east",
+      "label": "中東",
+      "group": "region",
+      "rules": [
+        {
+          "geography": [
+            "middle_east"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business_economy",
+      "label": "商業經濟",
+      "group": "topic",
+      "rules": [
+        {
+          "subject": [
+            "business",
+            "economics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technology_ai",
+      "label": "科技與 AI",
+      "group": "topic",
+      "rules": [
+        {
+          "subject": [
+            "technology",
+            "ai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science_space",
+      "label": "科學與太空",
+      "group": "topic",
+      "rules": [
+        {
+          "subject": [
+            "science",
+            "space"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "environment_climate",
+      "label": "環境與氣候",
+      "group": "topic",
+      "rules": [
+        {
+          "subject": [
+            "environment",
+            "climate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "體育",
+      "group": "topic",
+      "rules": [
+        {
+          "subject": [
+            "sports"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "culture_entertainment",
+      "label": "文化與娛樂",
+      "group": "topic",
+      "rules": [
+        {
+          "subject": [
+            "culture",
+            "entertainment",
+            "music"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "society",
+      "label": "社會民生",
+      "group": "topic",
+      "rules": [
+        {
+          "subject": [
+            "society",
+            "health",
+            "medicine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us_music",
+      "label": "美國音樂",
+      "group": "interest",
+      "rules": [
+        {
+          "subject": [
+            "music"
+          ],
+          "music_market": [
+            "united_states"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korean_music",
+      "label": "韓國音樂",
+      "group": "interest",
+      "rules": [
+        {
+          "subject": [
+            "music"
+          ],
+          "music_market": [
+            "south_korea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fashion",
+      "label": "時尚",
+      "group": "interest",
+      "rules": [
+        {
+          "subject": [
+            "fashion"
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved_portfolios": [
+    "us_music",
+    "korean_music",
+    "fashion"
+  ],
+  "source_requests": 0,
+  "model_calls": 0,
+  "rank_authorized": false,
+  "publication_authorized": false,
+  "writer_authorized": false
+}
