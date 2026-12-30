@@ -70,6 +70,20 @@ class Cases(unittest.TestCase):
         self.assertEqual(r["robots_requests"],6);self.assertEqual(r["page_requests"],6)
         self.assertEqual(hits.count("https://row_latest.test/robots.txt"),1)
         self.assertFalse(any("row_latest.test/story" in v for v in hits))
+    def test_reuse_prior_no_page(self):
+        rows=[]
+        for i,n in enumerate((*p.REVIEW_ROUTES,"row_latest","hypebeast_fashion")):
+            z=spec(n);z.update(case_id=f"E{i+1}",target=f"https://{n}.test/story{i}",reuse_prior=(i==6));rows.append(z)
+        hits=[]
+        def get(url,agent):
+            hits.append(url)
+            if url.endswith("/robots.txt"):return b"User-agent: *\nAllow: /"
+            return page(next(r for r in rows if r["target"]==url))
+        with patch.object(p,"freeze",return_value=({"baseline":[]},{},rows)):
+            r=p.observe(None,get,lambda:NOW,"1","a"*40)
+        self.assertEqual(r["page_requests"],7);self.assertEqual(r["robots_requests"],6)
+        self.assertEqual(r["cases"][6]["status"],"prior_context_review_reused")
+        self.assertNotIn(rows[6]["target"],hits)
     def test_frozen_actual_if_available(self):
         root=Path(os.environ.get("V6015_INPUT",".v6015-actual"))
         if not root.exists():self.skipTest("private archive not present")
