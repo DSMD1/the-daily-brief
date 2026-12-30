@@ -1,0 +1,992 @@
+{
+  "baseline_titles": 557,
+  "hk_titles": 30,
+  "known_examples": 5,
+  "known_examples_retrieval": [
+    {
+      "candidate_url_hash": "48af7ada77f06bd40bb3348a98990dfd90475038fba1a28e8b459a89fbb1514c",
+      "known_baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+      "retrieved_rank": 2
+    },
+    {
+      "candidate_url_hash": "1a7184af30253d83f44d316f16927002f4114781fa61551106f7724ce5be0590",
+      "known_baseline_url_hash": "5d612e2df01b051017037c547a8ecda30c2defd49922ffe77c73ebcee034d722",
+      "retrieved_rank": 1
+    },
+    {
+      "candidate_url_hash": "806d4565a96a272e4d6d21ea547ab56188e41c8e642b0da5f7292a0ebdff81c1",
+      "known_baseline_url_hash": "bb9d08d6f529e25607e458e72982b583552ac8353c9aa5d30cf7e085d8142f3c",
+      "retrieved_rank": 1
+    },
+    {
+      "candidate_url_hash": "56dedfe36e2ffb6cbb2b90832065478468ff348f830300d1cd71bcae87fe5a4d",
+      "known_baseline_url_hash": "0e4a9c25e94c7595aad20329af1e978a679ba98754f635cbb5883084922cd72a",
+      "retrieved_rank": 1
+    },
+    {
+      "candidate_url_hash": "64a464e86e0b7c32bf1a0cf8632c60ab0a7dc34b182793430f01d6fc436788a8",
+      "known_baseline_url_hash": "d2718f769802f3da499dc439715df6d7aab23c38fb5509466f2984f8485e7b8c",
+      "retrieved_rank": 1
+    }
+  ],
+  "known_top3": 5,
+  "model_calls": 0,
+  "parent_run": "52755316187",
+  "publication_authorized": false,
+  "rows": [
+    {
+      "candidate_url_hash": "767245e3c1729fc9d67953273aba68e1ffa3a95d84704873e83b8b720b07556d",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "174d9b2e6ab9fa796e71e6f08630c7a34c394a37fb858b8412e1b0dd6e87681b",
+          "cjk_score": 0.0,
+          "english_score": 1.0,
+          "english_shared": 1,
+          "exact": false,
+          "retrieval_score": 1.0
+        },
+        {
+          "baseline_url_hash": "a532a821e50c7b3a13ea651e88042d1576ea11bcdc4b88a1b9b5c43f2892be2d",
+          "cjk_score": 0.0,
+          "english_score": 1.0,
+          "english_shared": 1,
+          "exact": false,
+          "retrieval_score": 1.0
+        },
+        {
+          "baseline_url_hash": "dc0daef9fcad04014870346556ea5f8f00c2d7de03981efa5b5184d2de5a23fc",
+          "cjk_score": 0.0,
+          "english_score": 1.0,
+          "english_shared": 1,
+          "exact": false,
+          "retrieval_score": 1.0
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "c3eed7e65adea34648e5fea652c969b04555c31a782bdc4bb731d61235d37f84",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "06c5591b3788c96346cb83450c5494f6cf64d1b9b0c883c52609a4b8d9a62b29",
+          "cjk_score": 0.029412,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.029412
+        },
+        {
+          "baseline_url_hash": "0e4a9c25e94c7595aad20329af1e978a679ba98754f635cbb5883084922cd72a",
+          "cjk_score": 0.029412,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.029412
+        },
+        {
+          "baseline_url_hash": "7847b57ee3d437cfd888239901f6844ae51dd7e6674740dc5340a99a2a35d48c",
+          "cjk_score": 0.026316,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.026316
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "2f146382abd1e694e4a51835c15418501bac04652bb57e592d086cc52922b9e9",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "e78248d85f1dfac4518ae296cb0b04bc6504280179674d2e640cbd1aa1f6b875",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "149ffdd6b307d75424b45c108e4c6f04d5d4a084e0d5f6f4578da81be70a32f5",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "5d612e2df01b051017037c547a8ecda30c2defd49922ffe77c73ebcee034d722",
+          "cjk_score": 0.075,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.075
+        },
+        {
+          "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+          "cjk_score": 0.057143,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.057143
+        },
+        {
+          "baseline_url_hash": "2df149a1ef749f5bafaf06dbd3218fa44061d8302133006939a39ca81779945c",
+          "cjk_score": 0.057143,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.057143
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "aa0cd0c545de425e890eb9552f38a62e8a761d616634f3aa3268ccd88bebc2e6",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "aea2bbf3ecd22ed0bda76eeda4d2623f9eefb46849e1079d746c906ef6efdbe3",
+          "cjk_score": 0.02381,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.02381
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "35a93d923498d274ff3b782ce2435e143d1d1cc125b16edddbe35fb6d7fd3aa0",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "63d6e136847dfa4137f4ec8b6b5a38957d19a4f2997756096de5ca7f575663a6",
+          "cjk_score": 0.026316,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.026316
+        },
+        {
+          "baseline_url_hash": "216d11f70e409b8dd702813a201d2c6003f5265ac4ca71a5019e26fbd7fc2a17",
+          "cjk_score": 0.023256,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.023256
+        },
+        {
+          "baseline_url_hash": "f66a8cf5020618a6318005b93e775925dd5fc2480d2e2d9d5dc254ed9df9b96a",
+          "cjk_score": 0.021739,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.021739
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "b607c550e8fb73a4adf9274417298778ddfd60db37f187ea763bbf15b1a3f9bd",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "1c1350f5d2e0a7b0bc769bca2e0671fc2f5b87ebe3e5b69abbf56e268ddb69c2",
+          "cjk_score": 0.014706,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.014706
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "c398711bebf47075ab7a5bd96262b6ba2508ab5362320c0b87cb400dda3e8657",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "41ebe65bf0f56284729b80c3418a350fdba3226b115b198e46714a586a987243",
+          "cjk_score": 0.025,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.025
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "9cf91dae754d862257164ef130cbcb88f4e2572a825dbce33bd0fb47f5f7d4df",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "fd6ce30c5522d80afc3ad90a5477b886aab6de83e96b9f06dc555d9494e267bb",
+          "cjk_score": 0.028571,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.028571
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "b01a66358223e562b0b92dfc78ac8fcaa24fffa9cd633097c56c6284ae7712e4",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "7d05df7e2aeaa1a45bf7561f54d6ad663302ab11a7f891fd4b5469bd69971c62",
+          "cjk_score": 0.04878,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.04878
+        },
+        {
+          "baseline_url_hash": "3097eff3c155c272a5ba676ea046ba6326b2ba9a50bca8e257cdb5a930a12aac",
+          "cjk_score": 0.030303,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.030303
+        },
+        {
+          "baseline_url_hash": "782a496f0dc50c237481c65e098949f2cdb693686d8cf9d51734381b85b73045",
+          "cjk_score": 0.030303,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.030303
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "4ac4f00c8401a66652adf2563308e306ecf7f61df6137de26b7e39a196a19588",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "2449933f827c9a3499ab599e8ba0522b582abf049888ca2e73e6e353adc26550",
+          "cjk_score": 0.027778,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.027778
+        },
+        {
+          "baseline_url_hash": "37217ff688b848790444b9330e79c769d3805ed8d79a99469ac8781d33afd1da",
+          "cjk_score": 0.027027,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.027027
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "28a1e3cb6911d4906972d17ec1091fe1dc14a5382b340172ed41e922bf5efd90",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "0c0ea60653ac2320cf038754e54a9df543c44e45b972c1786b363ff9f947f6b5",
+          "cjk_score": 0.043478,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.043478
+        },
+        {
+          "baseline_url_hash": "309f5dce881b33d272452fc7f5adc6adb8461e41c2fcf2af8665ff1b8bfa77f4",
+          "cjk_score": 0.043478,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.043478
+        },
+        {
+          "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+          "cjk_score": 0.041667,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.041667
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "48af7ada77f06bd40bb3348a98990dfd90475038fba1a28e8b459a89fbb1514c",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "0f9ebff4e33b6e1fbf14173ef28e5bcb45974a36c8269eaca7abcbf5e7e01df2",
+          "cjk_score": 0.09375,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.09375
+        },
+        {
+          "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+          "cjk_score": 0.074074,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.074074
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "1a7184af30253d83f44d316f16927002f4114781fa61551106f7724ce5be0590",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "5d612e2df01b051017037c547a8ecda30c2defd49922ffe77c73ebcee034d722",
+          "cjk_score": 0.458333,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.458333
+        },
+        {
+          "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+          "cjk_score": 0.035714,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.035714
+        },
+        {
+          "baseline_url_hash": "bb9d08d6f529e25607e458e72982b583552ac8353c9aa5d30cf7e085d8142f3c",
+          "cjk_score": 0.030303,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.030303
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "083ffbc8590ec99f6e711df32bbaa048f022deb4a027632556e1ef43533ae348",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [],
+      "review_sample": true,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "9c07edc0bb573613cb3e86de97c73fb8cd2c2b7c0a98373ec405abbe9281a59a",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "41ebe65bf0f56284729b80c3418a350fdba3226b115b198e46714a586a987243",
+          "cjk_score": 0.023256,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.023256
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "806d4565a96a272e4d6d21ea547ab56188e41c8e642b0da5f7292a0ebdff81c1",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "bb9d08d6f529e25607e458e72982b583552ac8353c9aa5d30cf7e085d8142f3c",
+          "cjk_score": 0.354839,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.354839
+        },
+        {
+          "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+          "cjk_score": 0.057143,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.057143
+        },
+        {
+          "baseline_url_hash": "fd6ce30c5522d80afc3ad90a5477b886aab6de83e96b9f06dc555d9494e267bb",
+          "cjk_score": 0.05,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.05
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "f77d7c8e2399cbff1674c4045a7661fad61c30f5653e01d19286842405330d14",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "174d9b2e6ab9fa796e71e6f08630c7a34c394a37fb858b8412e1b0dd6e87681b",
+          "cjk_score": 0.035714,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.035714
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "3623038148e5a4fa99d2376e46260cbf2cb5217964be52dc3e8e91136dabdeba",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "7d05df7e2aeaa1a45bf7561f54d6ad663302ab11a7f891fd4b5469bd69971c62",
+          "cjk_score": 0.052632,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.052632
+        },
+        {
+          "baseline_url_hash": "3097eff3c155c272a5ba676ea046ba6326b2ba9a50bca8e257cdb5a930a12aac",
+          "cjk_score": 0.033333,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.033333
+        },
+        {
+          "baseline_url_hash": "782a496f0dc50c237481c65e098949f2cdb693686d8cf9d51734381b85b73045",
+          "cjk_score": 0.033333,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.033333
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "830b3492afa723de7dcae785ddae4ce40257885ddba45bcca63e57629bfe5ec3",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "b48f9354ee4226ab53a2608d81987176f7bbf61e243121312b03ea01b401b410",
+          "cjk_score": 0.023256,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.023256
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "57f5abb4cb4ec5769b776cee78027d5c42420053128a50d85ad0133adbf2d659",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "0c0ea60653ac2320cf038754e54a9df543c44e45b972c1786b363ff9f947f6b5",
+          "cjk_score": 0.034483,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.034483
+        },
+        {
+          "baseline_url_hash": "309f5dce881b33d272452fc7f5adc6adb8461e41c2fcf2af8665ff1b8bfa77f4",
+          "cjk_score": 0.034483,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.034483
+        },
+        {
+          "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+          "cjk_score": 0.033333,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.033333
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "56dedfe36e2ffb6cbb2b90832065478468ff348f830300d1cd71bcae87fe5a4d",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "0e4a9c25e94c7595aad20329af1e978a679ba98754f635cbb5883084922cd72a",
+          "cjk_score": 0.375,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.375
+        },
+        {
+          "baseline_url_hash": "b74320d97892a437d2c7c0094f6f070015492776ff73a7614621aca73cf5037c",
+          "cjk_score": 0.027027,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.027027
+        },
+        {
+          "baseline_url_hash": "06c5591b3788c96346cb83450c5494f6cf64d1b9b0c883c52609a4b8d9a62b29",
+          "cjk_score": 0.023256,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.023256
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "64a464e86e0b7c32bf1a0cf8632c60ab0a7dc34b182793430f01d6fc436788a8",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "d2718f769802f3da499dc439715df6d7aab23c38fb5509466f2984f8485e7b8c",
+          "cjk_score": 0.695652,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.695652
+        },
+        {
+          "baseline_url_hash": "59aff2367d15e43990ed43b42127b56c84883f8d19005a8264ed7ad92bbd8f62",
+          "cjk_score": 0.114286,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.114286
+        },
+        {
+          "baseline_url_hash": "aea2bbf3ecd22ed0bda76eeda4d2623f9eefb46849e1079d746c906ef6efdbe3",
+          "cjk_score": 0.102564,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.102564
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "9d957d85071e11eb2e0a8d522656ceeacbd0e68b841827203b973f0356b39edc",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "7d8bd9fcd08e366bbf5f2639813f69974c9abfa4be6d8d6543612e5751d45b69",
+          "cjk_score": 0.038462,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.038462
+        },
+        {
+          "baseline_url_hash": "9938f0048897fd02660c62dcf301ef2358cf31ae1459f28cfd49e01dd85f628c",
+          "cjk_score": 0.028571,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.028571
+        },
+        {
+          "baseline_url_hash": "13a1040962c09c26647776ea17a1b41a5f7efcbd98eac006e2235b727a931e14",
+          "cjk_score": 0.027778,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.027778
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "7c019aabe0ba7c8bec17743e851481c5223bbb9aa623040fcf9cf0e2c528b1d8",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "b48f9354ee4226ab53a2608d81987176f7bbf61e243121312b03ea01b401b410",
+          "cjk_score": 0.057143,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.057143
+        },
+        {
+          "baseline_url_hash": "7d8bd9fcd08e366bbf5f2639813f69974c9abfa4be6d8d6543612e5751d45b69",
+          "cjk_score": 0.055556,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.055556
+        },
+        {
+          "baseline_url_hash": "a4d95be1742f7c782708986bbbc44a94389a0700781647cd778c46ba12696f65",
+          "cjk_score": 0.035714,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.035714
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "9ea1d49ec314f014d208836186d9421680771d4fd7ce3b1a1a0d6eb6109c3682",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "c18c26903a325c06f782918c75bc49abdd8b83459c20257dddcbf85085752990",
+          "cjk_score": 0.054054,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.054054
+        },
+        {
+          "baseline_url_hash": "5d612e2df01b051017037c547a8ecda30c2defd49922ffe77c73ebcee034d722",
+          "cjk_score": 0.051282,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.051282
+        },
+        {
+          "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+          "cjk_score": 0.029412,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.029412
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "0dbb629a048cee660ae0d6638d51b64d396fc7611a27233e957cc4f039267c2e",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "41ebe65bf0f56284729b80c3418a350fdba3226b115b198e46714a586a987243",
+          "cjk_score": 0.135135,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.135135
+        },
+        {
+          "baseline_url_hash": "5d612e2df01b051017037c547a8ecda30c2defd49922ffe77c73ebcee034d722",
+          "cjk_score": 0.057143,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.057143
+        },
+        {
+          "baseline_url_hash": "f6bef91da40d474d3c1c12710b651a9a2f959bf4dac87d14885b20f27f58c952",
+          "cjk_score": 0.038462,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.038462
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "0b38bc776b996e2935de3c82ba6a77c2f393198a11c8b17ab0ef00f53686f06f",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "fd6ce30c5522d80afc3ad90a5477b886aab6de83e96b9f06dc555d9494e267bb",
+          "cjk_score": 0.02381,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.02381
+        },
+        {
+          "baseline_url_hash": "b48f9354ee4226ab53a2608d81987176f7bbf61e243121312b03ea01b401b410",
+          "cjk_score": 0.019608,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.019608
+        },
+        {
+          "baseline_url_hash": "1c1350f5d2e0a7b0bc769bca2e0671fc2f5b87ebe3e5b69abbf56e268ddb69c2",
+          "cjk_score": 0.013514,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.013514
+        }
+      ],
+      "review_sample": true,
+      "source_ready": false,
+      "writer_authorized": false
+    },
+    {
+      "candidate_url_hash": "df1271a529fdf984e4eed19d765e3f5bc46a775cd4731a6459e71ea721a4e3b3",
+      "editorial_value_verified": false,
+      "event_identity_verified": false,
+      "independent_origin_verified": false,
+      "publication_time_verified": false,
+      "retrieval_candidates": [
+        {
+          "baseline_url_hash": "86f32f4282e5136294dc996ac00d7ae75b35fed64247498351f00f5d67e7cd75",
+          "cjk_score": 0.025,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.025
+        },
+        {
+          "baseline_url_hash": "e42d0b1bf60ce30b6135716a986078b87796cd5d514157a837a4c838e4e9cfe2",
+          "cjk_score": 0.025,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.025
+        },
+        {
+          "baseline_url_hash": "0728c8d7d1f2496f3ecec662ce2aa23e5d47c5513d8bb527f27c2152215cc19d",
+          "cjk_score": 0.02439,
+          "english_score": 0.0,
+          "english_shared": 0,
+          "exact": false,
+          "retrieval_score": 0.02439
+        }
+      ],
+      "review_sample": false,
+      "source_ready": false,
+      "writer_authorized": false
+    }
+  ],
+  "scope": "offline CJK+English retrieval; five known exploratory examples not holdout; no event decision",
+  "selected_cases": [
+    {
+      "case_id": "E1",
+      "declared_calendar_date": null,
+      "declared_date_utc": "2026-12-30T11:46:27+00:00",
+      "display_timestamp_utc": null,
+      "lane": "fresh_declared",
+      "route_id": "euronews",
+      "url_hash": "0d0aa179a296f04c0441bb9ab3d0963783aa0b470affad13854278a832ef3b41"
+    },
+    {
+      "case_id": "E2",
+      "declared_calendar_date": null,
+      "declared_date_utc": "2026-12-29T15:21:31+00:00",
+      "display_timestamp_utc": null,
+      "lane": "fresh_declared",
+      "route_id": "kyiv_independent",
+      "url_hash": "1486ab6b5cd90bf44c92d4fc21f7f0189f23ee61005f39d92ca9d7a1da702c7c"
+    },
+    {
+      "case_id": "E3",
+      "declared_calendar_date": null,
+      "declared_date_utc": "2026-12-30T11:00:00+00:00",
+      "display_timestamp_utc": null,
+      "lane": "fresh_declared",
+      "route_id": "row_latest",
+      "url_hash": "441626325afc549fe578f4dc6f2e5a79946030e14c30a6442834f45490c33dfc"
+    },
+    {
+      "case_id": "E4",
+      "declared_calendar_date": null,
+      "declared_date_utc": "2026-12-28T11:00:06+00:00",
+      "display_timestamp_utc": null,
+      "lane": "contextual",
+      "route_id": "row_latest",
+      "url_hash": "6163736b2a9ff9ed310671dcc19166d30cf43f872142b8a4832583e74d953f56"
+    },
+    {
+      "case_id": "E5",
+      "declared_calendar_date": "2026-12-28",
+      "declared_date_utc": null,
+      "display_timestamp_utc": null,
+      "lane": "contextual",
+      "route_id": "thekmeal_hiphop",
+      "url_hash": "373f47f5cb19a885fddb753e8ebb4ce71abc44248b08432105e3eaeb8e0c5809"
+    },
+    {
+      "case_id": "E6",
+      "declared_calendar_date": "2026-12-28",
+      "declared_date_utc": null,
+      "display_timestamp_utc": null,
+      "lane": "contextual",
+      "route_id": "stereogum_all",
+      "url_hash": "13f50ee915156922c02945c397c02bfcc35df6a2a716d66f851bb13363531ec8"
+    },
+    {
+      "case_id": "E7",
+      "declared_calendar_date": "2026-12-29",
+      "declared_date_utc": null,
+      "display_timestamp_utc": null,
+      "lane": "contextual",
+      "route_id": "hypebeast_fashion",
+      "url_hash": "9630dd64d66f4a93e33d99418d3b717076c8e639acbb2e5bcf3fc18bf6e49c45"
+    },
+    {
+      "case_id": "E8",
+      "declared_calendar_date": null,
+      "declared_date_utc": null,
+      "display_timestamp_utc": "2026-12-29T15:47:30+00:00",
+      "lane": "unconfirmed",
+      "route_id": "hypebeast_fashion",
+      "url_hash": "1953f8c1c7885576ee33a20de101ce67c01d5718650ba44c329f88059ac0a54b"
+    }
+  ],
+  "source_requests": 0,
+  "version": "60.16"
+}
