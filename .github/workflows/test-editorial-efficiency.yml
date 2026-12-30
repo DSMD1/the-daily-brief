@@ -1,4 +1,4 @@
-name: Test Provider Availability (V59.7.9d)
+name: Test Provider Availability Recheck (V59.7.9i)
 on:
   workflow_dispatch:
     inputs:
@@ -51,24 +51,24 @@ jobs:
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
           root='repos/DSMD1/the-daily-brief-archive/contents/research/'
-          pins={'v59.7.9b/writer-summary.json':'5c11f38c268a07e163016456697e9e2a0ec4babb','v59.7.9c/writer-summary.json':'c40b72a206c39cedec11531564b5c76d32e769cd','v59.7.9c/offline-disposition-audit.json':'2a8792939d33eb74fabda1a0dc4043a58567ac37'}
+          pins={'v59.7.9b/writer-summary.json':'5c11f38c268a07e163016456697e9e2a0ec4babb','v59.7.9c/writer-summary.json':'c40b72a206c39cedec11531564b5c76d32e769cd','v59.7.9c/offline-disposition-audit.json':'2a8792939d33eb74fabda1a0dc4043a58567ac37','v59.7.9d/probe-summary.json':'a34c930f32ce60835abba219290f1236e192d2a3','v59.7.9d/manifest.json':'e2d19c7018d12a78c8302b3ee272a384bd87e1b5','v59.7.9d/run-id.txt':'28d074aa5b338a6d82aa2fb25549079a1facef1e','v59.7.9h/summary.json':'f357407f36d51721c22912e8532f77da30397f79'}
           for name,pin in pins.items():
               assert subprocess.check_output(['gh','api',root+name+'?ref=main','--jq','.sha'],text=True).strip()==pin
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979d-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979i-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep=root+'v59.7.9d/run-id.txt'
-          data=json.dumps({'message':'Reserve V59.7.9d provider availability probe','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep=root+'v59.7.9i/run-id.txt'
+          data=json.dumps({'message':'Reserve V59.7.9i matched provider availability recheck','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
-      - name: One synthetic availability request (no retries)
+      - name: One byte-identical synthetic request (no retries)
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          python test_provider_availability.py --reservation "$RUNNER_TEMP/v5979d-reservation.txt" --output "$RUNNER_TEMP/v5979d-output" --confirmed --available-neurons "$AVAILABLE_NEURONS"
+          python test_provider_availability.py --reservation "$RUNNER_TEMP/v5979i-reservation.txt" --output "$RUNNER_TEMP/v5979i-output" --confirmed --available-neurons "$AVAILABLE_NEURONS"
       - name: Archive bounded observation
         if: ${{ always() && !cancelled() }}
         env:
@@ -76,30 +76,30 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5979d-output" || exit 0
+          test -d "$RUNNER_TEMP/v5979i-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9d"
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5979d-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9i"
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5979i-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
           from test_provider_availability import verify
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979d-output'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979i-output'
           summary=verify(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA']
           for name in ('probe-summary.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9d/'+name
-              data=json.dumps({'message':'Archive V59.7.9d '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9i/'+name
+              data=json.dumps({'message':'Archive V59.7.9i '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: provider-availability-v59.7.9d
-          path: ${{ runner.temp }}/v5979d-output/probe-summary.json
+          name: provider-availability-recheck-v59.7.9i
+          path: ${{ runner.temp }}/v5979i-output/probe-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5979d-output" "$RUNNER_TEMP/v5979d-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v5979i-output" "$RUNNER_TEMP/v5979i-reservation.txt"
