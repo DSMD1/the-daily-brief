@@ -1,9 +1,9 @@
-name: Test Specialist Layout Date Recovery (V60.6)
+name: Test Fashion Portfolio Expansion (V60.8)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm one metadata-only observation of two candidate sources; no AI'
+        description: 'Confirm one metadata-only observation of three new fashion channels; no AI'
         type: boolean
         required: true
         default: false
@@ -40,7 +40,11 @@ jobs:
           test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
           test "$(git hash-object test_specialist_layout_dates_cases.py)" = 1c58381909c671437a27f376676da444d4d5704d
           test "$(git hash-object docs/V60.6-SPECIALIST-LAYOUT-DIAGNOSTIC.md)" = ade4d061879b2fc289e432e070b3519c44af3ea7
-          python -m unittest test_specialist_layout_dates_cases test_specialist_date_feeds_cases test_specialist_discovery_cases test_source_lineage -q
+          test "$(git hash-object test_discovery_precision_lanes.py)" = 6a5f0385b8f7a75212ba4026554edf3787790855
+          test "$(git hash-object test_discovery_precision_lanes_cases.py)" = 122724ea06adc5f1641fe87b97656f1fba125d8b
+          test "$(git hash-object test_fashion_portfolio.py)" = 9fedb374c890b966248663262b97c0cf72e69df9
+          test "$(git hash-object test_fashion_portfolio_cases.py)" = 473d6fb3f91dff09ac244ed378265e21e213c185
+          python -m unittest test_fashion_portfolio_cases test_discovery_precision_lanes_cases test_specialist_layout_dates_cases test_specialist_date_feeds_cases test_specialist_discovery_cases test_source_lineage -q
       - name: Reserve single private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -51,21 +55,21 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          prior='repos/DSMD1/the-daily-brief-archive/contents/research/v60.5/'
-          for n,pin in {'summary.json':'b920049e8f88a093d093209381c99b24c388f28b','manifest.json':'9f027e28c82f9b7f7229a8c6814c46bd37a59aae','run-id.txt':'852ecbc19e26f38734e73f7e0d9304707abbeda2'}.items():
+          prior='repos/DSMD1/the-daily-brief-archive/contents/research/v60.7/'
+          for n,pin in {'summary.json':'fb069259a9dd85f1b3817e72d73ff34a0553b57e','manifest.json':'50986b172162e3cc176e6267614081246e37b8d6','private-groups.json':'fa9ff7af88f1dd6f237dc7a8f7cf2e5fe22a6227'}.items():
               assert subprocess.check_output(['gh','api',prior+n+'?ref=main','--jq','.sha'],text=True).strip()==pin
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v606-reservation.txt' 
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v608-reservation.txt' 
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.6/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.6 specialist discovery once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.8/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.8 fashion discovery once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
-      - name: Compare old and new date layouts on two listings
+      - name: Observe three new fashion listings
         run: |
           set -euo pipefail
           umask 077
-          python test_specialist_layout_dates.py --reservation "$RUNNER_TEMP/v606-reservation.txt" --output "$RUNNER_TEMP/v606-output"
+          python test_fashion_portfolio.py --reservation "$RUNNER_TEMP/v608-reservation.txt" --output "$RUNNER_TEMP/v608-output"
       - name: Archive bounded observation privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -73,32 +77,32 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v606-output" || exit 0
+          test -d "$RUNNER_TEMP/v608-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.6'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v606-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.8'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v608-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_specialist_layout_dates import verify
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v606-output'
+          from test_fashion_portfolio import verify
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v608-output'
           summary=verify(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','private-leads.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.6/'+name
-              data=json.dumps({'message':'Archive V60.6 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.8/'+name
+              data=json.dumps({'message':'Archive V60.8 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: specialist-layout-date-recovery-v60.6
+          name: fashion-portfolio-expansion-v60.8
           path: |
-            ${{ runner.temp }}/v606-output/summary.json
-            ${{ runner.temp }}/v606-output/manifest.json
+            ${{ runner.temp }}/v608-output/summary.json
+            ${{ runner.temp }}/v608-output/manifest.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v606-output" "$RUNNER_TEMP/v606-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v608-output" "$RUNNER_TEMP/v608-reservation.txt"
