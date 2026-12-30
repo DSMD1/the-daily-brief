@@ -1,4 +1,4 @@
-name: Test Integrated Fidelity Writer (V59.7.9b)
+name: Test Integrated Fidelity Recovery (V59.7.9c)
 on:
   workflow_dispatch:
     inputs:
@@ -37,9 +37,9 @@ jobs:
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
-          test "$(git hash-object test_integrated_fidelity_writer.py)" = 1f9cee1e0459d05f6e721e78f968b3721af25fd6
+          test "$(git hash-object test_integrated_fidelity_recovery.py)" = befe43747d1e0f8ddbd6f11aa4ef7b14ffc33be2
           python -c 'import os; from test_integrated_fidelity_writer import budget; budget(os.environ["AVAILABLE_NEURONS"])'
-          python -m unittest test_integrated_fidelity_writer test_integrated_fidelity_cohort test_edition_awareness test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
+          python -m unittest test_integrated_fidelity_recovery test_integrated_fidelity_writer test_integrated_fidelity_cohort test_edition_awareness test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
       - name: Verify exact held evidence and reserve cohort once
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -48,11 +48,11 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir "$RUNNER_TEMP/v5979b-input"
+          mkdir "$RUNNER_TEMP/v5979c-input"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_integrated_fidelity_writer import bind
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979b-input'
+          from test_integrated_fidelity_recovery import preflight
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979c-input'
           pins={'discovery-private.json':'c76ea7900222960b55f54af6e18e7e5f7dccec4f','discovery-summary.json':'528c46606518359f80c2915019ffff93a57e49bc','manifest.json':'13071ca0f7c26c8627dc46c781b5f581a4de58ab','factual-notes.json':'039382f092f33497de7c84a772b6f9844e568655'}
           for name,pin in pins.items():
               folder='v59.7.9b' if name=='factual-notes.json' else 'v59.7.9a'
@@ -63,11 +63,18 @@ jobs:
           for name,pin in [('editorial-reference.json','6a66d7337006a4424bb4c1aa4ee46c85bd86ee62'),('prospective-selection.json','a914584cd5bab569db1f0564cbbd5a96ebbae218')]:
               ep=f'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9a/{name}?ref=main'
               assert subprocess.check_output(['gh','api',ep,'--jq','.sha'],text=True).strip()==pin
-          bind(root)
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979b-reservation.txt'
+          parent=root/'parent';parent.mkdir()
+          parent_pins={'writer-private.json':'5c11f38c268a07e163016456697e9e2a0ec4babb','writer-summary.json':'5c11f38c268a07e163016456697e9e2a0ec4babb','manifest.json':'1a213c3f2afc73b02975161ef1ec78adddb24ca7'}
+          for name,pin in parent_pins.items():
+              ep=f'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9b/{name}?ref=main'
+              d=json.loads(subprocess.check_output(['gh','api',ep]))
+              assert d['sha']==pin and d['encoding']=='base64'
+              (parent/name).write_bytes(base64.b64decode(d['content']))
+          preflight(root,parent)
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979c-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9b/run-id.txt'
-          data=json.dumps({'message':'Reserve V59.7.9b two-case Writer cohort','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9c/run-id.txt'
+          data=json.dumps({'message':'Reserve V59.7.9c two-case Writer cohort','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
@@ -78,7 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python test_integrated_fidelity_writer.py --input "$RUNNER_TEMP/v5979b-input" --reservation "$RUNNER_TEMP/v5979b-reservation.txt" --output "$RUNNER_TEMP/v5979b-output" --confirmed --available-neurons "$AVAILABLE_NEURONS"
+          python test_integrated_fidelity_recovery.py --input "$RUNNER_TEMP/v5979c-input" --parent "$RUNNER_TEMP/v5979c-input/parent" --reservation "$RUNNER_TEMP/v5979c-reservation.txt" --output "$RUNNER_TEMP/v5979c-output" --confirmed --available-neurons "$AVAILABLE_NEURONS"
       - name: Archive exact private evidence
         if: ${{ always() && !cancelled() }}
         env:
@@ -86,30 +93,30 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v5979b-output" || exit 0
+          test -d "$RUNNER_TEMP/v5979c-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9b"
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5979b-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9c"
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5979c-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_integrated_fidelity_writer import verify_outputs
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979b-output'
+          from test_integrated_fidelity_recovery import verify_outputs
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979c-output'
           summary,private=verify_outputs(p)
           assert private['run_id']==os.environ['GITHUB_RUN_ID'] and private['head_sha']==os.environ['GITHUB_SHA']
           for name in ('writer-summary.json','writer-private.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9b/'+name
-              data=json.dumps({'message':'Archive V59.7.9b '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9c/'+name
+              data=json.dumps({'message':'Archive V59.7.9c '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: integrated-fidelity-writer-v59.7.9b
-          path: ${{ runner.temp }}/v5979b-output/writer-summary.json
+          name: integrated-fidelity-recovery-v59.7.9c
+          path: ${{ runner.temp }}/v5979c-output/writer-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v5979b-input" "$RUNNER_TEMP/v5979b-output" "$RUNNER_TEMP/v5979b-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v5979c-input" "$RUNNER_TEMP/v5979c-output" "$RUNNER_TEMP/v5979c-reservation.txt"
