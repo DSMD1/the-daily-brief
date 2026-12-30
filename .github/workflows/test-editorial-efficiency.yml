@@ -1,4 +1,4 @@
-name: Test Editorial Judgment Evaluation (V60.21)
+name: Test Editorial Judgment Evaluation (V60.21b)
 on:
   workflow_dispatch:
     inputs:
@@ -42,11 +42,13 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/editorial-reference.json?ref=main --jq .sha)" = 6f3643700bb4e18ab21d69383daecb946347cbdb
-          mkdir -m 700 "$RUNNER_TEMP/v6021-input"
+          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/review.json?ref=main --jq .sha)" = 83e298d63c64aace924062c038f29bad23fa629a
+          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/manifest.json?ref=main --jq .sha)" = 66e55dea6d0fc3ba307b3e6e2807f252b5520917
+          mkdir -m 700 "$RUNNER_TEMP/v6021b-input"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
           from test_editorial_judgment_evaluation import PINS,prepare,payload,sha
-          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6021-input'
+          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6021b-input'
           for n,pin in PINS.items():
               e='repos/DSMD1/the-daily-brief-archive/contents/research/v58.4.2/'+n+'?ref=main'
               d=json.loads(subprocess.check_output(['gh','api',e]))
@@ -66,10 +68,10 @@ jobs:
           umask 077
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6021-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6021b-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.21 single Gemini evaluation','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.21b/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.21b matched Gemini recheck','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
@@ -79,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python test_editorial_judgment_evaluation.py --input "$RUNNER_TEMP/v6021-input" --output "$RUNNER_TEMP/v6021-output" --reservation "$RUNNER_TEMP/v6021-reservation.txt"
+          python test_editorial_judgment_evaluation.py --input "$RUNNER_TEMP/v6021b-input" --output "$RUNNER_TEMP/v6021b-output" --reservation "$RUNNER_TEMP/v6021b-reservation.txt"
       - name: Verify and archive private response
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -87,12 +89,12 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/run-id.txt?ref=main --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6021-reservation.txt")"
+          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v60.21b/run-id.txt?ref=main --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6021b-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
           from test_editorial_judgment_evaluation import sha,prepare,payload,decode,summary
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          p=root/'v6021-output'
+          p=root/'v6021b-output'
           m=json.loads((p/'manifest.json').read_bytes())
           assert m['run_id']==os.environ['GITHUB_RUN_ID'] and m['head_sha']==os.environ['GITHUB_SHA']
           assert set(m['files'])=={'review.json','summary.json'}
@@ -100,7 +102,7 @@ jobs:
               b=(p/n).read_bytes()
               assert attrs=={'bytes':len(b),'sha256':sha(b)}
           r=json.loads((p/'review.json').read_bytes())
-          rows=prepare(root/'v6021-input')
+          rows=prepare(root/'v6021b-input')
           assert r['run_id']==m['run_id'] and r['head_sha']==m['head_sha'] and r['attempts_reserved']==1
           assert r['payload_sha256']==sha(payload(rows)) and all(r[k] is False for k in ('writer_authorized','rank_authorized','publication_authorized'))
           if r['raw_response_b64'] is not None:
@@ -111,19 +113,19 @@ jobs:
           assert json.loads((p/'summary.json').read_bytes())==summary(r)|{'run_id':r['run_id'],'head_sha':r['head_sha']}
           for name in ('summary.json','review.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.21/'+name
-              data=json.dumps({'message':'Archive V60.21 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.21b/'+name
+              data=json.dumps({'message':'Archive V60.21b '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: editorial-judgment-v60.21
+          name: editorial-judgment-v60.21b
           path: |
-            ${{ runner.temp }}/v6021-output/summary.json
-            ${{ runner.temp }}/v6021-output/manifest.json
+            ${{ runner.temp }}/v6021b-output/summary.json
+            ${{ runner.temp }}/v6021b-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6021-input" "$RUNNER_TEMP/v6021-output" "$RUNNER_TEMP/v6021-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6021b-input" "$RUNNER_TEMP/v6021b-output" "$RUNNER_TEMP/v6021b-reservation.txt"
