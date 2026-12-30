@@ -234,3 +234,5 @@ Actual remote pass counts are engineering/replay tests, not number of news artic
 | V59.5.2 | 51797920991 | 399 | actual matched candidate retains material scope error, shared identity, held |
 | V59.6 | no run | no new tests | offline evidence/architecture review, no code or publisher/model calls; prospective fresh mini-edition proposal pending |
 
+## V59.7.9j recovery boundary contract (KU212)
+Local only: 22 new tests (20 standalone, 2 prior-shadow integration), 89 targeted regressions pass. Candidate code d24808dab25fb9d3e838791c429840bab4247503, exact readback; manual admission and independently reviewed prior receipt (synthetic fixtures); actual prior and durable scheduler integration unverified. No AI/source requests or remote workflow, no production changes. See J016 KU212 for exact replay command.
