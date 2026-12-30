@@ -15,6 +15,8 @@ PARENT_HEAD="47fb09d0a7d28cd85eeb134072772f1e0966f34d"
 PINS={"private-cohort.json":"35390d9ad3b9785f6a8d8fdfcc69a4b6a9a2201c","summary.json":"9e470fae5ef5182e2d591c4eaa941a0e5c159c31","manifest.json":"5defba24e5098ee611b50012296cd23c8610e097"}
 REVIEW_PIN="8d959a42f44b5e6d3e8d3ac74adcac8808e1f59d"
 REVIEW_ROUTES=("euronews","kyiv_independent","row_latest","thekmeal_hiphop","stereogum_all","hypebeast_fashion")
+PRIOR_REVIEW_HASH="6163736b2a9ff9ed310671dcc19166d30cf43f872142b8a4832583e74d953f56"
+PRIOR_REVIEW_BLOB="cbac7bac8ce9f428f895d1aae6a5a6ac8e6671cf"
 FLAGS=dict(event_identity_verified=False,publication_time_verified=False,independent_origin_verified=False,editorial_value_verified=False,source_ready=False,writer_authorized=False)
 require=parent.require
 def digest(t):return hashlib.sha256(t.encode()).hexdigest()
@@ -47,8 +49,9 @@ def freeze(folder):
         require(u.scheme=="https" and u.hostname==urlsplit(route[1]).hostname and not u.username and not u.password and u.port in (None,443) and not u.query and not u.fragment,"exact page scope")
         require(u.path not in ("","/") and not re.search(r"\.(?:mp3|wav|mp4|m4a|aac|ogg|pdf|png|jpg|webp|zip|xml)$",u.path,re.I),"article only")
         seen.add((n,lane));chosen.append(dict(case_id=f"E{len(chosen)+1}",route_id=n,lane=lane,url_hash=c["url_hash"],target=target,
-            declared_date_utc=row.get("declared_date_utc"),declared_calendar_date=row.get("declared_calendar_date"),display_timestamp_utc=row.get("display_timestamp_utc")))
-    require(len(chosen)==8 and {x["route_id"] for x in chosen}==set(REVIEW_ROUTES),"fixed cases")
+            declared_date_utc=row.get("declared_date_utc"),declared_calendar_date=row.get("declared_calendar_date"),display_timestamp_utc=row.get("display_timestamp_utc"),
+            reuse_prior=(c["url_hash"]==PRIOR_REVIEW_HASH)))
+    require(len(chosen)==8 and {x["route_id"] for x in chosen}==set(REVIEW_ROUTES) and sum(x["reuse_prior"] for x in chosen)==1,"fixed cases")
     return p,s,chosen
 
 def offline(folder,review_file):
@@ -201,6 +204,9 @@ def observe(folder,get,now,run,head):
     for spec in cases:
         n=spec["route_id"];url=spec["target"];robots_url=urljoin(url,"/robots.txt")
         r=dict(case_id=spec["case_id"],route_id=n,lane=spec["lane"],url_hash=spec["url_hash"],robots_requests=0,page_requests=0,robots_status="unconfirmed",**FLAGS)
+        if spec.get("reuse_prior"):
+            r.update(status="prior_context_review_reused",reason="known_contextual_case_KU159_KU160",prior_review_blob=PRIOR_REVIEW_BLOB)
+            reports.append(r);continue
         try:
             if n not in robots:
                 r["robots_requests"]=1
@@ -225,8 +231,9 @@ def validate(out,cases):
     for r,c in zip(out["cases"],cases):
         require(all(r[k]==c[k] for k in ("case_id","route_id","lane","url_hash")) and all(r[k] is v for k,v in FLAGS.items()),"binding")
         require(r["page_requests"] in (0,1) and (not r["page_requests"] or r["robots_status"]=="allowed"),"page scope")
+        if c.get("reuse_prior"):require(r["status"]=="prior_context_review_reused" and r["page_requests"]==r["robots_requests"]==0 and r["prior_review_blob"]==PRIOR_REVIEW_BLOB,"prior reuse")
         require(not any(k in r for k in ("title","target","body","author","lyrics","raw")),"no raw material")
-    require(out["robots_requests"]==sum(x["robots_requests"] for x in out["cases"])==6 and out["page_requests"]==sum(x["page_requests"] for x in out["cases"])<=8,"request bound")
+    require(out["robots_requests"]==sum(x["robots_requests"] for x in out["cases"])==6 and out["page_requests"]==sum(x["page_requests"] for x in out["cases"])<=7,"request bound")
     require(all(out[k] is False for k in ("publication_authorized","registry_adopted","rank_authorized","raw_body_archived")) and all(out[k]==0 for k in ("source_ready","model_calls","media_requests")),"no promotion")
 
 def summary(s):
