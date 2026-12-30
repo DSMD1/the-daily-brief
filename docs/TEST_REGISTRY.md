@@ -236,3 +236,6 @@ Actual remote pass counts are engineering/replay tests, not number of news artic
 
 ## V59.7.9j recovery boundary contract (KU212)
 Local only: 22 new tests (20 standalone, 2 prior-shadow integration), 89 targeted regressions pass. Candidate code d24808dab25fb9d3e838791c429840bab4247503, exact readback; manual admission and independently reviewed prior receipt (synthetic fixtures); actual prior and durable scheduler integration unverified. No AI/source requests or remote workflow, no production changes. See J016 KU212 for exact replay command.
+
+## V59.7.9k integration readiness (KU213)
+89 existing targeted local regressions rerun pass, two focused pinned legacy state-transition observations (stale cycle 5 admitted twice; saved failed 5 allows 6), existing private one-shot run 52677669751 reservation/manifest/summary reverified. Readiness review fa5d566f984cff300ad3bfbaaa58e6319f89cbe6. No new workflow, AI, or claim of actual remote cancellation/concurrent validation.
