@@ -1,0 +1,329 @@
+{
+  "added_by_collection_label": {
+    "中國": 24,
+    "商業經濟": 5,
+    "國際": 54,
+    "東南亞": 12,
+    "香港": 17
+  },
+  "added_by_publisher": {
+    "South China Morning Post": 61,
+    "The Guardian": 35,
+    "VnExpress": 16
+  },
+  "added_distinct_normalized_urls": 112,
+  "assistant_title_review": {
+    "by_stratum": {
+      "low_signal": {
+        "additional_angle_candidate": 1,
+        "distinct_development_candidate": 3,
+        "likely_existing_focus": 1,
+        "possible_existing_or_related": 1
+      },
+      "overlap_signal": {
+        "likely_existing_focus": 6
+      }
+    },
+    "cases": [
+      {
+        "case_id": "01c8e683f413a4665a11a7a97bcb0de125d2bb668f15e847c7730ce28a2953a7",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "likely_existing_focus",
+        "lexical_nearest_url_hashes": [
+          "bde28edefb11528b4938b0fea4dd38211a79a8d96c09a5c74731cf2499fd7b14",
+          "51b24974ea844deaf7517bf52242282f18484b4c0383f74622f9d929dc388285",
+          "90262ba9a1da8a37147f862859b0759e0ebcf3b68ad492be15fa8ab962f62e07"
+        ],
+        "publisher": "South China Morning Post",
+        "reason": "Same diplomatic response to the same reported remarks; direct reporting link may still aid attribution.",
+        "stratum": "overlap_signal",
+        "targeted_match_url_hashes": [],
+        "targeted_search_regex": null,
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "0be5afa5fa2109b1eef4f6fbe7a79dde4ed692522a22527952778a9d81f544cd",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "likely_existing_focus",
+        "lexical_nearest_url_hashes": [
+          "6769776c7022fb94389a43d32a8587d3c503e8850b47e15aa3a35e29361bf694",
+          "aec9b3356666164c21e0367dda987215e940b006e0962969d21759ac96e61170",
+          "46caf4f167d91de22bfc751333495f0ef992a8914f6638d2a6739c9b9ef57997"
+        ],
+        "publisher": "South China Morning Post",
+        "reason": "Same judicial outcome in multiple incumbent headlines; no additional event inferred.",
+        "stratum": "overlap_signal",
+        "targeted_match_url_hashes": [],
+        "targeted_search_regex": null,
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "00b245d0ffbb919245d8a39793b6048410af4db5d0a261f40c70412a4ae1bcdd",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "likely_existing_focus",
+        "lexical_nearest_url_hashes": [
+          "d1912c0e0cd96b752ba5c06b87285714ec920932c016dc0c5ac7a95d1175e8cd",
+          "5dba25521a280997dd936311d677573a61dedca193d546a55ad028bc22286c22",
+          "2ed54feab6a7355d2e4bda2782322fd4c6545a8aa78c7aebc970b8442029ce4b"
+        ],
+        "publisher": "South China Morning Post",
+        "reason": "Cross-language search finds multiple incumbent reports of the same planned official visit; timing/update distinction needs review.",
+        "stratum": "low_signal",
+        "targeted_match_url_hashes": [
+          "7c63048b8d71ca307415b82d2384529ac8ed4505f4f96ac50053a7a6d07ae499",
+          "beef641e868b7fcad5eb2bf3ec2e878b14b2ce85f3867a52ce27bfa9262095ae",
+          "c57a3ec8d7c40955d81787b6e123bddfb393418fda7110037b77aa776df7efd5",
+          "ccc4ce33c0db6706c758ac1f292e7bf779b38452673651c736f6454a742006b8"
+        ],
+        "targeted_search_regex": "John Lee|chief executive|duty visit|李家超|述職|述职",
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "0161663d19e576ab8e1dc39240b4f7d445d4ede014c65744653645f005cd62ac",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "additional_angle_candidate",
+        "lexical_nearest_url_hashes": [
+          "f237bb5b0ea7f06bd9d435e5dff921418251f1e21866a5379d1f5f0a1d44d567",
+          "05bc9ecc821cc67a5486cf9681518483c4025fbe08783745e9f7e8b308cbb158",
+          "e9749aee04ee96ff3726b818d8cbde0930a367e160fc97cfd58b8a21d17ae249"
+        ],
+        "publisher": "South China Morning Post",
+        "reason": "Destination-choice feature differs from incumbent airline demand and generic holiday coverage; relevance/value not verified.",
+        "stratum": "low_signal",
+        "targeted_match_url_hashes": [
+          "01f49635a15b2d997954d306417a565d629a5eb2ccec29354e4adb5c982d7f64",
+          "05bc9ecc821cc67a5486cf9681518483c4025fbe08783745e9f7e8b308cbb158",
+          "282ed0d963c88b38eadd966b28b4e7f92db6b1e04e015cdfea53f887ad202cf0",
+          "2f7b38b8a6e8f49355388c8836688e7f88228e3ebe4ee4bc2607d9f3ddc50c39",
+          "5653ef5e3ed78211e07ec080d55dcb82ad96bd941f9d3d219616fdd851e4e2e6"
+        ],
+        "targeted_search_regex": "airfare|air fare|Hongkongers|機票|机票|聖誕|圣诞",
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "4deb7071c24537144ae35c289e1bc62b57c6bd0ebc27f5e95493d86d9d31cca9",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "likely_existing_focus",
+        "lexical_nearest_url_hashes": [
+          "396a643a835d17889796fae4bbe12dc317ef5aa8638c195befae2f7b0dda769f",
+          "c86a83a26eba9a4b277274013d7aec386f2fced2e3ff1967e1056fe4c992cb7c",
+          "5e0856c111d1da3c7ae97bd35487e67adb96c046aa1ffd6c7253b26730eff315"
+        ],
+        "publisher": "The Guardian",
+        "reason": "Same court action and same country/official cohort; no independent-origin claim.",
+        "stratum": "overlap_signal",
+        "targeted_match_url_hashes": [],
+        "targeted_search_regex": null,
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "d453f1556a6807ba0236c9008fadcf4a7fa1a37408e4b18dfb8d6db887bbd2dd",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "likely_existing_focus",
+        "lexical_nearest_url_hashes": [
+          "e193886aa02d4e6850f1214b466ec24438fd09085646c1af2c4e0309178f68d6",
+          "69b54294a0d567f226a8b0b3ebb055ff05d3ad82246de968e062ac6592cb2607",
+          "6e5e0dbbf71abd5fb80bcba70d75506305ef0a071a253bc7c25d1b6632ea6a74"
+        ],
+        "publisher": "The Guardian",
+        "reason": "Exact title already present plus other similar coverage; direct link opportunity only.",
+        "stratum": "overlap_signal",
+        "targeted_match_url_hashes": [],
+        "targeted_search_regex": null,
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "03142171d9df0cbde8f5fac0a6e047a8674125cb69d9e3c6809d88709d3dae91",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "distinct_development_candidate",
+        "lexical_nearest_url_hashes": [
+          "5dba25521a280997dd936311d677573a61dedca193d546a55ad028bc22286c22",
+          "a999d3e6a15b2d394ab5eba330e4c8831e4ef1645bd54bba068907df8b67225d",
+          "01e3cb4434992eb609d1bc965c66f1712bee572bbb48552251d5be35330d39fa"
+        ],
+        "publisher": "The Guardian",
+        "reason": "Local legislative action differs from incumbent company competition/technology headlines; no same specific action seen in targeted search.",
+        "stratum": "low_signal",
+        "targeted_match_url_hashes": [
+          "01e3cb4434992eb609d1bc965c66f1712bee572bbb48552251d5be35330d39fa",
+          "223f742ada66893f42b94dcebac12359a5eeee706d59f5e86b48eb5590d2d195",
+          "58e6f99a7ed7ed66e2c20ba032808c527c87f2bc5f5317ce70c090615d486369",
+          "92bf8ea1facb9747b4885726f051469fbc06b9b764562e4c05e888feb784edd1",
+          "97bf7d61cb523803489479e715cf312b11b5a9c5d45f05468920951c64628a60",
+          "f8305ce1f7d873e1779eb5762f14aad1be18c85325f5d7f6cc1e0d6e183da0e8"
+        ],
+        "targeted_search_regex": "Amazon|Mamdani|紐約|纽约|亞馬遜|亚马逊",
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "041a8a88be46b8ec3bfb9deece3f8c50be1384c0a527f1e5d348010efd0c9526",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "distinct_development_candidate",
+        "lexical_nearest_url_hashes": [
+          "2738d1c262a06c6c2dfb3e70124d9f7e2fa0321fc5d4fa7abebf2e6a11074880",
+          "62979e84a284f55053f15a32e33a666ab9afaaf1e6cf5de7a4a58d91cffdd349",
+          "9e0a3681ca0c2fb2d202d1cc8e5ce267ae18fe565cc3e482a61030fc8f39cd9f"
+        ],
+        "publisher": "The Guardian",
+        "reason": "Disaster in one country differs from incumbent title on travel-route hazards elsewhere; targeted search did not identify same specific occurrence.",
+        "stratum": "low_signal",
+        "targeted_match_url_hashes": [
+          "eafba804ed07c0a19ea2d1b828b997cba62c895d0f8d560e78a0dc59b6f5aae7"
+        ],
+        "targeted_search_regex": "Peru|秘魯|秘鲁|landslide|泥石流|山泥傾瀉",
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "1bc11a5a41fb2341e58a924ac5b759b1707e58a1121e8ee2db472f02570f8b7f",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "likely_existing_focus",
+        "lexical_nearest_url_hashes": [
+          "986625125a266881f9a96e35b6017bed9a3f2eef9ea58e389c1abb7bb3c32d98",
+          "af4678dce7122f5ceaa40ddf1b52478541672ca2fa2048c890aff719b473b905",
+          "6f0a1ef4a66953bac23b1cb786fbd2dd78e796548d476453b0ea16cf7710eaab"
+        ],
+        "publisher": "VnExpress",
+        "reason": "Exact same title already in baseline; direct acquisition path may reduce redirect dependence.",
+        "stratum": "overlap_signal",
+        "targeted_match_url_hashes": [],
+        "targeted_search_regex": null,
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "34e35ae62c0ebfb2f6b17523ab1fa281e363175449d11bff3806408d73bdd3cc",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "likely_existing_focus",
+        "lexical_nearest_url_hashes": [
+          "2c26c6ffdcc6f06787afc9725dfbf594d0a202f7489d6f2c862d5462972f855a",
+          "5ee7af5a4982690137807fb3a68b26bddffecfb770d50d1eb903a151bd469a4c",
+          "62610106128767b43bbe822bc4f42eb0266e0e7df5d66397afecd50f0f095012"
+        ],
+        "publisher": "VnExpress",
+        "reason": "Exact same title already in baseline; no incremental event established.",
+        "stratum": "overlap_signal",
+        "targeted_match_url_hashes": [],
+        "targeted_search_regex": null,
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "7e1a31d243015f2f38e092c2bbd716c0366b6d6868b10ee81a596e3141181e77",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "distinct_development_candidate",
+        "lexical_nearest_url_hashes": [
+          "d92657323179d7b352f8136b6ef5846a2b579dc81370fec834c8d4ae94630966",
+          "949f58478143c457fd413fc2b49fad700bbd635a2fd12fbb2f0751205992e7d1",
+          "824aa1a7dd180d46f67a1f860a82401f1e15e20fbe3d742cf78277a91077f99d"
+        ],
+        "publisher": "VnExpress",
+        "reason": "Thailand weather phenomenon differs geographically from related regional climate headlines; possible local development, not verified unique.",
+        "stratum": "low_signal",
+        "targeted_match_url_hashes": [
+          "28a51ebc78d50e2a1728d9db82a08f83ae8030cc60ebd4f6167f46068a79bd74",
+          "3097eb1ef12ef7243dfb029fd6f83548b12b24b9cd8e08a3290808d10980e40b",
+          "488007ea59aeaf726b0e5188a659c99301abaaed84aa81f626e0a52db7e8562b",
+          "d92657323179d7b352f8136b6ef5846a2b579dc81370fec834c8d4ae94630966"
+        ],
+        "targeted_search_regex": "Thailand|泰國|泰国|El Niño|El Nino|厄爾尼諾|厄尔尼诺",
+        "unique_event_verified": false
+      },
+      {
+        "case_id": "942eabde4d5518af4cd0c02b36a26fac1c452a26480835c0be8da08208b5a8b0",
+        "editorial_value_verified": false,
+        "independent_origin_verified": false,
+        "judgment": "possible_existing_or_related",
+        "lexical_nearest_url_hashes": [
+          "4a851654eb53e5ae6fb77c52c012c50b934d21ed9cddd7f49ab998fb394059da",
+          "af4678dce7122f5ceaa40ddf1b52478541672ca2fa2048c890aff719b473b905",
+          "e92e6561ce738a3e8a6dd2f0b0a111d5ab83ad44ab848cc6fb8bc7583669d7c1"
+        ],
+        "publisher": "VnExpress",
+        "reason": "Targeted search finds Philippine sea turtle mortality reports with regulator response; likely related; exact geographic and event identity unconfirmed.",
+        "stratum": "low_signal",
+        "targeted_match_url_hashes": [
+          "062942fa5614cdb7e6e360ec000141f504b329e301f2a5f95032a3be391715ce",
+          "2702a240ce5c78c09df77bf1e156d6af5d007f2c5b9064c11df5ac9fcc63e1b8",
+          "c09d463a777dabc14561d59ef4ee15c5094f2a9d5516f738fe88dadb3e80a17a",
+          "d4dbd26ee5dab7f389b90516bd5969f68de3f3599dec9c8a7fef5ca199918b96"
+        ],
+        "targeted_search_regex": "turtle|海龜|海龟|菲律賓|菲律宾",
+        "unique_event_verified": false
+      }
+    ],
+    "judgments": {
+      "additional_angle_candidate": 1,
+      "distinct_development_candidate": 3,
+      "likely_existing_focus": 7,
+      "possible_existing_or_related": 1
+    },
+    "review_scope": "purposive frozen contrast, manual headline comparison + targeted baseline search on low signals; no original bodies, not independent human review, not representative of 112",
+    "sample_sha256": "68326f6c2c140604d617b8ba4fc5f72cdc61999daa55d3cbb4971cc76e91d7a9"
+  },
+  "baseline_google_redirects_not_resolved": true,
+  "baseline_rows": 784,
+  "baseline_unchanged": true,
+  "by_publisher_lanes": {
+    "South China Morning Post": {
+      "exact_normalized_title": 1,
+      "strong_lexical_signal": 5,
+      "weak_or_no_lexical_signal": 55
+    },
+    "The Guardian": {
+      "exact_normalized_title": 1,
+      "strong_lexical_signal": 1,
+      "weak_or_no_lexical_signal": 33
+    },
+    "VnExpress": {
+      "exact_normalized_title": 9,
+      "strong_lexical_signal": 2,
+      "weak_or_no_lexical_signal": 5
+    }
+  },
+  "cross_language_matching": false,
+  "expanded_rows": 896,
+  "lexical_lanes": {
+    "exact_normalized_title": 11,
+    "strong_lexical_signal": 8,
+    "weak_or_no_lexical_signal": 93
+  },
+  "model_calls": 0,
+  "publication_authorized": false,
+  "rank_authorized": false,
+  "recommendation": "Direct path value and possible event/angle value are distinct; targeted multilingual review, not lexical-only dedup; do not treat weak lexical signals as new stories. Proceed to prospective matched authorized candidate comparison after owner agrees.",
+  "registry_adopted": false,
+  "run_id": "50442304207",
+  "sample_by_stratum": {
+    "low_signal": 6,
+    "overlap_signal": 6
+  },
+  "sample_count": 12,
+  "sample_ids": [
+    "01c8e683f413a4665a11a7a97bcb0de125d2bb668f15e847c7730ce28a2953a7",
+    "0be5afa5fa2109b1eef4f6fbe7a79dde4ed692522a22527952778a9d81f544cd",
+    "00b245d0ffbb919245d8a39793b6048410af4db5d0a261f40c70412a4ae1bcdd",
+    "0161663d19e576ab8e1dc39240b4f7d445d4ede014c65744653645f005cd62ac",
+    "4deb7071c24537144ae35c289e1bc62b57c6bd0ebc27f5e95493d86d9d31cca9",
+    "d453f1556a6807ba0236c9008fadcf4a7fa1a37408e4b18dfb8d6db887bbd2dd",
+    "03142171d9df0cbde8f5fac0a6e047a8674125cb69d9e3c6809d88709d3dae91",
+    "041a8a88be46b8ec3bfb9deece3f8c50be1384c0a527f1e5d348010efd0c9526",
+    "1bc11a5a41fb2341e58a924ac5b759b1707e58a1121e8ee2db472f02570f8b7f",
+    "34e35ae62c0ebfb2f6b17523ab1fa281e363175449d11bff3806408d73bdd3cc",
+    "7e1a31d243015f2f38e092c2bbd716c0366b6d6868b10ee81a596e3141181e77",
+    "942eabde4d5518af4cd0c02b36a26fac1c452a26480835c0be8da08208b5a8b0"
+  ],
+  "sample_rule": "hash-stable contrast: max two per publisher per stratum; no quotas or coverage estimate",
+  "scope": "historical same-batch metadata comparison; lexical signals are review candidates, not verified events or quality",
+  "source_ready": 0,
+  "source_requests": 0,
+  "version": "60.14"
+}
