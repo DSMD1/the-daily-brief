@@ -1,9 +1,9 @@
-name: Test Fashion Portfolio Expansion (V60.8)
+name: Test Source Access Validation (V60.10)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm one metadata-only observation of three new fashion channels; no AI'
+        description: 'Confirm two robots.txt-only observations; no listing or AI'
         type: boolean
         required: true
         default: false
@@ -44,7 +44,12 @@ jobs:
           test "$(git hash-object test_discovery_precision_lanes_cases.py)" = 122724ea06adc5f1641fe87b97656f1fba125d8b
           test "$(git hash-object test_fashion_portfolio.py)" = 9fedb374c890b966248663262b97c0cf72e69df9
           test "$(git hash-object test_fashion_portfolio_cases.py)" = 473d6fb3f91dff09ac244ed378265e21e213c185
-          python -m unittest test_fashion_portfolio_cases test_discovery_precision_lanes_cases test_specialist_layout_dates_cases test_specialist_date_feeds_cases test_specialist_discovery_cases test_source_lineage -q
+          test "$(git hash-object test_robots_admission_audit.py)" = 33e20155732b3d6fff77e8d94b01903b28965a05
+          test "$(git hash-object test_robots_admission_audit_cases.py)" = a359d6244f14b64033828a9333f71473b857071b
+          test "$(git hash-object research/robots_admission_audit_v60_9.json)" = 874a28157375308e211afa7f022ca15173aa4c54
+          test "$(git hash-object test_robots_live_observation.py)" = 500ba9a416842f408278c51a605feb584ba99b18
+          test "$(git hash-object test_robots_live_observation_cases.py)" = cf6acf88cd11c19dab9b92438bb2d89a548b60b8
+          python -m unittest test_robots_live_observation_cases test_robots_admission_audit_cases test_fashion_portfolio_cases test_discovery_precision_lanes_cases test_specialist_layout_dates_cases test_specialist_date_feeds_cases test_specialist_discovery_cases test_source_lineage -q
       - name: Reserve single private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -55,21 +60,21 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          prior='repos/DSMD1/the-daily-brief-archive/contents/research/v60.7/'
-          for n,pin in {'summary.json':'fb069259a9dd85f1b3817e72d73ff34a0553b57e','manifest.json':'50986b172162e3cc176e6267614081246e37b8d6','private-groups.json':'fa9ff7af88f1dd6f237dc7a8f7cf2e5fe22a6227'}.items():
+          prior='repos/DSMD1/the-daily-brief-archive/contents/research/v60.8/'
+          for n,pin in {'summary.json':'62762c6d5dd68a86a359f77cd10395ae37c8dfbc','manifest.json':'24072d2b982ec68d0f6b074f58ff3c52df6ea359','private-leads.json':'fe51488c7066f6687ef680d6bfaa4f7768ef205c','run-id.txt':'a61d72cae776aa029a72380d1a7c2749b1df6744'}.items():
               assert subprocess.check_output(['gh','api',prior+n+'?ref=main','--jq','.sha'],text=True).strip()==pin
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v608-reservation.txt' 
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6010-reservation.txt' 
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.8/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.8 fashion discovery once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.10/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.10 robots-only observation once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
-      - name: Observe three new fashion listings
+      - name: Compare two robots-only responses
         run: |
           set -euo pipefail
           umask 077
-          python test_fashion_portfolio.py --reservation "$RUNNER_TEMP/v608-reservation.txt" --output "$RUNNER_TEMP/v608-output"
+          python test_robots_live_observation.py --reservation "$RUNNER_TEMP/v6010-reservation.txt" --output "$RUNNER_TEMP/v6010-output"
       - name: Archive bounded observation privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -77,32 +82,32 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v608-output" || exit 0
+          test -d "$RUNNER_TEMP/v6010-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.8'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v608-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.10'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6010-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_fashion_portfolio import verify
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v608-output'
+          from test_robots_live_observation import verify
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6010-output'
           summary=verify(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA']
-          for name in ('summary.json','private-leads.json','manifest.json'):
+          for name in ('summary.json','private-policy-evidence.json','manifest.json'):
               f=p/name
               ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.8/'+name
-              data=json.dumps({'message':'Archive V60.8 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              data=json.dumps({'message':'Archive V60.10 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: fashion-portfolio-expansion-v60.8
+          name: source-access-validation-v60.10
           path: |
-            ${{ runner.temp }}/v608-output/summary.json
-            ${{ runner.temp }}/v608-output/manifest.json
+            ${{ runner.temp }}/v6010-output/summary.json
+            ${{ runner.temp }}/v6010-output/manifest.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v608-output" "$RUNNER_TEMP/v608-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6010-output" "$RUNNER_TEMP/v6010-reservation.txt"
