@@ -1,0 +1,35 @@
+{
+  "case_count": 5,
+  "event_ledger_entries_created": 0,
+  "evidence_levels": {
+    "desk_body_unbound": 3,
+    "listing_only": 1,
+    "prior_desk_body_unbound": 1
+  },
+  "model_calls": 0,
+  "next_reviews": {
+    "event_evidence_review": 1,
+    "feature_evidence_review": 1,
+    "obtain_original_body": 1,
+    "release_evidence_review": 1,
+    "sensitive_claim_evidence_review": 1
+  },
+  "placement_assigned": 0,
+  "publication_authorized": false,
+  "roles": {
+    "artist_profile": 1,
+    "product_release": 1,
+    "reported_event": 2,
+    "reported_trend": 1
+  },
+  "scope": "manual annotations projected; not automated genre, identity, importance, or readiness evaluation",
+  "source_ready_packets": 0,
+  "source_requests": 0,
+  "technical_statuses": {
+    "held": 3,
+    "metadata_review_candidate": 1,
+    "prior_context_review_reused": 1
+  },
+  "version": "60.20",
+  "writer_grants": 0
+}
