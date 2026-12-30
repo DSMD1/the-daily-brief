@@ -1,9 +1,9 @@
-name: Test Complementary Collection (V60.15)
+name: Test Complementary Editorial Review (V60.16)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm one matched metadata cohort, max 49 HTTP requests, no articles or AI'
+        description: 'Confirm 6 robots checks and up to 7 new frozen article page checks (1 prior case reused); no AI or media'
         type: boolean
         required: true
         default: false
@@ -13,9 +13,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  complementary-collection:
+  complementary-editorial-review:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify frozen dependencies and authorization
+      - name: Verify isolated test and authorization
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
@@ -33,13 +33,13 @@ jobs:
           test "$(git hash-object collect_news_v2.py)" = 572be00f0e55004c73c7ebb7f548098a74271e47
           test "$(git hash-object test_collection_baseline_audit.py)" = b464021739d9bf286817fa4fe9b1609f7634619b
           test "$(git hash-object test_complementary_collection.py)" = 9dfa97f218ed9b11e881937087298c3178bdb46c
-          test "$(git hash-object test_complementary_collection_cases.py)" = b01d52c66dce4aef33fa2d674d56dd828deb719a
+          test "$(git hash-object test_complementary_editorial_review.py)" = 13ce80b2d2f30abf6cae050f4f9f6cb8da49db3f
+          test "$(git hash-object test_complementary_editorial_review_cases.py)" = f4d775dc89ed798e3f597888d0c6bea887491419
           test "$(git hash-object test_discovery_precision_lanes.py)" = 6a5f0385b8f7a75212ba4026554edf3787790855
           test "$(git hash-object test_dual_window_discovery.py)" = c6649ac2a679b7dbff2f317251546157c340fe27
           test "$(git hash-object test_fashion_portfolio.py)" = 9fedb374c890b966248663262b97c0cf72e69df9
           test "$(git hash-object test_gdelt_discovery_pilot.py)" = 65f6ce0e1d9acede440e054557670125bc6c4f9b
           test "$(git hash-object test_hypebeast_layout.py)" = 172f92b6c42df4c2dd9048945e8afe48ff16529f
-          test "$(git hash-object test_hypebeast_layout_cases.py)" = 30d1d8179aad2ce8212fadc85a91e329f1ae70c4
           test "$(git hash-object test_independent_source_expansion.py)" = 9a9d23f47eb9bac6ef1270b782726c818bbf7c6e
           test "$(git hash-object test_news_sitemap_discovery.py)" = c6d137692e4c12bb440401950ce683ee4299848c
           test "$(git hash-object test_newsroom_source_preparation.py)" = d168a54cc033338524e67ad805c762322a1ea1b4
@@ -49,10 +49,9 @@ jobs:
           test "$(git hash-object test_specialist_date_feeds.py)" = d5754ae45b6f3328bb00795b0c41144111113b4c
           test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
           test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
-          test "$(git hash-object test_specialist_layout_dates_cases.py)" = 1c58381909c671437a27f376676da444d4d5704d
-          test "$(git hash-object research/source_editorial_utility_v60_14.json)" = 6b9639b729002cf6f57d3445bf8bc6f5ea790380
-          python -m unittest test_complementary_collection_cases -q
-      - name: Reserve one private observation
+          test "$(git hash-object research/complementary_collection_review_v60_15.json)" = 8d959a42f44b5e6d3e8d3ac74adcac8808e1f59d
+          test "$(git hash-object research/complementary_editorial_retrieval_v60_16.json)" = 6b201f13ad7b204db4eccb50a557cc25b388951f
+      - name: Obtain frozen private cohort and verify offline
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -60,50 +59,75 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2b/editorial-review.json?ref=main --jq .sha)" = cbac7bac8ce9f428f895d1aae6a5a6ac8e6671cf
+          test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2b/prospective-selection.json?ref=main --jq .sha)" = 019de5a32c84cdc8b1297b569e16ab1a56fe1795
+          mkdir -m 700 "$RUNNER_TEMP/v6016-input"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6015-reservation.txt'
-          p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.15/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.15 matched cohort once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
-          subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
-          assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
+          from test_complementary_editorial_review import PINS,freeze
+          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6016-input'
+          for name,pin in PINS.items():
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.15/'+name+'?ref=main'
+              d=json.loads(subprocess.check_output(['gh','api',ep]))
+              assert d['sha']==pin and d['encoding']=='base64'
+              (dest/name).write_bytes(base64.b64decode(d['content']))
+              assert subprocess.check_output(['git','hash-object',str(dest/name)],text=True).strip()==pin
+          freeze(dest)
           PY
-      - name: Collect one matched metadata cohort
+          V6015_INPUT="$RUNNER_TEMP/v6016-input" python -m unittest test_complementary_editorial_review_cases -q
+          python test_complementary_editorial_review.py --input "$RUNNER_TEMP/v6016-input" --review research/complementary_collection_review_v60_15.json --output "$RUNNER_TEMP/v6016-offline.json"
+          cmp "$RUNNER_TEMP/v6016-offline.json" research/complementary_editorial_retrieval_v60_16.json
+      - name: Reserve single observation
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          python test_complementary_collection.py --reservation "$RUNNER_TEMP/v6015-reservation.txt" --output "$RUNNER_TEMP/v6015-output"
-      - name: Verify and archive privately
+          python - <<'PY'
+          import base64,json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6016-reservation.txt'
+          p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.16/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.16 frozen editorial review once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
+          assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
+          PY
+      - name: Observe fixed original pages
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_complementary_editorial_review.py --input "$RUNNER_TEMP/v6016-input" --reservation "$RUNNER_TEMP/v6016-reservation.txt" --output "$RUNNER_TEMP/v6016-output"
+      - name: Verify and archive private metadata
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.15'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6015-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.16'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6016-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_complementary_collection import verify
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6015-output'
-          s=verify(p)
+          from test_complementary_editorial_review import verify_output
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          p=root/'v6016-output'
+          s=verify_output(p,root/'v6016-input')
           assert s['run_id']==os.environ['GITHUB_RUN_ID'] and s['head_sha']==os.environ['GITHUB_SHA']
-          for name in ('summary.json','private-cohort.json','manifest.json'):
+          for name in ('summary.json','review.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.15/'+name
-              data=json.dumps({'message':'Archive V60.15 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.16/'+name
+              data=json.dumps({'message':'Archive V60.16 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: complementary-collection-v60.15
+          name: complementary-editorial-review-v60.16
           path: |
-            ${{ runner.temp }}/v6015-output/summary.json
-            ${{ runner.temp }}/v6015-output/manifest.json
+            ${{ runner.temp }}/v6016-output/summary.json
+            ${{ runner.temp }}/v6016-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6015-output" "$RUNNER_TEMP/v6015-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6016-output" "$RUNNER_TEMP/v6016-input" "$RUNNER_TEMP/v6016-reservation.txt" "$RUNNER_TEMP/v6016-offline.json"
