@@ -1,29 +1,15 @@
-name: Test H12 Concept Fidelity (V59.7.8c)
+name: Test Integrated Fidelity Cohort (V59.7.9a)
 on:
   workflow_dispatch:
-    inputs:
-      confirmed:
-        description: 'I confirm Workers AI Free (not Paid) and actual remaining allowance at least 7000 Neurons'
-        type: boolean
-        required: true
-        default: false
-      available_neurons:
-        description: 'Conservative actual remaining Free Neurons (7000–10000)'
-        type: string
-        required: true
-        default: '10000'
 permissions:
   contents: read
 concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  concept-fidelity:
+  integrated-fidelity:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      CASE_ID: H12
-      AVAILABLE_NEURONS: ${{ inputs.available_neurons }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,33 +17,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify frozen experiment and admission
+      - name: Verify code and regression tests
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "${{ inputs.confirmed }}" = true
-          test "$CASE_ID" = H12
-          python -c 'import os; from test_concept_fidelity_h12_recovery_live import budget; budget(os.environ["AVAILABLE_NEURONS"])'
-          test "$(git hash-object test_editorial_depth_h9_budget_live.py)" = 8a578c7dbeb8d0df47ca4bde83ae9f480c816794
-          test "$(git hash-object test_temporal_context_writer.py)" = 3e4e21e71f8c38c622d40f5f719c4a0b0ef24d9f
-          test "$(git hash-object test_temporal_context_h9_live.py)" = f5ce41eceb39867162403b0c5b1da2d4c77fba2a
-          test "$(git hash-object test_temporal_context_contract.py)" = f89f26b54e7fcce6914f0657cbbdadfe04604113
-          test "$(git hash-object test_edition_awareness.py)" = e4dfe4c6c517459fda0968651e6216a659869796
-          test "$(git hash-object test_edition_awareness_h9_live.py)" = a0a5f62b204ca772a765c254942b3e984a9635c3
-          test "$(git hash-object test_temporal_context_partial.py)" = 7dc437ce2e7efd6c8deff37066be03d86533082f
-          test "$(git hash-object test_edition_awareness_h11_source.py)" = dc6efa416606fc9f0a96c85a1c3c5da9ea877f42
-          test "$(git hash-object test_edition_awareness_h11_live.py)" = 9701f08c4adb6df3339ab921836f62df2c26d56e
-          test "$(git hash-object test_concept_fidelity.py)" = ad685f9c26cdf30f0dc36d89f3b2818d8d155780
-          test "$(git hash-object test_concept_fidelity_h12_source.py)" = 7f792bfd826a491f74c9ed0be4ae1bd0ede64205
-          test "$(git hash-object test_concept_fidelity_h12_live.py)" = 041b98c7703caba168c07baf43edcb1c91a9ec23
-          test "$(git hash-object test_concept_fidelity_h12_rebind.py)" = d992f9d0b1d905887bf7a7316cdc10e57b8af0dc
-          test "$(git hash-object test_concept_fidelity_h12_recovery_live.py)" = 90b0e26d407986f9b52b448557ea19629ca6c951
-          test "$(git hash-object test_concept_fidelity_h12_diagnostic.py)" = e90a2b1b47678ab15bf384317d234a2d15949b1d
-          python -m unittest test_concept_fidelity_h12_rebind test_concept_fidelity_h12_recovery_live test_concept_fidelity_h12_diagnostic test_concept_fidelity test_concept_fidelity_h12_source test_concept_fidelity_h12_live test_edition_awareness_h11_source test_edition_awareness_h11_live test_edition_awareness_h9_live test_edition_awareness test_temporal_context_partial test_temporal_context_h9_live test_temporal_context_source test_temporal_context_writer test_temporal_context_contract test_editorial_incremental_value test_autonomous_editorial_contract test_autonomous_editorial_pair test_writer_single_event_contract
-          python -c 'from pathlib import Path;from test_editorial_depth_h9_budget_live import pin_code;pin_code(Path("."))'
-      - name: Verify frozen H12 independent reference and reserve pair once
+          test "$(git hash-object test_integrated_fidelity_cohort.py)" = 047e602bbc19b4b861219d8628b604b091de7575
+          python -m unittest test_integrated_fidelity_cohort test_source_scope_holdout test_source_scope_binding test_source_department_handoff test_sitemap_source_readiness test_source_department_cohort
+      - name: Verify frozen inputs and reserve cohort once
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
@@ -65,59 +33,61 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.8a/semantic-review-h12.json?ref=main' --jq .sha)" = a8cb5b6077dfba0f91f0759ae66473f0ecf6e498
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.8a/H12/writer-summary.json?ref=main' --jq .sha)" = 246513a62ceb83822f4d62204d4072dc47493661
-          test "$(gh api 'repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.8b/H12/source-summary.json?ref=main' --jq .sha)" = 19fcd32a47926b181af40b4a9b449ce6ee677649
-          printf '%s\n' "$GITHUB_RUN_ID" > "$RUNNER_TEMP/v598c-reservation.txt"
-          python - <<'PY' > "$RUNNER_TEMP/v598c-reservation-request.json"
-          import base64,json,os,pathlib
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v598c-reservation.txt'
-          print(json.dumps({'message':'Reserve V59.7.8c '+os.environ['CASE_ID']+' one matched Writer pair','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}))
+          mkdir "$RUNNER_TEMP/v5979a-input"
+          python - <<'PY'
+          import base64,json,os,pathlib,subprocess
+          from test_integrated_fidelity_cohort import PINS,freeze
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979a-input'
+          for name,pin in PINS.items():
+              folder='v59.7.2a' if name=='discovery-private.json' else 'v59.7.9a'
+              ep=f'repos/DSMD1/the-daily-brief-archive/contents/research/{folder}/{name}?ref=main'
+              d=json.loads(subprocess.check_output(['gh','api',ep]))
+              assert d['sha']==pin and d['encoding']=='base64'
+              (root/name).write_bytes(base64.b64decode(d['content']))
+          freeze(root)
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979a-reservation.txt'
+          p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9a/run-id.txt'
+          data=json.dumps({'message':'Reserve V59.7.9a one source cohort','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
+          assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.8c/$CASE_ID/run-id.txt"
-          gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/v598c-reservation-request.json" --silent
-          test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v598c-reservation.txt")"
-      - name: Execute bounded matched pair (no retries)
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Observe fixed three sources (no AI)
         run: |
           set -euo pipefail
           umask 077
-          python test_concept_fidelity_h12_recovery_live.py --confirmed --available-neurons "$AVAILABLE_NEURONS" --reservation "$RUNNER_TEMP/v598c-reservation.txt" --output "$RUNNER_TEMP/v598c-output"
-      - name: Archive and verify exact held evidence privately
+          python test_integrated_fidelity_cohort.py --input "$RUNNER_TEMP/v5979a-input" --reservation "$RUNNER_TEMP/v5979a-reservation.txt" --output "$RUNNER_TEMP/v5979a-output"
+      - name: Archive exact private evidence
         if: ${{ always() && !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v598c-output" || exit 0
+          test -d "$RUNNER_TEMP/v5979a-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.8c/$CASE_ID"
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v598c-reservation.txt")"
+          endpoint="repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9a"
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v5979a-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_concept_fidelity_h12_recovery_live import verify_outputs
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v598c-output'
-          summary,private=verify_outputs(p)
-          assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA'] and summary['event']==os.environ['CASE_ID']
-          for name in ('writer-summary.json','writer-private.json','manifest.json'):
+          from test_integrated_fidelity_cohort import verify_outputs
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v5979a-output'
+          private,summary=verify_outputs(p)
+          assert private['run_id']==os.environ['GITHUB_RUN_ID'] and private['head_sha']==os.environ['GITHUB_SHA']
+          for name in ('discovery-summary.json','discovery-private.json','manifest.json'):
               f=p/name
-              endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.8c/'+os.environ['CASE_ID']+'/'+name
-              data=json.dumps({'message':'Archive V59.7.8c held evidence: '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
-              subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-','--silent'],input=data,check=True)
-              remote=subprocess.check_output(['gh','api',endpoint+'?ref=main','--jq','.sha'],text=True).strip()
-              local=subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
-              assert remote==local,'Archive readback mismatch'
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.9a/'+name
+              data=json.dumps({'message':'Archive V59.7.9a '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
+              assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: concept-fidelity-v59.7.8c-H12
-          path: ${{ runner.temp }}/v598c-output/writer-summary.json
+          name: integrated-fidelity-cohort-v59.7.9a
+          path: ${{ runner.temp }}/v5979a-output/discovery-summary.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v598c-output" "$RUNNER_TEMP/v598c-reservation.txt" "$RUNNER_TEMP/v598c-reservation-request.json"
+        run: rm -rf "$RUNNER_TEMP/v5979a-input" "$RUNNER_TEMP/v5979a-output" "$RUNNER_TEMP/v5979a-reservation.txt"
