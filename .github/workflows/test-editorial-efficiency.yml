@@ -1,9 +1,9 @@
-name: Test Complementary Editorial Review (V60.16)
+name: Test Headline Identity Refinement (V60.17)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm 6 robots checks and up to 7 new frozen article page checks (1 prior case reused); no AI or media'
+        description: 'Confirm 3 robots checks and up to 3 fixed headline diagnostic pages; no AI or media'
         type: boolean
         required: true
         default: false
@@ -13,9 +13,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  complementary-editorial-review:
+  headline-identity-refinement:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,8 @@ jobs:
           test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
           test "$(git hash-object research/complementary_collection_review_v60_15.json)" = 8d959a42f44b5e6d3e8d3ac74adcac8808e1f59d
           test "$(git hash-object research/complementary_editorial_retrieval_v60_16.json)" = 6b201f13ad7b204db4eccb50a557cc25b388951f
+          test "$(git hash-object test_headline_identity_refinement.py)" = a8e111621c33871ab3384b33fcd5a0502e63df95
+          test "$(git hash-object test_headline_identity_refinement_cases.py)" = df9cba82db68c6ba014899df5d0a7d66288cc872
       - name: Obtain frozen private cohort and verify offline
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -61,22 +63,22 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2b/editorial-review.json?ref=main --jq .sha)" = cbac7bac8ce9f428f895d1aae6a5a6ac8e6671cf
           test "$(gh api repos/DSMD1/the-daily-brief-archive/contents/research/v59.7.2b/prospective-selection.json?ref=main --jq .sha)" = 019de5a32c84cdc8b1297b569e16ab1a56fe1795
-          mkdir -m 700 "$RUNNER_TEMP/v6016-input"
-          python - <<'PY'
+          mkdir -m 700 "$RUNNER_TEMP/v6017-cohort" "$RUNNER_TEMP/v6017-prior"
+          python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_complementary_editorial_review import PINS,freeze
-          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6016-input'
-          for name,pin in PINS.items():
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.15/'+name+'?ref=main'
-              d=json.loads(subprocess.check_output(['gh','api',ep]))
-              assert d['sha']==pin and d['encoding']=='base64'
-              (dest/name).write_bytes(base64.b64decode(d['content']))
-              assert subprocess.check_output(['git','hash-object',str(dest/name)],text=True).strip()==pin
-          freeze(dest)
-          PY
-          V6015_INPUT="$RUNNER_TEMP/v6016-input" python -m unittest test_complementary_editorial_review_cases -q
-          python test_complementary_editorial_review.py --input "$RUNNER_TEMP/v6016-input" --review research/complementary_collection_review_v60_15.json --output "$RUNNER_TEMP/v6016-offline.json"
-          cmp "$RUNNER_TEMP/v6016-offline.json" research/complementary_editorial_retrieval_v60_16.json
+          from test_complementary_editorial_review import PINS as COHORT_PINS
+          from test_headline_identity_refinement import PINS,freeze
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          for version,pins,dest in [('60.15',COHORT_PINS,root/'v6017-cohort'),('60.16',PINS,root/'v6017-prior')]:
+              for name,pin in pins.items():
+                  ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
+                  d=json.loads(subprocess.check_output(['gh','api',ep]))
+                  assert d['sha']==pin and d['encoding']=='base64'
+                  (dest/name).write_bytes(base64.b64decode(d['content']))
+                  assert subprocess.check_output(['git','hash-object',str(dest/name)],text=True).strip()==pin
+          freeze(root/'v6017-cohort',root/'v6017-prior')
+          PY2
+          V6015_INPUT="$RUNNER_TEMP/v6017-cohort" V6016_INPUT="$RUNNER_TEMP/v6017-prior" python -m unittest test_headline_identity_refinement_cases test_complementary_editorial_review_cases -q
       - name: Reserve single observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -85,10 +87,10 @@ jobs:
           umask 077
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6016-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6017-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.16/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.16 frozen editorial review once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.17/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.17 fixed headline diagnostic once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
@@ -96,7 +98,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python test_complementary_editorial_review.py --input "$RUNNER_TEMP/v6016-input" --reservation "$RUNNER_TEMP/v6016-reservation.txt" --output "$RUNNER_TEMP/v6016-output"
+          python test_headline_identity_refinement.py --cohort "$RUNNER_TEMP/v6017-cohort" --prior "$RUNNER_TEMP/v6017-prior" --reservation "$RUNNER_TEMP/v6017-reservation.txt" --output "$RUNNER_TEMP/v6017-output"
       - name: Verify and archive private metadata
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -104,30 +106,30 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.16'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6016-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.17'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6017-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_complementary_editorial_review import verify_output
+          from test_headline_identity_refinement import verify
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          p=root/'v6016-output'
-          s=verify_output(p,root/'v6016-input')
+          p=root/'v6017-output'
+          s=verify(p,root/'v6017-cohort',root/'v6017-prior')
           assert s['run_id']==os.environ['GITHUB_RUN_ID'] and s['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','review.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.16/'+name
-              data=json.dumps({'message':'Archive V60.16 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.17/'+name
+              data=json.dumps({'message':'Archive V60.17 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: complementary-editorial-review-v60.16
+          name: headline-identity-refinement-v60.17
           path: |
-            ${{ runner.temp }}/v6016-output/summary.json
-            ${{ runner.temp }}/v6016-output/manifest.json
+            ${{ runner.temp }}/v6017-output/summary.json
+            ${{ runner.temp }}/v6017-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6016-output" "$RUNNER_TEMP/v6016-input" "$RUNNER_TEMP/v6016-reservation.txt" "$RUNNER_TEMP/v6016-offline.json"
+        run: rm -rf "$RUNNER_TEMP/v6017-output" "$RUNNER_TEMP/v6017-cohort" "$RUNNER_TEMP/v6017-prior" "$RUNNER_TEMP/v6017-reservation.txt"
