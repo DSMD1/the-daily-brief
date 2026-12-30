@@ -1,9 +1,9 @@
-name: Test Hypebeast Layout Recovery (V60.11)
+name: Test Southeast Asia Source Portfolio (V60.12)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm one robots check and at most one Hypebeast listing; no article or AI'
+        description: 'Confirm three robots checks and at most three declared RSS requests; no article or AI'
         type: boolean
         required: true
         default: false
@@ -51,7 +51,9 @@ jobs:
           test "$(git hash-object test_robots_live_observation_cases.py)" = cf6acf88cd11c19dab9b92438bb2d89a548b60b8
           test "$(git hash-object test_hypebeast_layout.py)" = 172f92b6c42df4c2dd9048945e8afe48ff16529f
           test "$(git hash-object test_hypebeast_layout_cases.py)" = 30d1d8179aad2ce8212fadc85a91e329f1ae70c4
-          python -m unittest test_hypebeast_layout_cases test_robots_live_observation_cases test_robots_admission_audit_cases test_fashion_portfolio_cases test_discovery_precision_lanes_cases test_specialist_layout_dates_cases test_specialist_date_feeds_cases test_specialist_discovery_cases test_source_lineage -q
+          test "$(git hash-object test_sea_source_portfolio.py)" = 366e4c37827048776055b769598c86a551fbaec3
+          test "$(git hash-object test_sea_source_portfolio_cases.py)" = fe42b480e787837ff54d6837cd170bb44e2e9d70
+          python -m unittest test_sea_source_portfolio_cases test_hypebeast_layout_cases test_robots_live_observation_cases test_robots_admission_audit_cases test_fashion_portfolio_cases test_discovery_precision_lanes_cases test_specialist_layout_dates_cases test_specialist_date_feeds_cases test_specialist_discovery_cases test_source_lineage -q
       - name: Reserve single private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -62,21 +64,21 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          prior='repos/DSMD1/the-daily-brief-archive/contents/research/v60.10/'
-          for n,pin in {'summary.json':'e07f1d7f1a05889f31d59c5e329f21678ab68f4f','manifest.json':'32affa3a8be6de6d89ee17c987db8e55964bc110','private-policy-evidence.json':'22826a84c936850491aec39a73e7fdec48627ea7','run-id.txt':'36bbacd82f4a40ddd26fa5f53bb4d98d11ba2224'}.items():
+          prior='repos/DSMD1/the-daily-brief-archive/contents/research/v60.11/'
+          for n,pin in {'summary.json':'f48574d4651f65004be5594265d7c701224b1357','manifest.json':'8c19e9c11937a64fbde3037093ee75357a778657','private-leads.json':'2f258f1b3faa933ecd29c04707aa1938ebf15da8','run-id.txt':'fa806b4127a39c20caaeb7fcf7a13c681375f1b5'}.items():
               assert subprocess.check_output(['gh','api',prior+n+'?ref=main','--jq','.sha'],text=True).strip()==pin
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6011-reservation.txt' 
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6012-reservation.txt' 
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.11/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.11 Hypebeast listing pilot once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.12/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.12 SEA RSS pilot once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
-      - name: Compare two parsers on one admitted listing
+      - name: Observe three publisher-declared RSS routes
         run: |
           set -euo pipefail
           umask 077
-          python test_hypebeast_layout.py --reservation "$RUNNER_TEMP/v6011-reservation.txt" --output "$RUNNER_TEMP/v6011-output"
+          python test_sea_source_portfolio.py --reservation "$RUNNER_TEMP/v6012-reservation.txt" --output "$RUNNER_TEMP/v6012-output"
       - name: Archive bounded observation privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -84,33 +86,33 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v6011-output" || exit 0
+          test -d "$RUNNER_TEMP/v6012-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.11'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6011-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.12'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6012-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_hypebeast_layout import verify
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6011-output'
+          from test_sea_source_portfolio import verify
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6012-output'
           summary=verify(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','private-leads.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.11/'+name
-              data=json.dumps({'message':'Archive V60.11 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.12/'+name
+              data=json.dumps({'message':'Archive V60.12 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: hypebeast-layout-recovery-v60.11
+          name: sea-source-portfolio-v60.12
           path: |
-            ${{ runner.temp }}/v6011-output/summary.json
-            ${{ runner.temp }}/v6011-output/manifest.json
+            ${{ runner.temp }}/v6012-output/summary.json
+            ${{ runner.temp }}/v6012-output/manifest.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6011-output" "$RUNNER_TEMP/v6011-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6012-output" "$RUNNER_TEMP/v6012-reservation.txt"
 
