@@ -1,0 +1,141 @@
+{
+  "additional_distinct_normalized_urls": 123,
+  "article_requests": 0,
+  "artifact_id": "18242352845",
+  "baseline_failed_publishers": {
+    "ESPN": 1,
+    "Google News": 4,
+    "Inquirer": 1,
+    "香港電台": 4
+  },
+  "baseline_failure_cause": "not_retained",
+  "baseline_google_urls": 450,
+  "baseline_route_status": {
+    "held_or_failed": 10,
+    "parsed": 25
+  },
+  "baseline_rows": 557,
+  "baseline_status": "partial",
+  "by_route_lanes": {
+    "euronews": {
+      "fresh_declared": 30
+    },
+    "hk_isd_zh": {
+      "fresh_declared": 30
+    },
+    "hypebeast_fashion": {
+      "contextual": 2,
+      "unconfirmed": 9
+    },
+    "kyiv_independent": {
+      "fresh_declared": 23
+    },
+    "row_latest": {
+      "contextual": 1,
+      "fresh_declared": 1
+    },
+    "stereogum_all": {
+      "contextual": 12
+    },
+    "thekmeal_hiphop": {
+      "contextual": 3,
+      "held": 12
+    }
+  },
+  "comparison_counts": {
+    "insufficient_comparable_tokens": 30,
+    "link_only_no_title_comparison": 93
+  },
+  "complementary_rows": 123,
+  "editorial_value_verified": false,
+  "event_identity_verified": false,
+  "head_sha": "47fb09d0a7d28cd85eeb134072772f1e0966f34d",
+  "hk_title_diagnostic": {
+    "likely_existing_examples": [
+      {
+        "assistant_title_only_judgment": "likely_existing_focus",
+        "baseline_url_hash": "003c8750d6068bfab1d0a7bf91baaba73571c1e252021c03a4797b1bc47301fc",
+        "candidate_url_hash": "48af7ada77f06bd40bb3348a98990dfd90475038fba1a28e8b459a89fbb1514c",
+        "event_identity_verified": false,
+        "reason": "same bilateral meeting",
+        "title_cjk_bigram_jaccard": 0.068966
+      },
+      {
+        "assistant_title_only_judgment": "likely_existing_focus",
+        "baseline_url_hash": "5d612e2df01b051017037c547a8ecda30c2defd49922ffe77c73ebcee034d722",
+        "candidate_url_hash": "1a7184af30253d83f44d316f16927002f4114781fa61551106f7724ce5be0590",
+        "event_identity_verified": false,
+        "reason": "same visa implementation announcement",
+        "title_cjk_bigram_jaccard": 0.461538
+      },
+      {
+        "assistant_title_only_judgment": "likely_existing_focus",
+        "baseline_url_hash": "bb9d08d6f529e25607e458e72982b583552ac8353c9aa5d30cf7e085d8142f3c",
+        "candidate_url_hash": "806d4565a96a272e4d6d21ea547ab56188e41c8e642b0da5f7292a0ebdff81c1",
+        "event_identity_verified": false,
+        "reason": "same rail project land-resumption action",
+        "title_cjk_bigram_jaccard": 0.333333
+      },
+      {
+        "assistant_title_only_judgment": "likely_existing_focus",
+        "baseline_url_hash": "0e4a9c25e94c7595aad20329af1e978a679ba98754f635cbb5883084922cd72a",
+        "candidate_url_hash": "56dedfe36e2ffb6cbb2b90832065478468ff348f830300d1cd71bcae87fe5a4d",
+        "event_identity_verified": false,
+        "reason": "same waste-reduction charter launch",
+        "title_cjk_bigram_jaccard": 0.333333
+      },
+      {
+        "assistant_title_only_judgment": "likely_existing_focus",
+        "baseline_url_hash": "d2718f769802f3da499dc439715df6d7aab23c38fb5509466f2984f8485e7b8c",
+        "candidate_url_hash": "64a464e86e0b7c32bf1a0cf8632c60ab0a7dc34b182793430f01d6fc436788a8",
+        "event_identity_verified": false,
+        "reason": "same education grant application opening",
+        "title_cjk_bigram_jaccard": 0.64
+      }
+    ],
+    "potential_scope_examples": [
+      {
+        "assistant_title_only_judgment": "potential_scope_candidate",
+        "candidate_url_hash": "aa0cd0c545de425e890eb9552f38a62e8a761d616634f3aa3268ccd88bebc2e6",
+        "editorial_value_verified": false,
+        "event_identity_verified": false,
+        "reason": "local transport fare policy",
+        "targeted_regex": "巴士.*(票價|加價)|bus fare|fare increase",
+        "targeted_title_matches": 0
+      },
+      {
+        "assistant_title_only_judgment": "potential_scope_candidate",
+        "candidate_url_hash": "9cf91dae754d862257164ef130cbcb88f4e2572a825dbce33bd0fb47f5f7d4df",
+        "editorial_value_verified": false,
+        "event_identity_verified": false,
+        "reason": "public health strategy",
+        "targeted_regex": "生命周期|生命週期|健康促進|life.course health|health promotion strategy",
+        "targeted_title_matches": 0
+      }
+    ],
+    "scope": "assistant title-only exploratory check of 30 permitted official titles against all 557 baseline titles; CJK adjacent character bigrams, no simplification conversion; examples manually paired, not representative; not a full review of frozen 16 sample"
+  },
+  "independent_origins_verified": false,
+  "job_id": "163282234356",
+  "lanes": {
+    "contextual": 18,
+    "fresh_declared": 84,
+    "held": 12,
+    "unconfirmed": 9
+  },
+  "media_requests": 0,
+  "model_calls": 0,
+  "private_blobs": {
+    "manifest.json": "5defba24e5098ee611b50012296cd23c8610e097",
+    "private-cohort.json": "35390d9ad3b9785f6a8d8fdfcc69a4b6a9a2201c",
+    "run-id.txt": "17445c574bfe02008920f3e2905f7bdc608444a1",
+    "summary.json": "9e470fae5ef5182e2d591c4eaa941a0e5c159c31"
+  },
+  "publication_authorized": false,
+  "rank_authorized": false,
+  "registry_adopted": false,
+  "review_sample_count": 16,
+  "run_id": "52755316187",
+  "source_ready": 0,
+  "version": "60.15"
+}
