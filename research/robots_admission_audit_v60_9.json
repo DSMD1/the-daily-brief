@@ -1,0 +1,166 @@
+{
+  "cases": 16,
+  "model_calls": 0,
+  "observations": [
+    {
+      "candidate": "allowed",
+      "case": "unrelated_encoded_rule",
+      "expected": "allowed",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "allowed",
+      "shadow_reason": "no_matching_rule"
+    },
+    {
+      "candidate": "allowed",
+      "case": "unrelated_unicode_rule",
+      "expected": "allowed",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "allowed",
+      "shadow_reason": "no_matching_rule"
+    },
+    {
+      "candidate": "disallowed",
+      "case": "encoded_unreserved_deny",
+      "expected": "disallowed",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "disallowed",
+      "shadow_reason": "matched_disallow"
+    },
+    {
+      "candidate": "disallowed",
+      "case": "encoded_utf8_deny",
+      "expected": "disallowed",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "disallowed",
+      "shadow_reason": "matched_disallow"
+    },
+    {
+      "candidate": "disallowed",
+      "case": "query_deny",
+      "expected": "disallowed",
+      "legacy": "allowed",
+      "legacy_reason": "legacy_rule",
+      "shadow": "disallowed",
+      "shadow_reason": "matched_disallow"
+    },
+    {
+      "candidate": "disallowed",
+      "case": "encoded_target_deny",
+      "expected": "disallowed",
+      "legacy": "allowed",
+      "legacy_reason": "legacy_rule",
+      "shadow": "disallowed",
+      "shadow_reason": "matched_disallow"
+    },
+    {
+      "candidate": "disallowed",
+      "case": "explicit_root_deny",
+      "expected": "disallowed",
+      "legacy": "disallowed",
+      "legacy_reason": "legacy_rule",
+      "shadow": "disallowed",
+      "shadow_reason": "matched_disallow"
+    },
+    {
+      "candidate": "allowed",
+      "case": "equivalent_tie",
+      "expected": "allowed",
+      "legacy": "allowed",
+      "legacy_reason": "legacy_rule",
+      "shadow": "allowed",
+      "shadow_reason": "matched_allow"
+    },
+    {
+      "candidate": "held",
+      "case": "malformed_escape",
+      "expected": "held",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "held",
+      "shadow_reason": "malformed_percent"
+    },
+    {
+      "candidate": "allowed",
+      "case": "query_conflict",
+      "expected": "held",
+      "legacy": "disallowed",
+      "legacy_reason": "legacy_rule",
+      "shadow": "held",
+      "shadow_reason": "legacy_disallow_conflict"
+    },
+    {
+      "candidate": "held",
+      "case": "directive",
+      "expected": "held",
+      "legacy": "held",
+      "legacy_reason": "robots_format_or_directive",
+      "shadow": "held",
+      "shadow_reason": "publisher_directive"
+    },
+    {
+      "candidate": "held",
+      "case": "non_equivalent_tie",
+      "expected": "held",
+      "legacy": "allowed",
+      "legacy_reason": "legacy_rule",
+      "shadow": "held",
+      "shadow_reason": "specificity_tie_unconfirmed"
+    },
+    {
+      "candidate": "allowed",
+      "case": "separate_encoded_slash",
+      "expected": "allowed",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "allowed",
+      "shadow_reason": "no_matching_rule"
+    },
+    {
+      "candidate": "disallowed",
+      "case": "matching_encoded_slash",
+      "expected": "disallowed",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "disallowed",
+      "shadow_reason": "matched_disallow"
+    },
+    {
+      "candidate": "disallowed",
+      "case": "literal_encoded_wildcard",
+      "expected": "disallowed",
+      "legacy": "held",
+      "legacy_reason": "robots_pattern_unconfirmed",
+      "shadow": "disallowed",
+      "shadow_reason": "matched_disallow"
+    },
+    {
+      "candidate": "held",
+      "case": "crawl_delay",
+      "expected": "held",
+      "legacy": "allowed",
+      "legacy_reason": "legacy_rule",
+      "shadow": "held",
+      "shadow_reason": "crawl_delay_unreviewed"
+    }
+  ],
+  "publication_authorized": false,
+  "registry_adopted": false,
+  "scope": "selected synthetic differential cases, not actual publisher policy or representative estimate",
+  "source_ready": false,
+  "source_requests": 0,
+  "transitions": {
+    "allowed -> allowed": 1,
+    "allowed -> disallowed": 2,
+    "allowed -> held": 2,
+    "disallowed -> disallowed": 1,
+    "disallowed -> held": 1,
+    "held -> allowed": 3,
+    "held -> disallowed": 4,
+    "held -> held": 2
+  },
+  "version": "60.9"
+}
