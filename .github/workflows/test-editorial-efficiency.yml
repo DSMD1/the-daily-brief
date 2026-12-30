@@ -1,9 +1,9 @@
-name: Test Specialist Source Discovery (V60.4)
+name: Test Date-Aware Specialist Discovery (V60.5)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm one metadata-only observation of seven candidate sources; no AI'
+        description: 'Confirm one metadata-only observation of six candidate sources; no AI'
         type: boolean
         required: true
         default: false
@@ -34,7 +34,10 @@ jobs:
           test "$(git hash-object test_specialist_discovery_cases.py)" = 35f25afc86e479150fff1b5e9607444d909acfc6
           test "$(git hash-object docs/V60.3-SPECIALIST-SOURCE-PORTFOLIO.md)" = 5e8d417f91e8eaa1866b8bc9810aea3f32a39b65
           test "$(git hash-object test_source_lineage.py)" = 8d20577e2ee62fd958b574527a2e16043877f5c2
-          python -m unittest test_specialist_discovery_cases test_source_lineage -q
+          test "$(git hash-object test_specialist_date_feeds.py)" = d5754ae45b6f3328bb00795b0c41144111113b4c
+          test "$(git hash-object test_specialist_date_feeds_cases.py)" = 405fbab38a08a0ca63920af2102f0b1341800c4e
+          test "$(git hash-object docs/V60.5-DATE-AWARE-SOURCE-DISCOVERY.md)" = a38ba7e3f61418b174ea72944775f15bbde1fb40
+          python -m unittest test_specialist_date_feeds_cases test_specialist_discovery_cases test_source_lineage -q
       - name: Reserve single private observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -45,18 +48,21 @@ jobs:
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v604-reservation.txt'
+          prior='repos/DSMD1/the-daily-brief-archive/contents/research/v60.4/'
+          for n,pin in {'summary.json':'60f7fdfbc235a106b725855b108dcea8c75e6971','manifest.json':'d346607cc7d69597fdf9254565bfbc145f77b596','run-id.txt':'86f7f1ad84ea9b21b176350b152f3a813fa99fcc'}.items():
+              assert subprocess.check_output(['gh','api',prior+n+'?ref=main','--jq','.sha'],text=True).strip()==pin
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v605-reservation.txt' 
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.4/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.4 specialist discovery once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.5/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.5 specialist discovery once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY
-      - name: Observe seven candidate channels
+      - name: Observe six date-aware candidate channels
         run: |
           set -euo pipefail
           umask 077
-          python test_specialist_discovery.py --reservation "$RUNNER_TEMP/v604-reservation.txt" --output "$RUNNER_TEMP/v604-output"
+          python test_specialist_date_feeds.py --reservation "$RUNNER_TEMP/v605-reservation.txt" --output "$RUNNER_TEMP/v605-output"
       - name: Archive bounded observation privately
         if: ${{ always() && !cancelled() }}
         env:
@@ -64,32 +70,32 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test -d "$RUNNER_TEMP/v604-output" || exit 0
+          test -d "$RUNNER_TEMP/v605-output" || exit 0
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.4'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v604-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.5'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v605-reservation.txt")"
           python - <<'PY'
           import base64,json,os,pathlib,subprocess
-          from test_specialist_discovery import verify
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v604-output'
+          from test_specialist_date_feeds import verify
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v605-output'
           summary=verify(p)
           assert summary['run_id']==os.environ['GITHUB_RUN_ID'] and summary['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','private-leads.json','manifest.json'):
               f=p/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.4/'+name
-              data=json.dumps({'message':'Archive V60.4 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.5/'+name
+              data=json.dumps({'message':'Archive V60.5 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ always() && !cancelled() }}
         with:
-          name: specialist-source-discovery-v60.4
+          name: date-aware-specialist-discovery-v60.5
           path: |
-            ${{ runner.temp }}/v604-output/summary.json
-            ${{ runner.temp }}/v604-output/manifest.json
+            ${{ runner.temp }}/v605-output/summary.json
+            ${{ runner.temp }}/v605-output/manifest.json
           if-no-files-found: warn
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v604-output" "$RUNNER_TEMP/v604-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v605-output" "$RUNNER_TEMP/v605-reservation.txt"
