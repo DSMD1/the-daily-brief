@@ -1,323 +1,223 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "stories": [
     {
       "category": "國際",
-      "title": "聯合國安理會召開緊急會議，討論美國對古巴的軍事打擊",
-      "summary": "聯合國就美國近日對古巴發動的「精確打擊」召開緊急會議，秘書長古特雷斯譴責美方違反國際法，古巴則強烈批評美方侵犯主權。多國代表呼籲局勢降級，避免採取進一步軍事對抗。",
-      "context": "美國聲稱古巴無人機計劃對佛羅里達州構成威脅，並採取軍事行動，但遭多國強烈反對與譴責，引發國際地緣政治緊張。",
-      "importance": "頭條：嚴重違反國際法疑慮及地區安全動盪，引發廣泛國際譴責。",
+      "title": "俄烏在新年停火協議生效前互相發動致命攻擊",
+      "summary": "俄羅斯與烏克蘭在預定停火生效前夕，於庫爾斯克及基輔等地互相發動大規模導彈與無人機攻擊，造成多人死傷及廣泛停電，加劇地區緊張局勢。",
+      "context": "俄烏雙方已達成共識，原定自12月31日起實施新年臨時停火，但停火前夕爆發嚴重衝突。",
+      "importance": "直接影響兩國軍事對抗進程及人道狀況，停火協議的穩定性受到挑戰。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883317-20261230.htm",
-          "published_at": "2026-12-30T03:49:56+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883480-20261231.htm",
+          "published_at": "2026-12-31T09:09:49+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883433-20261230.htm",
+          "published_at": "2026-12-30T22:40:04+08:00"
         },
         {
           "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-30T01:21:28+00:00"
+          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-30T21:03:27+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883418-20261230.htm",
+          "published_at": "2026-12-30T20:07:35+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "普京與特朗普討論俄烏局勢 尋求持久全面和平解決",
+      "summary": "俄羅斯總統普京與美國總統特朗普通電話，普京強調目標是尋求俄烏問題的持久、全面和平解決，而非短期停火，雙方並預告2027年1月將在阿布扎比舉行新談判。",
+      "context": "此對話應俄方要求進行，涉及停火及換俘等關鍵議題。",
+      "importance": "顯示美俄在解決俄烏戰爭上的外交接觸與立場轉向，對未來地緣政治具高度指標意義。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883454-20261231.htm",
+          "published_at": "2026-12-31T04:14:01+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883448-20261231.htm",
+          "published_at": "2026-12-31T01:30:33+08:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "內地發布外賣平台補貼行為規範",
+      "summary": "國家市場監督管理總局發布「外賣平台補貼行為規範十條」，嚴禁長期大額補貼排除競爭，強調不得將補貼成本轉嫁給經營者或外賣騎手。",
+      "context": "針對外賣平台「拼補貼、拼價格」導致的非理性競爭，當局旨在維護市場秩序及保護勞動者與消費者權益。",
+      "importance": "反映內地對平台經濟監管加強，針對性解決行業惡性競爭亂象。",
+      "sources": [
+        {
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ0RwbDl3Y2FqYjlxd2NmTGVqemZKQnZoaTNmX1Z2NXJfcE43TGpmdHdaWlFoUG9iekNuTU5Hd3U0cDBlbzE5dmpPcFJoNzVJdkpXUlZaOHFOWGdGczA0RnhFT21nZVpVajdFRFMybkE2amZuYnp5eTZNMU1lR2xaTWRTMkVGWm16MFdzajRjeUE3UlpKU3Z0RGVySnc3QXpLV3BQZzBqTnZzdw?oc=5",
+          "published_at": "2026-12-31T03:03:00+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883440-20261230.htm",
+          "published_at": "2026-12-30T22:59:51+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "中國常駐聯合國代表傅聰強烈譴責美軍事打擊古巴",
+      "summary": "針對美國軍事打擊古巴，中國駐聯合國代表傅聰在安理會緊急會議中予以強烈譴責，指其侵犯古巴主權，敦促美方立即停止行動並回到對話協商軌道。",
+      "context": "美方對古巴發動軍事打擊引發國際社會高度關注及聯合國緊急議程。",
+      "importance": "中美在地緣問題上的直接外交碰撞，突顯國際關係緊張升級。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883395-20261230.htm",
+          "published_at": "2026-12-30T15:47:31+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883313-20261230.htm",
+          "published_at": "2026-12-30T01:32:05+08:00"
         },
         {
           "name": "香港電台",
           "url": "https://news.rthk.hk/rthk/ch/component/k2/1883311-20261230.htm",
           "published_at": "2026-12-30T00:56:39+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883256-20261229.htm",
-          "published_at": "2026-12-29T15:36:08+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "朝鮮金正恩回應美古緊張局勢，譴責美國攻擊古巴",
-      "summary": "朝鮮領導人金正恩譴責美國攻擊古巴為「野蠻行徑」，違反國際法；同時他強調對特朗普總統仍有好感，稱只要美國停止敵對政策，雙方可維持友好相處。",
-      "context": "此表態發生在國際強烈關注美軍突襲古巴之際，凸顯朝鮮對地緣局勢的觀點及與特朗普政府的微妙關係。",
-      "importance": "頭條：朝鮮最高領導人對國際局勢的戰略表態，牽動區域地緣穩定。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883335-20261230.htm",
-          "published_at": "2026-12-30T07:35:38+08:00"
-        },
-        {
-          "name": "U.S. News & World Report",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQd2ZkanpSZUh1dUtFM1A1MGRtak9wRDg3U1FOQ0I3SkFZUF9jTjlCWV9vMXRmQmhQVm1mR0VIdXJfU2VkS2RNcHQ1M3dwcjQwNm44cXRVWXZFRTQtbVVTMzZtcnlaTDBvOUZmWGV4aEtBS0VOQjBVNUpWdHFvalY3V1NoLV92MGtmN3hCX0RPNldRWGx5ZUZobkdjSG50cWZLenJfYWxJZTJSc2ozWHg1Z3dET1RsTWc0S3NvM1BNUEUxczM0LWJ3MWVReHg5dw?oc=5",
-          "published_at": "2026-12-30T01:11:55+00:00"
-        },
-        {
-          "name": "PBS",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYkduaVVOcENubENsSFJ4ZGJWMHJ1clA0QWF0WlZnUWxIdFVxbU11aTRqZDduV2J0ZVFoNnFBOUdfRE0wM29CQTNtSE45eGkwNGxrcU1KaDNwVHpYVmxWc0xiY3I5T0ZIaVNoZ1dsUkxoa0pVVEg2VEw4bjBBOGJPWHVDUDZxMDNMeFJrUUZkd3VseUNZaWFMR012NTJORlpaVnFVMGNOX1J4UThHc3dkWVFhcXMxUDdYY0RR?oc=5",
-          "published_at": "2026-12-29T23:50:08+00:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "王毅於外交研討會總結2026年工作，重申大國外交戰略",
-      "summary": "外交部長王毅在北京舉行的研討會上，盤點過去一年中國外交亮點，強調中俄美三國互動，並嚴正反對美國對古巴動武，同時捍衛中國國家主權。",
-      "context": "總結全年外交成果，並針對近期國際熱點問題（美古衝突）定調中方立場。",
-      "importance": "頭條：中國對今年外交工作的總結與未來大國關係政策的展望。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883307-20261230.htm",
-          "published_at": "2026-12-30T00:28:34+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883285-20261229.htm",
-          "published_at": "2026-12-29T19:39:08+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883220-20261229.htm",
-          "published_at": "2026-12-29T10:24:14+08:00"
-        }
-      ]
-    },
-    {
-      "category": "科技 AI",
-      "title": "美國國會將舉行聽證會，質疑AI安全與監管機制",
-      "summary": "美國科技巨頭包括馬斯克、皮查伊（Alphabet CEO）、朱克伯格（Meta CEO）及阿爾特曼（OpenAI CEO）將於明年2月出席國會聽證會，討論AI行業監管護欄。",
-      "context": "民主黨重奪國會控制權後，推動對快速發展的AI產業進行更嚴格的審查與法律規範。",
-      "importance": "涉及全球科技政策的重要監管趨勢。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883320-20261230.htm",
-          "published_at": "2026-12-30T05:19:12+08:00"
-        },
-        {
-          "name": "KGW",
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOUUNQUVc4LURpdnJOUVdVMnpDMDNSWDl5VEQxZHhDQm00OUJmay1XQ1c5T3Z0LXAwQ2ZoQjNpTC1MS0lpbC1xajN5MkpBVFNQREZ2NGhLZGpRbTN4NF9UM3NPajd3QVBjUG05bnlYZThKUHJtNEdjX1VpSXdkTlBJRjJSNi1JZENUUVRuZ1V1Y21DNjhIdWZ0b1hCb0toWGhsVXUwdTlYYjZiYnBLd1p2RTRvMG1fU25jNmJqeWJWakItMDVIcUExQUFWUUdjak9uYnpzek1mTG1jU0VkTXo0ZnlzQTllTnRSQW5YTEtpZw?oc=5",
-          "published_at": "2026-12-30T00:59:00+00:00"
-        },
-        {
-          "name": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONVQyeERYUWs4d1pqWExia01fb0V0VGsxV2Z5a2VHeHBwYzRGcGpPNDlFd0t4T3pZUmU4bGpKN3RrMXlVczlITnRKVXJ4OXg3VExBN3hOa3l6Nl9LUVQ1VmNIZ0ZubFJsU3RjSkpOTGVfQ2hhQkx0S2RfdTZoclZYVkYzaTZCd1BpZzF6elE4ZENnV3pZQUlHRU9lZHg4Q2R4LWFDXw?oc=5",
-          "published_at": "2026-12-29T18:11:00+00:00"
         }
       ]
     },
     {
       "category": "香港",
-      "title": "飛鵝山芙蓉泌村致命塌坡案，屋宇署指涉人為違例工程",
-      "summary": "飛鵝山芙蓉泌村發生塌坡致死事故，屋宇署初步認為事故涉及非法填土及開鑿山坡，屬於嚴重違例建築工程，正調查業主責任並安排緊急工程。",
-      "context": "案件揭露私人土地進行高風險未獲批准工程的問題，涉及非法勞工疑雲。",
-      "importance": "社會重大治安與工安事故，暴露私人土地違例工程監管漏洞。",
+      "title": "政府將開放「指定培訓計劃」簽證 助航空業人才交流",
+      "summary": "政府計劃推出「指定培訓計劃」簽證，香港國際航空學院率先擬將機師及工程培訓納入，開放予非本地學員，以補充人才需求。",
+      "context": "為強化香港作為人才樞紐，政府針對專業行業提供便利留港培訓簽證。",
+      "importance": "政策落地具體化，有利於香港特定產業發展及吸引海外人才。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883353-20261230.htm",
-          "published_at": "2026-12-30T09:40:20+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883436-20261230.htm",
+          "published_at": "2026-12-30T21:42:06+08:00"
         },
         {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883281-20261229.htm",
-          "published_at": "2026-12-29T18:39:21+08:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "除夕及元旦假期預計人流增加，港人回流高峰在1月3日",
-      "summary": "政府預期元旦假期各口岸人流車流顯著上升，特別是1月3日為港人回流高峰，已安排交通運輸服務加強班次及延長服務時間。",
-      "context": "跨年假期的出行需求龐大，跨境運輸系統壓力增加。",
-      "importance": "影響大眾跨境出行規劃的公共服務調度。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883362-20261230.htm",
-          "published_at": "2026-12-30T10:32:28+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883253-20261229.htm",
-          "published_at": "2026-12-29T15:23:41+08:00"
-        }
-      ]
-    },
-    {
-      "category": "科技 AI",
-      "title": "谷歌稱旗下AI模型代碼副本遭黑客竊取",
-      "summary": "谷歌證實有黑客利用內部員工憑證漏洞，在聖誕假期間入侵系統並竊取兩款AI模型代碼副本，正配合執法機關調查。",
-      "context": "這是矽谷科技巨頭罕見披露的AI核心代碼失竊事件，引發對AI安全與網絡防禦的擔憂。",
-      "importance": "關鍵AI技術安全事件，影響行業防禦標準。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883321-20261230.htm",
-          "published_at": "2026-12-30T05:29:12+08:00"
-        },
-        {
-          "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-30T03:05:57+00:00"
-        },
-        {
-          "name": "AASTOCKS.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZW5MZldlUms1VkFVWmxIQ0JwNEdLb0RMRmVzS3BNRXVEdS11STBuU3A2a2Y3MGdtazRHazAtWk02YzhWWHpYbU5zTGl6ajRqMW5MSEpkTm4zd3hJa3BYMmpmbmdjUGdTdmkxcldjR2VDVDhKTXEtVFRIOEdSNUFlWEp6bzFlckJRS090dkhscEZvWUhSNG1xOHdRTDFHYTh2NHpkRUVnRzZ3UQ?oc=5",
-          "published_at": "2026-12-30T00:48:00+00:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "中國發布2027年設備更新及消費品以舊換新政策",
-      "summary": "國家發改委與財政部公布政策，擴大新能源車購置補貼，並調整家居換新範圍，取消冰箱、手機等補貼，轉而精準支持廚房安防、適老化改造等。",
-      "context": "旨在進一步拉動內需、促進綠色低碳轉型及民生改善。",
-      "importance": "重大經濟政策變動，直接影響消費市場走向。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883345-20261230.htm",
-          "published_at": "2026-12-30T09:15:17+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883347-20261230.htm",
-          "published_at": "2026-12-30T09:15:04+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883299-20261229.htm",
-          "published_at": "2026-12-29T21:34:13+08:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "西班牙網球女將布沙正式成為香港居民",
-      "summary": "西班牙網球名將布沙透過「優秀人才入境計劃」成功獲批，正式成為香港居民，入境處表示會繼續歡迎各界高水平人才。",
-      "context": "政府持續推動人才引進政策。",
-      "importance": "反映香港在吸引國際體育人才方面的進展。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883360-20261230.htm",
-          "published_at": "2026-12-30T10:21:28+08:00"
-        },
-        {
-          "name": "信報網站",
-          "url": "https://news.google.com/rss/articles/CBMigANBVV95cUxNOW00dzZ3UnhpWGhfbWdGa3VWTXpWNmRvbzZvVVRlWlBjXzRKcjduaHZhUi0tclAxVWZTdDVjZTVIVVNNQ2p1aHZXNEhHV3RlYzZfMy1JTFhINnlrQTZWcEJYZ2hTQjU2dXVveHptcThRSUpqdmsyZVA4dU5admxUUjdENUh5dEp2RDJmR2kySHV1d2xXNFBXNEZoRG9iRmZDeVRBRlNVU0pxY0VsQldYTE1pY3VKV1VzazZDZ2NJUll1NTNSQWpGVGpKOVVqSjkzcmdJa3AxNFdnVnFTRFRMN3BlZzVEN2VtTUZWTWxXdzAzMlQ0ak1uSHZOVEdyWGdZMFZ2c1Q4QV91UDdhdzRUdERNQnJ3ZVk4ZElpRnJDTDY0UUExU3FtY2ZRNDVSSnF2N2U5cUJNVzBrZGJKNG43YktnbnBxNVI0YkR3T3lwWkRXT21SMTJjdksxbE4xR1JlQk41b0VlSDd3S1NQd1hRZUVoSGk3bXJSQ1RJbUllRVg?oc=5",
-          "published_at": "2026-12-30T02:51:13+00:00"
-        },
-        {
-          "name": "dotdotnews",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5aSUpESEpUcG94QVdBalBzbzA4VzZLVV9OT1NIM29iNTF3NlNkNXJLSTVpRjg0M1VzbEtRTDlobU5WaEgtMlI3cUZmWjFzLWh3TG5pS3BkaDFEZnpjQ0dYNTdFUDJTNkFtR3ZLOXBuYUVNR0QxbmNzbTBB?oc=5",
-          "published_at": "2026-12-30T02:47:30+00:00"
+          "name": "香港政府新聞網",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9iRFY0M3pBMnJ2WkhMcmIzTDItSlFiZDFQcUs5bkloajBrdmt6Ty1RN21fb2hkcG05Ui14ekFvbEZYVWZ4RXhHWTRtWnNSN2t4TzYtbC1PbUxGdlNFdzFWX2g3eWNEM3hkc19VOEFQTEUwakFCVU9yYg?oc=5",
+          "published_at": "2026-12-30T09:59:22+00:00"
         }
       ]
     },
     {
       "category": "商業經濟",
-      "title": "人民銀行單日逆回購投放千億，市場關注流動性",
-      "summary": "中國人民銀行開展逆回購操作，淨投放1085億元人民幣，以維持資金面合理充裕。",
-      "context": "年末市場對流動性需求增加，人行採取適度政策支持。",
-      "importance": "反映內地宏觀經濟貨幣政策操作。",
+      "title": "美聯儲會議紀錄釋放鷹派信號 美股走低",
+      "summary": "美聯儲12月議息會議紀錄顯示，幾乎所有官員支持繼續加息，通脹風險偏高，導致美股三大指數連跌三日。",
+      "context": "市場原預期貨幣政策可能轉鬆，但會議紀錄顯示官員對通脹仍持審慎鷹派態度。",
+      "importance": "直接影響全球資本市場走勢及加息預期。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883351-20261230.htm",
-          "published_at": "2026-12-30T09:39:57+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883460-20261231.htm",
+          "published_at": "2026-12-31T05:55:51+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883459-20261231.htm",
+          "published_at": "2026-12-31T05:28:38+08:00"
+        },
+        {
+          "name": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE11UWdqLWk5MTViNUFvNVhGdXp1QldseVJqRTZPcUJOaEF1M3VJYVNmdGU5NUoxTEQzTFRHTmlrSFU5QUh4cVlsWExGUkdJTlREbDFXd1dvandadFlINE1hTUxMZG52cGM?oc=5",
+          "published_at": "2026-12-30T22:37:07+00:00"
         }
       ]
     },
     {
       "category": "科技 AI",
-      "title": "Meta高層私下預測AI將導致勞動力市場轉變",
-      "summary": "報導指出Meta高層曾於私下場合預測AI將長期影響人類工作形態，儘管公開場合保持樂觀基調。",
-      "context": "反映科技界內部對AI未來影響的真實態度與公開宣傳的差異。",
-      "importance": "企業對AI發展的真實戰略與社會影響評估。",
+      "title": "AI安全威脅增加 多國監管預警升級",
+      "summary": "多家機構報告指出，2027年AI網絡安全威脅將進一步加劇，美國已開始加強對AI技術的監管與限制，包括限制高端晶片銷售至中國。",
+      "context": "全球數字安全環境因AI發展而變得複雜，駭客攻擊與技術洩漏事件頻傳。",
+      "importance": "科技地緣政治的核心議題，直接關聯產業鏈安全及國家安全。",
       "sources": [
         {
-          "name": "The Hill",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNTgyX3BrcmdfaEFVXzZrd0NDRTl6d0EyOWJmMlRhZ1BtNzR4d2ppUVZzMFVZbVUzd3RybDUyVEoxVFB4bWlwTXpTb0l1TU03cl91TDk4blNTN2lDdlBGVlBDZ2FmR21TVDNNUnpTUmx0RVhyS19SR1ROM1JlVjZnZXQ1WDZNcUtMX0xtM2RBMlbSAZYBQVVfeXFMT0tzd0Q1Vk9jdVhsZV9mS1VhTXU2amJfWEJ5eGQzdk9jZEZFQzM2VnJxYlhIQjNxM0hsbE9qZVU2N1VndXNPOC1LbS1ieVBsdk1oRlZEQV84c2dWSUIwbk1yMXcybkx5aFpOelhMV0lhRXRYMnB3NGg0dURKU0MzOXpLX3FsZ2V5NlFCUWxJd0Ftc0ZVd1ZR?oc=5",
-          "published_at": "2026-12-30T01:15:00+00:00"
+          "name": "TMJ4 News",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNanJtVXNCcXRaTjhxcXlSSmN0OF9JR2VpQjIxVkFoM2xFbUJpeDFjdXNtVlNybndObUtucDRTRF9VWl9STVVwVE9HVEI3Rnc0MFBBZXJmNjZxTUhDaGMxSmlkN2NqSFhFNnM0RWpPQ19taHpURkVyTzlaMEFra0VKR0UwNHVOMG0zUzV3RTlhcThfblc1QUFoRjZmaWt1RDk5TnlrVF9VZG9rZHFFYThkTXhNbktRdVJMS0J0VERzUnQybGx4UWVqdnZ3dXhrdUpRRXVpMkVQWWZSNXh2TzVyY3dDemt1OUw0Q2RBYV9ZX2U3YllPRUxjWHFuVkxYRWJxYlE?oc=5",
+          "published_at": "2026-12-31T02:19:52+00:00"
         },
         {
-          "name": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-          "published_at": "2026-12-30T00:02:26+00:00"
+          "name": "ABC7 Chicago",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONXdmMXBIaDlaY0VMRXBnMVVnQmlFcjVrMEhRYlNQeFZpb1IwYTB3RlVtbkhYOHMtU045b25vZlZ2T2Nwb1c5RUEzY2Rzd0JONEF4LWdFTEdyQUZwTk5EdzVhR3h0RTZvNTVQSFNlM19FdDJRbjdtR29xLXVxdlJDb2dVVUN5Y29zSHZSVDdMY3ctYS1tWEJfcGY1bFgxY2FwZG1yVllnOFNUUG1jclJ4cTNDZHZHYllISzV5aXB6Uk14M29IMlMxWTNVU1RoZTjSAdQBQVVfeXFMTVI3UVhTQ2VvblhKMzNHZEozMFdOM3FwVWRVN2J2VXNqME0wVmZ4OVh6RS1DSVZzU0JSbE84Rk15RHB2WF9Ia3V3Uk9CZ2hKQUtKaWJqR2IwVXVVRlNxT0VRd292VUdfZkFPaEhCRFlXd3ZQSXN2QTdVRFotUmhlS084Z2U1NnFTYThGVFJuYUs0di05TmdoeFdpRjgwUGwzOGlmMFZQT3h5UGFZazlIZTc0dHl3dE83RFpaRkhBUmhEeFJkRG0wWnROcDRvZkxyc3kzaEM?oc=5",
+          "published_at": "2026-12-31T01:02:16+00:00"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcW9DUjNqSG0zRWVkV1YwVlV5UTJ2bm8xS0lsOVgtNkR5ZUp4ZmxWbTAxX05MV21RNVpCeEJOQk1xU1ZWTFBlaHpfMWY0QVR6WkZIUkFNV0JHc1BUWldJWkF5LXEwZzgzOTJHTXlhX1EwZl9wQ0J2T1R1RE9IeVFyMFFBaVY?oc=5",
+          "published_at": "2026-12-30T21:40:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "漁護署推出10條特色路線探索鄉郊文化",
+      "summary": "漁護署推出10條涵蓋美食、自然及鄉郊文化的特色路線，並舉辦設計與創作比賽，鼓勵公眾探索香港鮮為人知的自然角落。",
+      "context": "為配合鄉議局成立一百周年及推廣綠色旅遊，政府投入資源開拓旅遊景點。",
+      "importance": "結合文化與旅遊政策，促進本地休閒產業經濟。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883494-20261231.htm",
+          "published_at": "2026-12-31T11:00:05+08:00"
+        },
+        {
+          "name": "香港文匯報",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9YVXNvNmlxNlVwZE5TRDN2ekJMX1gtcEo4dmdRMDNNV2hTVlFuamlfcW1qeDlZc2NJVkRmQk50U3hGLXQxMlZRZUYzS1ZWN05aR0VqZmJCbjVlMG91YmEwVjd0aHZDeEZKbDYwaHdKVTRTWjhfN0pz?oc=5",
+          "published_at": "2026-12-31T02:51:52+00:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "內地製造業景氣度微升 PMI錄49.5",
+      "summary": "國家統計局數據顯示，內地12月製造業PMI升至49.5，為近3個月新高，顯示景氣水平略有回升，企業經營活動擴張。",
+      "context": "PMI數據是觀察中國經濟動能的重要指標。",
+      "importance": "反映內地製造業在年末動能企穩，對整體商業預期有參考價值。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883486-20261231.htm",
+          "published_at": "2026-12-31T09:56:39+08:00"
+        },
+        {
+          "name": "AASTOCKS.com",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUUlxeTlIN0RKNWxyNDJZbnNPRVVYSVFsNS1XS2dob0hMNlh3Nl80STY1eXRqYlpOTDlLTXlVWFVGcHk4S1lFQ1VRcDM0ajBZUm91cWE4b3A5N19Hbk93RmNHa2dtdC1jRzZCSnRLTlJScGVzSHFIQm8xS2sxNlFIWmtOTllDb2ltN2NWbV95ZGZ0WDBlTDg1QjRHTENlUThOeUtOMGg4eVRjdw?oc=5",
+          "published_at": "2026-12-31T01:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "Meta AI主管言論惹議 道歉稱言論被斷章取義",
+      "summary": "Meta AI主管在私人會議中針對人類智力發表爭議性言論，內容流出後引發輿論反彈，隨後公開道歉並稱言論被斷章取義。",
+      "context": "科技巨頭高管言論往往反映企業內部對AI發展前景的極端視角。",
+      "importance": "凸顯科技領袖在AI倫理與人類未來關係上的爭議性觀點。",
+      "sources": [
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-30T15:32:19+00:00"
+        },
+        {
+          "name": "ABC News - Breaking News, Latest News and Videos",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZUQ1bnhGVm1iZlBqYkhQejNTeWNYWXNweVRUV3dhRGs0eUIzLWlqX2FaSEVfcWtvSHNZbmZmRG5nOGg4OXFKV3V6Ym9IZU1BNEZGT3VKcDNoUmNqYl9uWXhRT2thMm5teVhMd255TFQ0Q3k5cXViTU9XamdmTXJIUTJqbGxRbzRxYi02eVBXU1RYc2hzZDdkbVZVXzhET1JBdDZtWlM2ZVc5WVHSAbABQVVfeXFMTjlmQ1FBbXA4QkZmcWY1WFJxaTBmVFQ0RUJ0LVV6ZlhqMTJTYTk0QXpUd1JrMnN4LW1RWDZEVlk4RjZJN1BuLVJDeC1kQTlJczR5YmRVYmVWOGpNamliNjhqLTB4ekZrTDlzV1FDMnJYY2JmeTMzNVByeUhEWG1hN1M3Y3RnT3d4Szd4SGJnbXU1WElXNWxaWWpsZERBWE1CM3oxR08yM2dvbmxtU1JhQ2I?oc=5",
+          "published_at": "2026-12-30T15:16:08+00:00"
         },
         {
           "name": "The Verge",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
           "published_at": "2026-12-29T17:44:41-05:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "美軍兩架F-16戰機在亞利桑那州機場碰撞",
-      "summary": "美軍兩架隸屬國民警衛隊的F-16戰機在機場地面滑行時相撞，兩名機師成功逃生，現場傳出火焰濃煙，事故原因調查中。",
-      "context": "軍事航空器地面安全意外。",
-      "importance": "引起關注的軍事意外事件。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883344-20261230.htm",
-          "published_at": "2026-12-30T08:28:47+08:00"
-        },
-        {
-          "name": "CNA",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNU3VmeTFrYXIxZmtKdWZoSjQtUDExU1BuODJ1QXd1OHhTRDA4ZnNZRXo2bDlNdm9Bd252dTdPS21wdnhyX0JiOXBKZE10TkxzNWpNa2Q5dEluSUVmd2VuSFJubHZaWmg0OHFKeUNDVTRiRFJwcDM3TzYzdWdkMjRFb2lFS0tNOFl6alZJY09WcHB0dURuWUpDQkNubGdkeHllbEZFeTJFS2doakNDTF81bg?oc=5",
-          "published_at": "2026-12-30T02:32:59+00:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "醫管局指醫療收費改革改善急症室非緊急個案濫用",
-      "summary": "醫管局表示醫療收費改革初見成效，急症室第四、五類非緊急個案使用率下跌，資源調撥向急重病人，減免機制受惠人數大幅增加。",
-      "context": "針對公營醫療資源浪費進行的一系列改革措施。",
-      "importance": "公共醫療政策的重要改革成果評估。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883296-20261229.htm",
-          "published_at": "2026-12-29T20:59:23+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883289-20261229.htm",
-          "published_at": "2026-12-29T19:29:24+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "尼日利亞中部貨車翻車事故致41死",
-      "summary": "尼日利亞一輛載有112人的貨車疑因剎車失靈翻車，造成至少41人死亡、71人受傷。",
-      "context": "非洲發展中國家常見的交通工安意外。",
-      "importance": "嚴重的國際交通工安事件。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883287-20261229.htm",
-          "published_at": "2026-12-29T20:28:34+08:00"
-        }
-      ]
-    },
-    {
-      "category": "商業經濟",
-      "title": "人民幣兌美元中間價創近4年半新高",
-      "summary": "人民幣兌美元中間價報6.6998，升值4點子，再創近4年半以來最高水平。",
-      "context": "匯率市場表現。",
-      "importance": "重要的貨幣金融市場指標。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883348-20261230.htm",
-          "published_at": "2026-12-30T09:22:06+08:00"
-        },
-        {
-          "name": "AASTOCKS.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOV0dmRUc3YWd0TW9fajg4RTNQN1RHMG5tZ3lweG5rUEszaGdzVXJVQkJsVWkyLWVqSXNxWEVzU29hYkFpVFlCTHp6cjBFOVdHNkV5bWVuYm1FRmpoVlZnWlhEckVwemc1SEU0d0k4dS1TT2JwOENZUkpEbDhRSl9RUmFTYzJMb2poQ200bEF1bDB0Z1dqOTRFMUM2eE9OUDVxQWtaU1c3U3MtUQ?oc=5",
-          "published_at": "2026-12-30T01:21:00+00:00"
         }
       ]
     }
