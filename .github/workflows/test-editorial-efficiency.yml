@@ -1,9 +1,9 @@
-name: Test Editorial Generalisation (V60.26)
+name: Test Editorial Alias Regression (V60.27)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm up to 4 robots and 4 sealed original-page requests; no AI or media'
+        description: 'Confirm up to 1 robots and 1 sealed original-page request; no AI or media'
         type: boolean
         required: true
         default: false
@@ -13,7 +13,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  editorial-generalisation:
+  editorial-alias-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -55,6 +55,8 @@ jobs:
           test "$(git hash-object test_editorial_identity_recovery_cases.py)" = b80b6020d46860c668d8dbfb19252b01e8ab7355
           test "$(git hash-object test_editorial_generalisation.py)" = 6a294b58b8f0896c72142b5ac3aa23c7999c2b76
           test "$(git hash-object test_editorial_generalisation_cases.py)" = cd5f51cb58ae28ca671a575000e642c8c8c497b1
+          test "$(git hash-object test_editorial_alias_regression.py)" = 29bfa08a817698f223ce49e695ae0c16236a7283
+          test "$(git hash-object test_editorial_alias_regression_cases.py)" = eacd616fd0b644aae7529b56f335c94e3ef41709
       - name: Obtain sealed private plan and verify
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -63,12 +65,13 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -m 700 .v6024-input .v6024-actual .v6025-actual .v6026-input
+          mkdir -m 700 .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual
           python - <<'PY2'
           import base64,json,pathlib,subprocess
           from test_editorial_evidence_action import PLAN_PIN,ROUTING_PIN
           from test_editorial_identity_recovery import PINS
           from test_editorial_generalisation import PARENT_PINS,PIN
+          from test_editorial_alias_regression import PINS as REGRESSION_PINS
           for version,name,pin in (('60.24','evidence-plan.json',PLAN_PIN),('60.23','offline-routing.json',ROUTING_PIN)):
               ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
               d=json.loads(subprocess.check_output(['gh','api',ep]))
@@ -83,7 +86,7 @@ jobs:
               f=pathlib.Path('.v6024-actual')/name
               f.write_bytes(base64.b64decode(d['content']))
               assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
-          for version,folder,items in [('60.25','.v6025-actual',PARENT_PINS),('60.26','.v6026-input',{'holdout-plan.json':PIN})]:
+          for version,folder,items in [('60.25','.v6025-actual',PARENT_PINS),('60.26','.v6026-input',{'holdout-plan.json':PIN}),('60.26','.v6026-actual',REGRESSION_PINS)]:
               for name,pin in items.items():
                   ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
                   d=json.loads(subprocess.check_output(['gh','api',ep]))
@@ -92,8 +95,8 @@ jobs:
                   f.write_bytes(base64.b64decode(d['content']))
                   assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
           PY2
-          python test_editorial_generalisation.py --plan .v6026-input/holdout-plan.json --parent .v6025-actual --old-plan .v6024-input/evidence-plan.json --routing .v6024-input/offline-routing.json --old-actual .v6024-actual --preflight
-          python -m unittest test_editorial_generalisation_cases test_editorial_identity_recovery_cases test_editorial_evidence_action_cases -v
+          python test_editorial_alias_regression.py --plan .v6026-input/holdout-plan.json --parent .v6025-actual --old-plan .v6024-input/evidence-plan.json --routing .v6024-input/offline-routing.json --old-actual .v6024-actual --actual26 .v6026-actual --preflight
+          python -m unittest test_editorial_alias_regression_cases test_editorial_generalisation_cases test_editorial_identity_recovery_cases test_editorial_evidence_action_cases -v
       - name: Reserve one observation
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -102,18 +105,18 @@ jobs:
           umask 077
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6026-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6027-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.26/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.26 once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.27/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.27 once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY2
-      - name: Observe holdout pages
+      - name: Observe one regression page
         run: |
           set -euo pipefail
           umask 077
-          python test_editorial_generalisation.py --plan .v6026-input/holdout-plan.json --parent .v6025-actual --old-plan .v6024-input/evidence-plan.json --routing .v6024-input/offline-routing.json --old-actual .v6024-actual --reservation "$RUNNER_TEMP/v6026-reservation.txt" --output "$RUNNER_TEMP/v6026-output"
+          python test_editorial_alias_regression.py --plan .v6026-input/holdout-plan.json --parent .v6025-actual --old-plan .v6024-input/evidence-plan.json --routing .v6024-input/offline-routing.json --old-actual .v6024-actual --actual26 .v6026-actual --reservation "$RUNNER_TEMP/v6027-reservation.txt" --output "$RUNNER_TEMP/v6027-output"
       - name: Verify and archive private diagnostics
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -121,29 +124,29 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.26'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6026-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.27'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6027-reservation.txt")"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_editorial_generalisation import freeze,verify
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6026-output'
-          s=verify(root,freeze(pathlib.Path('.v6026-input/holdout-plan.json'),pathlib.Path('.v6025-actual'),pathlib.Path('.v6024-input/evidence-plan.json'),pathlib.Path('.v6024-input/offline-routing.json'),pathlib.Path('.v6024-actual')))
+          from test_editorial_alias_regression import freeze,verify
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6027-output'
+          s=verify(root,freeze(pathlib.Path('.v6026-input/holdout-plan.json'),pathlib.Path('.v6025-actual'),pathlib.Path('.v6024-input/evidence-plan.json'),pathlib.Path('.v6024-input/offline-routing.json'),pathlib.Path('.v6024-actual'),pathlib.Path('.v6026-actual')))
           assert s['run_id']==os.environ['GITHUB_RUN_ID'] and s['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','review.json','manifest.json'):
               f=root/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.26/'+name
-              data=json.dumps({'message':'Archive V60.26 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.27/'+name
+              data=json.dumps({'message':'Archive V60.27 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY2
       - uses: actions/upload-artifact@v4
         with:
-          name: editorial-generalisation-v60.26
+          name: editorial-alias-regression-v60.27
           path: |
-            ${{ runner.temp }}/v6026-output/summary.json
-            ${{ runner.temp }}/v6026-output/manifest.json
+            ${{ runner.temp }}/v6027-output/summary.json
+            ${{ runner.temp }}/v6027-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf .v6024-input .v6024-actual .v6025-actual .v6026-input "$RUNNER_TEMP/v6026-output" "$RUNNER_TEMP/v6026-reservation.txt"
+        run: rm -rf .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual "$RUNNER_TEMP/v6027-output" "$RUNNER_TEMP/v6027-reservation.txt"
