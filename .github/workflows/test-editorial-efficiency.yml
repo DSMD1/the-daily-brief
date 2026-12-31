@@ -1,9 +1,9 @@
-name: Test Source Qualification (V60.33c)
+name: Test Live Source Qualification (V60.33d)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm offline fixture validation only; zero source and AI requests'
+        description: 'Confirm up to 6 robots and 6 original pages, no AI or media'
         type: boolean
         required: true
         default: false
@@ -13,9 +13,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  source-qualification-offline:
+  source-qualification-live:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,11 +23,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify isolated scope and exact inputs
+      - name: Verify isolated scope and exact code pins
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
           test "$(git hash-object collect_news_v2.py)" = 572be00f0e55004c73c7ebb7f548098a74271e47
           test "$(git hash-object test_collection_baseline_audit.py)" = b464021739d9bf286817fa4fe9b1609f7634619b
@@ -55,16 +56,81 @@ jobs:
           test "$(git hash-object test_specialist_date_feeds.py)" = d5754ae45b6f3328bb00795b0c41144111113b4c
           test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
           test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
-      - name: Run synthetic source qualification tests
+          test "$(git hash-object test_editorial_source_qualification_live.py)" = 8a88248e6f92a2eaee8985bd1046dcd1ad52a111
+          test "$(git hash-object test_editorial_source_qualification_live_cases.py)" = 3e205e91f8f90c7bf58f2691626f1c9d895d22e9
+          python -m unittest -v test_editorial_source_qualification_refinement_cases test_editorial_source_qualification_live_cases
+      - name: Fetch and verify sealed private inputs
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
         run: |
           set -euo pipefail
-          mkdir -p qualification-result
-          python -m unittest -v test_editorial_source_qualification_refinement_cases 2>&1 | tee qualification-result/test-log.txt
-          printf 'version=60.33c\nrun=%s\nhead=%s\nsource_requests=0\nmodel_calls=0\nfixture_only=true\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > qualification-result/scope.txt
+          umask 077
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
+          mkdir -m 700 "$RUNNER_TEMP/v6033d-input"
+          python - <<'PY2'
+          import base64,json,os,pathlib,subprocess
+          from test_editorial_source_qualification_live import PLAN_PIN,OLD_PIN,DIAG_PIN
+          from test_editorial_evidence_action import blob
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033d-input'
+          for source,name,pin in [('v60.33d/qualification-plan.json','plan.json',PLAN_PIN),('v60.33/holdout-plan.json','old.json',OLD_PIN),('v60.33b/review.json','diag.json',DIAG_PIN)]:
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/'+source+'?ref=main'
+              data=json.loads(subprocess.check_output(['gh','api',ep]))
+              raw=base64.b64decode(data['content'])
+              assert data['sha']==pin==blob(raw)
+              (root/name).write_bytes(raw)
+          PY2
+          python test_editorial_source_qualification_live.py --plan "$RUNNER_TEMP/v6033d-input/plan.json" --old "$RUNNER_TEMP/v6033d-input/old.json" --diag "$RUNNER_TEMP/v6033d-input/diag.json" --preflight
+      - name: Reserve this single authorized run
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python - <<'PY2'
+          import base64,json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033d-reservation.txt'
+          p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33d/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.33d once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
+          assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
+          PY2
+      - name: Qualify six predeclared originals without models
+        run: |
+          set -euo pipefail
+          umask 077
+          python test_editorial_source_qualification_live.py --plan "$RUNNER_TEMP/v6033d-input/plan.json" --old "$RUNNER_TEMP/v6033d-input/old.json" --diag "$RUNNER_TEMP/v6033d-input/diag.json" --reservation "$RUNNER_TEMP/v6033d-reservation.txt" --output "$RUNNER_TEMP/v6033d-output"
+      - name: Validate and archive evidence
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33d'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6033d-reservation.txt")"
+          python - <<'PY2'
+          import base64,json,os,pathlib,subprocess
+          from test_editorial_source_qualification_live import freeze,verify
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          inp=root/'v6033d-input';out=root/'v6033d-output'
+          r=verify(out,freeze(inp/'plan.json',inp/'old.json',inp/'diag.json'))
+          assert r['run_id']==os.environ['GITHUB_RUN_ID'] and r['head_sha']==os.environ['GITHUB_SHA']
+          for name in ('summary.json','review.json','manifest.json'):
+              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33d/'+name
+              data=json.dumps({'message':'Archive V60.33d '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
+              assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
+          PY2
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: editorial-source-qualification-v60.33c
-          path: qualification-result/
+          name: editorial-live-source-qualification-v60.33d
+          path: |
+            ${{ runner.temp }}/v6033d-output/summary.json
+            ${{ runner.temp }}/v6033d-output/manifest.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/v6033d-input" "$RUNNER_TEMP/v6033d-output" "$RUNNER_TEMP/v6033d-reservation.txt"
