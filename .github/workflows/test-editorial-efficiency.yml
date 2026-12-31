@@ -1,9 +1,14 @@
-name: Test Live Source Qualification (V60.33d)
+name: Test Paired Editorial Brief (V60.33e)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm up to 6 robots and 6 original pages, no AI or media'
+        description: 'Confirm up to 2 robots, 2 originals and 2 Gemini calls; no media'
+        type: boolean
+        required: true
+        default: false
+      free_tier_confirmed:
+        description: Confirm Gemini free-tier availability
         type: boolean
         required: true
         default: false
@@ -13,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  source-qualification-live:
+  paired-editorial-brief:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -30,6 +35,7 @@ jobs:
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
+          test "${{ inputs.free_tier_confirmed }}" = true
           test "$(git hash-object collect_news_v2.py)" = 572be00f0e55004c73c7ebb7f548098a74271e47
           test "$(git hash-object test_collection_baseline_audit.py)" = b464021739d9bf286817fa4fe9b1609f7634619b
           test "$(git hash-object test_complementary_collection.py)" = 9dfa97f218ed9b11e881937087298c3178bdb46c
@@ -37,10 +43,28 @@ jobs:
           test "$(git hash-object test_discovery_precision_lanes.py)" = 6a5f0385b8f7a75212ba4026554edf3787790855
           test "$(git hash-object test_dual_window_discovery.py)" = c6649ac2a679b7dbff2f317251546157c340fe27
           test "$(git hash-object test_editorial_alias_regression.py)" = 29bfa08a817698f223ce49e695ae0c16236a7283
+          test "$(git hash-object test_editorial_collection_transition.py)" = 88513eb415c1970545eb57690b0de189d94f92da
+          test "$(git hash-object test_editorial_composition_assignment.py)" = 5e5ac9ffa9050843cb9ce7d4561425d486000ad4
+          test "$(git hash-object test_editorial_composition_diagnostic.py)" = 556b78f79d7a6c1ae1d98248c8d0a44b3956605d
+          test "$(git hash-object test_editorial_composition_holdout.py)" = 9b18de629b3d1cef76c6d33d225c26ac337b06d3
+          test "$(git hash-object test_editorial_composition_pilot.py)" = b793899521cd562b11b7acfd8657dba4285dec12
+          test "$(git hash-object test_editorial_composition_pilot_cases.py)" = 58b639daf6b53e484ffda1ae73041bc87cc93001
+          test "$(git hash-object test_editorial_composition_refinement.py)" = a9017d956c489c80d25f381e04d52089a8601e1d
+          test "$(git hash-object test_editorial_composition_schema.py)" = 132940aca7c7ed99b8f7e9d0253e37077a57d217
+          test "$(git hash-object test_editorial_composition_union.py)" = 25dd6977985b5421c8a63a9c07f4949c7f5e8c06
           test "$(git hash-object test_editorial_evidence_action.py)" = d41dfc383ae5c7e3859da029a218365f80bf8e61
+          test "$(git hash-object test_editorial_evidence_handoff.py)" = b490fc17877f7343b6a65e2d1db65478dd6601b4
+          test "$(git hash-object test_editorial_evidence_handoff_cases.py)" = 20f24646334061ebe2025cbe57d6f389ff7a5ec0
           test "$(git hash-object test_editorial_generalisation.py)" = 6a294b58b8f0896c72142b5ac3aa23c7999c2b76
           test "$(git hash-object test_editorial_identity_recovery.py)" = 8288097483c7626364bbf96f0559ab35c4bbdf96
           test "$(git hash-object test_editorial_identity_recovery_cases.py)" = b80b6020d46860c668d8dbfb19252b01e8ab7355
+          test "$(git hash-object test_editorial_judgment_evaluation.py)" = 20e961d728005df4b128606d9cfe7660de3919e9
+          test "$(git hash-object test_editorial_judgment_integration.py)" = 84045c8430dea0a4ac22b7b6f25048766b1d24cf
+          test "$(git hash-object test_editorial_paired_qualification.py)" = 898251c1a4ffae4fe60b93c42502b50dc2c7901f
+          test "$(git hash-object test_editorial_paired_qualification_cases.py)" = df1c34d22a5cadf11b2117599f99fae83691ff8e
+          test "$(git hash-object test_editorial_role_handoff_contract.py)" = 20c8b0f26a1c48eb8eb69657ed028c9358193c17
+          test "$(git hash-object test_editorial_routing.py)" = f52c79d36da58c95258b3ab9d8189b68c4799de5
+          test "$(git hash-object test_editorial_source_qualification_live.py)" = 8a88248e6f92a2eaee8985bd1046dcd1ad52a111
           test "$(git hash-object test_editorial_source_qualification_refinement.py)" = 092054cfd016f8d3b24ef93f4219b253fd364fff
           test "$(git hash-object test_editorial_source_qualification_refinement_cases.py)" = 74ffb176802ec74c7eb83fcdac8c30d90f065267
           test "$(git hash-object test_fashion_portfolio.py)" = 9fedb374c890b966248663262b97c0cf72e69df9
@@ -56,9 +80,7 @@ jobs:
           test "$(git hash-object test_specialist_date_feeds.py)" = d5754ae45b6f3328bb00795b0c41144111113b4c
           test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
           test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
-          test "$(git hash-object test_editorial_source_qualification_live.py)" = 8a88248e6f92a2eaee8985bd1046dcd1ad52a111
-          test "$(git hash-object test_editorial_source_qualification_live_cases.py)" = 3e205e91f8f90c7bf58f2691626f1c9d895d22e9
-          python -m unittest -v test_editorial_source_qualification_refinement_cases test_editorial_source_qualification_live_cases
+          python -m unittest -v test_editorial_paired_qualification_cases
       - name: Fetch and verify sealed private inputs
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -67,20 +89,21 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -m 700 "$RUNNER_TEMP/v6033d-input"
+          mkdir -m 700 "$RUNNER_TEMP/v6033e-input"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_editorial_source_qualification_live import PLAN_PIN,OLD_PIN,DIAG_PIN
+          from test_editorial_paired_qualification import PLAN_PIN,PARENT_PIN,parent
+          from test_editorial_source_qualification_live import PLAN_PIN as QUAL_PIN,OLD_PIN,DIAG_PIN
           from test_editorial_evidence_action import blob
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033d-input'
-          for source,name,pin in [('v60.33d/qualification-plan.json','plan.json',PLAN_PIN),('v60.33/holdout-plan.json','old.json',OLD_PIN),('v60.33b/review.json','diag.json',DIAG_PIN)]:
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033e-input'
+          for source,name,pin in [('v60.33e/paired-plan.json','plan.json',PLAN_PIN),('v60.33d/qualification-plan.json','qualification.json',QUAL_PIN),('v60.33/holdout-plan.json','old.json',OLD_PIN),('v60.33b/review.json','diag.json',DIAG_PIN),('v60.33d/review.json','review.json',PARENT_PIN)]:
               ep='repos/DSMD1/the-daily-brief-archive/contents/research/'+source+'?ref=main'
               data=json.loads(subprocess.check_output(['gh','api',ep]))
               raw=base64.b64decode(data['content'])
               assert data['sha']==pin==blob(raw)
               (root/name).write_bytes(raw)
           PY2
-          python test_editorial_source_qualification_live.py --plan "$RUNNER_TEMP/v6033d-input/plan.json" --old "$RUNNER_TEMP/v6033d-input/old.json" --diag "$RUNNER_TEMP/v6033d-input/diag.json" --preflight
+          python test_editorial_paired_qualification.py --plan "$RUNNER_TEMP/v6033e-input/plan.json" --qualification "$RUNNER_TEMP/v6033e-input/qualification.json" --review "$RUNNER_TEMP/v6033e-input/review.json" --old "$RUNNER_TEMP/v6033e-input/old.json" --diag "$RUNNER_TEMP/v6033e-input/diag.json" --preflight
       - name: Reserve this single authorized run
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -89,18 +112,20 @@ jobs:
           umask 077
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033d-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033e-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33d/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.33d once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33e/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.33e once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY2
-      - name: Qualify six predeclared originals without models
+      - name: Requalify two originals and observe paired Writer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          python test_editorial_source_qualification_live.py --plan "$RUNNER_TEMP/v6033d-input/plan.json" --old "$RUNNER_TEMP/v6033d-input/old.json" --diag "$RUNNER_TEMP/v6033d-input/diag.json" --reservation "$RUNNER_TEMP/v6033d-reservation.txt" --output "$RUNNER_TEMP/v6033d-output"
+          python test_editorial_paired_qualification.py --plan "$RUNNER_TEMP/v6033e-input/plan.json" --qualification "$RUNNER_TEMP/v6033e-input/qualification.json" --review "$RUNNER_TEMP/v6033e-input/review.json" --old "$RUNNER_TEMP/v6033e-input/old.json" --diag "$RUNNER_TEMP/v6033e-input/diag.json" --reservation "$RUNNER_TEMP/v6033e-reservation.txt" --output "$RUNNER_TEMP/v6033e-output"
       - name: Validate and archive evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -108,29 +133,29 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33d'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6033d-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33e'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6033e-reservation.txt")"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_editorial_source_qualification_live import freeze,verify
+          from test_editorial_paired_qualification import freeze,verify
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          inp=root/'v6033d-input';out=root/'v6033d-output'
-          r=verify(out,freeze(inp/'plan.json',inp/'old.json',inp/'diag.json'))
+          inp=root/'v6033e-input';out=root/'v6033e-output'
+          r=verify(out,freeze(inp/'plan.json',inp/'qualification.json',inp/'old.json',inp/'diag.json',inp/'review.json'))
           assert r['run_id']==os.environ['GITHUB_RUN_ID'] and r['head_sha']==os.environ['GITHUB_SHA']
-          for name in ('summary.json','review.json','manifest.json'):
-              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33d/'+name
-              data=json.dumps({'message':'Archive V60.33d '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+          for name in ('summary.json','drafts.json','masked-drafts.json','arm-key.json','manifest.json'):
+              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33e/'+name
+              data=json.dumps({'message':'Archive V60.33e '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY2
       - uses: actions/upload-artifact@v4
         with:
-          name: editorial-live-source-qualification-v60.33d
+          name: editorial-paired-brief-v60.33e
           path: |
-            ${{ runner.temp }}/v6033d-output/summary.json
-            ${{ runner.temp }}/v6033d-output/manifest.json
+            ${{ runner.temp }}/v6033e-output/summary.json
+            ${{ runner.temp }}/v6033e-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6033d-input" "$RUNNER_TEMP/v6033d-output" "$RUNNER_TEMP/v6033d-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6033e-input" "$RUNNER_TEMP/v6033e-output" "$RUNNER_TEMP/v6033e-reservation.txt"
