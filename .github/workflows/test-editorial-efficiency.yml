@@ -1,4 +1,4 @@
-name: Test Editorial Composition Structured Output (V60.30c)
+name: Test Editorial Composition Decision Contract (V60.30d)
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  editorial-composition-schema:
+  editorial-composition-union:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -75,6 +75,8 @@ jobs:
           test "$(git hash-object test_editorial_composition_diagnostic_cases.py)" = 5f50c546c8ca6a347aff11f4795961c18d7c660d
           test "$(git hash-object test_editorial_composition_schema.py)" = 132940aca7c7ed99b8f7e9d0253e37077a57d217
           test "$(git hash-object test_editorial_composition_schema_cases.py)" = 0b6d0eebf23f62058c4099cbce96db2cfe85ddd2
+          test "$(git hash-object test_editorial_composition_union.py)" = 25dd6977985b5421c8a63a9c07f4949c7f5e8c06
+          test "$(git hash-object test_editorial_composition_union_cases.py)" = 1adcf655bfe3e6764527fe23903431d9dbb8e673
       - name: Obtain sealed private plan and verify
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -83,7 +85,7 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -m 700 .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual .v6027-actual .v6028-actual .v6029-actual .v6030-actual .v6030b-actual
+          mkdir -m 700 .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual .v6027-actual .v6028-actual .v6029-actual .v6030-actual .v6030b-actual .v6030c-actual
           python - <<'PY2'
           import base64,json,pathlib,subprocess
           from test_editorial_evidence_action import PLAN_PIN,ROUTING_PIN
@@ -95,6 +97,7 @@ jobs:
           from test_editorial_composition_pilot import PINS29
           from test_editorial_composition_diagnostic import PINS30
           from test_editorial_composition_schema import PINS30B
+          from test_editorial_composition_union import PINS30C
           for version,name,pin in (('60.24','evidence-plan.json',PLAN_PIN),('60.23','offline-routing.json',ROUTING_PIN)):
               ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
               d=json.loads(subprocess.check_output(['gh','api',ep]))
@@ -109,7 +112,7 @@ jobs:
               f=pathlib.Path('.v6024-actual')/name
               f.write_bytes(base64.b64decode(d['content']))
               assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
-          for version,folder,items in [('60.25','.v6025-actual',PARENT_PINS),('60.26','.v6026-input',{'holdout-plan.json':PIN}),('60.26','.v6026-actual',REGRESSION_PINS),('60.25','.v6025-actual',{'b01-scope-desk.json':DESK_PIN}),('60.27','.v6027-actual',PINS27),('60.28','.v6028-actual',PINS28),('60.29','.v6029-actual',PINS29),('60.30','.v6030-actual',PINS30),('60.30b','.v6030b-actual',PINS30B)]:
+          for version,folder,items in [('60.25','.v6025-actual',PARENT_PINS),('60.26','.v6026-input',{'holdout-plan.json':PIN}),('60.26','.v6026-actual',REGRESSION_PINS),('60.25','.v6025-actual',{'b01-scope-desk.json':DESK_PIN}),('60.27','.v6027-actual',PINS27),('60.28','.v6028-actual',PINS28),('60.29','.v6029-actual',PINS29),('60.30','.v6030-actual',PINS30),('60.30b','.v6030b-actual',PINS30B),('60.30c','.v6030c-actual',PINS30C)]:
               for name,pin in items.items():
                   ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
                   d=json.loads(subprocess.check_output(['gh','api',ep]))
@@ -118,8 +121,8 @@ jobs:
                   f.write_bytes(base64.b64decode(d['content']))
                   assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
           PY2
-          python test_editorial_composition_schema.py --plan24 .v6024-input/evidence-plan.json --routing24 .v6024-input/offline-routing.json --actual24 .v6024-actual --actual25 .v6025-actual --plan26 .v6026-input/holdout-plan.json --actual26 .v6026-actual --actual27 .v6027-actual --desk .v6025-actual/b01-scope-desk.json --actual28 .v6028-actual --actual29 .v6029-actual --actual30 .v6030-actual --actual30b .v6030b-actual --preflight
-          python -m unittest test_editorial_composition_schema_cases test_editorial_composition_diagnostic_cases test_editorial_composition_pilot_cases test_editorial_evidence_handoff_cases test_editorial_collection_transition_cases test_editorial_alias_regression_cases test_editorial_generalisation_cases test_editorial_identity_recovery_cases test_editorial_evidence_action_cases -v
+          python test_editorial_composition_union.py --plan24 .v6024-input/evidence-plan.json --routing24 .v6024-input/offline-routing.json --actual24 .v6024-actual --actual25 .v6025-actual --plan26 .v6026-input/holdout-plan.json --actual26 .v6026-actual --actual27 .v6027-actual --desk .v6025-actual/b01-scope-desk.json --actual28 .v6028-actual --actual29 .v6029-actual --actual30 .v6030-actual --actual30b .v6030b-actual --actual30c .v6030c-actual --preflight
+          python -m unittest test_editorial_composition_union_cases test_editorial_composition_schema_cases test_editorial_composition_diagnostic_cases test_editorial_composition_pilot_cases test_editorial_evidence_handoff_cases test_editorial_collection_transition_cases test_editorial_alias_regression_cases test_editorial_generalisation_cases test_editorial_identity_recovery_cases test_editorial_evidence_action_cases -v
       - name: Verify free-tier credential presence
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -132,20 +135,20 @@ jobs:
           umask 077
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6030c-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6030d-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.30c/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.30c once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.30d/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.30d once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY2
-      - name: Acquire unchanged permitted originals and compose with schema
+      - name: Acquire unchanged permitted originals and compose with decision contract
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          python test_editorial_composition_schema.py --plan24 .v6024-input/evidence-plan.json --routing24 .v6024-input/offline-routing.json --actual24 .v6024-actual --actual25 .v6025-actual --plan26 .v6026-input/holdout-plan.json --actual26 .v6026-actual --actual27 .v6027-actual --desk .v6025-actual/b01-scope-desk.json --actual28 .v6028-actual --actual29 .v6029-actual --actual30 .v6030-actual --actual30b .v6030b-actual --reservation "$RUNNER_TEMP/v6030c-reservation.txt" --output "$RUNNER_TEMP/v6030c-output"
+          python test_editorial_composition_union.py --plan24 .v6024-input/evidence-plan.json --routing24 .v6024-input/offline-routing.json --actual24 .v6024-actual --actual25 .v6025-actual --plan26 .v6026-input/holdout-plan.json --actual26 .v6026-actual --actual27 .v6027-actual --desk .v6025-actual/b01-scope-desk.json --actual28 .v6028-actual --actual29 .v6029-actual --actual30 .v6030-actual --actual30b .v6030b-actual --actual30c .v6030c-actual --reservation "$RUNNER_TEMP/v6030d-reservation.txt" --output "$RUNNER_TEMP/v6030d-output"
       - name: Verify and archive private diagnostics
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -153,29 +156,29 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.30c'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6030c-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.30d'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6030d-reservation.txt")"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_editorial_composition_schema import freeze,verify
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6030c-output'
-          s=verify(root,*freeze(pathlib.Path('.v6024-input/evidence-plan.json'),pathlib.Path('.v6024-input/offline-routing.json'),pathlib.Path('.v6024-actual'),pathlib.Path('.v6025-actual'),pathlib.Path('.v6026-input/holdout-plan.json'),pathlib.Path('.v6026-actual'),pathlib.Path('.v6027-actual'),pathlib.Path('.v6025-actual/b01-scope-desk.json'),pathlib.Path('.v6028-actual'),pathlib.Path('.v6029-actual'),pathlib.Path('.v6030-actual'),pathlib.Path('.v6030b-actual')))
+          from test_editorial_composition_union import freeze,verify
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6030d-output'
+          s=verify(root,*freeze(pathlib.Path('.v6024-input/evidence-plan.json'),pathlib.Path('.v6024-input/offline-routing.json'),pathlib.Path('.v6024-actual'),pathlib.Path('.v6025-actual'),pathlib.Path('.v6026-input/holdout-plan.json'),pathlib.Path('.v6026-actual'),pathlib.Path('.v6027-actual'),pathlib.Path('.v6025-actual/b01-scope-desk.json'),pathlib.Path('.v6028-actual'),pathlib.Path('.v6029-actual'),pathlib.Path('.v6030-actual'),pathlib.Path('.v6030b-actual'),pathlib.Path('.v6030c-actual')))
           assert s['run_id']==os.environ['GITHUB_RUN_ID'] and s['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','drafts.json','manifest.json'):
               f=root/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.30c/'+name
-              data=json.dumps({'message':'Archive V60.30c '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.30d/'+name
+              data=json.dumps({'message':'Archive V60.30d '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY2
       - uses: actions/upload-artifact@v4
         with:
-          name: editorial-composition-schema-v60.30c
+          name: editorial-composition-union-v60.30d
           path: |
-            ${{ runner.temp }}/v6030c-output/summary.json
-            ${{ runner.temp }}/v6030c-output/manifest.json
+            ${{ runner.temp }}/v6030d-output/summary.json
+            ${{ runner.temp }}/v6030d-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual .v6027-actual .v6028-actual .v6029-actual .v6030-actual .v6030b-actual "$RUNNER_TEMP/v6030c-output" "$RUNNER_TEMP/v6030c-reservation.txt"
+        run: rm -rf .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual .v6027-actual .v6028-actual .v6029-actual .v6030-actual .v6030b-actual .v6030c-actual "$RUNNER_TEMP/v6030d-output" "$RUNNER_TEMP/v6030d-reservation.txt"
