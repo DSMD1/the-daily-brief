@@ -1,4 +1,4 @@
-name: Test Korean Original Source Qualification (V60.34)
+name: Test Korean Source Refinement (V60.34a)
 on:
   workflow_dispatch:
     inputs:
@@ -13,7 +13,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  korean-source-qualification:
+  korean-source-refinement:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -32,8 +32,9 @@ jobs:
           test "${{ inputs.confirmed }}" = true
           test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
           test "$(git hash-object test_multilingual_source_qualification.py)" = a1f2ca57ccf6039c6c1add1a703e06c5cdd09c02
-          test "$(git hash-object test_multilingual_source_qualification_cases.py)" = 3db0a7930abb63374b0fd68b4c25de2a36700788
-          python -m unittest -v test_multilingual_source_qualification_cases
+          test "$(git hash-object test_multilingual_source_refinement.py)" = d35269b3dbcde6c81e80657496c378fd984ffa56
+          test "$(git hash-object test_multilingual_source_refinement_cases.py)" = 9e9eabc630fdbbe05f6c924c13cedef9ec3fe9d2
+          python -m unittest -v test_multilingual_source_refinement_cases
       - name: Fetch and verify sealed private inputs
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -42,19 +43,20 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -m 700 "$RUNNER_TEMP/v6034-input"
+          mkdir -m 700 "$RUNNER_TEMP/v6034a-input"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_multilingual_source_qualification import PLAN_PIN,blob
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6034-input'
-          for source,name,pin in [('v60.34/plan.json','plan.json',PLAN_PIN)]:
+          from test_multilingual_source_refinement import PARENT_PIN,blob
+          from test_multilingual_source_qualification import PLAN_PIN
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6034a-input'
+          for source,name,pin in [('v60.34/plan.json','plan.json',PLAN_PIN),('v60.34/review.json','parent.json',PARENT_PIN)]:
               ep='repos/DSMD1/the-daily-brief-archive/contents/research/'+source+'?ref=main'
               data=json.loads(subprocess.check_output(['gh','api',ep]))
               raw=base64.b64decode(data['content'])
               assert data['sha']==pin==blob(raw)
               (root/name).write_bytes(raw)
           PY2
-          python test_multilingual_source_qualification.py --plan "$RUNNER_TEMP/v6034-input/plan.json" --preflight
+          python test_multilingual_source_refinement.py --plan "$RUNNER_TEMP/v6034a-input/plan.json" --parent "$RUNNER_TEMP/v6034a-input/parent.json" --preflight
       - name: Reserve this single authorized run
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -63,18 +65,18 @@ jobs:
           umask 077
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6034-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6034a-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.34/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.34 once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.34a/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.34a once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY2
-      - name: Qualify three Korean originals without models
+      - name: Compare old and refined Korean source qualification
         run: |
           set -euo pipefail
           umask 077
-          python test_multilingual_source_qualification.py --plan "$RUNNER_TEMP/v6034-input/plan.json" --reservation "$RUNNER_TEMP/v6034-reservation.txt" --output "$RUNNER_TEMP/v6034-output"
+          python test_multilingual_source_refinement.py --plan "$RUNNER_TEMP/v6034a-input/plan.json" --parent "$RUNNER_TEMP/v6034a-input/parent.json" --reservation "$RUNNER_TEMP/v6034a-reservation.txt" --output "$RUNNER_TEMP/v6034a-output"
       - name: Validate and archive evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -82,29 +84,29 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.34'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6034-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.34a'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6034a-reservation.txt")"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_multilingual_source_qualification import freeze,verify
+          from test_multilingual_source_refinement import freeze,verify
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          inp=root/'v6034-input';out=root/'v6034-output'
-          r=verify(out,freeze(inp/'plan.json'))
+          inp=root/'v6034a-input';out=root/'v6034a-output'
+          r=verify(out,*freeze(inp/'plan.json',inp/'parent.json'))
           assert r['run_id']==os.environ['GITHUB_RUN_ID'] and r['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','review.json','manifest.json'):
-              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.34/'+name
-              data=json.dumps({'message':'Archive V60.34 '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.34a/'+name
+              data=json.dumps({'message':'Archive V60.34a '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY2
       - uses: actions/upload-artifact@v4
         with:
-          name: korean-original-source-qualification-v60.34
+          name: korean-source-refinement-v60.34a
           path: |
-            ${{ runner.temp }}/v6034-output/summary.json
-            ${{ runner.temp }}/v6034-output/manifest.json
+            ${{ runner.temp }}/v6034a-output/summary.json
+            ${{ runner.temp }}/v6034a-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6034-input" "$RUNNER_TEMP/v6034-output" "$RUNNER_TEMP/v6034-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6034a-input" "$RUNNER_TEMP/v6034a-output" "$RUNNER_TEMP/v6034a-reservation.txt"
