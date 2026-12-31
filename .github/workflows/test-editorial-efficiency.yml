@@ -1,9 +1,9 @@
-name: Test Source Acquisition Diagnostic (V60.33b)
+name: Test Source Qualification (V60.33c)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm up to 3 robots and 3 sealed original-page requests; no media'
+        description: 'Confirm offline fixture validation only; zero source and AI requests'
         type: boolean
         required: true
         default: false
@@ -13,9 +13,9 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  editorial-source-acquisition-diagnostic:
+  source-qualification-offline:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,12 +23,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify isolated scope
+      - name: Verify isolated scope and exact inputs
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/dev/v58-writer
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
-          test "$GITHUB_RUN_ATTEMPT" = 1
           test "${{ inputs.confirmed }}" = true
           test "$(git hash-object collect_news_v2.py)" = 572be00f0e55004c73c7ebb7f548098a74271e47
           test "$(git hash-object test_collection_baseline_audit.py)" = b464021739d9bf286817fa4fe9b1609f7634619b
@@ -36,8 +35,16 @@ jobs:
           test "$(git hash-object test_complementary_editorial_review.py)" = 13ce80b2d2f30abf6cae050f4f9f6cb8da49db3f
           test "$(git hash-object test_discovery_precision_lanes.py)" = 6a5f0385b8f7a75212ba4026554edf3787790855
           test "$(git hash-object test_dual_window_discovery.py)" = c6649ac2a679b7dbff2f317251546157c340fe27
+          test "$(git hash-object test_editorial_alias_regression.py)" = 29bfa08a817698f223ce49e695ae0c16236a7283
+          test "$(git hash-object test_editorial_evidence_action.py)" = d41dfc383ae5c7e3859da029a218365f80bf8e61
+          test "$(git hash-object test_editorial_generalisation.py)" = 6a294b58b8f0896c72142b5ac3aa23c7999c2b76
+          test "$(git hash-object test_editorial_identity_recovery.py)" = 8288097483c7626364bbf96f0559ab35c4bbdf96
+          test "$(git hash-object test_editorial_identity_recovery_cases.py)" = b80b6020d46860c668d8dbfb19252b01e8ab7355
+          test "$(git hash-object test_editorial_source_qualification_refinement.py)" = 092054cfd016f8d3b24ef93f4219b253fd364fff
+          test "$(git hash-object test_editorial_source_qualification_refinement_cases.py)" = 74ffb176802ec74c7eb83fcdac8c30d90f065267
           test "$(git hash-object test_fashion_portfolio.py)" = 9fedb374c890b966248663262b97c0cf72e69df9
           test "$(git hash-object test_gdelt_discovery_pilot.py)" = 65f6ce0e1d9acede440e054557670125bc6c4f9b
+          test "$(git hash-object test_headline_identity_refinement.py)" = a8e111621c33871ab3384b33fcd5a0502e63df95
           test "$(git hash-object test_hypebeast_layout.py)" = 172f92b6c42df4c2dd9048945e8afe48ff16529f
           test "$(git hash-object test_independent_source_expansion.py)" = 9a9d23f47eb9bac6ef1270b782726c818bbf7c6e
           test "$(git hash-object test_news_sitemap_discovery.py)" = c6d137692e4c12bb440401950ce683ee4299848c
@@ -48,139 +55,16 @@ jobs:
           test "$(git hash-object test_specialist_date_feeds.py)" = d5754ae45b6f3328bb00795b0c41144111113b4c
           test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
           test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
-          test "$(git hash-object test_headline_identity_refinement.py)" = a8e111621c33871ab3384b33fcd5a0502e63df95
-          test "$(git hash-object test_editorial_evidence_action.py)" = d41dfc383ae5c7e3859da029a218365f80bf8e61
-          test "$(git hash-object test_editorial_evidence_action_cases.py)" = dbbbbd390ac33d36ff65a0e0a5bc632db4ea561a
-          test "$(git hash-object test_editorial_identity_recovery.py)" = 8288097483c7626364bbf96f0559ab35c4bbdf96
-          test "$(git hash-object test_editorial_identity_recovery_cases.py)" = b80b6020d46860c668d8dbfb19252b01e8ab7355
-          test "$(git hash-object test_editorial_generalisation.py)" = 6a294b58b8f0896c72142b5ac3aa23c7999c2b76
-          test "$(git hash-object test_editorial_generalisation_cases.py)" = cd5f51cb58ae28ca671a575000e642c8c8c497b1
-          test "$(git hash-object test_editorial_alias_regression.py)" = 29bfa08a817698f223ce49e695ae0c16236a7283
-          test "$(git hash-object test_editorial_alias_regression_cases.py)" = eacd616fd0b644aae7529b56f335c94e3ef41709
-          test "$(git hash-object test_editorial_routing.py)" = f52c79d36da58c95258b3ab9d8189b68c4799de5
-          test "$(git hash-object test_editorial_judgment_evaluation.py)" = 20e961d728005df4b128606d9cfe7660de3919e9
-          test "$(git hash-object test_editorial_collection_transition.py)" = 88513eb415c1970545eb57690b0de189d94f92da
-          test "$(git hash-object test_editorial_collection_transition_cases.py)" = ab4ebfcb0858741ff6940d5cce8a628f66ca2510
-          test "$(git hash-object test_editorial_evidence_handoff.py)" = b490fc17877f7343b6a65e2d1db65478dd6601b4
-          test "$(git hash-object test_editorial_evidence_handoff_cases.py)" = 20f24646334061ebe2025cbe57d6f389ff7a5ec0
-          test "$(git hash-object test_editorial_composition_pilot.py)" = b793899521cd562b11b7acfd8657dba4285dec12
-          test "$(git hash-object test_editorial_composition_pilot_cases.py)" = 58b639daf6b53e484ffda1ae73041bc87cc93001
-          test "$(git hash-object test_editorial_composition_diagnostic.py)" = 556b78f79d7a6c1ae1d98248c8d0a44b3956605d
-          test "$(git hash-object test_editorial_composition_diagnostic_cases.py)" = 5f50c546c8ca6a347aff11f4795961c18d7c660d
-          test "$(git hash-object test_editorial_composition_schema.py)" = 132940aca7c7ed99b8f7e9d0253e37077a57d217
-          test "$(git hash-object test_editorial_composition_schema_cases.py)" = 0b6d0eebf23f62058c4099cbce96db2cfe85ddd2
-          test "$(git hash-object test_editorial_composition_union.py)" = 25dd6977985b5421c8a63a9c07f4949c7f5e8c06
-          test "$(git hash-object test_editorial_composition_union_cases.py)" = 1adcf655bfe3e6764527fe23903431d9dbb8e673
-          test "$(git hash-object test_editorial_composition_refinement.py)" = a9017d956c489c80d25f381e04d52089a8601e1d
-          test "$(git hash-object test_editorial_composition_refinement_cases.py)" = 1ad6223baadca537203eb176fa7b127058aed5cc
-          test "$(git hash-object test_editorial_composition_assignment.py)" = 5e5ac9ffa9050843cb9ce7d4561425d486000ad4
-          test "$(git hash-object test_editorial_composition_assignment_cases.py)" = ba78d0af2ae3c4fe43f24f46ceb2eb9a63848393
-          test "$(git hash-object test_editorial_composition_holdout.py)" = 9b18de629b3d1cef76c6d33d225c26ac337b06d3
-          test "$(git hash-object test_editorial_composition_holdout_cases.py)" = 9bf601ec9eab84a1027a350349f81abf0f380ccc
-          test "$(git hash-object test_editorial_composition_holdout_live.py)" = af8bf808d0e6590e8df26532d931c9fa2f7fe406
-          test "$(git hash-object test_editorial_composition_holdout_live_cases.py)" = ee5432bdb3732a1b5868197fb2e3a3a927db6263
-          test "$(git hash-object test_editorial_holdout_source_diagnostic.py)" = 145f211c59e00d177d5602132f6fafb5781d4c43
-          test "$(git hash-object test_editorial_holdout_source_diagnostic_cases.py)" = bbec3d96eed3c860ec28be5c665a9cb777d8e89a
-      - name: Obtain sealed private plan and verify
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
+      - name: Run synthetic source qualification tests
         run: |
           set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -m 700 .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual .v6027-actual .v6028-actual .v6029-actual .v6030-actual .v6030b-actual .v6030c-actual .v6030d-actual .v6031-actual .v6032-actual .v6033-input .v6033-actual
-          python - <<'PY2'
-          import base64,json,pathlib,subprocess
-          from test_editorial_evidence_action import PLAN_PIN,ROUTING_PIN
-          from test_editorial_identity_recovery import PINS
-          from test_editorial_generalisation import PARENT_PINS,PIN
-          from test_editorial_alias_regression import PINS as REGRESSION_PINS
-          from test_editorial_collection_transition import PINS27,DESK_PIN
-          from test_editorial_evidence_handoff import PINS28
-          from test_editorial_composition_pilot import PINS29
-          from test_editorial_composition_diagnostic import PINS30
-          from test_editorial_composition_schema import PINS30B
-          from test_editorial_composition_union import PINS30C
-          from test_editorial_composition_refinement import PINS30D
-          from test_editorial_composition_assignment import PINS31
-          from test_editorial_composition_holdout import PINS32,PLAN_PIN as HOLDOUT_PIN
-          from test_editorial_holdout_source_diagnostic import PINS33
-          for version,name,pin in (('60.24','evidence-plan.json',PLAN_PIN),('60.23','offline-routing.json',ROUTING_PIN)):
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
-              d=json.loads(subprocess.check_output(['gh','api',ep]))
-              assert d['sha']==pin and d['encoding']=='base64'
-              f=pathlib.Path('.v6024-input')/name
-              f.write_bytes(base64.b64decode(d['content']))
-              assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
-          for name,pin in PINS.items():
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.24/'+name+'?ref=main'
-              d=json.loads(subprocess.check_output(['gh','api',ep]))
-              assert d['sha']==pin and d['encoding']=='base64'
-              f=pathlib.Path('.v6024-actual')/name
-              f.write_bytes(base64.b64decode(d['content']))
-              assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
-          for version,folder,items in [('60.25','.v6025-actual',PARENT_PINS),('60.26','.v6026-input',{'holdout-plan.json':PIN}),('60.26','.v6026-actual',REGRESSION_PINS),('60.25','.v6025-actual',{'b01-scope-desk.json':DESK_PIN}),('60.27','.v6027-actual',PINS27),('60.28','.v6028-actual',PINS28),('60.29','.v6029-actual',PINS29),('60.30','.v6030-actual',PINS30),('60.30b','.v6030b-actual',PINS30B),('60.30c','.v6030c-actual',PINS30C),('60.30d','.v6030d-actual',PINS30D),('60.31','.v6031-actual',PINS31),('60.32','.v6032-actual',PINS32),('60.33','.v6033-input',{'holdout-plan.json':HOLDOUT_PIN}),('60.33','.v6033-actual',PINS33)]:
-              for name,pin in items.items():
-                  ep='repos/DSMD1/the-daily-brief-archive/contents/research/v'+version+'/'+name+'?ref=main'
-                  d=json.loads(subprocess.check_output(['gh','api',ep]))
-                  assert d['sha']==pin and d['encoding']=='base64'
-                  f=pathlib.Path(folder)/name
-                  f.write_bytes(base64.b64decode(d['content']))
-                  assert subprocess.check_output(['git','hash-object',str(f)],text=True).strip()==pin
-          PY2
-          python test_editorial_holdout_source_diagnostic.py --plan33 .v6033-input/holdout-plan.json --plan24 .v6024-input/evidence-plan.json --routing24 .v6024-input/offline-routing.json --actual24 .v6024-actual --actual25 .v6025-actual --plan26 .v6026-input/holdout-plan.json --actual26 .v6026-actual --actual27 .v6027-actual --desk .v6025-actual/b01-scope-desk.json --actual28 .v6028-actual --actual29 .v6029-actual --actual30 .v6030-actual --actual30b .v6030b-actual --actual30c .v6030c-actual --actual30d .v6030d-actual --actual31 .v6031-actual --actual32 .v6032-actual --actual33 .v6033-actual --preflight
-          python -m unittest test_editorial_holdout_source_diagnostic_cases test_editorial_composition_holdout_live_cases test_editorial_composition_holdout_cases test_editorial_composition_assignment_cases test_editorial_composition_refinement_cases test_editorial_composition_union_cases test_editorial_composition_schema_cases test_editorial_composition_diagnostic_cases test_editorial_composition_pilot_cases test_editorial_evidence_handoff_cases test_editorial_collection_transition_cases test_editorial_alias_regression_cases test_editorial_generalisation_cases test_editorial_identity_recovery_cases test_editorial_evidence_action_cases -v
-      - name: Reserve one observation
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          python - <<'PY2'
-          import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033b-reservation.txt'
-          p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33b/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.33b once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
-          subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
-          assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
-          PY2
-      - name: Diagnose three sealed originals without model calls
-        run: |
-          set -euo pipefail
-          umask 077
-          python test_editorial_holdout_source_diagnostic.py --plan33 .v6033-input/holdout-plan.json --plan24 .v6024-input/evidence-plan.json --routing24 .v6024-input/offline-routing.json --actual24 .v6024-actual --actual25 .v6025-actual --plan26 .v6026-input/holdout-plan.json --actual26 .v6026-actual --actual27 .v6027-actual --desk .v6025-actual/b01-scope-desk.json --actual28 .v6028-actual --actual29 .v6029-actual --actual30 .v6030-actual --actual30b .v6030b-actual --actual30c .v6030c-actual --actual30d .v6030d-actual --actual31 .v6031-actual --actual32 .v6032-actual --actual33 .v6033-actual --reservation "$RUNNER_TEMP/v6033b-reservation.txt" --output "$RUNNER_TEMP/v6033b-output"
-      - name: Verify and archive private diagnostics
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33b'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6033b-reservation.txt")"
-          python - <<'PY2'
-          import base64,json,os,pathlib,subprocess
-          from test_editorial_holdout_source_diagnostic import freeze,verify
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6033b-output'
-          s=verify(root,freeze(pathlib.Path('.v6033-input/holdout-plan.json'),pathlib.Path('.v6024-input/evidence-plan.json'),pathlib.Path('.v6024-input/offline-routing.json'),pathlib.Path('.v6024-actual'),pathlib.Path('.v6025-actual'),pathlib.Path('.v6026-input/holdout-plan.json'),pathlib.Path('.v6026-actual'),pathlib.Path('.v6027-actual'),pathlib.Path('.v6025-actual/b01-scope-desk.json'),pathlib.Path('.v6028-actual'),pathlib.Path('.v6029-actual'),pathlib.Path('.v6030-actual'),pathlib.Path('.v6030b-actual'),pathlib.Path('.v6030c-actual'),pathlib.Path('.v6030d-actual'),pathlib.Path('.v6031-actual'),pathlib.Path('.v6032-actual'),pathlib.Path('.v6033-actual')))
-          assert s['run_id']==os.environ['GITHUB_RUN_ID'] and s['head_sha']==os.environ['GITHUB_SHA']
-          for name in ('summary.json','review.json','manifest.json'):
-              f=root/name
-              ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.33b/'+name
-              data=json.dumps({'message':'Archive V60.33b '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
-              subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
-              assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
-          PY2
+          mkdir -p qualification-result
+          python -m unittest -v test_editorial_source_qualification_refinement_cases 2>&1 | tee qualification-result/test-log.txt
+          printf 'version=60.33c\nrun=%s\nhead=%s\nsource_requests=0\nmodel_calls=0\nfixture_only=true\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > qualification-result/scope.txt
       - uses: actions/upload-artifact@v4
-        with:
-          name: editorial-source-acquisition-diagnostic-v60.33b
-          path: |
-            ${{ runner.temp }}/v6033b-output/summary.json
-            ${{ runner.temp }}/v6033b-output/manifest.json
-          if-no-files-found: error
-          retention-days: 7
-      - name: Cleanup
         if: always()
-        run: rm -rf .v6024-input .v6024-actual .v6025-actual .v6026-input .v6026-actual .v6027-actual .v6028-actual .v6029-actual .v6030-actual .v6030b-actual .v6030c-actual .v6030d-actual .v6031-actual .v6032-actual .v6033-input .v6033-actual "$RUNNER_TEMP/v6033b-output" "$RUNNER_TEMP/v6033b-reservation.txt"
+        with:
+          name: editorial-source-qualification-v60.33c
+          path: qualification-result/
+          if-no-files-found: error
+          retention-days: 14
