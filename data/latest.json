@@ -1,223 +1,373 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "stories": [
     {
       "category": "國際",
-      "title": "俄烏在新年停火協議生效前互相發動致命攻擊",
-      "summary": "俄羅斯與烏克蘭在預定停火生效前夕，於庫爾斯克及基輔等地互相發動大規模導彈與無人機攻擊，造成多人死傷及廣泛停電，加劇地區緊張局勢。",
-      "context": "俄烏雙方已達成共識，原定自12月31日起實施新年臨時停火，但停火前夕爆發嚴重衝突。",
-      "importance": "直接影響兩國軍事對抗進程及人道狀況，停火協議的穩定性受到挑戰。",
+      "title": "美國總統特朗普宣佈對伊朗採取軍事行動的可能性及影響",
+      "summary": "美國總統特朗普正考慮對伊朗發動新一輪軍事行動，雖未作最終決定，但已引發中東局勢升溫與國際油價顯著上漲，布蘭特期油單日升逾7%。",
+      "context": "美伊緊張關係持續，報導指特朗普與安全官員討論應對方案，而伊朗已表明做好應對戰爭準備。",
+      "importance": "直接影響全球能源供應與區域安全，屬重大地緣政治動態。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883480-20261231.htm",
-          "published_at": "2026-12-31T09:09:49+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883625-20270101.htm",
+          "published_at": "2027-01-01T05:25:21+08:00"
         },
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883433-20261230.htm",
-          "published_at": "2026-12-30T22:40:04+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883617-20270101.htm",
+          "published_at": "2027-01-01T02:51:45+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883597-20270101.htm",
+          "published_at": "2027-01-01T00:14:25+08:00"
         },
         {
           "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-30T21:03:27+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883418-20261230.htm",
-          "published_at": "2026-12-30T20:07:35+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "普京與特朗普討論俄烏局勢 尋求持久全面和平解決",
-      "summary": "俄羅斯總統普京與美國總統特朗普通電話，普京強調目標是尋求俄烏問題的持久、全面和平解決，而非短期停火，雙方並預告2027年1月將在阿布扎比舉行新談判。",
-      "context": "此對話應俄方要求進行，涉及停火及換俘等關鍵議題。",
-      "importance": "顯示美俄在解決俄烏戰爭上的外交接觸與立場轉向，對未來地緣政治具高度指標意義。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883454-20261231.htm",
-          "published_at": "2026-12-31T04:14:01+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883448-20261231.htm",
-          "published_at": "2026-12-31T01:30:33+08:00"
-        }
-      ]
-    },
-    {
-      "category": "中國",
-      "title": "內地發布外賣平台補貼行為規範",
-      "summary": "國家市場監督管理總局發布「外賣平台補貼行為規範十條」，嚴禁長期大額補貼排除競爭，強調不得將補貼成本轉嫁給經營者或外賣騎手。",
-      "context": "針對外賣平台「拼補貼、拼價格」導致的非理性競爭，當局旨在維護市場秩序及保護勞動者與消費者權益。",
-      "importance": "反映內地對平台經濟監管加強，針對性解決行業惡性競爭亂象。",
-      "sources": [
-        {
-          "name": "AASTOCKS.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ0RwbDl3Y2FqYjlxd2NmTGVqemZKQnZoaTNmX1Z2NXJfcE43TGpmdHdaWlFoUG9iekNuTU5Hd3U0cDBlbzE5dmpPcFJoNzVJdkpXUlZaOHFOWGdGczA0RnhFT21nZVpVajdFRFMybkE2amZuYnp5eTZNMU1lR2xaTWRTMkVGWm16MFdzajRjeUE3UlpKU3Z0RGVySnc3QXpLV3BQZzBqTnZzdw?oc=5",
-          "published_at": "2026-12-31T03:03:00+00:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883440-20261230.htm",
-          "published_at": "2026-12-30T22:59:51+08:00"
-        }
-      ]
-    },
-    {
-      "category": "國際",
-      "title": "中國常駐聯合國代表傅聰強烈譴責美軍事打擊古巴",
-      "summary": "針對美國軍事打擊古巴，中國駐聯合國代表傅聰在安理會緊急會議中予以強烈譴責，指其侵犯古巴主權，敦促美方立即停止行動並回到對話協商軌道。",
-      "context": "美方對古巴發動軍事打擊引發國際社會高度關注及聯合國緊急議程。",
-      "importance": "中美在地緣問題上的直接外交碰撞，突顯國際關係緊張升級。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883395-20261230.htm",
-          "published_at": "2026-12-30T15:47:31+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883313-20261230.htm",
-          "published_at": "2026-12-30T01:32:05+08:00"
-        },
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883311-20261230.htm",
-          "published_at": "2026-12-30T00:56:39+08:00"
-        }
-      ]
-    },
-    {
-      "category": "香港",
-      "title": "政府將開放「指定培訓計劃」簽證 助航空業人才交流",
-      "summary": "政府計劃推出「指定培訓計劃」簽證，香港國際航空學院率先擬將機師及工程培訓納入，開放予非本地學員，以補充人才需求。",
-      "context": "為強化香港作為人才樞紐，政府針對專業行業提供便利留港培訓簽證。",
-      "importance": "政策落地具體化，有利於香港特定產業發展及吸引海外人才。",
-      "sources": [
-        {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883436-20261230.htm",
-          "published_at": "2026-12-30T21:42:06+08:00"
-        },
-        {
-          "name": "香港政府新聞網",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9iRFY0M3pBMnJ2WkhMcmIzTDItSlFiZDFQcUs5bkloajBrdmt6Ty1RN21fb2hkcG05Ui14ekFvbEZYVWZ4RXhHWTRtWnNSN2t4TzYtbC1PbUxGdlNFdzFWX2g3eWNEM3hkc19VOEFQTEUwakFCVU9yYg?oc=5",
-          "published_at": "2026-12-30T09:59:22+00:00"
+          "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T12:33:17+00:00"
         }
       ]
     },
     {
       "category": "商業經濟",
-      "title": "美聯儲會議紀錄釋放鷹派信號 美股走低",
-      "summary": "美聯儲12月議息會議紀錄顯示，幾乎所有官員支持繼續加息，通脹風險偏高，導致美股三大指數連跌三日。",
-      "context": "市場原預期貨幣政策可能轉鬆，但會議紀錄顯示官員對通脹仍持審慎鷹派態度。",
-      "importance": "直接影響全球資本市場走勢及加息預期。",
+      "title": "美國對加拿大汽車及零部件加徵關稅至35%",
+      "summary": "特朗普下令將加拿大進口的汽車及零部件關稅提高至35%，加拿大總理卡尼批評此舉違反雙邊協定，並威脅採取反制措施。",
+      "context": "特朗普政府持續推動強硬貿易保護政策，此舉被視為貿易戰升級，恐影響北美汽車供應鏈。",
+      "importance": "全球最大汽車貿易區之一面臨重大政策衝擊，對區域經濟穩定影響深遠。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883460-20261231.htm",
-          "published_at": "2026-12-31T05:55:51+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883641-20270101.htm",
+          "published_at": "2027-01-01T08:38:02+08:00"
         },
         {
-          "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883459-20261231.htm",
-          "published_at": "2026-12-31T05:28:38+08:00"
+          "name": "Le Monde.fr",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPYmEzUnNlOFpxODQxdEpuX28tUGM4VS1vaTJHQnllUUZVdVV1cmRRVHlrcnVXQ0J4TXlGNDZsWVFqUEk2MmhIekl2YmdJNE9QNVpHTTRqN3hZeEQ1Zko2M0NDeWlWa2QwR2dMSnowZnlBN0RGT3ZGdGZ4dkZHU1h5SEd1SXlseGRSeWRzSVlfaDRVRFRiLVliMURlRkxWRHdkVTRnRHdSN2JJOEVhNXBhSGFpNkJDY0wtTHlZcTNhM05iRGtQWkdMVVM5QTFrLUE?oc=5",
+          "published_at": "2027-01-01T00:03:38+00:00"
         },
         {
-          "name": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE11UWdqLWk5MTViNUFvNVhGdXp1QldseVJqRTZPcUJOaEF1M3VJYVNmdGU5NUoxTEQzTFRHTmlrSFU5QUh4cVlsWExGUkdJTlREbDFXd1dvandadFlINE1hTUxMZG52cGM?oc=5",
-          "published_at": "2026-12-30T22:37:07+00:00"
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T23:49:15+00:00"
         }
       ]
     },
     {
       "category": "科技 AI",
-      "title": "AI安全威脅增加 多國監管預警升級",
-      "summary": "多家機構報告指出，2027年AI網絡安全威脅將進一步加劇，美國已開始加強對AI技術的監管與限制，包括限制高端晶片銷售至中國。",
-      "context": "全球數字安全環境因AI發展而變得複雜，駭客攻擊與技術洩漏事件頻傳。",
-      "importance": "科技地緣政治的核心議題，直接關聯產業鏈安全及國家安全。",
+      "title": "美國聯邦航空管理局(FAA)入股AI初創公司Air Space Intelligence",
+      "summary": "FAA與空中交通AI初創公司Air Space Intelligence達成協議，獲得該公司高達10%的股份購買權，旨在推動空中交通管理的現代化。",
+      "context": "美國政府近年積極將AI應用於基礎設施，此次入股被視為監管機構與民間科技業合作的重大案例。",
+      "importance": "顯示政府對關鍵基礎設施中AI安全與效率的重視，並體現AI在戰略領域的資本化趨勢。",
       "sources": [
         {
-          "name": "TMJ4 News",
-          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNanJtVXNCcXRaTjhxcXlSSmN0OF9JR2VpQjIxVkFoM2xFbUJpeDFjdXNtVlNybndObUtucDRTRF9VWl9STVVwVE9HVEI3Rnc0MFBBZXJmNjZxTUhDaGMxSmlkN2NqSFhFNnM0RWpPQ19taHpURkVyTzlaMEFra0VKR0UwNHVOMG0zUzV3RTlhcThfblc1QUFoRjZmaWt1RDk5TnlrVF9VZG9rZHFFYThkTXhNbktRdVJMS0J0VERzUnQybGx4UWVqdnZ3dXhrdUpRRXVpMkVQWWZSNXh2TzVyY3dDemt1OUw0Q2RBYV9ZX2U3YllPRUxjWHFuVkxYRWJxYlE?oc=5",
-          "published_at": "2026-12-31T02:19:52+00:00"
+          "name": "SiliconANGLE",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNeExvTW55U243QjlvNlhoZ25IclV3RFNKb01SbExtQmpPZDQ5Ri1hN2x1R01XVzAxWEJUWVBJMy1fdGpHWG55VkxmSGpLeHRPTS1LdjJmVVotbUpkc0dZN2dubk5QZW9EWTBsZ3dXMHItS1BZODlqbC0yUm5lZlMtUVZEYVlHRVNpUk5xemNKSmgyUWpIRXh3OEttS25BX2RzUi1HVFd6UEpUc2RfNlVUV0FwR2dDSUR5SUp5SFc1RXJPWk5V?oc=5",
+          "published_at": "2027-01-01T02:04:00+00:00"
         },
         {
-          "name": "ABC7 Chicago",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONXdmMXBIaDlaY0VMRXBnMVVnQmlFcjVrMEhRYlNQeFZpb1IwYTB3RlVtbkhYOHMtU045b25vZlZ2T2Nwb1c5RUEzY2Rzd0JONEF4LWdFTEdyQUZwTk5EdzVhR3h0RTZvNTVQSFNlM19FdDJRbjdtR29xLXVxdlJDb2dVVUN5Y29zSHZSVDdMY3ctYS1tWEJfcGY1bFgxY2FwZG1yVllnOFNUUG1jclJ4cTNDZHZHYllISzV5aXB6Uk14M29IMlMxWTNVU1RoZTjSAdQBQVVfeXFMTVI3UVhTQ2VvblhKMzNHZEozMFdOM3FwVWRVN2J2VXNqME0wVmZ4OVh6RS1DSVZzU0JSbE84Rk15RHB2WF9Ia3V3Uk9CZ2hKQUtKaWJqR2IwVXVVRlNxT0VRd292VUdfZkFPaEhCRFlXd3ZQSXN2QTdVRFotUmhlS084Z2U1NnFTYThGVFJuYUs0di05TmdoeFdpRjgwUGwzOGlmMFZQT3h5UGFZazlIZTc0dHl3dE83RFpaRkhBUmhEeFJkRG0wWnROcDRvZkxyc3kzaEM?oc=5",
-          "published_at": "2026-12-31T01:02:16+00:00"
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+          "published_at": "2027-01-01T00:27:13+00:00"
         },
         {
-          "name": "CBS News",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcW9DUjNqSG0zRWVkV1YwVlV5UTJ2bm8xS0lsOVgtNkR5ZUp4ZmxWbTAxX05MV21RNVpCeEJOQk1xU1ZWTFBlaHpfMWY0QVR6WkZIUkFNV0JHc1BUWldJWkF5LXEwZzgzOTJHTXlhX1EwZl9wQ0J2T1R1RE9IeVFyMFFBaVY?oc=5",
-          "published_at": "2026-12-30T21:40:00+00:00"
+          "name": "CNBC",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaVBjZ0ZuUlBSckVqaW1TRTBod2M4Y1JLOV9qZl9XdGZUM3VRYTA4aF9kY1hnWmN2NjVhMHljMUM3RjN2MVZhcGl0TzgzM25jNFlTRktpUFFKaDk3Z0FhdUg4b0NrSTUycnp2YnpPa2dCOWk2UUUyN3NVTXBneHl4UGFXa3ZaTFVH0gGOAUFVX3lxTE1oZ3poWS1Nek8ybDN6MU9URFNuRWEyb0hpdHRjM3h6bWIxT3QtXzFwQjFadExpUWxBVUhtRi13TjJqZmVTdFpHVFlIblM1azBLS0VkQUZMRHhoS3JWb2ExaXBmZVVYUXMyb2JSajFGUVFNZ19jX2FuYkxsOWprQzhtbVNJSlVtWE1oT1NnZEE?oc=5",
+          "published_at": "2026-12-31T21:14:28+00:00"
+        },
+        {
+          "name": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPUW81ZEhTWnVYUHBJTk9jUGhrU09hTW9VRHZOczBtaloyVjNfWmxBemtBYktQdXViWXdUbENTX1VsLWpodFFjamFwS0FfMTJRUWl1MXptUmc5aXI3SU95c2xrS25KV2RnLTJCbk0ycDJ3clpKVFBFeUZXZjY1V0x5UFlDcUhEbE96Qm5BRXNoM0xaRmxBa0tHWVl3UWtYRlg0NndZREw2Vk1Zb1BRSTJiRjA4QWVjRWN0VTVlM2xDc0tMTVNwVEtTTmlpYVY4WlJwWUVxVDNWYXMxWl92TE9HY2tjUDRSVmh2M1FTWExDbTRhZw?oc=5",
+          "published_at": "2026-12-31T20:07:34+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "歐盟正式停止進口俄羅斯液化天然氣",
+      "summary": "歐盟自元旦起正式停止進口俄羅斯液化天然氣，以擺脫能源依賴，但管道氣輸往部分國家將持續至2027年底。",
+      "context": "自2022年俄烏衝突以來，歐盟逐步切斷俄羅斯能源，此舉旨在斷絕莫斯科的戰爭資金。",
+      "importance": "標誌著歐洲能源戰略轉型的重要里程碑，對能源市場結構有長期影響。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883658-20270101.htm",
+          "published_at": "2027-01-01T11:00:04+08:00"
         }
       ]
     },
     {
       "category": "香港",
-      "title": "漁護署推出10條特色路線探索鄉郊文化",
-      "summary": "漁護署推出10條涵蓋美食、自然及鄉郊文化的特色路線，並舉辦設計與創作比賽，鼓勵公眾探索香港鮮為人知的自然角落。",
-      "context": "為配合鄉議局成立一百周年及推廣綠色旅遊，政府投入資源開拓旅遊景點。",
-      "importance": "結合文化與旅遊政策，促進本地休閒產業經濟。",
+      "title": "李家超：2027年為香港回歸30周年，意義非凡",
+      "summary": "行政長官李家超表示，2027年是香港回歸30周年，特區政府已籌劃逾千項慶祝活動，並將全力推進《香港第一個五年規劃》。",
+      "context": "港府將回歸30周年視為推動愛國教育及展現「一國兩制」成就的重要契機。",
+      "importance": "作為政治關鍵年，將決定特區政府未來施政方向及融入國家發展大局的節奏。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883494-20261231.htm",
-          "published_at": "2026-12-31T11:00:05+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883645-20270101.htm",
+          "published_at": "2027-01-01T09:26:34+08:00"
         },
         {
-          "name": "香港文匯報",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9YVXNvNmlxNlVwZE5TRDN2ekJMX1gtcEo4dmdRMDNNV2hTVlFuamlfcW1qeDlZc2NJVkRmQk50U3hGLXQxMlZRZUYzS1ZWN05aR0VqZmJCbjVlMG91YmEwVjd0aHZDeEZKbDYwaHdKVTRTWjhfN0pz?oc=5",
-          "published_at": "2026-12-31T02:51:52+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883644-20270101.htm",
+          "published_at": "2027-01-01T09:20:50+08:00"
+        },
+        {
+          "name": "www.hkcna.hk",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5DMzlRbkh6cW8yOTh5YjBfVjdTOEQ4UmdxeGxtbm1lSnl6LTJZMU1ldDdfdGEwcTVwOGlxNmpvU2QyMzYwN21oT09ObkVGV3JvSTE1eGNpSDhja2FSWmxQaEtWMmJ5aWVSSzloTTktNA?oc=5",
+          "published_at": "2027-01-01T02:41:00+00:00"
+        },
+        {
+          "name": "信報網站",
+          "url": "https://news.google.com/rss/articles/CBMikwNBVV95cUxOQ1VMemZnVndCSWpfWHZIQjJBRF9VN1VTbTlqczBJdnRnMVROcjl2OExSdDdKcFJodjVWNmVBN01BRmdzOGg3aGw5aEZzaGpJanJYVFpPYlJ1VTBzQktvY2tSOXhEYVp0Y2x5MTZHa2VSMzBhanNoaHhIYldvRTVDOVUyMF94Q0pOeXpCaGV1dlJfRUI3czJJd0FDcXdLTzJ4dFgtVDZMNTZ1T0ZUTHgwV3pkMjdpZmFRc2syWE4yWjNGMmM0Um5mc0RGVlljZERPYWYyYkJWNW1UdHJKd19NM2hUcnRsNHJucDRXb0ZfcC05Z1BtVmFZN2tMdExudWVhNGRSaEZUeDNaRjg5dERUNi0xSDF1MGdReml3UFFVTTVhbDh2U3h1TVZmaXE2WTZyRlRERWUzcm5VM3dKWEt1WUl1OVZMN3RlaWRGaDlCbmd5R2pHdm9YSFdSX2V2Rl9UaHhxZnJiRTc5Mk5fNzVuUkdVMUVlcUNTMmxpVkxMWFc5YmNlUE53MEY4SHVfTDRjamxj?oc=5",
+          "published_at": "2027-01-01T02:22:52+00:00"
         }
       ]
     },
     {
       "category": "中國",
-      "title": "內地製造業景氣度微升 PMI錄49.5",
-      "summary": "國家統計局數據顯示，內地12月製造業PMI升至49.5，為近3個月新高，顯示景氣水平略有回升，企業經營活動擴張。",
-      "context": "PMI數據是觀察中國經濟動能的重要指標。",
-      "importance": "反映內地製造業在年末動能企穩，對整體商業預期有參考價值。",
+      "title": "中方就日本新版「安保三文件」提出嚴正交涉",
+      "summary": "中國國防部對日本通過新版「安保三文件」表示強烈不滿，指責日方加速軍事化並干涉中國內政，威脅地區和平。",
+      "context": "日本在安保政策上的轉變，遭中方質疑其意圖重走軍國主義路線。",
+      "importance": "反映東亞區域大國安全競爭加劇，地緣外交緊張態勢持續。",
       "sources": [
         {
           "name": "香港電台",
-          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883486-20261231.htm",
-          "published_at": "2026-12-31T09:56:39+08:00"
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883561-20261231.htm",
+          "published_at": "2026-12-31T19:22:35+08:00"
+        }
+      ]
+    },
+    {
+      "category": "台灣",
+      "title": "兩岸關係持續緊張，中國重申「和平統一」立場",
+      "summary": "針對外部勢力與台海局勢，中方重申希望更多台灣同胞參與祖國統一，同時美方對台軍售政策持續引起區域關注。",
+      "context": "台灣問題是美中博弈的核心，相關言論與法案變動對台海現狀影響重大。",
+      "importance": "台海地緣政治風險是國際與地區穩定的關鍵因素。",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOFR6Y2VCOE9Zci0wUklKMjBpLUJpZkZ0ZmRPT0JFcmprWUtEMkZhM2JPa2VoUkkzdWR3akVQbTNsWlVFZUVWTnNyWXdKQ2ZzWGlWbkpYend3ZTNwYTVWTHdnYzBSTWlSTWR3ZXZ5QjVSb0hKTXhfbENjdG9fTzNJQlRHUGxaeTFHcFN0b2dNQ0Q1dmRTSmx1ajZkLVlxNlFsVVV5Znp6RTkySmw4UG44NlB30gG3AUFVX3lxTE9wcVNnMEMyczN1TExZYjRQRVFIaXQ1THc1LTZyRHpOR01ySjdFY3pIaVpWYzRSaEhCc0VRNGtsLU1nRzlfYTMzam12dmJtcGpHcUxsWFBWOFNtOFNlM1BoWFdXdTBTTml5T0lGZkEwLVVtTUNVdGJxLTVhWkdOb09nMlBrUVp6SlplOWR5LVdwZFhqNnd1TVU0TUpWUkg2dk1pRXV1bzlWZWprTjY4TWxkVmlWWTBkbw?oc=5",
+          "published_at": "2027-01-01T02:54:40+00:00"
         },
         {
-          "name": "AASTOCKS.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUUlxeTlIN0RKNWxyNDJZbnNPRVVYSVFsNS1XS2dob0hMNlh3Nl80STY1eXRqYlpOTDlLTXlVWFVGcHk4S1lFQ1VRcDM0ajBZUm91cWE4b3A5N19Hbk93RmNHa2dtdC1jRzZCSnRLTlJScGVzSHFIQm8xS2sxNlFIWmtOTllDb2ltN2NWbV95ZGZ0WDBlTDg1QjRHTENlUThOeUtOMGg4eVRjdw?oc=5",
-          "published_at": "2026-12-31T01:45:00+00:00"
+          "name": "U.S. News & World Report",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUGZPWklYbVZRdGVJTDkxVGRaWDV0RGF2ZXFVelU1T2dGRHl6Y2E1Q2tNRUpBcEY4MzVqQVQzZDZUZk9EMUdzS3ZOZjktVkY4RDZiX21zWkF6TmZPVTdtdmJyQWY1NzRRYU1rR1VEaE1KMnVaZERrd212YVNFd091d0pwQWxoZ2RsenNTR1g2OGxPSUE4cTRRUVA4cWduUXZVM0JTVHQtOTNtd0NaemNBMWVLYi0zdlRLOFYzRXRrZGh6V1JM?oc=5",
+          "published_at": "2027-01-01T02:05:00+00:00"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5",
+          "published_at": "2027-01-01T00:15:14+00:00"
+        },
+        {
+          "name": "VOA - Voice of America English News",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSUd5ZEM3WmF6NFFTamZHaHVPTXBkenFxRG5iYldiQW1XRzY0OEVGUHJaNDBUdnlLMWFoTUx6S25XZ09lRk02dUFiRWhQazgzREtNZVFqOHc2ZUdCTnFLdjM3Nk1lQXI3MWFRc19zaXNaWEV2eDJKQlhJc3RlUzMxNW1WUnhWWmJqcjJUdU5fQ2Q3N3RBbzJzbDlOR1VtRmVCeXVQY2JIRTE4NDZnclBhQtIBswFBVV95cUxOSWpnTTduMXRqeWFkbWNSWWpyZmpySXI3UFJWbjhSLUZJdDdORXItSlFUMWhfVzBmaGFtdWMyTm5Ha1VwWDVrb1ZmcXhTcXN1ZDBEQ3o3ODVxaTVoYWNsVEcwNzNDNFNLRlJVSzRwa01pSEpGWm9rSGlHcFZ6SlJKUTNIYnRRQ3JvUUZmcWswRDZiVFNyVi1paW1xeVNRT21oWWpTYTRKdGNCWGJlMVkySGJ0MA?oc=5",
+          "published_at": "2026-12-31T19:37:52+00:00"
+        }
+      ]
+    },
+    {
+      "category": "中國",
+      "title": "全國人大常委會閉幕，通過多項重要法律",
+      "summary": "全國人大常委會閉幕，通過金融法及修訂後的銀行業監督管理法，並定於明年3月召開五次會議。",
+      "context": "中國在金融與治理領域進行立法修正，強化對金融體系的監管能力。",
+      "importance": "顯示中國將持續深化經濟結構改革與金融管控，對資本市場預期有直接影響。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883565-20261231.htm",
+          "published_at": "2026-12-31T19:49:30+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883526-20261231.htm",
+          "published_at": "2026-12-31T15:19:53+08:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "去年訪港旅客逾5500萬人次，創疫情後新高",
+      "summary": "2026年全年訪港旅客突破5500萬人次，總出入境人次創新高，顯示旅遊業復甦強勁。",
+      "context": "香港政府近年推動盛事經濟，吸引大量內地及國際旅客。",
+      "importance": "直接影響香港零售、餐飲及酒店業的經濟增長。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883654-20270101.htm",
+          "published_at": "2027-01-01T10:45:52+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883642-20270101.htm",
+          "published_at": "2027-01-01T08:51:51+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883616-20270101.htm",
+          "published_at": "2027-01-01T02:27:24+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883609-20270101.htm",
+          "published_at": "2027-01-01T01:23:07+08:00"
         }
       ]
     },
     {
       "category": "科技 AI",
-      "title": "Meta AI主管言論惹議 道歉稱言論被斷章取義",
-      "summary": "Meta AI主管在私人會議中針對人類智力發表爭議性言論，內容流出後引發輿論反彈，隨後公開道歉並稱言論被斷章取義。",
-      "context": "科技巨頭高管言論往往反映企業內部對AI發展前景的極端視角。",
-      "importance": "凸顯科技領袖在AI倫理與人類未來關係上的爭議性觀點。",
+      "title": "美國多州因AI引發的網絡攻擊宣佈進入網絡緊急狀態",
+      "summary": "繼維吉尼亞州後，美國已有至少5個州份因應AI驅動的網絡攻擊威脅，宣佈進入網絡緊急狀態，加強防禦。",
+      "context": "網絡安全已成為各國政府防範AI惡意運用的核心課題。",
+      "importance": "反映生成式AI在網絡犯罪領域帶來的現實安全風險，影響公共治理。",
+      "sources": [
+        {
+          "name": "KSNV",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMXV2ZF9nRldzdTdBUnFKbFBaMnUxLTB0VXhQM1NqZFRmdWdTOExfd0FBbTd1cGFhRFJ3M2dfT3lTT0RudzA4djQxMkUzRUsyd2RsUm16YXE0R3RiSGdtZUkyd2pkNVFidUN6OTJ1T01pMkg1OFJqNWdjcHVFRjBmMktGSjlVVERFc0JERTJVeF9VSFpCbW5LLVVia2RLZ205VXM1eHpmbDVrYzQ2VFlxSWRac2I4QTFiTEhtUw?oc=5",
+          "published_at": "2027-01-01T01:00:06+00:00"
+        },
+        {
+          "name": "The Hill",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMGpnSzlhd2ducDd3bzV0Tkk3UDRHUzdGcGg3dUtiYTh2YklUZmdBV3I4NmhXT3ltSVVMWUljV0xHZnlOU1RsYl9WV1lOWWtMbGswOVVTX2NBX2FwSG12bENUNmRtYTh5b3J5cW1CYVdfcnV5cTRRVTdSWWJtUms5cU1peUN1Z2JMekJGeWtEVnJYTWp2ZkwtS3RVclo4eV9JS1BQdEV4TE0xQdIBrwFBVV95cUxQZ3ZXb3ZKNTNEeXBha29jSjZVTVlwRDBPLWpYSkhSMDFzVXc5ZXNYeXdTc2E0Z1dsRUxaSVk1X1hwSFR5c013WkRreHlIeW43X21Cc1J6QlJoVXdoYzA4d3YyblJ4WHZ3RXNNVGMxLWVWSGZJclhMcGFuUERQZHFCSUpvLUtDOEhNOGZQRzVIa0F3RHZwaTdJY2pzZ2EyZ2xLdXZRWEVLRUplVHZzeW8w?oc=5",
+          "published_at": "2026-12-31T20:49:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "熱門趨勢",
+      "title": "2026年全球體育與娛樂重大回顧與展望",
+      "summary": "綜合回顧2026年全球體育圈動態，包括球壇盛事、轉會趨勢以及演藝界的重要時刻，同時對2027年賽事進行前瞻。",
+      "context": "全球媒體對年度大事的梳理與對未來趨勢的預測。",
+      "importance": "反映社會文化趨勢對公眾生活及產業發展的影響。",
+      "sources": [
+        {
+          "name": "央视网",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUVpDY0h1cU40T1lqeFl4ZTJOY1h6NE9NV3ExemxJMHc0bVNwSU03WGJzZjFJWk5DWEJQdWtlSXR3S1A2eUtnZzRXbFctR09zd09tZEJfQ0U2aXFtR3N4OG9XbzdXUWdQYVMyelpkOG1Lc3BkVHA2Sk9vYUpQcTR4RVQ1QzNlM1ZIWUxoaWdkNnBKMVh2eFE?oc=5",
+          "published_at": "2027-01-01T02:47:16+00:00"
+        },
+        {
+          "name": "央视网",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxON1JMWGltM0ZfeVQ0bEdJMDUzSFNKUEJ3bU5KanRJemUyWG9PTlBjWnQ0aExrbTM0dTJqaURpRzFjdmRocDY1eGdrTUJDUWJ5ZVhTVE9Ka2VUTkdFN0RFV3ZKR3M0VWwyZFYwTFFKREdCb0RKTFFqb1cxYjhUZHJEYlV3MjBIWUNBQmk5ejBYa1UybWNBN1E?oc=5",
+          "published_at": "2027-01-01T00:52:41+00:00"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPR2FSV0Zqd2dScHAxYzBwR0w5VEc4aVBLZHZMcTNEdHdQU09zNTFJNlgzVVJ2Y3NtNXJCaWR6UjMweUFmOUV5cnJJT25IUXFoXzlHY3ZtZXFTZmRCdlhfWGpoNFZFdjQyVk5KdGFnMlhETWFHVWoxTTNmVWUyM1N1MkVDNnduSW92STdaaDFxNlNZWVVMTVE5cUY4SG5wYmdQ?oc=5",
+          "published_at": "2026-12-31T22:24:00+00:00"
+        },
+        {
+          "name": "Billboard",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNWDBxRHd3RlFDSG5oY0FqMjlSWDFUdVVCMlhvRkg1SVVUZU15WHYxUDNFeGl1SkJPWXA4cjM2clBaOU5iTld0TElCdXJPcUJBQXVNNlJZdk5Fb0JmUFphLUVibXEtSVNxbVJvRFVmQnBxeVV1c0V6MFVkZEE3SHRndVU0OUxwemlsT1pfQUZoaUk?oc=5",
+          "published_at": "2026-12-31T21:24:05+00:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "全球股市在波動中結束2026年",
+      "summary": "美股三大指數年底持續受壓，全年升幅為2022年以來最小，港股則跌逾11%，反映市場對加息及地緣風險的憂慮。",
+      "context": "全球央行緊縮政策與地緣衝突導致市場情緒謹慎。",
+      "importance": "影響全球資產配置與投資者對2027年經濟前景的信心。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883633-20270101.htm",
+          "published_at": "2027-01-01T06:26:03+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883550-20261231.htm",
+          "published_at": "2026-12-31T17:51:41+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883527-20261231.htm",
+          "published_at": "2026-12-31T15:22:13+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883524-20261231.htm",
+          "published_at": "2026-12-31T15:15:23+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "印度克什米爾地區發生大規模雪崩",
+      "summary": "印控克什米爾地區近日發生強降雪引發大規模雪崩，造成至少65人死亡，救援工作因惡劣天氣極為困難。",
+      "context": "冬季氣候變化導致當地災難頻發，對交通與救災基礎設施構成嚴峻考驗。",
+      "importance": "重大自然災害事件，突顯氣候變遷對高海拔地區脆弱性的影響。",
       "sources": [
         {
           "name": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
-          "published_at": "2026-12-30T15:32:19+00:00"
+          "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2027-01-01T01:43:18+00:00"
         },
         {
-          "name": "ABC News - Breaking News, Latest News and Videos",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZUQ1bnhGVm1iZlBqYkhQejNTeWNYWXNweVRUV3dhRGs0eUIzLWlqX2FaSEVfcWtvSHNZbmZmRG5nOGg4OXFKV3V6Ym9IZU1BNEZGT3VKcDNoUmNqYl9uWXhRT2thMm5teVhMd255TFQ0Q3k5cXViTU9XamdmTXJIUTJqbGxRbzRxYi02eVBXU1RYc2hzZDdkbVZVXzhET1JBdDZtWlM2ZVc5WVHSAbABQVVfeXFMTjlmQ1FBbXA4QkZmcWY1WFJxaTBmVFQ0RUJ0LVV6ZlhqMTJTYTk0QXpUd1JrMnN4LW1RWDZEVlk4RjZJN1BuLVJDeC1kQTlJczR5YmRVYmVWOGpNamliNjhqLTB4ekZrTDlzV1FDMnJYY2JmeTMzNVByeUhEWG1hN1M3Y3RnT3d4Szd4SGJnbXU1WElXNWxaWWpsZERBWE1CM3oxR08yM2dvbmxtU1JhQ2I?oc=5",
-          "published_at": "2026-12-30T15:16:08+00:00"
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883599-20270101.htm",
+          "published_at": "2027-01-01T00:27:58+08:00"
         },
         {
-          "name": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-          "published_at": "2026-12-29T17:44:41-05:00"
+          "name": "CBS News",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX0ozRDhSa2ZZcFdRSXpfODZvb05ORjRReURjUld2WTBYWnBvTHRsLVpWUnZkYS1hSkt6X2RjdUNRMWVLeE9IbjZ4TDRpekJ3QzVGZ2kyRkw5SHRTUmFoTW1MWXYwWDZCUVRuQXl6V0xYNVFQcEJUbFlTdC1iaU5LVjhEVHIybmZlaGk3anVUWk1sd2NVaFRqSg?oc=5",
+          "published_at": "2026-12-31T11:28:51+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "土耳其旅遊巴車禍慘劇造成23人死亡",
+      "summary": "土耳其一輛旅遊巴在強降雪期間翻側墮入山谷，造成至少23人死亡，多名乘客受傷。",
+      "context": "該區域近期受惡劣暴風雪影響，公路交通安全極高風險。",
+      "importance": "重大安全事故，涉及跨境旅遊安全問題。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883568-20261231.htm",
+          "published_at": "2026-12-31T20:10:30+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T11:08:35+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "各國隆重慶祝元旦，迎接2027年",
+      "summary": "全球主要城市舉辦煙火匯演與敲鐘儀式，共同慶祝跨入2027年，寄望新一年和平穩定。",
+      "context": "傳統跨年活動，全球民眾展現對未來的希望與團結。",
+      "importance": "全球性的文化儀式，緩解國際間嚴峻的地緣與政治氛圍。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883648-20270101.htm",
+          "published_at": "2027-01-01T09:51:27+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883638-20270101.htm",
+          "published_at": "2027-01-01T07:33:44+08:00"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPa2wxbTJHX1ZSbGd2OXJJd3RtMmZocjloWVZLRHhPd21GMG5BVHpRQmxVTUtxeHZBR1U3c01ZZEp4cjZlNlVxcGFVOThvWDVtSVhKMEpNVVRIb2xUOWEtZ0ozZFE0VDduWjRmcW9LeUlodWhmWFc1XzNVQ3pIZFVDLUhidFNnUG9rSS0wbW9BclNHWEFQdWRjWlFia1R5amx3OF9DVDdfbmFJZmMwdHfSAbMBQVVfeXFMUDN0U29PSWFnOVFBWlNpSU1ZaW5KN0ZkVXBabzlENmVWY1N5c2ZOT3BxX2RVRU8ya2t1a3FuT0JJbHVrb2l4aEZQZ29Nd29aMF9wUGZEWThkdkRhU0xfcDlTY3dadVlNdVJadEpMSDd1NGtlVXEzdjFPWnptV1BzUlRmOFE3QU1TemtxRVQwVHBFTFpwMlNxQURIV1p5WGg0aVp6N3dQaHlNbDVBMmhScDI1d00?oc=5",
+          "published_at": "2026-12-31T23:59:53+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T22:01:34+00:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883576-20261231.htm",
+          "published_at": "2026-12-31T21:10:51+08:00"
         }
       ]
     }
