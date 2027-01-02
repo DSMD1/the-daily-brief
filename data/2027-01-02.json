@@ -1,0 +1,294 @@
+{
+  "date": "2027-01-02",
+  "stories": [
+    {
+      "category": "國際",
+      "title": "美以聯合空襲伊朗多處軍事目標",
+      "summary": "美國與以色列證實對伊朗發動新一輪大規模空襲，針對軍事指揮、導彈發射陣地及防空系統，特朗普威脅伊朗若報復將摧毀其能源設施。伊朗傳媒報導多處傳出爆炸，當局關閉領空，並據報向以色列發射彈道導彈回應。",
+      "context": "美以兩國此前曾指控伊朗策劃暗殺行動及加速研發核武，雙方緊張局勢持續升級。",
+      "importance": "直接涉及中東地區衝突擴大，衝擊全球能源供應與地緣政治安全。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883746-20270102.htm",
+          "published_at": "2027-01-02T10:23:13+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883744-20270102.htm",
+          "published_at": "2027-01-02T09:56:45+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883735-20270102.htm",
+          "published_at": "2027-01-02T07:53:02+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883732-20270102.htm",
+          "published_at": "2027-01-02T07:00:38+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883722-20270102.htm",
+          "published_at": "2027-01-02T02:48:40+08:00"
+        },
+        {
+          "name": "U.S. News & World Report",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNXlQX1RocnQ4TlJMYXFUS2JoMUxVYmJTQkszMjZCbDlQZDQ5djBWXzhfcnBWMG11cFRQTDZ4RDVDMUVQdTd1NVItN2p6LU9aUDNrMGdWaUN6UUxadW5sbFQ2NnZ6aGhiOXl5UWJYdmVxX01SZGpYNERDbGNqcE1QUEtYQXZxUm1lTmtDcWZFc0xoM29YUFdKWWxEM0xEVmU5cDBMeDdtUHJhbTlBQ3F1cERfWDFNQQ?oc=5",
+          "published_at": "2027-01-02T01:36:33+00:00"
+        },
+        {
+          "name": "The Japan Times",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE53NVU5OW5uU2hOb0RMQmxkQmtIQWU3LUx2OFc0c3cxVVRaejlJZUdJSGhsbGlNdkVVSjRFWEJnMF9oMXlJalJxMG5wVGtueVJEMXpaaXZSRFBEZERLNFFPZG1UdGxTSlJNS3lWbHpyODFydThJemtlajBhT25EeFE?oc=5",
+          "published_at": "2027-01-01T23:04:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "美國禁售中國汽車法案生效引發貿易緊張",
+      "summary": "美國總統特朗普簽署法案，禁止中國汽車銷售至少15年，中方對此表示堅決反對並威脅採取反制措施，此事加劇兩國貿易衝突。",
+      "context": "此舉為美國保護本土汽車產業及針對安全疑慮採取的最新限制手段。",
+      "importance": "對全球汽車產業供應鏈及中美貿易關係具有深遠影響。",
+      "sources": [
+        {
+          "name": "Business Insider Africa",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxORzVFdktxYjNaYlktTXE3OVlIdE02QWc0aWU3WWR4a2o0R3hNSzJ0WWZkV1pZU1BKUG5fYzBWYXFBUDJaa3BRcHUzaVVrWUVoSzJQVGhHNG5nUDI0Q2ZMRXA3QmVuSTA4aDNha29OYklKQWdvVGs4WTJ5ZlhlYlhXZEZORU1rQVlWaDQta2RmWHVhZ3oxbDZSYms5MFJnZUU3SFZBS1lSTG10bS1qVExLaHRPYzlpVDVrWXdjQm01dkFUa3VfcDB2U05qWFBzUHhvWW9UYlVn?oc=5",
+          "published_at": "2027-01-01T13:40:20+00:00"
+        },
+        {
+          "name": "CNA",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNS1hdGZCMkZUZnE0cGNILXptR1lSMlJsNGNPM1Z1REQxb0JLTjVVSEdIbDhlY2p4LWI3b0RyT1ZqYUktWU94TTdXVDliRkFnbU04YnpJcXNmTEVPQXBibUptNE5HM0JsRUpPOHF2ZW9Qb2N1ZnIyR0ZZa0s1VEZyMzRCdDdCSGVTR2lyUzRCRnRBMUxIdVRuQ0pLaUVwV1k?oc=5",
+          "published_at": "2027-01-01T05:43:00+00:00"
+        },
+        {
+          "name": "VnExpress International",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcDctUGFUOW9GenpxcWVjT3pOVXBMNXZPOTBTNWo3Q0Z6SkpJblFoTEQ0WV90cng3NVVPQXNRX3ZQai1tTEtETnc4VjBGTjhSOFFIQV8wdUYwdnhmQWJYSEIxQVpFa3BKV25obVRIZ0FqMnNuRjFTQWFPTWhEVkNHRnNMd2lpd0ZxWXR4R0JoQXpPNHFqWW1tMDI4NXExdjJCVkhVWUJ3LXlLS25OQmJnMDI0VTJ2dEo0VnRNakVEU1FGdw?oc=5",
+          "published_at": "2027-01-01T01:00:00+00:00"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObi1aU19kTXJfRnVyUXdJSGNTSjIyMjZqYTJ0R1ItRmhiZDh0dGNrcWpJSE00QlZ4YWlZc0xfNHRUT0g5Y2xGNGVnVzloUmgxNkVROTNFQndzbC1aaWRCYUhLaC1QZjVqSUNuZjhaZERjNlBLUU9Sb0Z2X0pHUXdNRjZiNFZNTzFSMTBnUV8td3l1a3JnTm01SzJVQU5TQ2JOVjRQaHVkcEo0YjUwSEhlT1hJWG9DSEhvTm1lY9IBwgFBVV95cUxOMzhvT1BzMGVWZ0V2NzZKVzJyYTdyczl1VkZjTm4wdmZFX2YwYXpMcWhTNUlFbnc2ck5OMlpBVXpKejdBNGw3RzJrYl91dFh6WVAxLXlpcDJUTFFhb2o3WTI4UXZEWEpiSHA4aS1fdkdvT1hmWVJQWU9wWHBzMjhTYWdmX1BwQWdVSkt6RXNscmp5b0o2cjAwTV9pTzdrZmRzdmpfVjYwYWpwSmZIemdxZ1pjbjFkWmpHOGRQOUZlTFpTQQ?oc=5",
+          "published_at": "2026-12-31T18:29:58+00:00"
+        },
+        {
+          "name": "PBS",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWTJ4OGM3Tm5KalZwWGRRczVPYmJZOFk0LXdVTEtrQkZ4UkI0SEs4UHRHb004Rm1PYUlZRDdPQXVTMVNBNDFQSzNtYlgxMFBMQXdOb2tORG92MGZ6T3VZWkdFcGVfTnRreVVXWVBqeEJEdkZIc3FwZ2dLS2hIRU14ODFPYndsWlBVZWRadEdJUDl6YW94LTFRNlp6XzlfbVF0eTFvb1hJU0x2Q1V5d0tUQVQ2U1VFbU1DR2pHcldORTdvZlVMTEY0RGNxV3pvUjhCUzNNUnNn?oc=5",
+          "published_at": "2026-12-31T17:46:35+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2026-12-31T15:16:36+00:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "印控克什米爾地區雪崩災難造成逾70人死亡",
+      "summary": "印度警方表示，印控克什米爾喜馬拉雅地區受強烈暴風雪引發連環雪崩，死亡人數增至72人，仍有逾10人失蹤，救援行動因極端天氣極為困難。",
+      "context": "當地降雪量創下自1990年以來最高紀錄，多個村莊被埋。",
+      "importance": "為區域內罕見的重大氣候相關自然災害，造成嚴重人命傷亡。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883721-20270102.htm",
+          "published_at": "2027-01-02T02:26:14+08:00"
+        },
+        {
+          "name": "The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPXzAyRzZGRV9vV3g4RV95a3VfeUU5UWZDcjdUTFNfTEJ0eW5GdGh3ZnRHZS1oY3QwWDFNTUZ2VnNuNHJvLXZ5YXhoY2s5NzNwT3pkUnRuS2xjcElPWFhxWkF6MF9FNEh5UC1kM0dnYTBUSmZoQ3F6VXpBeUdLeXRPY01KcG9mbURv?oc=5",
+          "published_at": "2027-01-01T20:25:15+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBNTdWZnJPejYyNi02TEtUV2h6LWR2TFdsN3g1VS1TaE9mRGhIUVdVZXdBNnFSWC1sVjcxRlpJeF9KejdwSkR4RUNUNUUxMDZaTDRyLTF6a2VLQ2s?oc=5",
+          "published_at": "2027-01-01T18:29:39+00:00"
+        },
+        {
+          "name": "DW.com",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOM1NTSzVPcVlLSnkydHpJOWhicE9MMXlzZ1lFSDd4dGhUVmZnMFFJbWVGN3FYYmlBenEyQjNKbFNab3lYRzZxVzBzN2l4Qlp5N0FtYlJJRk1HMzRJNkJ4ZTd1bDZmYmZORVZERTJpVWR0TndjQ3ZETE5qQVc2MGVidmRnYWpLNVlPRFA0ak9odHlmbTQ0aHBCLWNqNEJCS0Iz?oc=5",
+          "published_at": "2027-01-01T11:44:17+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "香港特區政府全力籌備回歸30周年慶祝活動",
+      "summary": "行政長官李家超指示政府全面籌備回歸30周年活動，強調2027年為關鍵之年，將聚焦愛國主義教育及融入國家發展大局，目前已規劃過千項活動。",
+      "context": "踏入2027年，香港特區成立即將滿30周年。",
+      "importance": "反映政府年度重大政策導向，旨在展示「一國兩制」獨特優勢並凝聚社會。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883743-20270102.htm",
+          "published_at": "2027-01-02T09:52:19+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883645-20270101.htm",
+          "published_at": "2027-01-01T09:26:34+08:00"
+        },
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883644-20270101.htm",
+          "published_at": "2027-01-01T09:20:50+08:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "中國恒大地產集團被法院裁定破產",
+      "summary": "廣州中級人民法院裁定恒大地產破產，清算報告顯示其資產已不足以清償所有到期債務，且無方案進行重整。",
+      "context": "恒大集團創辦人許家印此前已遭判刑，該企業債務問題長期引發金融市場關注。",
+      "importance": "象徵中國房地產行業歷史性大企業的倒閉與債務處置，影響房地產市場信心。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883663-20270101.htm",
+          "published_at": "2027-01-01T11:50:31+08:00"
+        }
+      ]
+    },
+    {
+      "category": "科技 AI",
+      "title": "多國及地區針對 AI 安全與監管立法",
+      "summary": "全球多地（如美國紐約及中國）在2027年開端推動AI相關法規，限制高風險AI模型、強制AI數據透明度，並防止演算法衍生風險。",
+      "context": "AI技術迅速普及伴隨著隱私洩露及假訊息等威脅，促使各地政府加速立法腳步。",
+      "importance": "標誌全球進入AI嚴格監管元年，對科技企業營運模式帶來根本改變。",
+      "sources": [
+        {
+          "name": "Gizmodo",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWGtMMGRxNUpQZk5GdWs2dnJfZzFjT3IwUmQ2R0MxaTFHSzFYbmFESW5zWHlMVnF2TFpENXY1QlozbXB1Y2FRZTBIaWEwOTdyTDFLUlZNSFpQclBycXBHNE1Fb19MSkFHeDBUb0o3Wl82V2hXaGRuRm1FYXQxYnBkNzNUc3ozOUNKQXRKXy02UW1iN25uS0FqZzBFNmdZeGp5RTUw?oc=5",
+          "published_at": "2027-01-02T01:08:49+00:00"
+        },
+        {
+          "name": "Bullying Sin Fronteras",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZlhpUUVldUxma25OOHNISERiTEhycmVSbzdVRzJQR1VpYkctdUduM0VrX1NtMkRpdTRocTM0WXU3dWs5VXh1eW15Rm1nd1l3T3hfeUFqdnlmZ1EtTWxsdzNPT0QyT0laRVVLNVlOVUpOMG9vdlhicnhSSktnc1plbHBEeThYWG4zZ1dvOURESjl2cUl1?oc=5",
+          "published_at": "2027-01-02T00:56:47+00:00"
+        },
+        {
+          "name": "FOX21 News Colorado",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNkRHLV9zVlNTak5YNDBFN3lBTVVUMC1ySlFVTVhISktyNTJ5R1pYVy0ya1FKSUx0LVNHUlh3R3Z5Q2l6Z1RZZ0ppRHZWN1Z1Z2RqSU1pd3BOMEdzckhvSjJ3WWJHeWRlR08tTlo3UDhWTmVJUjhtN2lQaUs5aDRsQ2xzN3M0UdIBiwFBVV95cUxON3duWFI3WnRKeWNwYkhVX3o0aFlhN0lfcVJUQkpreDUzTGRZWV9UbzA4WEJDY1B2YXZHd1JwSG5RUlE0YUhZeVpLQmd6eE1GUFV5NTQzUk81bmR1cmVNRVlBMlJVRHBkTVhMaEFWZzFZcHRyRzcwR1FjeFF0dEZxQmo0SFZxanVOSVJR?oc=5",
+          "published_at": "2027-01-01T23:31:11+00:00"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5CTXdfOUgyMEQ4Z20xRGJmNVFtYWtmRWVfUWFfS1V0TUI3V2YxREtRckZlS1FycTBHZUN5WjUxR0tZU3NvdElXdlFyOGJaY3NNczcwV0k5ZEx0ckwxc0Q3Vmp5bDJyQmQwSWxLVg?oc=5",
+          "published_at": "2027-01-01T22:43:07+00:00"
+        },
+        {
+          "name": "Los Angeles Times",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWWxKN29haXRlRDRXZEUtaFl3ZGhDYURTclIyaklOOXV5X09ZQ3JfSU1GN0xRUGlJMUx0Rzc5cG9IcVlrYjlQcnhqOVJPd0F0TTZvNU5BT3FDc1ZfaE9XclRHcmdJMUZzSjNUR00wVF9EYzZid3I0bnVQSmd1bnNkQm0tQXFuVDdINlZyVzg5ekFUS2dwQ3R4eGhBZkxXYXBaemxrcTdhR1VabFhSQk5HSnVYQUlDeUNiSlI3VlVyd09aZ0VIeHVrYnFn?oc=5",
+          "published_at": "2027-01-01T17:39:19+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "警務處呼籲提防偽冒反詐騙協調中心詐騙網站",
+      "summary": "警方發現虛假反詐騙協調中心網站，誘騙市民提供個人及銀行資料，呼籲市民核對網址，勿點擊不明連結。",
+      "context": "近期網絡詐騙案件頻發，假冒官方機構網站成為主要誘騙手法。",
+      "importance": "針對市民財產安全的警示，防止個人敏感資訊外洩。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883747-20270102.htm",
+          "published_at": "2027-01-02T10:36:49+08:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "美國加州遭受強烈冬季風暴侵襲",
+      "summary": "強烈冬季風暴吹襲加州，導致嚴重水浸、大範圍停電，多項新年慶祝活動及美式足球比賽被迫延期，當局呼籲民眾避免外出。",
+      "context": "加州氣候異常導致災情嚴重，影響數以萬計家庭。",
+      "importance": "為近期重大極端天氣事件，嚴重擾亂當地正常經濟活動與民生。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883726-20270102.htm",
+          "published_at": "2027-01-02T04:13:46+08:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+          "published_at": "2027-01-01T21:48:47+00:00"
+        },
+        {
+          "name": "FOX Sports",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWDVVallBWDNzeVQ3WmxNRzFrZmttZXJsSHBGTkczNGJBbHpUMXhKaE94QXRTX21MTEFZUmdTbC11V051VF82V19JV0tRS0N2RkhNWGZEeWpaYlJoejZ3T1pNbW5TLVZRRUEwS3hwZW9PTnJzTHJzZEQ2MngxU3h6Y3RRNkZ4T2R6eHZmUE9SR2dneTFzWm5pLUU4eEZXNkxSdDFoemhZV1lHaXJ5c21rcHY2TktqVXl0VlNUSjVLNmhWVnRqNEVsbNIByAFBVV95cUxObldrYXBNa0pkbGxoN3BGaFVtTG95Z3BvMWhDMXNUNzV4bTBSYWhNUjYyRzlSRGt4RnZDOGJGbzh0eWVQT2IzWjBNQ1hRa0RBX0htLXBaN0VsUzdId3dBczhJakVHNGgyaTMxSDVZT3VZQ21uMUc0cWlhYkJpaFZnUlprU2FiYnRjdTQxOUxLTG16ck15VmNDN2kydmIwLVlveDJDT3B3OFlPTVJzcEFHZ0RPMjNnczFFeGJGN3RJYmptQWxTYUs3YQ?oc=5",
+          "published_at": "2027-01-01T20:36:00+00:00"
+        },
+        {
+          "name": "KOMU 8",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZzVFaktfTldwSVp4QjZmMXdFRm1yR1pNMllkcktLSUw0UDZ0ZTJjUVdKUVhJUGJORXZGdFdhSG92SERKTVFjOVNIVWFSMnNYV0FIUU1IcHhrMW9GbGJYbWRJVllCVEVBcU9GZEtVVU9NWW1lejlOdk5yblVXV2t1bEJUUUdUWVo4WDBEQ3NBS0xpSmpKSjRrd0E3WHRXd3JNejViakZNWms4cW9oMFNpMjFNRkZLdlF2N1RLLUZZMWpTVzJsMmfSAcsBQVVfeXFMTnowTE1XSDR1M3diYkNkVjV1dnd6Q1Y5YXRkSVJhcmd2Qy01Z0pwaGlNUGxGd0t6RGhmQmNtNV9NelpmWExjLXY0MTh6VENEeWZBZjJBY3R6Mk5MUFRMeHdKT2Jabk1oaUF0WWJyRkRFaHhBZWdya3c0X0R6VjJQSGZEdFBnWktGcnVoc3AtUElsNE9jTE91OGxvSE9oNHhTSGVVVWNNc1NvMjM5THdMMVRKckFqSjZJQzVJbGNucFJKSlR2MmFSTUZpdVk?oc=5",
+          "published_at": "2027-01-01T20:30:00+00:00"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+          "published_at": "2027-01-01T02:43:08+00:00"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
+          "published_at": "2026-12-31T14:24:54-05:00"
+        }
+      ]
+    },
+    {
+      "category": "國際",
+      "title": "教宗元旦彌撒呼籲摒棄傲慢與優越感",
+      "summary": "教宗良十四世於梵蒂岡主持元旦彌撒，提醒信眾不應過度崇拜科技或權力，應摒棄傲慢以求和平與自由。",
+      "context": "全球局勢不穩，教宗藉宗教儀式呼籲國際社會關注道德與和平。",
+      "importance": "反映當前社會對科技與世俗價值過度擴張的憂慮。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883715-20270102.htm",
+          "published_at": "2027-01-02T00:10:05+08:00"
+        },
+        {
+          "name": "OSV News",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOalJNM3JDMVBUelo1N1RQTDRMLVpxcUpQUjVWZzhTVDZWcVdYeW42WEY2Rm9DWmpuaUZlOXB0MzJ4bGZ1MklPU2lvTDE5TVZUR1FGc2o5ZU9HbmxtT1FSQ3g2Y1g2LVFUMmFPaUk4ekMyZmdyMl9TRGFfXzlVaWVVUUgtVDJzSGQ4MC05ell5YllTbjZhODFDVkJVSE5zV0NEZXZTUUZmc29aZEhqcXAtUg?oc=5",
+          "published_at": "2027-01-01T15:50:54+00:00"
+        }
+      ]
+    },
+    {
+      "category": "香港",
+      "title": "去年訪港旅客總數逾5500萬人次優於預期",
+      "summary": "入境處數據顯示2026年訪港旅客累計達5549萬人次，按年升幅達11%，當局認為旅遊業表現豐收。",
+      "context": "港府持續推動盛事經濟與文體旅融合策略。",
+      "importance": "反映香港在復甦期間旅遊與零售業的恢復狀況。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883729-20270102.htm",
+          "published_at": "2027-01-02T06:21:56+08:00"
+        },
+        {
+          "name": "www.hkcna.hk",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE14THpDS0tQZTBMUy1pazI4YVlGeVRuTVRlYnUxMWdfcE5TLUt1bDBueWhad1Z5MThFdS1qYkNZTW56ang2YVdsSnVZRzZjamV1M2s4b2hJX3V4OVdhR2c4a0Q4eW5UYnF0VTRzRkg0emdJQ00?oc=5",
+          "published_at": "2027-01-01T11:04:00+00:00"
+        }
+      ]
+    },
+    {
+      "category": "商業經濟",
+      "title": "美股年度升幅放緩及波動加劇",
+      "summary": "美股2026年錄得自2022年以來最小年度升幅，受人工智能發展不確定性、貨幣政策收緊及地緣政治影響，市場波動顯著。",
+      "context": "美股交易環境受利率與安全消息面多重夾擊。",
+      "importance": "預示未來全球金融市場在AI熱潮下的潛在風險與獲利修正空間。",
+      "sources": [
+        {
+          "name": "香港電台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1883633-20270101.htm",
+          "published_at": "2027-01-01T06:26:03+08:00"
+        }
+      ]
+    }
+  ]
+}
