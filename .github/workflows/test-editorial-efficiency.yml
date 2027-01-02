@@ -1,9 +1,9 @@
-name: Test Direct Writer Language Contract (V60.35b)
+name: Test Writer-first Conversion (V60.35c)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm up to 2 robots, 2 originals and 1 new Gemini call; no media'
+        description: 'Confirm 1 new Gemini conversion call; no original or media requests'
         type: boolean
         required: true
         default: false
@@ -18,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  direct-writer-language:
+  writer-first-conversion:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -48,16 +48,13 @@ jobs:
           test "$(git hash-object test_editorial_composition_diagnostic.py)" = 556b78f79d7a6c1ae1d98248c8d0a44b3956605d
           test "$(git hash-object test_editorial_composition_holdout.py)" = 9b18de629b3d1cef76c6d33d225c26ac337b06d3
           test "$(git hash-object test_editorial_composition_pilot.py)" = b793899521cd562b11b7acfd8657dba4285dec12
-          test "$(git hash-object test_editorial_composition_pilot_cases.py)" = 58b639daf6b53e484ffda1ae73041bc87cc93001
           test "$(git hash-object test_editorial_composition_refinement.py)" = a9017d956c489c80d25f381e04d52089a8601e1d
           test "$(git hash-object test_editorial_composition_schema.py)" = 132940aca7c7ed99b8f7e9d0253e37077a57d217
           test "$(git hash-object test_editorial_composition_union.py)" = 25dd6977985b5421c8a63a9c07f4949c7f5e8c06
           test "$(git hash-object test_editorial_evidence_action.py)" = d41dfc383ae5c7e3859da029a218365f80bf8e61
           test "$(git hash-object test_editorial_evidence_handoff.py)" = b490fc17877f7343b6a65e2d1db65478dd6601b4
-          test "$(git hash-object test_editorial_evidence_handoff_cases.py)" = 20f24646334061ebe2025cbe57d6f389ff7a5ec0
           test "$(git hash-object test_editorial_generalisation.py)" = 6a294b58b8f0896c72142b5ac3aa23c7999c2b76
           test "$(git hash-object test_editorial_identity_recovery.py)" = 8288097483c7626364bbf96f0559ab35c4bbdf96
-          test "$(git hash-object test_editorial_identity_recovery_cases.py)" = b80b6020d46860c668d8dbfb19252b01e8ab7355
           test "$(git hash-object test_editorial_judgment_evaluation.py)" = 20e961d728005df4b128606d9cfe7660de3919e9
           test "$(git hash-object test_editorial_judgment_integration.py)" = 84045c8430dea0a4ac22b7b6f25048766b1d24cf
           test "$(git hash-object test_editorial_paired_qualification.py)" = 898251c1a4ffae4fe60b93c42502b50dc2c7901f
@@ -72,13 +69,11 @@ jobs:
           test "$(git hash-object test_independent_source_expansion.py)" = 9a9d23f47eb9bac6ef1270b782726c818bbf7c6e
           test "$(git hash-object test_multilingual_source_qualification.py)" = a1f2ca57ccf6039c6c1add1a703e06c5cdd09c02
           test "$(git hash-object test_multilingual_source_refinement.py)" = d35269b3dbcde6c81e80657496c378fd984ffa56
-          test "$(git hash-object test_multilingual_source_refinement_cases.py)" = 9e9eabc630fdbbe05f6c924c13cedef9ec3fe9d2
           test "$(git hash-object test_multilingual_writer_comparison.py)" = 4038c367ae6ee5f817aad21a7e09d9a381bdd6e5
-          test "$(git hash-object test_multilingual_writer_comparison_cases.py)" = 73fb9fe614ccd28438726adb7de1eb0e47e1e5cb
+          test "$(git hash-object test_multilingual_writer_conversion.py)" = 155112270e3e771b4731705e25165a18ef75e462
+          test "$(git hash-object test_multilingual_writer_conversion_cases.py)" = 3e62645d9f58e48c98497159f7b6a2f8d09f945b
           test "$(git hash-object test_multilingual_writer_language.py)" = d8a84908902e65f862bdf72c2d2e9e142e5f78ff
-          test "$(git hash-object test_multilingual_writer_language_cases.py)" = 78de99c5e83643f50c86944a8d91cc09f293b8a8
           test "$(git hash-object test_multilingual_writer_recovery.py)" = 2cf43b2aa3974285035bea76b339ed29436d82bd
-          test "$(git hash-object test_multilingual_writer_recovery_cases.py)" = 8a758fd2937cb45fcb1b3a0bac671bb93292026f
           test "$(git hash-object test_news_sitemap_discovery.py)" = c6d137692e4c12bb440401950ce683ee4299848c
           test "$(git hash-object test_newsroom_source_preparation.py)" = d168a54cc033338524e67ad805c762322a1ea1b4
           test "$(git hash-object test_source_editorial_utility.py)" = 9d8f14be7cb2ee8e9e17a45f105725ed88c839ff
@@ -87,7 +82,7 @@ jobs:
           test "$(git hash-object test_specialist_date_feeds.py)" = d5754ae45b6f3328bb00795b0c41144111113b4c
           test "$(git hash-object test_specialist_discovery.py)" = 57e60a2a9de1a6f70a7003b4ba872ceb7a818eb3
           test "$(git hash-object test_specialist_layout_dates.py)" = a5e3111e247268b2da1d61eaf2585412347df181
-          python -m unittest -v test_multilingual_writer_language_cases
+          python -m unittest -v test_multilingual_writer_conversion_cases
       - name: Fetch and verify sealed private inputs
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -96,18 +91,18 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -m 700 "$RUNNER_TEMP/v6035b-input"
+          mkdir -m 700 "$RUNNER_TEMP/v6035c-input"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_multilingual_writer_language import PLAN_PIN,COMPARISON_PINS,ASSESSMENT_PIN,recovery,v
+          from test_multilingual_writer_conversion import PLAN_PIN,WRITER_PINS,lang,v
           from test_multilingual_source_qualification import PLAN_PIN as OLD_PIN
           from test_multilingual_source_refinement import PARENT_PIN as OLD_REVIEW_PIN,blob
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6035b-input'
-          (root/'prior').mkdir(mode=0o700)
-          (root/'comparison').mkdir(mode=0o700)
-          inputs=[('v60.35/plan.json','plan.json',v.PLAN_PIN),('v60.34/plan.json','original.json',OLD_PIN),('v60.34/review.json','parent.json',OLD_REVIEW_PIN),('v60.34a/review.json','review.json',v.PARENT_PIN),('v60.35a/recovery-plan.json','recovery-plan.json',recovery.RECOVERY_PIN),('v60.35a/masked-assessment.json','assessment.json',ASSESSMENT_PIN),('v60.35b/language-plan.json','language-plan.json',PLAN_PIN)]
-          inputs.extend(('v60.35/'+name,'prior/'+name,pin) for name,pin in recovery.PINS.items())
-          inputs.extend(('v60.35a/'+name,'comparison/'+name,pin) for name,pin in COMPARISON_PINS.items())
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6035c-input'
+          for name in ('prior','comparison','writer'):(root/name).mkdir(mode=0o700)
+          inputs=[('v60.35/plan.json','plan.json',v.PLAN_PIN),('v60.34/plan.json','original.json',OLD_PIN),('v60.34/review.json','parent.json',OLD_REVIEW_PIN),('v60.34a/review.json','review.json',v.PARENT_PIN),('v60.35a/recovery-plan.json','recovery-plan.json',lang.recovery.RECOVERY_PIN),('v60.35a/masked-assessment.json','assessment.json',lang.ASSESSMENT_PIN),('v60.35b/language-plan.json','language-plan.json',lang.PLAN_PIN),('v60.35c/conversion-plan.json','conversion-plan.json',PLAN_PIN)]
+          inputs.extend(('v60.35/'+name,'prior/'+name,pin) for name,pin in lang.recovery.PINS.items())
+          inputs.extend(('v60.35a/'+name,'comparison/'+name,pin) for name,pin in lang.COMPARISON_PINS.items())
+          inputs.extend(('v60.35b/'+name,'writer/'+name,pin) for name,pin in WRITER_PINS.items())
           for source,name,pin in inputs:
               ep='repos/DSMD1/the-daily-brief-archive/contents/research/'+source+'?ref=main'
               data=json.loads(subprocess.check_output(['gh','api',ep]))
@@ -115,7 +110,7 @@ jobs:
               assert data['sha']==pin==blob(raw)
               (root/name).write_bytes(raw)
           PY2
-          python test_multilingual_writer_language.py --plan "$RUNNER_TEMP/v6035b-input/plan.json" --original "$RUNNER_TEMP/v6035b-input/original.json" --parent "$RUNNER_TEMP/v6035b-input/parent.json" --review "$RUNNER_TEMP/v6035b-input/review.json" --prior "$RUNNER_TEMP/v6035b-input/prior" --recovery-plan "$RUNNER_TEMP/v6035b-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6035b-input/comparison" --assessment "$RUNNER_TEMP/v6035b-input/assessment.json" --language-plan "$RUNNER_TEMP/v6035b-input/language-plan.json" --preflight
+          python test_multilingual_writer_conversion.py --plan "$RUNNER_TEMP/v6035c-input/plan.json" --original "$RUNNER_TEMP/v6035c-input/original.json" --parent "$RUNNER_TEMP/v6035c-input/parent.json" --review "$RUNNER_TEMP/v6035c-input/review.json" --prior "$RUNNER_TEMP/v6035c-input/prior" --recovery-plan "$RUNNER_TEMP/v6035c-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6035c-input/comparison" --assessment "$RUNNER_TEMP/v6035c-input/assessment.json" --language-plan "$RUNNER_TEMP/v6035c-input/language-plan.json" --writer "$RUNNER_TEMP/v6035c-input/writer" --conversion-plan "$RUNNER_TEMP/v6035c-input/conversion-plan.json" --preflight
       - name: Reserve this single authorized run
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -124,20 +119,20 @@ jobs:
           umask 077
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6035b-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6035c-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.35b/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.35b once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.35c/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.35c once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY2
-      - name: Requalify originals and observe direct Writer language treatment
+      - name: Convert only frozen Korean research drafts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          python test_multilingual_writer_language.py --plan "$RUNNER_TEMP/v6035b-input/plan.json" --original "$RUNNER_TEMP/v6035b-input/original.json" --parent "$RUNNER_TEMP/v6035b-input/parent.json" --review "$RUNNER_TEMP/v6035b-input/review.json" --prior "$RUNNER_TEMP/v6035b-input/prior" --recovery-plan "$RUNNER_TEMP/v6035b-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6035b-input/comparison" --assessment "$RUNNER_TEMP/v6035b-input/assessment.json" --language-plan "$RUNNER_TEMP/v6035b-input/language-plan.json" --reservation "$RUNNER_TEMP/v6035b-reservation.txt" --output "$RUNNER_TEMP/v6035b-output"
+          python test_multilingual_writer_conversion.py --plan "$RUNNER_TEMP/v6035c-input/plan.json" --original "$RUNNER_TEMP/v6035c-input/original.json" --parent "$RUNNER_TEMP/v6035c-input/parent.json" --review "$RUNNER_TEMP/v6035c-input/review.json" --prior "$RUNNER_TEMP/v6035c-input/prior" --recovery-plan "$RUNNER_TEMP/v6035c-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6035c-input/comparison" --assessment "$RUNNER_TEMP/v6035c-input/assessment.json" --language-plan "$RUNNER_TEMP/v6035c-input/language-plan.json" --writer "$RUNNER_TEMP/v6035c-input/writer" --conversion-plan "$RUNNER_TEMP/v6035c-input/conversion-plan.json" --reservation "$RUNNER_TEMP/v6035c-reservation.txt" --output "$RUNNER_TEMP/v6035c-output"
       - name: Validate and archive evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -145,29 +140,30 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.35b'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6035b-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.35c'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6035c-reservation.txt")"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_multilingual_writer_language import freeze,verify
+          from test_multilingual_writer_conversion import freeze,verify
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          inp=root/'v6035b-input';out=root/'v6035b-output'
-          r=verify(out,*freeze(inp/'plan.json',inp/'original.json',inp/'parent.json',inp/'review.json',inp/'prior',inp/'recovery-plan.json',inp/'comparison',inp/'assessment.json',inp/'language-plan.json'))
+          inp=root/'v6035c-input';out=root/'v6035c-output'
+          _,writer=freeze(inp/'plan.json',inp/'original.json',inp/'parent.json',inp/'review.json',inp/'prior',inp/'recovery-plan.json',inp/'comparison',inp/'assessment.json',inp/'language-plan.json',inp/'writer',inp/'conversion-plan.json')
+          r=verify(out,writer)
           assert r['run_id']==os.environ['GITHUB_RUN_ID'] and r['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','review.json','manifest.json'):
-              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.35b/'+name
-              data=json.dumps({'message':'Archive V60.35b '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.35c/'+name
+              data=json.dumps({'message':'Archive V60.35c '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY2
       - uses: actions/upload-artifact@v4
         with:
-          name: direct-writer-language-v60.35b
+          name: writer-first-conversion-v60.35c
           path: |
-            ${{ runner.temp }}/v6035b-output/summary.json
-            ${{ runner.temp }}/v6035b-output/manifest.json
+            ${{ runner.temp }}/v6035c-output/summary.json
+            ${{ runner.temp }}/v6035c-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6035b-input" "$RUNNER_TEMP/v6035b-output" "$RUNNER_TEMP/v6035b-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6035c-input" "$RUNNER_TEMP/v6035c-output" "$RUNNER_TEMP/v6035c-reservation.txt"
