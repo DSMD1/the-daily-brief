@@ -1,9 +1,9 @@
-name: Test Identity Guard Conversion (V60.36c)
+name: Test Identity Guard Recovery (V60.36d)
 on:
   workflow_dispatch:
     inputs:
       confirmed:
-        description: 'Confirm 1 new Gemini guarded conversion; no source or media requests'
+        description: 'Confirm 1 identical-wire Gemini recovery; no source or media requests'
         type: boolean
         required: true
         default: false
@@ -18,7 +18,7 @@ concurrency:
   group: v2-preview-test
   cancel-in-progress: false
 jobs:
-  identity-guard-conversion:
+  identity-guard-recovery:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -90,7 +90,9 @@ jobs:
           test "$(git hash-object test_multilingual_identity_guard_cases.py)" = c38bd680e65a5e0618d319080c73287e2b80be30
           test "$(git hash-object test_multilingual_guarded_conversion.py)" = 00028a9315399d9ff0ac5cddc5fd341c840caf73
           test "$(git hash-object test_multilingual_guarded_conversion_cases.py)" = b3697d28850f02f139524dd277d9d08de8445b71
-          python -m unittest -v test_multilingual_guarded_conversion_cases test_multilingual_identity_guard_cases test_multilingual_accuracy_audit_cases test_multilingual_accuracy_baseline_cases test_multilingual_writer_conversion_cases
+          test "$(git hash-object test_multilingual_guarded_conversion_recovery.py)" = a17b21415d230c20eca0f3e2deb5f399a985d30f
+          test "$(git hash-object test_multilingual_guarded_conversion_recovery_cases.py)" = 5415fd8a7b849da4ee15f32e88ba5fc4878f5322
+          python -m unittest -v test_multilingual_guarded_conversion_recovery_cases test_multilingual_guarded_conversion_cases test_multilingual_identity_guard_cases test_multilingual_accuracy_audit_cases test_multilingual_accuracy_baseline_cases test_multilingual_writer_conversion_cases
       - name: Fetch and verify sealed private inputs
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -99,17 +101,18 @@ jobs:
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .permissions.push)" = true
-          mkdir -m 700 "$RUNNER_TEMP/v6036c-input"
+          mkdir -m 700 "$RUNNER_TEMP/v6036d-input"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
           from test_multilingual_writer_conversion import PLAN_PIN,WRITER_PINS,lang,v
           from test_multilingual_accuracy_baseline import CONVERSION_PINS,VISIBLE_PIN,MAP_PIN
           from test_multilingual_identity_guard import AUDIT_PINS,LEDGER_PIN
           from test_multilingual_guarded_conversion import GUARD_SUMMARY_PIN
+          from test_multilingual_guarded_conversion_recovery import FAILED_PINS
           from test_multilingual_source_qualification import PLAN_PIN as OLD_PIN
           from test_multilingual_source_refinement import PARENT_PIN as OLD_REVIEW_PIN,blob
-          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6036c-input'
-          for name in ('prior','comparison','writer','conversion','audit'):(root/name).mkdir(mode=0o700)
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6036d-input'
+          for name in ('prior','comparison','writer','conversion','audit','failed'):(root/name).mkdir(mode=0o700)
           inputs=[('v60.35/plan.json','plan.json',v.PLAN_PIN),('v60.34/plan.json','original.json',OLD_PIN),('v60.34/review.json','parent.json',OLD_REVIEW_PIN),('v60.34a/review.json','review.json',v.PARENT_PIN),('v60.35a/recovery-plan.json','recovery-plan.json',lang.recovery.RECOVERY_PIN),('v60.35a/masked-assessment.json','assessment.json',lang.ASSESSMENT_PIN),('v60.35b/language-plan.json','language-plan.json',lang.PLAN_PIN),('v60.35c/conversion-plan.json','conversion-plan.json',PLAN_PIN)]
           inputs.extend(('v60.35/'+name,'prior/'+name,pin) for name,pin in lang.recovery.PINS.items())
           inputs.extend(('v60.35a/'+name,'comparison/'+name,pin) for name,pin in lang.COMPARISON_PINS.items())
@@ -117,6 +120,7 @@ jobs:
           inputs.extend(('v60.35c/'+name,'conversion/'+name,pin) for name,pin in CONVERSION_PINS.items())
           inputs.extend(('v60.36a/'+name,'audit/'+name,pin) for name,pin in AUDIT_PINS.items())
           inputs.extend([('v60.36/visible-blocks.json','visible.json',VISIBLE_PIN),('v60.36/claim-map.json','claim-map.json',MAP_PIN),('v60.36b/identity-ledger.json','ledger.json',LEDGER_PIN),('v60.36b/summary.json','guard-summary.json',GUARD_SUMMARY_PIN)])
+          inputs.extend(('v60.36c/'+name,'failed/'+name,pin) for name,pin in FAILED_PINS.items())
           for source,name,pin in inputs:
               ep='repos/DSMD1/the-daily-brief-archive/contents/research/'+source+'?ref=main'
               data=json.loads(subprocess.check_output(['gh','api',ep]))
@@ -124,7 +128,7 @@ jobs:
               assert data['sha']==pin==blob(raw)
               (root/name).write_bytes(raw)
           PY2
-          python test_multilingual_guarded_conversion.py --plan "$RUNNER_TEMP/v6036c-input/plan.json" --original "$RUNNER_TEMP/v6036c-input/original.json" --parent "$RUNNER_TEMP/v6036c-input/parent.json" --review "$RUNNER_TEMP/v6036c-input/review.json" --prior "$RUNNER_TEMP/v6036c-input/prior" --recovery-plan "$RUNNER_TEMP/v6036c-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6036c-input/comparison" --assessment "$RUNNER_TEMP/v6036c-input/assessment.json" --language-plan "$RUNNER_TEMP/v6036c-input/language-plan.json" --writer "$RUNNER_TEMP/v6036c-input/writer" --conversion-plan "$RUNNER_TEMP/v6036c-input/conversion-plan.json" --conversion "$RUNNER_TEMP/v6036c-input/conversion" --visible "$RUNNER_TEMP/v6036c-input/visible.json" --claim-map "$RUNNER_TEMP/v6036c-input/claim-map.json" --audit "$RUNNER_TEMP/v6036c-input/audit" --ledger "$RUNNER_TEMP/v6036c-input/ledger.json" --guard-summary "$RUNNER_TEMP/v6036c-input/guard-summary.json" --preflight
+          python test_multilingual_guarded_conversion_recovery.py --plan "$RUNNER_TEMP/v6036d-input/plan.json" --original "$RUNNER_TEMP/v6036d-input/original.json" --parent "$RUNNER_TEMP/v6036d-input/parent.json" --review "$RUNNER_TEMP/v6036d-input/review.json" --prior "$RUNNER_TEMP/v6036d-input/prior" --recovery-plan "$RUNNER_TEMP/v6036d-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6036d-input/comparison" --assessment "$RUNNER_TEMP/v6036d-input/assessment.json" --language-plan "$RUNNER_TEMP/v6036d-input/language-plan.json" --writer "$RUNNER_TEMP/v6036d-input/writer" --conversion-plan "$RUNNER_TEMP/v6036d-input/conversion-plan.json" --conversion "$RUNNER_TEMP/v6036d-input/conversion" --visible "$RUNNER_TEMP/v6036d-input/visible.json" --claim-map "$RUNNER_TEMP/v6036d-input/claim-map.json" --audit "$RUNNER_TEMP/v6036d-input/audit" --ledger "$RUNNER_TEMP/v6036d-input/ledger.json" --guard-summary "$RUNNER_TEMP/v6036d-input/guard-summary.json" --failed "$RUNNER_TEMP/v6036d-input/failed" --preflight
       - name: Reserve this single authorized run
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -133,20 +137,20 @@ jobs:
           umask 077
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6036c-reservation.txt'
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v6036d-reservation.txt'
           p.write_text(os.environ['GITHUB_RUN_ID']+'\n')
-          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.36c/run-id.txt'
-          data=json.dumps({'message':'Reserve V60.36c once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
+          ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.36d/run-id.txt'
+          data=json.dumps({'message':'Reserve V60.36d once','branch':'main','content':base64.b64encode(p.read_bytes()).decode()}).encode()
           subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
           assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(p)],text=True).strip()
           PY2
-      - name: Convert frozen Korean drafts with protected name markers
+      - name: Recover exact guarded conversion after frozen HTTP 503
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          python test_multilingual_guarded_conversion.py --plan "$RUNNER_TEMP/v6036c-input/plan.json" --original "$RUNNER_TEMP/v6036c-input/original.json" --parent "$RUNNER_TEMP/v6036c-input/parent.json" --review "$RUNNER_TEMP/v6036c-input/review.json" --prior "$RUNNER_TEMP/v6036c-input/prior" --recovery-plan "$RUNNER_TEMP/v6036c-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6036c-input/comparison" --assessment "$RUNNER_TEMP/v6036c-input/assessment.json" --language-plan "$RUNNER_TEMP/v6036c-input/language-plan.json" --writer "$RUNNER_TEMP/v6036c-input/writer" --conversion-plan "$RUNNER_TEMP/v6036c-input/conversion-plan.json" --conversion "$RUNNER_TEMP/v6036c-input/conversion" --visible "$RUNNER_TEMP/v6036c-input/visible.json" --claim-map "$RUNNER_TEMP/v6036c-input/claim-map.json" --audit "$RUNNER_TEMP/v6036c-input/audit" --ledger "$RUNNER_TEMP/v6036c-input/ledger.json" --guard-summary "$RUNNER_TEMP/v6036c-input/guard-summary.json" --reservation "$RUNNER_TEMP/v6036c-reservation.txt" --output "$RUNNER_TEMP/v6036c-output"
+          python test_multilingual_guarded_conversion_recovery.py --plan "$RUNNER_TEMP/v6036d-input/plan.json" --original "$RUNNER_TEMP/v6036d-input/original.json" --parent "$RUNNER_TEMP/v6036d-input/parent.json" --review "$RUNNER_TEMP/v6036d-input/review.json" --prior "$RUNNER_TEMP/v6036d-input/prior" --recovery-plan "$RUNNER_TEMP/v6036d-input/recovery-plan.json" --comparison "$RUNNER_TEMP/v6036d-input/comparison" --assessment "$RUNNER_TEMP/v6036d-input/assessment.json" --language-plan "$RUNNER_TEMP/v6036d-input/language-plan.json" --writer "$RUNNER_TEMP/v6036d-input/writer" --conversion-plan "$RUNNER_TEMP/v6036d-input/conversion-plan.json" --conversion "$RUNNER_TEMP/v6036d-input/conversion" --visible "$RUNNER_TEMP/v6036d-input/visible.json" --claim-map "$RUNNER_TEMP/v6036d-input/claim-map.json" --audit "$RUNNER_TEMP/v6036d-input/audit" --ledger "$RUNNER_TEMP/v6036d-input/ledger.json" --guard-summary "$RUNNER_TEMP/v6036d-input/guard-summary.json" --failed "$RUNNER_TEMP/v6036d-input/failed" --reservation "$RUNNER_TEMP/v6036d-reservation.txt" --output "$RUNNER_TEMP/v6036d-output"
       - name: Validate and archive evidence
         env:
           GH_TOKEN: ${{ secrets.REVIEW_ARCHIVE_TOKEN }}
@@ -154,30 +158,30 @@ jobs:
           set -euo pipefail
           umask 077
           test "$(gh api repos/DSMD1/the-daily-brief-archive --jq .private)" = true
-          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.36c'
-          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6036c-reservation.txt")"
+          endpoint='repos/DSMD1/the-daily-brief-archive/contents/research/v60.36d'
+          test "$(gh api "$endpoint/run-id.txt?ref=main" --jq .sha)" = "$(git hash-object "$RUNNER_TEMP/v6036d-reservation.txt")"
           python - <<'PY2'
           import base64,json,os,pathlib,subprocess
-          from test_multilingual_guarded_conversion import freeze,verify
+          from test_multilingual_guarded_conversion_recovery import freeze,verify
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
-          inp=root/'v6036c-input';out=root/'v6036c-output'
-          writer,converted,ledger=freeze(inp/'plan.json',inp/'original.json',inp/'parent.json',inp/'review.json',inp/'prior',inp/'recovery-plan.json',inp/'comparison',inp/'assessment.json',inp/'language-plan.json',inp/'writer',inp/'conversion-plan.json',inp/'conversion',inp/'visible.json',inp/'claim-map.json',inp/'audit',inp/'ledger.json',inp/'guard-summary.json')
-          r=verify(out,writer,converted,ledger)
-          assert r['run_id']==os.environ['GITHUB_RUN_ID'] and r['head_sha']==os.environ['GITHUB_SHA']
+          inp=root/'v6036d-input';out=root/'v6036d-output'
+          writer,converted,ledger,prior=freeze(inp/'plan.json',inp/'original.json',inp/'parent.json',inp/'review.json',inp/'prior',inp/'recovery-plan.json',inp/'comparison',inp/'assessment.json',inp/'language-plan.json',inp/'writer',inp/'conversion-plan.json',inp/'conversion',inp/'visible.json',inp/'claim-map.json',inp/'audit',inp/'ledger.json',inp/'guard-summary.json',inp/'failed')
+          r=verify(out,writer,converted,ledger,prior)
+          assert r['result']['run_id']==os.environ['GITHUB_RUN_ID'] and r['result']['head_sha']==os.environ['GITHUB_SHA']
           for name in ('summary.json','review.json','manifest.json'):
-              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.36c/'+name
-              data=json.dumps({'message':'Archive V60.36c '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
+              f=out/name;ep='repos/DSMD1/the-daily-brief-archive/contents/research/v60.36d/'+name
+              data=json.dumps({'message':'Archive V60.36d '+name,'branch':'main','content':base64.b64encode(f.read_bytes()).decode()}).encode()
               subprocess.run(['gh','api','--method','PUT',ep,'--input','-','--silent'],input=data,check=True)
               assert subprocess.check_output(['gh','api',ep+'?ref=main','--jq','.sha'],text=True).strip()==subprocess.check_output(['git','hash-object',str(f)],text=True).strip()
           PY2
       - uses: actions/upload-artifact@v4
         with:
-          name: identity-guard-conversion-v60.36c
+          name: identity-guard-recovery-v60.36d
           path: |
-            ${{ runner.temp }}/v6036c-output/summary.json
-            ${{ runner.temp }}/v6036c-output/manifest.json
+            ${{ runner.temp }}/v6036d-output/summary.json
+            ${{ runner.temp }}/v6036d-output/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Cleanup
         if: always()
-        run: rm -rf "$RUNNER_TEMP/v6036c-input" "$RUNNER_TEMP/v6036c-output" "$RUNNER_TEMP/v6036c-reservation.txt"
+        run: rm -rf "$RUNNER_TEMP/v6036d-input" "$RUNNER_TEMP/v6036d-output" "$RUNNER_TEMP/v6036d-reservation.txt"
